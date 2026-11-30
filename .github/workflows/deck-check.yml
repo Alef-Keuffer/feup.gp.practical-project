@@ -1,0 +1,44 @@
+name: Deck check
+
+# Runs on every PR, not with a `paths` filter: branch protection requires `build-deck`,
+# and a check filtered out by `paths` stays pending and blocks the merge. A skipped job passes.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      deck: ${{ steps.diff.outputs.deck }}
+    steps:
+      - id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          # If the file list cannot be read, build anyway, so the required check is never passed unchecked.
+          if ! files=$(gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only) || grep -qE '^(slides/|package\.json$|package-lock\.json$|\.github/workflows/)' <<< "$files"; then
+            echo deck=true >> "$GITHUB_OUTPUT"
+          fi
+
+  build-deck:
+    needs: changes
+    if: needs.changes.outputs.deck == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npx marp --no-stdin slides/deck.md -o _site/index.html
+      - run: npx marp --no-stdin slides/deck.md --pdf --pdf-notes -o _site/deck.pdf
+      - uses: actions/upload-artifact@v7
+        with:
+          name: deck
+          path: _site
