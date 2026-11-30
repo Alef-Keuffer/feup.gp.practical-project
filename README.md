@@ -8,3 +8,35 @@ Our group's practical project for Product Management (Gestão de Produto): a pro
 - `GLOSSARY.md`: the terms the slides, the documents and the MVP use.
 - `docs/adr/`: the decisions that are hard to reverse, each with its status.
 - `docs/grilling/`: the decision records.
+
+## Deck and justification
+
+- `slides/deck.md`: the deck, in Marp Markdown. Speaker notes are the HTML comments on each slide; backup slides for Q&A come last.
+- `report/`: the optional justification PDF, in pandoc Markdown. One file per deck section, listed in `report/pandoc.yaml`; `report/references.bib` holds the books.
+
+Build both (Node.js, pandoc and a TeX distribution with LuaLaTeX; the PDFs are not committed):
+
+```sh
+npx @marp-team/marp-cli@4.5.1 slides/deck.md --pdf --pdf-notes -o slides/deck.pdf
+pandoc -d report/pandoc.yaml -o report/justification.pdf
+```
+
+`--pdf-notes` adds the speaker notes to the PDF as annotations.
+
+### Checking citations
+
+[`citation-check`](https://github.com/Alef-Keuffer/citation-check) checks that each passage quoted in `report/` is in the chapter or section its citation names. Cite books as `[@key, sec. 3.1.3]^["passage" (p. 55)]`: `cite.py` reads only `ch.` and `sec.` locators, so the printed page goes in the note.
+
+1. Clone `citation-check`.
+2. Put the course PDFs, or symlinks to them, in `docs/books/`. It is gitignored: the repo is public and the books never enter it. `cite.py` finds each book by the ISBN it prints.
+3. From anywhere in this repo, list the citations; it exits 1 on a `FAIL`:
+
+   ```sh
+   python3 <citation-check>/cite.py list
+   ```
+
+4. Check each passage against its section; it exits 0 when the passage is there:
+
+   ```sh
+   python3 <citation-check>/cite.py quote kittlaus2022 "sec. 3.1.3" "Figure 3.2 illustrates the template."
+   ```
