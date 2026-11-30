@@ -1,0 +1,10 @@
+input-files:
+  - ${.}/problem.md
+bibliography: ${.}/references.bib
+citeproc: true
+pdf-engine: lualatex
+variables:
+  mainfont: TeX Gyre Pagella  # Latin Modern has no ≈
+metadata:
+  title: Justification
+  link-citations: true

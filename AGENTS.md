@@ -11,3 +11,7 @@ Default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+### Deck, justification and citations
+
+How to render the deck, build the justification PDF and run `citation-check` is in `README.md`, under "Deck and justification".

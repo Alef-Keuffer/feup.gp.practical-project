@@ -47,6 +47,7 @@ All were checked against their sources on 2026-11-30:
 | 10.27% of revenue received late; 60% pay suppliers late because they are paid late | Intrum EPR 2026, via [DN/Lusa](https://www.dn.pt/empresas/recebimentos-tardios-levam-60-das-empresas-portuguesas-a-atrasar-pagamentos-diz-estudo) (the original report was not checked) |
 | 10.40% statutory rate for commercial transactions under DL 62/2013, 2H 2026 | [Aviso 16623/2026/2](https://files.diariodarepublica.pt/2s/2026/07/127000000/0006800068.pdf) |
 | 1,576,606 non-financial enterprises: 1,044,432 *empresas individuais*, 532,174 *sociedades* | [INE 2024](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
+| €551,751 M turnover of *sociedades* | [INE 2024](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
 
 The Iberinform article quotes a rate of 8.87%, which doesn't match the Diário da República; use 10.40%. No source shows that charging interest changes how payers behave.
 
