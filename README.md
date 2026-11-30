@@ -12,16 +12,18 @@ Our group's practical project for Product Management (Gestão de Produto): a pro
 ## Deck and justification
 
 - `slides/deck.md`: the deck, in Marp Markdown. Speaker notes are the HTML comments on each slide; backup slides for Q&A come last.
+- <https://alef-keuffer.github.io/feup.gp.practical-project/>: the deck as HTML, with its presenter view (press `p`) and speaker notes, and `deck.pdf` beside it. The site is published on push to `main` that touches `slides/`.
 - `report/`: the optional justification PDF, in pandoc Markdown. One file per deck section, listed in `report/pandoc.yaml`; `report/references.bib` holds the books.
 
 Build both (Node.js, pandoc and a TeX distribution with LuaLaTeX; the PDFs are not committed):
 
 ```sh
-npx @marp-team/marp-cli@4.5.1 slides/deck.md --pdf --pdf-notes -o slides/deck.pdf
+npm ci
+npx marp --no-stdin slides/deck.md --pdf --pdf-notes -o slides/deck.pdf
 pandoc -d report/pandoc.yaml -o report/justification.pdf
 ```
 
-`--pdf-notes` adds the speaker notes to the PDF as annotations.
+`npm ci` installs the Marp version pinned in `package.json`. `--pdf-notes` adds the speaker notes to the PDF as annotations; `--no-stdin` stops Marp from waiting for input when none is piped in.
 
 ### Checking citations
 

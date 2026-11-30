@@ -2,3 +2,5 @@
 /docs/books
 /slides/*.pdf
 /report/*.pdf
+/node_modules
+/_site
