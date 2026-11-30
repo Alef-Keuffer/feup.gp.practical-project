@@ -94,7 +94,7 @@ Recovery comes before prevention. A risk model is only as good as its outcome da
 
 2027 tests the value hypothesis: do small businesses use it and pay for it? We start with small B2B service firms in Porto, sold directly and through accountants. 2028 tests the growth hypothesis: integrations with invoicing tools and the accountant channel take it national. 2029 turns the outcome data into safer terms before the deal.
 
-In every stage the customer decides, approves and sends each message. If asked where the targets come from, go to the backup slide.
+In every stage the customer decides, approves and sends each message. If asked where the targets come from, go to the backup slide. If asked about a unicorn or an exit, go to the backup slides "No unicorn in 3 years" and "Why an acquirer would want us".
 
 The product decisions behind this strategy are proposed, pending group confirmation.
 -->
@@ -183,4 +183,57 @@ At the €15 a month placeholder price, a customer pays €180 a year. The year-
 Retention, churn and CAC payback are common SaaS benchmarks. They are our assumptions, and we have no source for them.
 
 The price is a placeholder, to agree with the Market Opportunity slide. If it changes, every customer target rescales.
+-->
+
+---
+
+<!-- _class: backup -->
+<!-- _footer: "Backup · INE 2024, p. 3 · Sources and pages in the justification document." -->
+
+# Backup: no unicorn in 3 years
+
+A $1 B valuation at about 10× revenue needs about €100 M ARR, which is about 550k customers at €15/month, or 35% of Portuguese firms.
+
+- 550k customers × €15/month × 12 ≈ €100 M a year
+- 550k ÷ 1,576,606 non-financial firms (INE 2024) ≈ 35%
+
+Giant growth would need EU expansion and a higher price per customer, a story beyond 2029.
+
+*€15/month is a placeholder price. If it changes, these figures rescale.*
+
+<!--
+Only for Q&A, if someone asks whether this can be a unicorn in three years. It can't, and we say so.
+
+A one-billion-dollar valuation at about ten times revenue needs about a hundred million euros of recurring revenue a year. At the €15 a month placeholder price, a customer pays €180 a year, so that is about 550 thousand customers: about 35% of all of Portugal's non-financial firms, sole traders included. Our 2029 target is 8,000.
+
+Getting that big would need EU expansion and a higher price per customer. That is a story for after 2029, not part of this strategy.
+
+The ten-times multiple is a rule of thumb, our assumption with no source, and we take a dollar as roughly a euro. The price is a placeholder, to agree with the Market Opportunity slide; if it changes, these figures rescale.
+-->
+
+---
+
+<!-- _class: backup -->
+<!-- _footer: "Backup · Exit thesis, proposed, pending group confirmation." -->
+
+# Backup: why an acquirer would want us
+
+**What they would get**
+
+- **Outcome data:** what happened after each late invoice, compounding across customers. Public data on companies doesn't have it.
+- **Distribution to small businesses:** paying customers reached through invoicing tools and accountants.
+
+**Buyers such as**
+
+- Invoicing platforms
+- Credit bureaus
+
+<!--
+Only for Q&A, if someone asks about the exit. We are a standalone startup, and acquisition is our exit thesis. It is not on the Strategy slide, because the strategy is about our customers' outcome, not about selling the company.
+
+An acquirer would want two things. First, outcome data: which reminder worked, whether interest was charged and paid, how each case ended. It compounds with every customer, and public data on companies doesn't have it. Second, distribution to small businesses: paying customers, reached through invoicing tools and accountants.
+
+Buyers such as invoicing platforms, which could build getting paid into the product they already sell, or credit bureaus, which could add outcome data to the public data they already hold.
+
+In every case the customer decides, approves and sends each message; we never collect on anyone's behalf. The product decisions behind this, outcome data as the moat and integrating with invoicing tools, are proposed, pending group confirmation.
 -->
