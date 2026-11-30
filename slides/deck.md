@@ -33,6 +33,32 @@ The product decisions behind the rest of the deck (the baseline, risk levels for
 
 ---
 
+<!-- _footer: "Vision box after Pichler 2010, p. 39 · Horizon within Cagan 2017, p. 123 (2–5 years) · 20%: Informa D&B 2026." -->
+
+# Every small business in Portugal gets paid on time, for every job.
+
+By 2029:
+
+- **Before the deal:** they know how likely a client is to pay late, and which terms protect them.
+- **After the due date:** chasing, charging the interest the law grants, and going to court take minutes, not weeks, and don't cost the client relationship.
+- **Across our customers:** paying late stops being free, and their clients pay on time far more often than the national 20%.
+
+*Long term: Portugal pays on time like the rest of Europe.*
+
+<!--
+Read the headline: it is the customer's outcome, not a feature. Then the three bullets on what is true by 2029.
+
+The format is Pichler's vision box: a name and three bullets that would sell the product. 2029 is about three years out, inside Cagan's two to five years for a product vision.
+
+Before the deal and after the due date match the two sides of the problem on the previous slide. In every case the customer decides, approves and sends each message, and files its own injunção or hands the case to a partner solicitador or lawyer. We never collect on anyone's behalf.
+
+The last line is an ambition, not a target: it has no number and no date. If asked why, go to the backup slide.
+
+The product decisions behind these bullets are proposed, pending group confirmation.
+-->
+
+---
+
 <!-- _class: backup -->
 <!-- _footer: "Backup · Sources and pages in the justification document." -->
 
@@ -56,4 +82,34 @@ Only for Q&A. Both euro figures are estimates, built from checked numbers; each 
 €370 M: that late cash, times the statutory rate for commercial transactions in the second half of 2026, for the average 23 days late from Informa D&B. Call it an upper bound: the inputs come from different sources, and not all late revenue is owed by businesses under the commercial rate.
 
 The Intrum figures come through the DN/Lusa report of the study; we did not check the original report.
+-->
+
+---
+
+<!-- _class: backup -->
+<!-- _footer: "Backup · Informa D&B, Jun 2026, pp. 11 and 13 · Sources and pages in the justification document." -->
+
+# Backup: Portugal paying on time is an ambition, not a target
+
+**Why it is not a target**
+
+- Portugal hasn't moved in 18 years: between 14% and 25% on time from 2007 to 2025, while the EU average rose from 41% to 52%.
+- Leaving the bottom five needs more than 30% on time.
+- When a client short on cash pays our customers first, it pays its other suppliers later instead.
+- A few thousand customers can't take credit for a national figure.
+
+**Levers that could move it at scale** (none proven)
+
+- Being built into an invoicing platform by default
+- Publishing aggregated sector benchmarks on how *sociedades* pay
+- Policy work
+
+<!--
+Only for Q&A. A first draft promised that Portugal would leave the bottom five by 2029. We dropped it, for four reasons.
+
+The share of Portuguese companies paying on time stayed between 14% and 25% from 2007 to 2025, and it did not rise after the EU late-payment directive was transposed in 2013. To leave the bottom five, Portugal would have to pass Israel's 30%.
+
+When our customers get paid first, a client short on cash pays its other suppliers later, so the national figure need not move. And a few thousand customers are too few to claim credit for it.
+
+What could move it at scale: being built into an invoicing platform by default, publishing aggregated sector benchmarks on how sociedades pay, and policy work. None is proven.
 -->
