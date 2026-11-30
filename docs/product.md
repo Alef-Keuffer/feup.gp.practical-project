@@ -1,10 +1,10 @@
-# Draft idea: get paid on time, from the quote to the court
+# Late-payment recovery: get paid on time, from the quote to the court
 
-Written 2026-11-28 from the group's handoff notes. This is the starting context for the project. Nothing here has been grilled with the whole group yet: the status of each part is marked. Decisions go into `docs/adr/` once settled; terms go into `GLOSSARY.md`.
+The group's chosen product concept and its current state. The status of each part is marked: nothing below "Chosen" has been grilled with the whole group yet. Settled decisions go into `docs/adr/`; terms go into [`GLOSSARY.md`](../GLOSSARY.md). The sourced research behind the numbers and the legal analysis is [`research/late-payment-recovery.md`](research/late-payment-recovery.md).
 
 ## Status
 
-- **Chosen:** the late-payment / debt-collection idea (Idea 2). The professor agreed it is a suitable scope and advised the group to put the effort into it. The other two ideas (a self-hosted SOC 2/ISO compliance agent, and "Pacto", a Netflix watch-together feature) are dropped.
+- **Chosen:** late-payment recovery for Portuguese freelancers and small companies. The professor agreed it is a suitable scope and advised the group to put the effort into it.
 - **Constraints from research, not yet stress-tested:** self-service only, no success fee, paper injunção form, *sociedades*-only scoring. See [Constraints](#constraints).
 - **Proposed, not yet grilled:** the repositioning, the risk check before the deal, and the go-to-market stance. See [Proposed product](#proposed-product).
 
@@ -27,12 +27,15 @@ Numbers from the research (each must be checked against its source before it goe
 
 ## Selection criteria
 
-Agreed with the professor:
+The criteria the group used to choose the idea, agreed with the professor:
 
 1. The payer covers the fixed year-1 team of $300k ($45k PM, 4 × $40k engineers, $60k architect, $35k QA). B2B, ideally a product that makes or recovers money for the customer.
 2. The market can be sized from reliable public sources (INE, Eurostat, regulators).
 3. A real differentiator, not price, ideally with a "why now".
-4. Defensible against competitors (platform risk) and against AI evolution. A prompt is not a moat.
+4. Defensible against competitors and against AI evolution:
+   - *Competitor risk:* who already owns the customer. Platform risk (the tool the customer already uses) is usually the biggest.
+   - *AI-evolution risk:* would ChatGPT, Copilot or an agent do it for free, or could anyone build it in a weekend?
+   - The test: when the feature becomes cheap, what is left? Moats that survive are workflow or system-of-record ownership, proprietary data, distribution, network effects, and trust or legal accountability. A prompt is not a moat.
 5. An MVP demoable by 14 December, AI-built, with its value visible in about 60 seconds.
 6. A natural phased initiative, with assumptions testable on users reachable in Porto.
 
@@ -48,7 +51,7 @@ The idea as first pitched (reminders → interest → injunção) lacks an innov
 
 **Positioning.** Move from "recover late payments" to **"get paid on time, from the quote to the court"**.
 
-**Front end: risk check before the deal.** The user enters the prospective client's NIF and gets a risk level **plus a recommended action**: a deposit or advance payment, shorter payment terms, or a contract clause. A bare score is easy to buy elsewhere; the recommendation tied to the terms and to the collection flow is the product.
+**Front end: risk check before the deal.** The user enters the prospective client's NIF and gets a risk level **plus a recommended action**: a deposit or advance payment, shorter payment terms, or a contract clause. A bare score is easy to buy elsewhere; the recommendation tied to the terms and to the recovery flow is the product.
 
 **Back end: recovery flow.** Reminder sequence → statutory interest calculation (10.40% + €40 per invoice) → injunção-ready paper form → tracking.
 
@@ -62,8 +65,8 @@ The idea as first pitched (reminders → interest → injunção) lacks an innov
 
 These follow from the legal research. They are not yet stress-tested with the group.
 
-- **Self-service tool only.** Under Lei 10/2024, negotiating debt collection is reserved to lawyers and *solicitadores* only when done "no interesse de terceiros" (art. 4.º n.º 5). A creditor using software to chase its own invoices acts in its own interest, so the product is legal. Collecting *for* clients requires a separate company whose sole object is collection, with a supervising lawyer (art. 9.º). Advertising "we collect your debts" without that status is an offence (art. 12.º). Marketing copy must never say it.
-- **No success fee.** A cut of recovered amounts looks like collecting for third parties. Pricing is a subscription plus a flat fee per filing.
+- **Self-service tool only.** Under Lei 10/2024, negotiating debt collection is reserved to lawyers and *solicitadores* only when done "no interesse de terceiros" (art. 4.º n.º 5). A creditor using software to chase its own invoices acts in its own interest, so the product is legal. The creditor stays the sender and signatory of every message, and the vendor runs no negotiation. **Third-party collection** requires a separate company whose sole object is collection, with a supervising lawyer (art. 9.º). Advertising "we collect your debts" without that status is an offence (art. 12.º). Marketing copy must never say it.
+- **No success fee.** A cut of recovered amounts looks like third-party collection. Pricing is a subscription plus a flat fee per filing.
 - **Paper injunção form.** Electronic filing on Citius is open only to lawyers and *solicitadores*, and there is no public API. The MVP generates the official paper form, which the creditor files. A lawyer is not required to file an injunção. A *solicitador* partnership for e-filing is the Phase 2 candidate.
 - **Score *sociedades* only.** Sole traders are natural persons, so an automated credit score on them falls under the GDPR and the SCHUFA ruling (CJEU C-634/21). Sole traders appear only in aggregated benchmarks.
 
@@ -73,20 +76,21 @@ Threat ranking:
 
 1. **Invoicing tools** (InvoiceXpress, Moloni, TOConline, Sage 50 PT). Highest threat. They own the customer and the invoice data. InvoiceXpress already has payment alerts and Sage 50 PT has automatic reminders. They could copy reminders and the interest calculation quickly and have the best payment-date data for a risk score. They are unlikely to build the injunção end.
 2. **Credit-information firms** (Iberinform / Crédito y Caución, Informa D&B). They already sell company risk scores in Portugal, so they threaten the risk check. Their SME prices set our price ceiling (unverified).
-3. **Blue Screen IT Solutions (LMS).** Portuguese enterprise software for credit recovery, from pre-litigation to litigation, sold per user to high-volume creditors. It overlaps the recovery half but not the SME segment. It shows that recovery alone is not a differentiator. Source: a single Executive Digest article (unverified).
-4. **JuriGest, iBase.** Practice-management software for law firms. Low threat; possible Phase 2 partners for escalating a case to a *solicitador*.
+3. **Blue Screen IT Solutions (LMS).** Portuguese legal case-management software for credit recovery, from pre-litigation to litigation, with automatic notifications. It is sold per user, on-premises or in a private cloud, to high-volume creditors; a major Portuguese bank reportedly uses it with more than 20 law firms. It overlaps the recovery half but not the SME segment, and shows that recovery alone is not a differentiator. It moves up if it launches a cheap self-service SME plan or partners with an invoicing tool. Source: a single [Executive Digest article](https://executivedigest.sapo.pt/blue-screen-automacao-e-seguranca-na-recuperacao-de-credito-2/) (unverified).
+4. **JuriGest, iBase (Braga).** Practice-management software for law firms (cases, deadlines, documents, billing). Low threat; possible Phase 2 partners for escalating a case to a *solicitador*. Sources: Stanford CodeX TechIndex entries only ([JuriGest](https://techindex.law.stanford.edu/companies/jurigest), [iBase](https://techindex.law.stanford.edu/companies/16205)).
 
 ## Risks
 
 - Invoicing tools copy the reminder layer.
 - The Ordem dos Advogados proposed in June 2024 to reverse Lei 10/2024. The law is unchanged so far.
 - **Riskiest assumption:** SMEs fear damaging client relationships and will not chase clients or charge interest. This is the first thing to test.
-- The EU Late Payment Regulation proposal (COM(2023) 533) is on the Commission's withdrawal list. Directive 2011/7/EU and DL 62/2013 stay in force. The net effect is judged neutral to positive, but the idea loses a "new law" why-now.
+- The EU Late Payment Regulation proposal (COM(2023) 533) is on the Commission's withdrawal list (Commission Work Programme 2027, 4 November 2026) but not yet formally withdrawn. Directive 2011/7/EU and DL 62/2013 stay in force. The net effect is judged neutral to positive, but the idea loses a "new law" why-now. The proposal's contents were recalled from memory, not researched.
 
 ## Unverified items
 
 Check before they reach a slide:
 
+- The competitor (§5) and GDPR (§6) sections of the research came from sub-agents and were not checked line by line.
 - Whether Moloni and InvoiceXpress have public APIs.
 - Iberinform and Informa D&B SME pricing for risk scores.
 - Product and pricing pages for Blue Screen, JuriGest and iBase, and whether any offers a portal creditors use directly.
@@ -102,15 +106,12 @@ Check before they reach a slide:
 - Positioning against invoicing tools: compete, integrate, or partner?
 - The kill criterion for the first experiment.
 - Whether to adopt any of the tougher selection criteria.
-- Roadmap shape (Now–Next–Later): Now = MVP plus the interview experiment; Next = the risk check and integrations; Later = the *solicitador* e-filing partnership (proposal only).
+- **AI negotiation with the debtor**: should an AI agent negotiate, and with how much autonomy? Messages the AI drafts and the creditor approves and sends are self-service. An agent negotiating on its own in the creditor's name is a grey zone: art. 4.º n.º 6 treats a creditor's own agents as acting in its interest, unless collection is their main activity, and a collection-software vendor may fail that test (untested interpretation). Negotiating in our own name is third-party collection.
+- Roadmap shape (Now–Next–Later): Now = MVP plus the interview experiment; Next = the risk check and integrations; Later = the *solicitador* e-filing partnership (proposal only). A possible Later option, not a commitment: an *art. 9.º sociedade* subsidiary, the only legal route to third-party collection and a success fee.
 
 ## Next steps
 
-1. Grill the open decisions with the group. Record the glossary (injunção, juros de mora, requerente, *sociedade*, NIF…) and ADRs (self-service only, no success fee, risk check before the deal, *sociedades*-only scoring, integrate with invoicing tools).
+1. Grill the open decisions with the group. Record ADRs (self-service only, no success fee, risk check before the deal, *sociedades*-only scoring, integrate with invoicing tools) and extend the glossary (injunção, juros de mora, requerente, *sociedade*, NIF…).
 2. Close the highest-value unverified items: invoicing-tool APIs, credit-bureau pricing, Blue Screen's SME offering, INE counts for TAM/SAM/SOM.
 3. Draft about five interview questions and interview 5–10 freelancers and SME owners in Porto. Include: "Would you ask a new client for a deposit if a tool told you they're high risk?"
 4. Outline the deck: Problem → Vision → Positioning → Market Opportunity → Strategy → Budget → Stakeholders → Go/No-go → Roadmap → Metrics → MVP.
-
-## Sources
-
-The sourced research behind the numbers and the legal analysis is `research/late-payment-recovery.md` in the group's shared Drive folder (`practical-project/`, outside this repo). It lists every source and every unverified claim in full.
