@@ -23,13 +23,13 @@ Derived from the brief, then sharpened in discussion:
 1. **Late-payment recovery** — legal as self-service, measured pain, no full-chain competitor, viable business case. **Front-runner.**
 2. SME public-funding copilot — not researched; high AI risk (drafting/matching commoditising); moat only if pivoted to post-award management; EU funding-cycle risk.
 3. Restaurant demand forecasting — POS vendors own the data.
-4. Clinic no-shows — **researched and demoted**: Doctoralia (ES/BR) and Fresha already do automatic waitlist backfill; Doctoralia sells clinic SaaS; SOM sketch ~€0.1–0.2M/yr ≪ $300k. Report: `practical-project/research/clinic-no-shows.md`.
+4. Clinic no-shows — **researched and demoted**: Doctoralia (ES/BR) and Fresha already do automatic waitlist backfill; Doctoralia sells clinic SaaS; SOM sketch ~€0.1–0.2M/yr ≪ $300k. Report: `docs/research/clinic-no-shows.md`.
 5. Cyber Resilience Act (unanalysed), 6. European Accessibility Act (crowded, Shopify risk, AI absorbs fixing), 7. AI Act (rejected).
 
 ## Late-payment recovery — current state
 Idea: software for PT freelancers/SMEs that runs reminder sequence → statutory interest calc → injunção-ready form → tracking. Possible moat: cross-customer debtor payment-behaviour data.
 
-**Full research (read first):** `practical-project/research/late-payment-recovery.md` — sourced findings, TAM/SAM/SOM scaffold, and the full UNVERIFIED list. Not re-verified by the main session; the competitor (§5) and GDPR (§6) sections came from sub-agents and weren't checked line by line.
+**Full research (read first):** `docs/research/late-payment-recovery.md` — sourced findings, TAM/SAM/SOM scaffold, and the full UNVERIFIED list. Not re-verified by the main session; the competitor (§5) and GDPR (§6) sections came from sub-agents and weren't checked line by line.
 
 **Design decisions that follow from the research (not yet stress-tested with the user):**
 - Position strictly as a **self-service tool the creditor uses** (Lei 10/2024 reserves collection negotiation "no interesse de terceiros"). Never market "we collect your debts".
