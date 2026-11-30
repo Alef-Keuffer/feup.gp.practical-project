@@ -20,8 +20,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
         run: |
-          files=$(gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only)
-          if grep -qE '^(slides/|package\.json$|package-lock\.json$|\.github/workflows/)' <<< "$files"; then
+          # If the file list cannot be read, build anyway, so the required check is never passed unchecked.
+          if ! files=$(gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only) || grep -qE '^(slides/|package\.json$|package-lock\.json$|\.github/workflows/)' <<< "$files"; then
             echo deck=true >> "$GITHUB_OUTPUT"
           fi
 
