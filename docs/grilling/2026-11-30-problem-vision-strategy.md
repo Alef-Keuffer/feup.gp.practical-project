@@ -43,6 +43,8 @@ All were checked against their sources on 2026-11-30:
 | 20.2% pay within terms; 65.2% up to 30 days late; 9.0% 30–90 days; 5.6% over 90 days; average delay 23 days | [Informa D&B, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 5–6 |
 | Portugal second-to-last of 37 countries, only Bulgaria worse | [Informa D&B blog, Jul 2026](https://blog.informadb.pt/2026/07/empresas-portuguesas-estao-entre-as-que-mais-se-atrasam-nos-pagamentos-em-todo-o-mundo/) |
 | Portugal's on-time share between 14% and 25% from 2007 to 2025, against an EU rise from 41% to 52% | Informa D&B, Jun 2026, p. 13 |
+| The chart marks the EU late-payment directive (transposed in 2013); Portugal stays between 14% and 21% from 2013 to 2025 | Informa D&B, Jun 2026, p. 13 |
+| Bottom five of 37 countries on time: Israel 30%, Hong Kong 27%, UAE 22%, Portugal 20%, Bulgaria 19% | Informa D&B, Jun 2026, p. 11 |
 | 72% never charge late-payment interest; 2% do so systematically; two in three firms delay collection to protect the relationship | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
 | 10.27% of revenue received late; 60% pay suppliers late because they are paid late | Intrum EPR 2026, via [DN/Lusa](https://www.dn.pt/empresas/recebimentos-tardios-levam-60-das-empresas-portuguesas-a-atrasar-pagamentos-diz-estudo) (the original report was not checked) |
 | 10.40% statutory rate for commercial transactions under DL 62/2013, 2H 2026 | [Aviso 16623/2026/2](https://files.diariodarepublica.pt/2s/2026/07/127000000/0006800068.pdf) |
