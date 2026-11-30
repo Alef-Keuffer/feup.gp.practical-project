@@ -14,3 +14,39 @@ The creditor handing a case to a partner *solicitador* or lawyer, who files the 
 **Third-party collection** (*cobrança por conta de terceiros*):
 Negotiating or collecting a debt on a creditor's behalf. Only lawyers, *solicitadores* and an *art. 9.º sociedade* may do it. The product never does it, and no copy may claim it (Lei 10/2024, art. 12.º).
 _Avoid_: Debt collection, "we collect your debts"
+
+### Parties
+
+**Customer**:
+A small business that uses and pays for the product. In late-payment recovery it is the creditor.
+_Avoid_: User, creditor (outside legal text)
+
+**Client**:
+A business that a customer invoices. When it pays late, it is the debtor.
+_Avoid_: Debtor (outside legal text), payer
+
+**Sociedade**:
+A company with its own legal personality. It is outside the GDPR, so the product may give it a risk level.
+_Avoid_: Company (ambiguous with sole trader)
+
+**Sole trader** (*empresário em nome individual*, *trabalhador independente*):
+A natural person who trades in their own name. The GDPR applies, so the product never gives one a risk level.
+_Avoid_: ENI, freelancer (a freelancer is one kind of sole trader)
+
+### Before the deal
+
+**Risk check**:
+A check of a prospective client by NIF, before the deal, that returns a risk level and a recommended action for a *sociedade*, and only facts and sector benchmarks for a sole trader.
+_Avoid_: Credit score, rating
+
+**Recommended action**:
+The protective term a risk check suggests: a deposit or advance payment, shorter payment terms, or a contract clause.
+
+### After the due date
+
+**Days late**:
+The days between an invoice's due date and its payment; zero when the client pays within terms.
+_Avoid_: Delay, DSO
+
+**Outcome data**:
+What happened after an invoice went late: which reminder worked, whether interest was charged and paid, whether the case went to injunção, and how it ended.
