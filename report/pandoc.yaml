@@ -1,6 +1,7 @@
 input-files:
   - ${.}/problem.md
   - ${.}/vision.md
+  - ${.}/strategy.md
 bibliography: ${.}/references.bib
 citeproc: true
 pdf-engine: lualatex

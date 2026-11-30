@@ -8,6 +8,10 @@ style: |
   section h1 { font-size: 40px; }
   section footer { font-size: 15px; }
   section.backup h1 { color: #666; }
+  section.strategy { font-size: 17px; padding-top: 30px; padding-bottom: 60px; }
+  section.strategy h1 { font-size: 26px; margin-bottom: 0.3em; }
+  section.strategy p { margin: 0.6em 0 0.2em; }
+  section.strategy ul { margin: 0; }
 ---
 
 <!-- _footer: "\\* Estimates: the calculation is on a backup slide. · Problem statement after Kittlaus & Fricker 2022, pp. 55–56 (Fig. 3.2)." -->
@@ -55,6 +59,44 @@ Before the deal and after the due date match the two sides of the problem on the
 The last line is an ambition, not a target: it has no number and no date. If asked why, go to the backup slide.
 
 The product decisions behind these bullets are proposed, pending group confirmation.
+-->
+
+---
+
+<!-- _class: strategy -->
+<!-- _footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, p. 117 · Value and growth hypotheses: Ries 2011, p. 76 · 23: Informa D&B 2026 · 28%: Iberinform 2026." -->
+
+# **Overall metric:** average days late on our customers' invoices, from 23 (national) to 10 or fewer by 2029.
+
+**2027 · Recovery: small businesses chase late invoices and charge interest** (value hypothesis; small B2B service firms in Porto, directly and through accountants; basic risk check on public data)
+- 300 paying customers
+- ≥ 50% of customers charge statutory interest on at least one late invoice (nationally only 28% ever do)
+- Customers' late invoices paid ≥ 30% sooner than in their own history
+- 6-month retention ≥ 70%
+
+**2028 · Distribution: getting paid is built into the tools small businesses already use** (growth hypothesis; integrations with 2 or more invoicing tools, an accountant channel, national reach)
+- 2,000 paying customers
+- ≥ 50% of new customers come through partners or accountants
+- CAC payback < 12 months, monthly churn < 3%
+
+**2029 · Prevention: safer terms before the deal, learned from outcome data**
+- 8,000 paying customers
+- ≥ 60% of new *sociedade* clients risk-checked before the first invoice
+- Invoices where the recommended action was followed are ≥ 40% less likely to go more than 30 days late
+- Average days late ≤ 10
+
+<!--
+Start with the overall metric: average days late on our customers' invoices, from the national 23 days to 10 or fewer by 2029. It is our own choice of one number that runs across the three stages, not a metric from the readings.
+
+Then the three stages, one a year, in the order we plan to deliver them. Each has one qualitative objective and key results that measure outcomes, not features shipped. Each key result has a baseline and a target, and the baselines come from each customer's own invoice history, which they import when they sign up.
+
+Recovery comes before prevention. A risk model is only as good as its outcome data, and recovery is where that data comes from: which reminder worked, whether interest was charged and paid, how the case ended. A basic risk check on public data still ships in 2027, so the differentiator is visible in the MVP.
+
+2027 tests the value hypothesis: do small businesses use it and pay for it? We start with small B2B service firms in Porto, sold directly and through accountants. 2028 tests the growth hypothesis: integrations with invoicing tools and the accountant channel take it national. 2029 turns the outcome data into safer terms before the deal.
+
+In every stage the customer decides, approves and sends each message. If asked where the targets come from, go to the backup slide.
+
+The product decisions behind this strategy are proposed, pending group confirmation.
 -->
 
 ---
@@ -112,4 +154,33 @@ The share of Portuguese companies paying on time stayed between 14% and 25% from
 When our customers get paid first, a client short on cash pays its other suppliers later, so the national figure need not move. And a few thousand customers are too few to claim credit for it.
 
 What could move it at scale: being built into an invoicing platform by default, publishing aggregated sector benchmarks on how sociedades pay, and policy work. None is proven.
+-->
+
+---
+
+<!-- _class: backup -->
+<!-- _footer: "Backup · INE 2024, p. 3 · Informa D&B 2026, pp. 5–6 · Iberinform 2026 · Sources and pages in the justification document." -->
+
+# Backup: where the targets come from
+
+**Customers**
+- Break-even: €280k year-1 team ÷ (€15/month × 12) ≈ 1,550 customers
+- 8,000 customers ≈ 1.5% of the 532,174 *sociedades* (INE 2024)
+
+**Retention, churn and CAC payback:** common SaaS benchmarks. Team assumptions, no source.
+
+**Overall metric:** 23 days late is the national average (Informa D&B 2026); 10 or fewer is our target.
+
+**Charging interest:** nationally, 28% ever charge it, because 72% never do (Iberinform 2026).
+
+*€15/month is a placeholder price. If it changes, all the customer targets rescale.*
+
+<!--
+Only for Q&A. The customer targets come from the price and the team's cost.
+
+At the €15 a month placeholder price, a customer pays €180 a year. The year-1 team costs about €280k, so it breaks even at about 1,550 paying customers. The 8,000 customers in 2029 are about 1.5% of Portugal's 532,174 sociedades.
+
+Retention, churn and CAC payback are common SaaS benchmarks. They are our assumptions, and we have no source for them.
+
+The price is a placeholder, to agree with the Market Opportunity slide. If it changes, every customer target rescales.
 -->
