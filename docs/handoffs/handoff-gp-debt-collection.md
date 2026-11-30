@@ -11,9 +11,9 @@ Written 2026-11-28 to be dropped into the project repo as context.
 
 ## Sources already written (don't duplicate; read them)
 
-- **Main research:** `practical-project/research/late-payment-recovery.md` (outside the repo, one level up). It holds the sourced findings on Lei 10/2024, the injunção procedure, the 10.40% rate and €40 compensation, the 72% statistic, the competitor table, GDPR, the TAM/SAM/SOM scaffold, and the full UNVERIFIED list. Consider copying it into the repo (e.g. `docs/research/`) so the repo is self-contained.
+- **Main research:** `docs/research/late-payment-recovery.md`. It holds the sourced findings on Lei 10/2024, the injunção procedure, the 10.40% rate and €40 compensation, the 72% statistic, the competitor table, GDPR, the TAM/SAM/SOM scaffold, and the full UNVERIFIED list.
 - **Earlier handoff:** `handoff-gp-late-payment.md` (same folder). It has the original design decisions: self-service tool only, no success fee, paper injunção form, solicitador partnership as Phase 2, debtor data limited to *sociedades*. The decisions are repeated briefly below.
-- **Rejected ideas** (for the "why not X" Q&A): the compliance analysis is in `handoff-gp-compliance-idea.md` (same folder), and the clinic no-shows analysis is in `practical-project/research/clinic-no-shows.md`.
+- **Rejected ideas** (for the "why not X" Q&A): the compliance analysis is in `handoff-gp-compliance-idea.md` (same folder), and the clinic no-shows analysis is in `docs/research/clinic-no-shows.md`.
 
 ## What happened in this session
 
@@ -65,7 +65,7 @@ Tougher criteria were proposed but **not yet adopted**: evidence that people alr
 - Whether Moloni / InvoiceXpress have public APIs. They are believed to, but this was not checked.
 - Iberinform and Informa D&B SME pricing for risk scores.
 - Blue Screen, JuriGest and iBase product and pricing pages. Only press and directory entries were seen; check whether any has a portal the creditor uses directly.
-- The unverified items listed in `research/late-payment-recovery.md` (court-fee unit for 2026, injunção duration, competitor feature details).
+- The unverified items listed in `docs/research/late-payment-recovery.md` (court-fee unit for 2026, injunção duration, competitor feature details).
 - TAM/SAM/SOM: the method (INE company counts) is set, but no numbers have been pulled.
 - Pricing. €15/month is a placeholder; at that price about 1,500 paying customers break even.
 - What public or legal data can feed a risk model for *sociedades* in Portugal (company accounts via IES are not fully public).
@@ -81,7 +81,7 @@ Tougher criteria were proposed but **not yet adopted**: evidence that people alr
 
 ## Suggested next steps
 
-1. Copy `research/late-payment-recovery.md` into the repo and commit it with this handoff.
+1. (Done: the research is in `docs/research/`.)
 2. Run a grilling session to settle the open decisions. Record a `GLOSSARY.md` (injunção, juros de mora, requerente, *sociedade*, NIF…) and ADRs (self-service only, no success fee, risk check before the deal, *sociedades*-only scoring, integrate with invoicing tools).
 3. Close the highest-value unverified items: invoicing-tool APIs, credit-bureau pricing, Blue Screen's SME offering, INE counts for TAM/SAM/SOM.
 4. Draft about five interview questions and run 5–10 interviews with Porto freelancers and SME owners.
