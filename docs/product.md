@@ -6,7 +6,7 @@ The group's chosen product concept and its current state. The status of each par
 
 - **Chosen:** late-payment recovery for Portuguese freelancers and small companies. The professor agreed it is a suitable scope and advised the group to put the effort into it.
 - **Constraints from research, not yet stress-tested:** self-service only, no success fee, paper injunção form, *sociedades*-only scoring. See [Constraints](#constraints).
-- **Proposed, not yet grilled:** the repositioning, the risk check before the deal, and the go-to-market stance. See [Proposed product](#proposed-product).
+- **Grilled by Alef, pending group confirmation (2026-11-30):** the repositioning, the risk check before the deal, integration with invoicing tools, the startup framing, and the Problem, Vision and Strategy slides. See [Proposed product](#proposed-product), the proposed ADRs in [`adr/`](adr/), and the record [`grilling/2026-11-30-problem-vision-strategy.md`](grilling/2026-11-30-problem-vision-strategy.md).
 
 ## Dates
 
@@ -47,17 +47,19 @@ The idea as first pitched (reminders → interest → injunção) lacks an innov
 
 ## Proposed product
 
-*Proposed, not yet grilled with the group.*
+*Grilled by Alef on 2026-11-30, pending group confirmation. The group is framed as a standalone startup with an acquisition exit thesis.*
 
 **Positioning.** Move from "recover late payments" to **"get paid on time, from the quote to the court"**.
 
-**Front end: risk check before the deal.** The user enters the prospective client's NIF and gets a risk level **plus a recommended action**: a deposit or advance payment, shorter payment terms, or a contract clause. A bare score is easy to buy elsewhere; the recommendation tied to the terms and to the recovery flow is the product.
+**Front end: risk check before the deal.** The customer enters the prospective client's NIF and gets a risk level **plus a recommended action**: a deposit or advance payment, shorter payment terms, or a contract clause. A bare score is easy to buy elsewhere; the recommendation tied to the terms and to the recovery flow is the product. Only *sociedades* get a risk level; sole traders get facts and sector benchmarks ([ADR-0002](adr/0002-risk-levels-for-sociedades-only.md)). At launch the risk check uses public data; outcome data replaces it over time.
 
 **Back end: recovery flow.** Reminder sequence → statutory interest calculation (10.40% + €40 per invoice) → injunção-ready paper form → tracking.
 
 **Moat.** Invoicing tools know *when* invoices were paid. Only this product would know *what happened after they were late*: which reminder worked, who paid once interest was charged, which cases went to injunção, and how they ended. Combined with public signals (for example, insolvency notices on Citius), this outcome data compounds across customers.
 
-**Go-to-market.** Integrate with invoicing tools through their APIs and position the product as an add-on or a channel partner (and a possible acquisition target), not as a rival on reminders.
+**Go-to-market.** Integrate with invoicing tools (first by importing the SAF-T PT export, later through their APIs) and sell through them and through accountants, as an add-on and a possible acquisition target, not as a rival on reminders ([ADR-0003](adr/0003-integrate-with-invoicing-tools.md)).
+
+**Strategy (2027–2029).** Recovery first (2027, 300 customers), then distribution through partners (2028, 2,000), then prevention learned from outcome data (2029, 8,000). The overall metric is the average days late on customers' invoices, from 23 to 10 or fewer. The full text is in the grilling record.
 
 **MVP demo flow.** Enter a NIF → risk level and suggested terms → (later) the invoice is overdue → reminder → interest owed → prefilled injunção form.
 
@@ -94,24 +96,26 @@ Check before they reach a slide:
 - Whether Moloni and InvoiceXpress have public APIs.
 - Iberinform and Informa D&B SME pricing for risk scores.
 - Product and pricing pages for Blue Screen, JuriGest and iBase, and whether any offers a portal creditors use directly.
+- Whether every certified invoicing tool's SAF-T PT export carries what the product needs (invoice dates, due dates, payment status).
 - The court-fee unit for 2026, the typical injunção duration, and competitor feature details.
 - TAM/SAM/SOM numbers. The method (INE company counts) is set; no numbers have been pulled.
-- Pricing. €15/month is a placeholder; at that price about 1,500 paying customers (about 0.3% of Portuguese companies) cover the year-1 team.
+- Pricing. €15/month is a placeholder; at that price about 1,550 paying customers (about 0.1% of Portuguese companies) cover the year-1 team. The strategy targets depend on it.
 - Which public or legal data can feed a risk model for *sociedades* (company accounts filed through IES are not fully public).
 
 ## Open decisions
 
 - Persona: a freelancer, a small company, or an accountant as the channel?
 - Pricing and packaging: is the risk check part of the subscription or paid per check?
-- Positioning against invoicing tools: compete, integrate, or partner?
 - The kill criterion for the first experiment.
 - Whether to adopt any of the tougher selection criteria.
-- **AI negotiation with the debtor**: should an AI agent negotiate, and with how much autonomy? Messages the AI drafts and the creditor approves and sends are self-service. An agent negotiating on its own in the creditor's name is a grey zone: art. 4.º n.º 6 treats a creditor's own agents as acting in its interest, unless collection is their main activity, and a collection-software vendor may fail that test (untested interpretation). Negotiating in our own name is third-party collection.
+- **AI negotiation with the client** (option to investigate, outside the 3-year strategy; the AI drafts and the customer sends, per [ADR-0001](adr/0001-self-service-only.md)): should an AI agent negotiate, and with how much autonomy? Messages the AI drafts and the creditor approves and sends are self-service. An agent negotiating on its own in the creditor's name is a grey zone: art. 4.º n.º 6 treats a creditor's own agents as acting in its interest, unless collection is their main activity, and a collection-software vendor may fail that test (untested interpretation). Negotiating in our own name is third-party collection.
+- **Sole-trader clients** (options to explore): a risk level after a DPIA and prior consultation with the CNPD, or an opt-in "good payer" profile that a sole trader shows prospective suppliers.
+- **The national figure** (long-term ambition, not a target): being built into an invoicing platform by default, publishing aggregated sector benchmarks on how *sociedades* pay, or policy work could move Portugal's on-time share. None is proven.
 - Roadmap shape (Now–Next–Later): Now = MVP plus the interview experiment; Next = the risk check and integrations; Later = the *solicitador* e-filing partnership (proposal only). A possible Later option, not a commitment: an *art. 9.º sociedade* subsidiary, the only legal route to third-party collection and a success fee.
 
 ## Next steps
 
-1. Grill the open decisions with the group. Record ADRs (self-service only, no success fee, risk check before the deal, *sociedades*-only scoring, integrate with invoicing tools) and extend the glossary (injunção, juros de mora, requerente, *sociedade*, NIF…).
+1. Confirm the proposed decisions and ADRs with the group, then grill the remaining open decisions and extend the glossary (injunção, juros de mora, NIF…).
 2. Close the highest-value unverified items: invoicing-tool APIs, credit-bureau pricing, Blue Screen's SME offering, INE counts for TAM/SAM/SOM.
 3. Draft about five interview questions and interview 5–10 freelancers and SME owners in Porto. Include: "Would you ask a new client for a deposit if a tool told you they're high risk?"
 4. Outline the deck: Problem → Vision → Positioning → Market Opportunity → Strategy → Budget → Stakeholders → Go/No-go → Roadmap → Metrics → MVP.
