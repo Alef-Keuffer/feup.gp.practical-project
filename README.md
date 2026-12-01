@@ -11,19 +11,29 @@ Our group's practical project for Product Management (Gestão de Produto): a pro
 
 ## Deck and justification
 
-- `slides/deck.md`: the deck, in Marp Markdown. Speaker notes are the HTML comments on each slide; backup slides for Q&A come last.
-- <https://alef-keuffer.github.io/feup.gp.practical-project/>: the deck as HTML, with its presenter view (press `p`) and speaker notes, and `deck.pdf` beside it. The site is published on push to `main` that touches `slides/`, `package*.json` or `.github/workflows/deck.yml`, and by hand from the Actions tab (`workflow_dispatch`). On a pull request that touches `slides/`, `package*.json` or `.github/workflows/`, the `build-deck` check builds both and attaches them to the run as the `deck` artifact; `main` requires that check to pass. Dependabot opens weekly bumps for the npm packages (Marp) and the workflow actions; patch and minor bumps merge themselves once `build-deck` passes, and major bumps wait for a person.
+- `slides/deck.md`: the deck, in [Slidev](https://sli.dev) Markdown with the `seriph` theme. Speaker notes are the HTML comment at the end of each slide; backup slides for Q&A come last. Each slide's citation footer is its `footer` frontmatter, drawn by `slides/slide-bottom.vue`. `slides/style.css` holds the font sizes and imports the bundled fonts, so the deck needs no network.
+- <https://alef-keuffer.github.io/feup.gp.practical-project/>: the deck as HTML, with its presenter view (`#/presenter/1`, or press `p`) and speaker notes, and beside it `deck.pdf` (slides only) and `deck-notes.pdf` (the speaker notes). The site is published on push to `main` that touches `slides/`, `package*.json` or `.github/workflows/deck.yml`, and by hand from the Actions tab (`workflow_dispatch`). On a pull request that touches `slides/`, `package*.json` or `.github/workflows/`, the `build-deck` check builds the site and both PDFs and attaches them to the run as the `deck` artifact; `main` requires that check to pass. Dependabot opens weekly bumps for the npm packages (Slidev, its theme, Playwright and the fonts) and the workflow actions; patch and minor bumps merge themselves once `build-deck` passes, and major bumps wait for a person.
 - `report/`: the optional justification PDF, in pandoc Markdown. One file per deck section, listed in `report/pandoc.yaml`; `report/references.bib` holds the books.
 
-Build both (Node.js, pandoc and a TeX distribution with LuaLaTeX; the PDFs are not committed):
+Preview the deck with live reload (Node.js):
 
 ```sh
 npm ci
-npx marp --no-stdin slides/deck.md --pdf --pdf-notes -o slides/deck.pdf
+npx slidev slides/deck.md
+```
+
+Build the site, the two deck PDFs and the justification PDF (also pandoc and a TeX distribution with LuaLaTeX; none of them is committed):
+
+```sh
+npm ci
+npx playwright install chromium
+npx slidev build slides/deck.md --base /feup.gp.practical-project/ --router-mode hash --out ../_site
+npx slidev export slides/deck.md --output slides/deck.pdf
+npx slidev export-notes slides/deck.md --output slides/deck-notes.pdf
 pandoc -d report/pandoc.yaml -o report/justification.pdf
 ```
 
-`npm ci` installs the Marp version pinned in `package.json`. `--pdf-notes` adds the speaker notes to the PDF as annotations; `--no-stdin` stops Marp from waiting for input when none is piped in.
+`npm ci` installs the versions pinned in `package.json`. The exports drive Chromium, which `npx playwright install chromium` downloads once. `build --out` is relative to the deck's folder, and the exports' `--output` to the working directory. Hash routing is set on `build`, not in the deck, because `slidev export-notes` ignores the deck's setting and prints the wrong page.
 
 ### Checking citations
 
