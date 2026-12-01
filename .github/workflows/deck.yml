@@ -3,7 +3,8 @@ name: Deck
 on:
   push:
     branches: [main]
-    paths: ["slides/**"]
+    # Not only slides: a Marp or actions bump changes the build, and this workflow's own edits must deploy too.
+    paths: ["slides/**", "package.json", "package-lock.json", ".github/workflows/deck.yml"]
   workflow_dispatch:
 
 permissions:
