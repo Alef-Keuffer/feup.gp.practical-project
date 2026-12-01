@@ -1,6 +1,6 @@
 name: Dependabot auto-merge
 
-# pull_request_target, because a Dependabot-triggered pull_request run gets a read-only token.
+# pull_request_target, as dependabot/fetch-metadata recommends: it gives the token write access on Dependabot PRs.
 # Safe here: the job never checks out or runs the PR's code.
 on: pull_request_target
 
