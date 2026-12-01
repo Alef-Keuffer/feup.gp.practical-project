@@ -12,7 +12,7 @@ Our group's practical project for Product Management (Gestão de Produto): a pro
 ## Deck and justification
 
 - `slides/deck.md`: the deck, in Marp Markdown. Speaker notes are the HTML comments on each slide; backup slides for Q&A come last.
-- <https://alef-keuffer.github.io/feup.gp.practical-project/>: the deck as HTML, with its presenter view (press `p`) and speaker notes, and `deck.pdf` beside it. The site is published on push to `main` that touches `slides/`. On a pull request that touches `slides/`, `package*.json` or `.github/workflows/`, the `build-deck` check builds both and attaches them to the run as the `deck` artifact; `main` requires that check to pass.
+- <https://alef-keuffer.github.io/feup.gp.practical-project/>: the deck as HTML, with its presenter view (press `p`) and speaker notes, and `deck.pdf` beside it. The site is published on push to `main` that touches `slides/`. On a pull request that touches `slides/`, `package*.json` or `.github/workflows/`, the `build-deck` check builds both and attaches them to the run as the `deck` artifact; `main` requires that check to pass. Dependabot opens weekly bumps for the npm packages (Marp) and the workflow actions; patch and minor bumps merge themselves once `build-deck` passes, and major bumps wait for a person.
 - `report/`: the optional justification PDF, in pandoc Markdown. One file per deck section, listed in `report/pandoc.yaml`; `report/references.bib` holds the books.
 
 Build both (Node.js, pandoc and a TeX distribution with LuaLaTeX; the PDFs are not committed):
