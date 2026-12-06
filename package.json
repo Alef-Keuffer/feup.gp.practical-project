@@ -1,6 +1,10 @@
 {
   "private": true,
   "devDependencies": {
-    "@marp-team/marp-cli": "4.5.1"
+    "@fontsource/pt-mono": "5.3.0",
+    "@fontsource/pt-serif": "5.3.0",
+    "@slidev/cli": "53.2.1",
+    "@slidev/theme-seriph": "0.25.0",
+    "playwright-chromium": "1.65.1"
   }
 }

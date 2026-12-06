@@ -3,7 +3,7 @@ name: Deck
 on:
   push:
     branches: [main]
-    # Not only slides: a Marp or actions bump changes the build, and this workflow's own edits must deploy too.
+    # Not only slides: a Slidev or actions bump changes the build, and this workflow's own edits must deploy too.
     paths: ["slides/**", "package.json", "package-lock.json", ".github/workflows/deck.yml"]
   workflow_dispatch:
 
@@ -26,8 +26,12 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      - run: npx marp --no-stdin slides/deck.md -o _site/index.html
-      - run: npx marp --no-stdin slides/deck.md --pdf --pdf-notes -o _site/deck.pdf
+      - run: npx playwright install --with-deps chromium
+      # Hash routing is set here, not in the deck: with `routerMode: hash` in the deck, `slidev export-notes` prints one wrong page.
+      # `--out` is relative to the deck's folder; the exports' `--output` is relative to the working directory.
+      - run: npx slidev build slides/deck.md --base /feup.gp.practical-project/ --router-mode hash --out ../_site
+      - run: npx slidev export slides/deck.md --output _site/deck.pdf
+      - run: npx slidev export-notes slides/deck.md --output _site/deck-notes.pdf
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
