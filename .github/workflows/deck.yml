@@ -4,14 +4,14 @@ on:
   push:
     branches: [main]
     # Not only slides: a Slidev or actions bump changes the build, and this workflow's own edits must deploy too.
-    paths: ["slides/**", "package.json", "package-lock.json", ".github/workflows/deck.yml"]
+    # `.github/scripts/` is the publish step, so a change there has to go out as well.
+    paths: ["slides/**", "package.json", "package-lock.json", ".github/workflows/deck.yml", ".github/scripts/**"]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# Shared with "Deck preview publish". The two deploys upload the whole site, so they must not overlap.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -32,13 +32,47 @@ jobs:
       - run: npx slidev build slides/deck.md --base /feup.gp.practical-project/ --router-mode hash --out ../_site
       - run: npx slidev export slides/deck.md --output _site/deck.pdf
       - run: npx slidev export-notes slides/deck.md --output _site/deck-notes.pdf
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
+          name: site
           path: _site
 
-  deploy:
+  assemble:
     needs: build
     runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.publish.outputs.deploy }}
+    permissions:
+      actions: read
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: site
+          path: _site
+      # Keep pr-preview/ from the deck-previews branch, then upload that tree. The branch is not the Pages source.
+      - id: publish
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MODE: production
+          SITE: ${{ github.workspace }}/_site
+        run: bash .github/scripts/publish-deck-preview.sh
+      - if: steps.publish.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ steps.publish.outputs.site }}
+
+  deploy:
+    needs: assemble
+    if: needs.assemble.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

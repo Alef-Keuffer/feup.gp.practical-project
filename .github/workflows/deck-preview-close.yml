@@ -1,0 +1,26 @@
+name: Deck preview close
+
+# Runs for every closed pull request, including ones whose files no longer match the preview paths.
+# Otherwise a force-push that drops the deck files would leave the preview up.
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+
+jobs:
+  close:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          mkdir meta
+          printf '%s\n' "$PR" > meta/pr
+          printf '%s\n' remove > meta/action
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preview-meta
+          path: meta

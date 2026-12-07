@@ -1,0 +1,85 @@
+name: Deck preview publish
+
+# Runs the workflow file from main, after the read-only preview build or the close job.
+# It never checks out the pull request. The built files are an artifact, copied under pr-preview/pr-<number>/.
+on:
+  workflow_run:
+    workflows: ["Deck preview", "Deck preview close"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+# Shared with "Deck". Both upload the whole site.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.publish.outputs.deploy }}
+    permissions:
+      actions: read
+      contents: write
+      pages: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: meta
+        uses: actions/download-artifact@v7
+        with:
+          name: preview-meta
+          path: meta
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - id: request
+        if: steps.meta.outcome == 'success'
+        env:
+          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          pr=$(tr -d '[:space:]' < meta/pr)
+          action=$(tr -d '[:space:]' < meta/action)
+          [[ "$pr" =~ ^[0-9]+$ ]]
+          [[ "$action" == preview || "$action" == remove ]]
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          printf 'pr=%s\n' "$pr" >> "$GITHUB_OUTPUT"
+          printf 'action=%s\n' "$action" >> "$GITHUB_OUTPUT"
+      - if: steps.request.outputs.action == 'preview'
+        uses: actions/download-artifact@v7
+        with:
+          name: preview
+          path: _site
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - id: publish
+        if: steps.request.outputs.action == 'preview' || steps.request.outputs.action == 'remove'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MODE: ${{ steps.request.outputs.action }}
+          PR: ${{ steps.request.outputs.pr }}
+          SITE: ${{ github.workspace }}/_site
+          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: bash .github/scripts/publish-deck-preview.sh
+      - if: steps.publish.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ steps.publish.outputs.site }}
+
+  deploy:
+    needs: publish
+    if: needs.publish.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
