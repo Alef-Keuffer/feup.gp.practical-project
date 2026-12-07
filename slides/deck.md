@@ -1,26 +1,11 @@
 ---
-marp: true
-theme: default
-size: 16:9
-paginate: true
-style: |
-  section { font-size: 26px; }
-  section h1 { font-size: 40px; }
-  section footer { font-size: 15px; }
-  section.backup h1 { color: #666; }
-  section.strategy { font-size: 17px; padding-top: 30px; padding-bottom: 60px; }
-  section.strategy h1 { font-size: 26px; margin-bottom: 0.3em; }
-  section.strategy p { margin: 0.6em 0 0.2em; }
-  section.strategy ul { margin: 0; }
-  section.positioning { font-size: 21px; padding-top: 30px; padding-bottom: 60px; }
-  section.positioning h1 { font-size: 30px; margin-bottom: 0.3em; }
-  section.positioning table { font-size: 18px; }
-  section.benchmark { font-size: 15px; padding-top: 25px; padding-bottom: 55px; }
-  section.benchmark h1 { font-size: 26px; margin-bottom: 0.2em; }
-  section.benchmark table { font-size: 14px; }
+theme: seriph
+layout: default
+canvasWidth: 1280
+fonts:
+  provider: none
+footer: "* Estimates: the calculation is on a backup slide. · Problem statement after Kittlaus & Fricker 2022, pp. 55–56 (Fig. 3.2)."
 ---
-
-<!-- _footer: "\\* Estimates: the calculation is on a backup slide. · Problem statement after Kittlaus & Fricker 2022, pp. 55–56 (Fig. 3.2)." -->
 
 # Portuguese small businesses act as their clients' unpaid bank.
 
@@ -42,8 +27,8 @@ The product decisions behind the rest of the deck (the baseline, risk levels for
 -->
 
 ---
-
-<!-- _footer: "Vision box after Pichler 2010, p. 39 · Horizon within Cagan 2017, p. 123 (2–5 years) · 20%: Informa D&B 2026." -->
+footer: "Vision box after Pichler 2010, p. 39 · Horizon within Cagan 2017, p. 123 (2–5 years) · 20%: Informa D&B 2026."
+---
 
 # Every small business in Portugal gets paid on time, for every job.
 
@@ -68,9 +53,9 @@ The product decisions behind these bullets are proposed, pending group confirmat
 -->
 
 ---
-
-<!-- _class: positioning -->
-<!-- _footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 and 11 · One persona at a time: Cagan 2017, p. 133 · Frustrations: Iberinform 2026." -->
+class: positioning
+footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 and 11 · One persona at a time: Cagan 2017, p. 133 · Frustrations: Iberinform 2026."
+---
 
 # Our customer: Ana, who runs a small B2B services firm, uses the product and pays for it.
 
@@ -99,9 +84,9 @@ It is a proto-persona: nobody has been interviewed yet. The interviews are the f
 -->
 
 ---
-
-<!-- _class: positioning -->
-<!-- _footer: "Direct and indirect competition, key strengths, differentiators after Melegati & Neves 2026, Lecture 6, slides 14, 19 and 20 · Products and prices on the backup slide." -->
+class: positioning
+footer: "Direct and indirect competition, key strengths, differentiators after Melegati & Neves 2026, Lecture 6, slides 14, 19 and 20 · Products and prices on the backup slide."
+---
 
 # Nobody else covers both before the deal and after the due date for small businesses.
 
@@ -131,9 +116,9 @@ The decisions behind this slide are proposed, pending group confirmation.
 -->
 
 ---
-
-<!-- _class: strategy -->
-<!-- _footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, p. 117 · Value and growth hypotheses: Ries 2011, p. 76 · 23: Informa D&B 2026 · 28%: Iberinform 2026." -->
+class: strategy
+footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, p. 117 · Value and growth hypotheses: Ries 2011, p. 76 · 23: Informa D&B 2026 · 28%: Iberinform 2026."
+---
 
 # **Overall metric:** average days late on our customers' invoices, from 23 (national) to 10 or fewer by 2029.
 
@@ -169,16 +154,16 @@ The product decisions behind this strategy are proposed, pending group confirmat
 -->
 
 ---
-
-<!-- _class: backup -->
-<!-- _footer: "Backup · Sources and pages in the justification document." -->
+class: backup
+footer: "Backup · Sources and pages in the justification document."
+---
 
 # Backup: where the euro figures come from
 
-**Cash received late, ≈ €57 bn a year (estimate)**
+**Cash received late, ≈ €57 bn a year (estimate)**\
 €551.8 bn turnover of *sociedades* (INE 2024) × 10.27% of revenue received late (Intrum 2026) ≈ €57 bn
 
-**Statutory interest owed, ≈ €370 M a year (estimate, upper bound)**
+**Statutory interest owed, ≈ €370 M a year (estimate, upper bound)**\
 €57 bn × 10.40% statutory rate (Diário da República, 2H 2026) × 23/365 average days late (Informa D&B 2026) ≈ €370 M
 
 It is an upper bound: it mixes sources, and it applies the commercial rate to all late revenue.
@@ -196,9 +181,9 @@ The Intrum figures come through the DN/Lusa report of the study; we did not chec
 -->
 
 ---
-
-<!-- _class: backup -->
-<!-- _footer: "Backup · Informa D&B, Jun 2026, pp. 11 and 13 · Sources and pages in the justification document." -->
+class: backup
+footer: "Backup · Informa D&B, Jun 2026, pp. 11 and 13 · Sources and pages in the justification document."
+---
 
 # Backup: Portugal paying on time is an ambition, not a target
 
@@ -226,9 +211,9 @@ What could move it at scale: being built into an invoicing platform by default, 
 -->
 
 ---
-
-<!-- _class: backup benchmark -->
-<!-- _footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15–16 · Prices excl. VAT, checked 5 Dec 2026 · Sources in the justification." -->
+class: backup benchmark
+footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15–16 · Prices excl. VAT, checked 5 Dec 2026 · Sources in the justification."
+---
 
 # Backup: the competitive benchmark
 
@@ -242,7 +227,7 @@ What could move it at scale: being built into an invoicing platform by default, 
 | Odoo module "PT Juros de Mora" | – | demand letter | ✓ | – | Odoo only | €89.44 once |
 | eInforma (Informa D&B) | risk report | – | – | – | – | €30 a report, 5 free |
 | Iberinform | risk report | – | – | – | – | from €150 |
-| Chaser, Paidnice, Upflow | – | ✓ | Paidnice only | – | – | $69 to €1,079/month, or a quote |
+| Chaser, Paidnice, Upflow | – | ✓ | Paidnice only | – | – | \$69 to €1,079/month, or a quote |
 | Collection agencies, law firms (Intrum, Atradius, Blue Screen LMS) | – | ✓ | ✓ | ✓, by a lawyer | – | success fee or a quote |
 | Free injunção templates | – | – | – | blank form | – | €0 |
 | **Us** | **risk level and recommended action** | **✓, the customer sends** | **✓** | **prefilled form** | **SAF-T, then APIs** | **€15/month (placeholder)** |
@@ -256,9 +241,9 @@ Not found: TOConline's reminder and interest features, Blue Screen's prices, Int
 -->
 
 ---
-
-<!-- _class: backup -->
-<!-- _footer: "Backup · ADR-0003, integrate with invoicing tools, proposed, pending group confirmation." -->
+class: backup
+footer: "Backup · ADR-0003, integrate with invoicing tools, proposed, pending group confirmation."
+---
 
 # Backup: why won't Moloni copy us?
 
@@ -280,9 +265,9 @@ That is why we integrate with them, first by importing the SAF-T export and late
 -->
 
 ---
-
-<!-- _class: backup -->
-<!-- _footer: "Backup · eInforma price list, checked on 5 Dec 2026 · Sources in the justification document." -->
+class: backup
+footer: "Backup · eInforma price list, checked on 5 Dec 2026 · Sources in the justification document."
+---
 
 # Backup: why not just buy a €30 risk report?
 
@@ -301,9 +286,9 @@ Risk levels are given only to sociedades. A sole-trader client gets facts and se
 -->
 
 ---
-
-<!-- _class: backup -->
-<!-- _footer: "Backup · INE 2024, p. 3 · Informa D&B 2026, pp. 5–6 · Iberinform 2026 · Sources and pages in the justification document." -->
+class: backup
+footer: "Backup · INE 2024, p. 3 · Informa D&B 2026, pp. 5–6 · Iberinform 2026 · Sources and pages in the justification document."
+---
 
 # Backup: where the targets come from
 
@@ -330,9 +315,9 @@ The price is a placeholder, to agree with the Market Opportunity slide. If it ch
 -->
 
 ---
-
-<!-- _class: backup -->
-<!-- _footer: "Backup · INE 2024, p. 3 · Sources and pages in the justification document." -->
+class: backup
+footer: "Backup · INE 2024, p. 3 · Sources and pages in the justification document."
+---
 
 # Backup: no unicorn in 3 years
 
@@ -356,9 +341,9 @@ The ten-times multiple is a rule of thumb, our assumption with no source, and we
 -->
 
 ---
-
-<!-- _class: backup -->
-<!-- _footer: "Backup · Exit thesis, proposed, pending group confirmation." -->
+class: backup
+footer: "Backup · Exit thesis, proposed, pending group confirmation."
+---
 
 # Backup: why an acquirer would want us
 

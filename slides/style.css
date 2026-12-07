@@ -1,0 +1,24 @@
+/* Bundled, so the deck renders offline and CI does not fall back to another font. */
+@import '@fontsource/pt-serif/400.css';
+@import '@fontsource/pt-serif/400-italic.css';
+@import '@fontsource/pt-serif/700.css';
+@import '@fontsource/pt-serif/700-italic.css';
+@import '@fontsource/pt-mono/400.css';
+
+.slidev-layout { font-size: 26px; }
+.slidev-layout p, .slidev-layout li { line-height: 1.5; }
+/* seriph fades the paragraph after a heading into a subtitle; the deck's paragraphs are content. */
+.slidev-layout h1 + p { opacity: 1; margin-top: 0; }
+.slidev-layout h1 { font-size: 40px; line-height: 1.2; }
+.slidev-layout.backup h1 { color: #666; }
+.slidev-layout.strategy { font-size: 17px; padding-top: 30px; padding-bottom: 60px; }
+.slidev-layout.strategy h1 { font-size: 26px; margin-bottom: 0.3em; }
+.slidev-layout.strategy p { margin: 0.6em 0 0.2em; }
+.slidev-layout.strategy ul { margin: 0; }
+.slidev-layout.positioning { font-size: 21px; padding-top: 30px; padding-bottom: 60px; }
+.slidev-layout.positioning h1 { font-size: 30px; margin-bottom: 0.3em; }
+.slidev-layout.positioning table { font-size: 18px; }
+.slidev-layout.benchmark { font-size: 15px; padding-top: 25px; padding-bottom: 55px; }
+.slidev-layout.benchmark h1 { font-size: 26px; margin-bottom: 0.2em; }
+.slidev-layout.benchmark table { font-size: 14px; }
+.slidev-layout.benchmark th, .slidev-layout.benchmark td { padding: 3px 6px; line-height: 1.25; }
