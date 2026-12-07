@@ -1,0 +1,145 @@
+name: Deck preview backfill
+run-name: "${{ inputs.sha && format('pr={0} sha={1}', inputs.pr, inputs.sha) || 'Dispatch deck previews' }}"
+
+# "Deck preview" runs only when a pull request is opened, reopened, or pushed to.
+# A pull request that already changed the deck gets no run. This workflow, on main,
+# builds that pull request without pushing to its branch.
+# One dispatched run builds one pull request. Its run name is the pull request and head
+# commit, which "Deck preview publish" trusts. The build job cannot change that name.
+# The build checks out the pull request, so its token stays read-only. Publish runs from main.
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number. Empty means every open pull request from this repository that changes the deck.
+        required: false
+        type: string
+      sha:
+        description: Head commit. Leave empty; a dispatch fills it in.
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/deck-preview-backfill.yml
+
+permissions:
+  contents: read
+
+# A second dispatch for the same pull request waits. It does not cancel the build.
+concurrency:
+  group: "${{ inputs.sha && format('deck-preview-backfill-{0}', inputs.pr) || 'deck-preview-backfill-dispatch' }}"
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    if: github.event_name != 'workflow_dispatch' || inputs.sha == ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: read
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR_INPUT: ${{ inputs.pr }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$PR_INPUT" && ! "$PR_INPUT" =~ ^[0-9]+$ ]]; then
+            echo "Pull request must be a number." >&2
+            exit 1
+          fi
+          if [[ -n "$PR_INPUT" ]]; then
+            nums="$PR_INPUT"
+          else
+            nums=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number --jq '.[].number')
+          fi
+          found=0
+          while IFS= read -r pr; do
+            [[ -z "$pr" ]] && continue
+            info=$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json headRefOid,isCrossRepository,state,mergeable --jq '[.headRefOid, (.isCrossRepository|tostring), .state, (.mergeable|tostring)] | @tsv')
+            read -r sha cross state mergeable <<< "$info"
+            if [[ ! "$sha" =~ ^[0-9a-f]{40}$ || "$cross" != "false" || "$state" != "OPEN" || "$mergeable" != "MERGEABLE" ]]; then
+              echo "Skipping #${pr}: not an open, mergeable pull request from this repository."
+              if [[ -n "$PR_INPUT" ]]; then
+                exit 1
+              fi
+              continue
+            fi
+            if [[ -z "$PR_INPUT" ]]; then
+              # Keep this list in step with deck-preview.yml and deck-check.yml.
+              files=$(gh pr diff "$pr" --repo "$GITHUB_REPOSITORY" --name-only)
+              if ! grep -qE '^(slides/|package\.json$|package-lock\.json$|\.github/workflows/|\.github/scripts/)' <<< "$files"; then
+                echo "Skipping #${pr}: it does not change the deck."
+                continue
+              fi
+            fi
+            found=1
+            dispatched=0
+            for attempt in 1 2 3 4 5; do
+              # workflow_dispatch still runs when GITHUB_TOKEN starts it. Other events would not.
+              if gh workflow run deck-preview-backfill.yml --repo "$GITHUB_REPOSITORY" --ref main -f "pr=${pr}" -f "sha=${sha}"; then
+                dispatched=1
+                echo "Dispatched #${pr} at ${sha}."
+                break
+              fi
+              echo "Dispatch of #${pr} was not accepted, attempt ${attempt}." >&2
+              sleep 15
+            done
+            if [[ "$dispatched" != 1 ]]; then
+              echo "Could not dispatch pull request #${pr}." >&2
+              exit 1
+            fi
+          done <<< "$nums"
+          if [[ "$found" != 1 ]]; then
+            echo "No pull request to preview."
+          fi
+
+  build:
+    if: github.event_name == 'workflow_dispatch' && inputs.sha != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+          SHA: ${{ inputs.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$PR" =~ ^[0-9]+$ ]]
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          info=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefOid,isCrossRepository,state --jq '[.headRefOid, (.isCrossRepository|tostring), .state] | @tsv')
+          read -r actual cross state <<< "$info"
+          if [[ "$actual" != "$SHA" || "$cross" != "false" || "$state" != "OPEN" ]]; then
+            echo "Refusing to build #${PR}: its head is not ${SHA}, or it is closed or from a fork." >&2
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/pull/${{ inputs.pr }}/merge
+          persist-credentials: false
+      - env:
+          SHA: ${{ inputs.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$(git rev-parse 'HEAD^2')" != "$SHA" ]]; then
+            echo "Refusing to build: the merge is not head ${SHA}." >&2
+            exit 1
+          fi
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - env:
+          PR: ${{ inputs.pr }}
+        run: npx slidev build slides/deck.md --base "/feup.gp.practical-project/pr-preview/pr-${PR}/" --router-mode hash --out ../_site
+      - run: npx slidev export slides/deck.md --output _site/deck.pdf
+      - run: npx slidev export-notes slides/deck.md --output _site/deck-notes.pdf
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preview
+          path: _site

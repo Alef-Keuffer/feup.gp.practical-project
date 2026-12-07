@@ -7,7 +7,7 @@ name: Deck preview
 on:
   pull_request:
     types: [opened, reopened, synchronize]
-    # Keep this list in step with the grep in deck-check.yml.
+    # Keep this list in step with the grep in deck-check.yml and deck-preview-backfill.yml.
     paths:
       - "slides/**"
       - "package.json"

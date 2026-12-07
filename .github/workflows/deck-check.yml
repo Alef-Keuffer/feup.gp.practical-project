@@ -21,7 +21,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
         run: |
           # If the file list cannot be read, build anyway, so the required check is never passed unchecked.
-          # Keep this list in step with the paths filter in deck-preview.yml.
+          # Keep this list in step with the paths filter in deck-preview.yml and the grep in deck-preview-backfill.yml.
           if ! files=$(gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only) || grep -qE '^(slides/|package\.json$|package-lock\.json$|\.github/workflows/|\.github/scripts/)' <<< "$files"; then
             echo deck=true >> "$GITHUB_OUTPUT"
           fi

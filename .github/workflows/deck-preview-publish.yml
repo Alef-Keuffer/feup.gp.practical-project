@@ -1,10 +1,11 @@
 name: Deck preview publish
 
-# Runs the workflow file from main, after the read-only preview build or the close job.
+# Runs the workflow file from main, after the read-only preview build, the backfill build, or the close job.
 # It never checks out the pull request. The built files are an artifact, copied under pr-preview/pr-<number>/.
+# A backfill run is trusted only for the pull request and head named in its run title. The artifact cannot change that.
 on:
   workflow_run:
-    workflows: ["Deck preview", "Deck preview close"]
+    workflows: ["Deck preview", "Deck preview close", "Deck preview backfill"]
     types: [completed]
 
 permissions:
@@ -17,7 +18,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.event == 'pull_request' || (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.name == 'Deck preview backfill'))
     runs-on: ubuntu-latest
     outputs:
       deploy: ${{ steps.publish.outputs.deploy }}
@@ -31,6 +32,7 @@ jobs:
         with:
           persist-credentials: false
       - id: meta
+        if: github.event.workflow_run.event == 'pull_request'
         uses: actions/download-artifact@v7
         with:
           name: preview-meta
@@ -38,10 +40,25 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ github.event.workflow_run.id }}
       - id: request
-        if: steps.meta.outcome == 'success'
+        if: steps.meta.outcome == 'success' || github.event.workflow_run.event == 'workflow_dispatch'
         env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event.workflow_run.event }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
           EXPECTED_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
+          set -euo pipefail
+          if [[ "$EVENT" == "workflow_dispatch" ]]; then
+            title=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" --jq .display_title)
+            if [[ ! "$title" =~ ^pr=([0-9]+)\ sha=([0-9a-f]{40})$ ]]; then
+              echo "Not a preview build (${title})."
+              exit 0
+            fi
+            printf 'pr=%s\n' "${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+            printf 'action=preview\n' >> "$GITHUB_OUTPUT"
+            printf 'sha=%s\n' "${BASH_REMATCH[2]}" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           pr=$(tr -d '[:space:]' < meta/pr)
           action=$(tr -d '[:space:]' < meta/action)
           [[ "$pr" =~ ^[0-9]+$ ]]
@@ -49,6 +66,7 @@ jobs:
           [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
           printf 'pr=%s\n' "$pr" >> "$GITHUB_OUTPUT"
           printf 'action=%s\n' "$action" >> "$GITHUB_OUTPUT"
+          printf 'sha=%s\n' "$EXPECTED_SHA" >> "$GITHUB_OUTPUT"
       - if: steps.request.outputs.action == 'preview'
         uses: actions/download-artifact@v7
         with:
@@ -63,7 +81,7 @@ jobs:
           MODE: ${{ steps.request.outputs.action }}
           PR: ${{ steps.request.outputs.pr }}
           SITE: ${{ github.workspace }}/_site
-          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha }}
+          EXPECTED_SHA: ${{ steps.request.outputs.sha }}
         run: bash .github/scripts/publish-deck-preview.sh
       - if: steps.publish.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v5
