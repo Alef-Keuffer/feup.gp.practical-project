@@ -1,0 +1,48 @@
+name: Slide preview
+
+# Runs from main, after Deck check, and never checks out the pull request. The
+# pull request is the one GitHub attached to that run, not one named in the
+# artifact, so a modified workflow cannot post images onto another pull request.
+on:
+  workflow_run:
+    workflows: ["Deck check"]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: slide-previews
+  cancel-in-progress: false
+
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - id: artifact
+        continue-on-error: true
+        uses: actions/download-artifact@v7
+        with:
+          name: slide-preview
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: slide-preview
+      - if: steps.artifact.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          HEAD_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          WORKFLOW_PULLS: ${{ toJson(github.event.workflow_run.pull_requests) }}
+          PREVIEW_DIR: slide-preview
+        run: node scripts/publish-slide-preview.mjs

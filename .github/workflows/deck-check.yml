@@ -24,6 +24,18 @@ jobs:
           if ! files=$(gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only) || grep -qE '^(slides/|package\.json$|package-lock\.json$|\.github/workflows/)' <<< "$files"; then
             echo deck=true >> "$GITHUB_OUTPUT"
           fi
+      # This pull request does not build the deck, so there is nothing new to render.
+      # An empty manifest tells Slide preview to remove a comment left by an earlier push.
+      - if: steps.diff.outputs.deck != 'true'
+        run: |
+          mkdir -p slide-preview
+          printf '%s\n' '{"slides":[]}' > slide-preview/manifest.json
+      - if: steps.diff.outputs.deck != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: slide-preview
+          path: slide-preview/manifest.json
+          retention-days: 1
 
   build-deck:
     needs: changes
@@ -36,6 +48,7 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
+      - run: node --test scripts/slide-preview.test.mjs scripts/publish-slide-preview.test.mjs
       - run: npx playwright install --with-deps chromium
       # Hash routing is set here, not in the deck: with `routerMode: hash` in the deck, `slidev export-notes` prints one wrong page.
       # `--out` is relative to the deck's folder; the exports' `--output` is relative to the working directory.
@@ -46,3 +59,58 @@ jobs:
         with:
           name: deck
           path: _site
+      # Compared with the base branch, not the last commit, so a slide inserted in
+      # the middle does not make every following slide look new. The render is not
+      # part of the required check: the deck artifact above is already uploaded.
+      - id: slides
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin "+refs/heads/${BASE}:refs/remotes/origin/${BASE}"
+          if git cat-file -e "origin/${BASE}:slides/deck.md"; then
+            git show "origin/${BASE}:slides/deck.md" > /tmp/base-deck.md
+          else
+            : > /tmp/base-deck.md
+          fi
+          node scripts/slide-preview.mjs --base /tmp/base-deck.md --head slides/deck.md > /tmp/slide-preview.json
+          node --input-type=module -e '
+            import fs from "node:fs"
+            const slides = JSON.parse(fs.readFileSync("/tmp/slide-preview.json", "utf8")).slides
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, slides.length ? "any=true\n" : "any=false\n")
+          '
+      - id: render
+        if: steps.slides.outputs.any == 'true'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          range=$(node --input-type=module -e '
+            import fs from "node:fs"
+            const slides = JSON.parse(fs.readFileSync("/tmp/slide-preview.json", "utf8")).slides
+            if (!slides.every((slide) => Number.isInteger(slide.index) && slide.index > 0)) process.exit(1)
+            process.stdout.write(slides.map((slide) => slide.index).join(","))
+          ')
+          npx slidev export slides/deck.md --format png --output slide-preview --range "$range"
+          node --input-type=module -e '
+            import fs from "node:fs"
+            const slides = JSON.parse(fs.readFileSync("/tmp/slide-preview.json", "utf8")).slides
+            for (const slide of slides) {
+              if (!fs.existsSync(`slide-preview/${slide.index}.png`)) {
+                console.error(`missing slide-preview/${slide.index}.png`)
+                process.exit(1)
+              }
+            }
+          '
+      - if: steps.render.outcome == 'failure'
+        run: echo "::warning::The deck built, but the new slides did not render, so this pull request has no preview."
+      - if: steps.slides.outputs.any == 'false' || steps.render.outcome == 'success'
+        run: |
+          set -euo pipefail
+          mkdir -p slide-preview
+          cp /tmp/slide-preview.json slide-preview/manifest.json
+      - if: steps.slides.outputs.any == 'false' || steps.render.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: slide-preview
+          path: slide-preview
+          retention-days: 1
