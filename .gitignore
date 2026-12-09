@@ -4,3 +4,4 @@
 /report/*.pdf
 node_modules/
 /_site
+/mvp/dist
