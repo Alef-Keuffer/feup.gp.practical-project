@@ -1,21 +1,17 @@
 name: Deck preview backfill
-run-name: "${{ inputs.sha && format('pr={0} sha={1}', inputs.pr, inputs.sha) || 'Dispatch deck previews' }}"
 
 # "Deck preview" runs only when a pull request is opened, reopened, or pushed to.
 # A pull request that already changed the deck gets no run. This workflow, on main,
 # builds that pull request without pushing to its branch.
-# One dispatched run builds one pull request. Its run name is the pull request and head
-# commit, which "Deck preview publish" trusts. The build job cannot change that name.
-# The build checks out the pull request, so its token stays read-only. Publish runs from main.
+# The build stays in this run. A run started with the Actions token does not trigger
+# "Deck preview publish", so a second dispatched run would never be published.
+# Before the build, the plan is saved as a check run. The build cannot edit that.
+# Publish reads the plan and copies each preview artifact under pr-preview/pr-<number>/.
 on:
   workflow_dispatch:
     inputs:
       pr:
         description: Pull request number. Empty means every open pull request from this repository that changes the deck.
-        required: false
-        type: string
-      sha:
-        description: Head commit. Leave empty; a dispatch fills it in.
         required: false
         type: string
   push:
@@ -26,21 +22,22 @@ on:
 permissions:
   contents: read
 
-# A second dispatch for the same pull request waits. It does not cancel the build.
 concurrency:
-  group: "${{ inputs.sha && format('deck-preview-backfill-{0}', inputs.pr) || 'deck-preview-backfill-dispatch' }}"
+  group: deck-preview-backfill
   cancel-in-progress: false
 
 jobs:
-  dispatch:
-    if: github.event_name != 'workflow_dispatch' || inputs.sha == ''
+  plan:
     runs-on: ubuntu-latest
+    outputs:
+      prs: ${{ steps.plan.outputs.prs }}
     permissions:
-      actions: write
+      checks: write
       contents: read
       pull-requests: read
     steps:
-      - env:
+      - id: plan
+        env:
           GH_TOKEN: ${{ github.token }}
           PR_INPUT: ${{ inputs.pr }}
         run: |
@@ -54,7 +51,8 @@ jobs:
           else
             nums=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number --jq '.[].number')
           fi
-          found=0
+          items='[]'
+          summary=''
           while IFS= read -r pr; do
             [[ -z "$pr" ]] && continue
             # Right after main moves, GitHub reports mergeable as UNKNOWN. One look would skip every open pull request.
@@ -84,38 +82,33 @@ jobs:
                 continue
               fi
             fi
-            found=1
-            dispatched=0
-            for attempt in 1 2 3 4 5; do
-              # workflow_dispatch still runs when GITHUB_TOKEN starts it. Other events would not.
-              if gh workflow run deck-preview-backfill.yml --repo "$GITHUB_REPOSITORY" --ref main -f "pr=${pr}" -f "sha=${sha}"; then
-                dispatched=1
-                echo "Dispatched #${pr} at ${sha}."
-                break
-              fi
-              echo "Dispatch of #${pr} was not accepted, attempt ${attempt}." >&2
-              sleep 15
-            done
-            if [[ "$dispatched" != 1 ]]; then
-              echo "Could not dispatch pull request #${pr}." >&2
-              exit 1
-            fi
+            items=$(jq -c --arg pr "$pr" --arg sha "$sha" '. + [{pr:$pr,sha:$sha}]' <<<"$items")
+            summary+="pr=${pr} sha=${sha}"$'\n'
+            echo "Will preview #${pr} at ${sha}."
           done <<< "$nums"
-          if [[ "$found" != 1 ]]; then
+          printf 'prs=%s\n' "$items" >> "$GITHUB_OUTPUT"
+          if [[ "$items" == "[]" ]]; then
             echo "No pull request to preview."
+            exit 0
           fi
+          jq -n --arg sha "$GITHUB_SHA" --arg id "$GITHUB_RUN_ID" --arg summary "$summary" '{name:"deck-preview-backfill-plan",head_sha:$sha,status:"completed",conclusion:"success",external_id:$id,output:{title:"Pull requests to preview",summary:$summary}}' | gh api --method POST "repos/${GITHUB_REPOSITORY}/check-runs" --input - >/dev/null
 
   build:
-    if: github.event_name == 'workflow_dispatch' && inputs.sha != ''
+    needs: plan
+    if: needs.plan.outputs.prs != '[]'
     runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: read
+    strategy:
+      fail-fast: false
+      matrix:
+        item: ${{ fromJson(needs.plan.outputs.prs) }}
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ inputs.pr }}
-          SHA: ${{ inputs.sha }}
+          PR: ${{ matrix.item.pr }}
+          SHA: ${{ matrix.item.sha }}
         run: |
           set -euo pipefail
           [[ "$PR" =~ ^[0-9]+$ ]]
@@ -129,10 +122,10 @@ jobs:
           fi
       - uses: actions/checkout@v7
         with:
-          ref: refs/pull/${{ inputs.pr }}/merge
+          ref: refs/pull/${{ matrix.item.pr }}/merge
           persist-credentials: false
       - env:
-          SHA: ${{ inputs.sha }}
+          SHA: ${{ matrix.item.sha }}
         run: |
           set -euo pipefail
           # A depth-1 checkout does not have the parent commits, so HEAD^2 cannot be resolved.
@@ -149,11 +142,11 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - env:
-          PR: ${{ inputs.pr }}
+          PR: ${{ matrix.item.pr }}
         run: npx slidev build slides/deck.md --base "/feup.gp.practical-project/pr-preview/pr-${PR}/" --router-mode hash --out ../_site
       - run: npx slidev export slides/deck.md --output _site/deck.pdf
       - run: npx slidev export-notes slides/deck.md --output _site/deck-notes.pdf
       - uses: actions/upload-artifact@v7
         with:
-          name: preview
+          name: preview-${{ matrix.item.pr }}
           path: _site

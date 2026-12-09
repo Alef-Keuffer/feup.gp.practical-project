@@ -2,7 +2,7 @@ name: Deck preview publish
 
 # Runs the workflow file from main, after the read-only preview build, the backfill build, or the close job.
 # It never checks out the pull request. The built files are an artifact, copied under pr-preview/pr-<number>/.
-# A backfill run is trusted only for the pull request and head named in its run title. The artifact cannot change that.
+# A backfill run is trusted only for the pull requests recorded in its check run before the build. The artifact cannot change that.
 on:
   workflow_run:
     workflows: ["Deck preview", "Deck preview close", "Deck preview backfill"]
@@ -18,12 +18,13 @@ concurrency:
 
 jobs:
   publish:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.event == 'pull_request' || (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.name == 'Deck preview backfill'))
+    if: github.event.workflow_run.head_repository.full_name == github.repository && ((github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success') || ((github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') && github.event.workflow_run.path == '.github/workflows/deck-preview-backfill.yml' && (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')))
     runs-on: ubuntu-latest
     outputs:
       deploy: ${{ steps.publish.outputs.deploy }}
     permissions:
       actions: read
+      checks: read
       contents: write
       pages: write
       pull-requests: write
@@ -40,23 +41,28 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ github.event.workflow_run.id }}
       - id: request
-        if: steps.meta.outcome == 'success' || github.event.workflow_run.event == 'workflow_dispatch'
+        if: steps.meta.outcome == 'success' || github.event.workflow_run.path == '.github/workflows/deck-preview-backfill.yml'
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event.workflow_run.event }}
           RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           EXPECTED_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-          if [[ "$EVENT" == "workflow_dispatch" ]]; then
-            title=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" --jq .display_title)
-            if [[ ! "$title" =~ ^pr=([0-9]+)\ sha=([0-9a-f]{40})$ ]]; then
-              echo "Not a preview build (${title})."
+          if [[ "$EVENT" == "push" || "$EVENT" == "workflow_dispatch" ]]; then
+            check_id=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${HEAD_SHA}/check-runs?per_page=100" --jq "[.check_runs[] | select(.name==\"deck-preview-backfill-plan\" and (.external_id|tostring)==\"${RUN_ID}\")][0].id // empty")
+            if [[ -z "$check_id" ]]; then
+              echo "No preview plan for this run."
               exit 0
             fi
-            printf 'pr=%s\n' "${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
-            printf 'action=preview\n' >> "$GITHUB_OUTPUT"
-            printf 'sha=%s\n' "${BASH_REMATCH[2]}" >> "$GITHUB_OUTPUT"
+            summary=$(gh api "repos/${GITHUB_REPOSITORY}/check-runs/${check_id}" --jq '.output.summary // empty')
+            printf '%s\n' "$summary" | sed '/^$/d' > plan.txt
+            if [[ ! -s plan.txt ]]; then
+              echo "No preview plan for this run."
+              exit 0
+            fi
+            printf 'action=backfill\n' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           pr=$(tr -d '[:space:]' < meta/pr)
@@ -75,14 +81,55 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ github.event.workflow_run.id }}
       - id: publish
-        if: steps.request.outputs.action == 'preview' || steps.request.outputs.action == 'remove'
+        if: steps.request.outputs.action == 'preview' || steps.request.outputs.action == 'remove' || steps.request.outputs.action == 'backfill'
         env:
+          GH_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
-          MODE: ${{ steps.request.outputs.action }}
+          ACTION: ${{ steps.request.outputs.action }}
           PR: ${{ steps.request.outputs.pr }}
           SITE: ${{ github.workspace }}/_site
           EXPECTED_SHA: ${{ steps.request.outputs.sha }}
-        run: bash .github/scripts/publish-deck-preview.sh
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          if [[ "$ACTION" != "backfill" ]]; then
+            MODE="$ACTION" bash .github/scripts/publish-deck-preview.sh
+            exit 0
+          fi
+          any=false
+          last_site=""
+          while IFS= read -r line; do
+            [[ "$line" =~ ^pr=([0-9]+)\ sha=([0-9a-f]{40})$ ]] || continue
+            pr="${BASH_REMATCH[1]}"
+            sha="${BASH_REMATCH[2]}"
+            dir="${RUNNER_TEMP}/preview-${pr}"
+            rm -rf "$dir"
+            if ! gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "preview-${pr}" --dir "$dir"; then
+              echo "No preview artifact for #${pr}."
+              continue
+            fi
+            out_file=$(mktemp)
+            set +e
+            GITHUB_OUTPUT="$out_file" MODE=preview PR="$pr" EXPECTED_SHA="$sha" SITE="$dir" bash .github/scripts/publish-deck-preview.sh
+            code=$?
+            set -e
+            if [[ "$code" != 0 ]]; then
+              echo "Publish failed for #${pr}." >&2
+              exit 1
+            fi
+            deploy=$(grep '^deploy=' "$out_file" | tail -1 | cut -d= -f2-)
+            site=$(grep '^site=' "$out_file" | tail -1 | cut -d= -f2-)
+            if [[ "$deploy" == true && -n "$site" ]]; then
+              any=true
+              last_site="$site"
+            fi
+          done < plan.txt
+          if [[ "$any" == true ]]; then
+            printf 'deploy=true\n' >> "$GITHUB_OUTPUT"
+            printf 'site=%s\n' "$last_site" >> "$GITHUB_OUTPUT"
+          else
+            printf 'deploy=false\n' >> "$GITHUB_OUTPUT"
+          fi
       - if: steps.publish.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
