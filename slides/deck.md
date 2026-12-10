@@ -57,22 +57,22 @@ class: positioning
 footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 and 11 · One persona at a time: Cagan 2017, p. 133 · Frustrations: Iberinform 2026."
 ---
 
-# Our customer: Ana, who runs a small B2B services firm, uses the product and pays for it.
+# Our 2027 beachhead customer: Ana, who runs a small B2B services firm, uses the product and pays for it.
 
 **Ana, 38, *sócia-gerente* of a 6-person design and IT consultancy in Porto.** She sells to companies on 30–60 day terms.
 
 - **Today:** invoices in Moloni, tracks late payments in a spreadsheet, chases by email when she remembers. Nobody in the firm works in finance.
-- **Frustrations:** two or three clients always pay late. She doesn't charge the interest the law grants, to protect the relationship. She doesn't know what an injunção involves.
+- **Frustrations:** two or three clients always pay late. She doesn't charge the interest the law grants, to protect the relationship. She doesn't know how to take an unpaid invoice to court (the *injunção*).
 - **Goal:** get paid on time without losing clients. She wants to know before the deal who is likely to pay late, and to chase and charge interest quickly and politely.
 
-**Channel:** her *contabilista certificado* recommends us, but neither pays nor suffers the problem.
+**Channel:** her *contabilista certificado* recommends us: clients with healthy cash flow pay the accountant's fees on time.
 
 *Proto-persona: a hypothesis, to validate in 5–10 interviews in Porto.*
 
 <!--
-This slide narrows the Problem slide's group, small businesses that sell to other businesses on payment terms, to one persona. It matches the 2027 stage of the Strategy: small B2B service firms in Porto, directly and through accountants.
+This slide narrows the Problem slide's group, small businesses that sell to other businesses on payment terms, to one persona. Ana is the 2027 beachhead, not the whole market. In 2027 we sell to small B2B service sociedades of about 2 to 10 people in Porto: IT, design, engineering and marketing consultancies, directly and through accountants. Ana is one instance. In 2028 and 2029 it is the same kind of firm, nationally, on the way to the Vision's every small business in Portugal.
 
-Ana is both the user and the buyer: in a firm of six, the managing partner runs the invoicing and pays for the tools. The accountant is the channel and an influencer: they recommend us to many firms at once, but they don't pay and don't suffer the problem.
+Ana is both the user and the buyer: in a firm of six, the managing partner runs the invoicing and pays for the tools. The accountant is the channel and an influencer: they recommend us to many firms at once, but they don't pay and don't suffer the late invoices themselves. Why they recommend us: a client whose invoices get paid on time has the cash to pay the accountant's own fees on time. There is no referral fee, so the 15-euro economics don't change. Accountants are part of the channel from 2027; in 2028 they become the growth engine.
 
 Her frustrations come from the Problem slide's sources: 72% of firms never charge late-payment interest, and two in three delay chasing to protect the relationship. The firm size, the payment terms, the invoicing tool and about 20 to 60 invoices a month are our assumptions.
 
@@ -88,7 +88,7 @@ class: positioning
 footer: "Direct and indirect competition, key strengths, differentiators after Melegati & Neves 2026, Lecture 6, slides 14, 19 and 20 · Products and prices on the backup slide."
 ---
 
-# Nobody else covers both before the deal and after the due date for small businesses.
+# None of the products we checked covers both before the deal and after the due date for small businesses.
 
 | | **Before the deal** | **After the due date** | **Both: from the quote to the court** |
 |---|---|---|---|
@@ -97,18 +97,18 @@ footer: "Direct and indirect competition, key strengths, differentiators after M
 
 | **Differentiators:** why Ana picks us | **Key strengths:** why it lasts |
 |---|---|
-| The whole chain in one place, from her own invoices: risk check, reminders, interest and €40, injunção form | **Outcome data** that compounds: more customers, better recommended actions |
-| A recommended action (deposit, shorter terms, contract clause), not a bare risk report | **Distribution** through the invoicing tools and accountants Ana already uses |
-| Built for Portuguese law: DL 62/2013 interest and the injunção, read from Portuguese invoicing tools | **Legal design:** self-service under Lei 10/2024, risk levels for *sociedades* only under the GDPR |
+| The whole chain, from her own invoices: risk check, reminders, legal interest and €40 fee per late invoice, prefilled court claim (*injunção*) | **Outcome data** that compounds: more customers, better recommended actions |
+| A recommended action (deposit, shorter terms, contract clause), not a bare risk report | **Distribution** (to build, 2028): inside the invoicing tools and through the accountants Ana already uses |
+| Built for Portuguese law and Portuguese invoicing tools | **Legal to sell as software:** the customer sends every message (no collection licence); risk levels for companies only (no personal credit scores) |
 
 <!--
-Start with the map. Each product covers one side of the problem: risk reports, such as eInforma and Iberinform, tell you before the deal who is risky; invoicing tools such as Moloni, InvoiceXpress and Sage 50, dunning software such as Chaser and Upflow, and collection agencies and law firms such as Intrum and Atradius act after the due date. The most common alternative is doing nothing, which is why 72% of firms never charge the interest. Nobody covers both sides for a small business.
+Start with the map. Each product covers one side of the problem: risk reports, such as eInforma and Iberinform, tell you before the deal who is risky; invoicing tools such as Moloni, InvoiceXpress and Sage 50, dunning software such as Chaser and Upflow, and collection agencies and law firms such as Intrum and Atradius act after the due date. The most common alternative is doing nothing, which is why 72% of firms never charge the interest. None of the 13 products and services we checked on 5 December 2026, plus the free injunção templates, covers both sides for a small business. Two cells on the benchmark say not found or not checked, so we say "we checked", not "nobody".
 
 Invoicing tools are both the biggest threat and our channel: we read their invoices and sell through them.
 
 The differentiators are why Ana picks us: the whole chain in one place, a recommended action rather than a bare report, and Portuguese law built in. Price is not one of them.
 
-The key strengths are why it lasts. Be honest if asked: the strongest, outcome data, is built over time and is thin at launch. At launch we rely on the chain, the legal design and the partners.
+The key strengths are why it lasts. Be honest if asked, and give the stages from the Strategy slide. 2027 ships recovery plus a basic risk check on public data, so the differentiator is visible from the start; we read each customer's invoice history from a SAF-T import and sell directly and through accountants. Distribution inside the invoicing tools is the 2028 stage: there is no partnership signed yet, and the SAF-T import needs none. The recommended action that learns from outcome data is the 2029 stage: invoices where it was followed are at least 40% less likely to go more than 30 days late. Outcome data is thin at launch. The legal design can be copied by anyone; it is a strength only because it is already built in. The statutes behind it: Lei 10/2024 (debt collection) and the GDPR (ADR-0001 and ADR-0002).
 
 If asked about a product we don't show, go to the benchmark backup slide: it also lists an Odoo module that calculates the interest and free injunção templates. Each covers one piece of the chain. If asked whether Moloni will copy us, or why not just buy a 30-euro risk report, go to those backup slides.
 
@@ -212,7 +212,7 @@ What could move it at scale: being built into an invoicing platform by default, 
 
 ---
 class: backup benchmark
-footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15–16 · Prices excl. VAT, checked 5 Dec 2026 · Sources in the justification."
+footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15–16 · Prices excl. VAT, checked 5 Dec 2026 (Moloni 10 Dec) · Sources in the justification."
 ---
 
 # Backup: the competitive benchmark
@@ -221,7 +221,7 @@ footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15�
 |---|---|---|---|---|---|---|
 | A spreadsheet and email | – | by hand | 28% ever charge it | on paper, by hand | – | €0 |
 | InvoiceXpress | – | from the €29/month plan | – | – | ✓ | €3/month |
-| Moloni | – | – | – | – | ✓ | €3.50/month |
+| Moloni | – | – | – | – | ✓ | €8.33/month |
 | Sage 50 PT | – | ✓ | – | – | ✓ | not checked |
 | TOConline | – | not found | not found | – | ✓ (through the accountant) | ≈ €9/month |
 | Odoo module "PT Juros de Mora" | – | demand letter | ✓ | – | Odoo only | €89.44 once |
@@ -230,14 +230,34 @@ footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15�
 | Chaser, Paidnice, Upflow | – | ✓ | Paidnice only | – | – | \$69 to €1,079/month, or a quote |
 | Collection agencies, law firms (Intrum, Atradius, Blue Screen LMS) | – | ✓ | ✓ | ✓, by a lawyer | – | success fee or a quote |
 | Free injunção templates | – | – | – | blank form | – | €0 |
-| **Us** | **risk level and recommended action** | **✓, the customer sends** | **✓** | **prefilled form** | **SAF-T, then APIs** | **€15/month (placeholder)** |
+| **Us** | **risk level and recommended action** | **✓, the customer sends** | **✓** | **prefilled form** | **SAF-T, then APIs** | **€15/month** |
 
 <!--
 Only for Q&A. Every product on the same criteria, as the lecture's benchmark asks. The prices exclude VAT and were checked on the vendors' pages on 5 December 2026; the sources are in the justification document.
 
-What it changes for us. Risk reports are cheap and self-service, 30 euros at eInforma, so what we sell with the risk level is the recommended action. The interest calculation exists in an Odoo module and injunção templates are free, but no product chains the pieces from the customer's own invoices. Invoicing tools start at three euros a month, which anchors our price on the Market Opportunity slide. No dunning product supports Portuguese invoicing tools or the injunção.
+What it changes for us. Risk reports are cheap and self-service, 30 euros at eInforma, so what we sell with the risk level is the recommended action. The interest calculation exists in an Odoo module and injunção templates are free, but no product chains the pieces from the customer's own invoices. Invoicing tools start at 3 to 8.33 euros a month. Ana pays our 15 euros on top of her invoicing tool, not instead of it: see the backup on whether 15 euros pays for itself. No dunning product supports Portuguese invoicing tools or the injunção.
 
-Not found: TOConline's reminder and interest features, Blue Screen's prices, Intrum's fees. Sage 50's price is not on the slide because we could not read its price page. Our 15 euros is a placeholder, to agree with the Market Opportunity slide.
+Not found: TOConline's reminder and interest features, Blue Screen's prices, Intrum's fees. Sage 50's price is not on the slide because we could not read its price page. Moloni's price was rechecked on 10 December 2026: Base is 8.33 euros a month excl. VAT, and the old 3.50-euro plan is gone. Our price, 15 euros a month or 180 a year, is the one on the Market Opportunity slide.
+-->
+
+---
+class: backup
+footer: "Backup · Moloni and InvoiceXpress plans, checked 10 Dec 2026, excl. VAT · €40 per late invoice: DL 62/2013, art. 7.º · Interest 10.40%, 2H 2026 · Iberinform 2026."
+---
+
+# Backup: does €15 a month pay for itself for Ana?
+
+- **On top of Moloni, not instead of it:** we read her Moloni invoices. Moloni tracks debts, but sends no reminders and charges no interest.
+- **Reminders alone cost more elsewhere:** InvoiceXpress charges €29/month for collection alerts, with no interest, no €40 and no court claim.
+- **One late invoice pays for it:** the law grants €40 per late invoice, plus 10.40% a year in interest. One €40 fee a month covers €15 more than twice.
+- **And if she won't charge it:** 72% never do, to protect the relationship. The other half of the value is cash: our 2027 target is late invoices paid at least 30% sooner than in her own history.
+
+<!--
+Only for Q&A. The first question an executive asks when they see 15 euros next to Moloni's 8.33.
+
+Ana keeps Moloni: we are a layer on top of it. The nearest Portuguese price for reminders alone is InvoiceXpress's 29-euro plan, which has no interest, no 40 euros and no court claim. She has two or three clients who always pay late, so one 40-euro fee a month is realistic.
+
+Don't rest the case on the 40 euros alone: 72% of firms never charge it. The cash-flow benefit, invoices paid sooner, is the 2027 key result on the Strategy slide.
 -->
 
 ---
@@ -252,14 +272,14 @@ footer: "Backup · ADR-0003, integrate with invoicing tools, proposed, pending g
 **What they can't copy quickly**
 
 - **Outcome data:** they know when an invoice was paid, not what made it paid: which reminder worked, whether interest was charged, how the injunção ended.
-- **The legal end:** DL 62/2013 interest, the injunção form, and the legal design behind them, far from an invoicing tool's core.
+- **Focus:** an €8/month invoicing tool has little reason to build recovery and court workflows for the minority of its users who chase late invoices.
 
 **Why it matters less:** we integrate with them and sell through them, which makes them our channel and a possible acquirer.
 
 <!--
 Only for Q&A. Invoicing tools are the biggest threat: they own the customer and the invoice data, and two of them already send reminders. They could copy that layer quickly.
 
-What they don't have is what happens after an invoice is late, and that data grows with every customer. The interest and the injunção are far from their core business.
+Be honest: the interest calculation and the injunção form are easy to copy. An Odoo module already does the interest and the 40 euros, and the forms are free. What we sell is all the pieces in one chain, which is differentiator 1. The defence is focus and, from 2029, the outcome data: they know when an invoice was paid, not what made it paid. In 2027, before that data exists, the defence is speed and the integration with their tools.
 
 That is why we integrate with them, first by importing the SAF-T export and later through their APIs, and sell through them and through accountants. A tool that adds us gives its customers a reason to stay, and a tool that buys us gets the outcome data. This decision is ADR-0003, proposed, pending group confirmation.
 -->
@@ -273,14 +293,14 @@ footer: "Backup · eInforma price list, checked on 5 Dec 2026 · Sources in the 
 
 - **A report says who is risky. We say what to do:** ask for a deposit, shorten the terms, add a contract clause.
 - **It connects to recovery:** if the client pays late anyway, the reminders, the interest and the injunção form are ready.
-- **It learns from outcomes:** which recommended actions prevented late payment, across our customers.
+- **It will learn from outcomes (2029):** which recommended actions prevented late payment, across our customers.
 
 *A risk level alone is cheap: eInforma sells a report for €30 and gives 5 free on sign-up.*
 
 <!--
 Only for Q&A. eInforma, from Informa D&B, sells a company risk report for 30 euros, with plans from 11 euros a month and five free reports on sign-up.
 
-We add the recommended action tied to the terms of the deal, the recovery flow if the client pays late anyway, and outcome data that shows which actions worked. That last part is the 2029 stage of the Strategy: invoices where the recommended action was followed are at least 40% less likely to go more than 30 days late.
+In 2027 the recommended action comes from public company data and fixed rules, not from outcome data. We add the recommended action tied to the terms of the deal, the recovery flow if the client pays late anyway, and outcome data that shows which actions worked. That last part is the 2029 stage of the Strategy: invoices where the recommended action was followed are at least 40% less likely to go more than 30 days late.
 
 Risk levels are given only to sociedades. A sole-trader client gets facts and sector benchmarks, because of the GDPR.
 -->

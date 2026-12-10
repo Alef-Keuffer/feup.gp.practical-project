@@ -31,7 +31,7 @@ Every number on the five slides and in their speaker notes, with its source. Pri
 | 72% of firms never charge late-payment interest; two in three delay chasing to protect the relationship | Persona notes, competition notes, benchmark (28% ever charge it) | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
 | €40 compensation per late invoice | Competition slide, benchmark | DL 62/2013, art. 7.º (research §3) |
 | InvoiceXpress from €3/month (X3, yearly); collection alerts only from the X500 plan, €29/month | Benchmark, Moloni backup | [InvoiceXpress plans](https://www.invoicexpress.com/planos-precos), [Alertas de cobrança](https://invoicexpress.com/alertas-cobranca) |
-| Moloni from €3.50/month (mOn, yearly); no reminders listed | Benchmark | [Moloni plans](https://www.moloni.pt/planos/) |
+| Moloni from €8.33/month (Base, €99.96 a year), Flex €13.49, Pro €19.99, excl. VAT, checked 10 Dec 2026; debt tracking on every plan, no reminders or late interest listed | Benchmark, €15 backup | [Moloni plans](https://www.moloni.pt/planos/) |
 | Sage 50 PT sends automatic reminders before and after the due date | Benchmark, Moloni backup | [Sage community, release notes v2025.01](https://communityhub.sage.com/pt/sage-50cloud-portugal/f/novidades/237825/sage-50---novidades-versao-2025-01) |
 | TOConline ≈ €9/month, through the accountant | Benchmark | [OCC price list, May 2026](https://www.occ.pt/sites/default/files/public/2026-05/TOConline-Precario.pdf) |
 | Odoo module "PT Juros de Mora", €89.44 once | Benchmark, notes | [Odoo Apps](https://apps.odoo.com/apps/modules/19.0/pt_juros_mora) |
@@ -42,7 +42,7 @@ Every number on the five slides and in their speaker notes, with its source. Pri
 | Upflow: quote only | Benchmark | [Upflow pricing](https://upflow.io/pricing) |
 | Atradius Collections: success fee and set-up fee | Benchmark | [Atradius FAQ (UK)](https://agora.atradiuscollections.com/uk/faq) |
 | Free injunção form, €0 | Benchmark | [forms-legal.com](https://forms-legal.com/pt/portugal/financial/debt/requerimento-injuncao-portugal) |
-| €15/month, our price | Benchmark | A placeholder, to agree with the Market Opportunity slide, not a source |
+| €15/month (€180 a year), our price | Benchmark, €15 backup | Group decision, the same price as the Market Opportunity slide |
 | ≥ 40% less likely to go more than 30 days late | Risk-report notes | The 2029 key result on the Strategy slide, a team target |
 | Ana: 38, 6 people, 30–60 day terms, 20–60 invoices a month, Moloni | Persona slide, notes | Assumptions of the proto-persona, to test in interviews |
 
@@ -50,7 +50,7 @@ Every number on the five slides and in their speaker notes, with its source. Pri
 
 - **Risk reports are cheap and self-service.** eInforma sells one for €30 and gives five free on sign-up, so a risk level alone is no differentiator. The recommended action carries differentiator 2.
 - **Each piece of the chain exists alone.** The Odoo module calculates the interest and the €40 for Odoo users, and injunção forms are free to download. No product checked chains the risk check, the reminders, the interest and the injunção form from the customer's own invoices, so the chain is differentiator 1.
-- **Invoicing tools are cheap.** They start at €3–3.50 a month, and InvoiceXpress charges €29 a month for its collection alerts. That anchors the price the Market Opportunity slide sets.
+- **Invoicing tools are cheap.** They start at €3–8.33 a month, and InvoiceXpress charges €29 a month for its collection alerts. Ana pays our €15 on top of her invoicing tool, not instead of it; the backup "Does €15 a month pay for itself for Ana?" gives the answer. One €40 fee per late invoice (DL 62/2013, art. 7.º) covers the price more than twice.
 - **Foreign dunning software doesn't fit.** None of Chaser, Paidnice or Upflow supports Portuguese invoicing tools or the injunção, which is differentiator 3.
 
 ## Caveats

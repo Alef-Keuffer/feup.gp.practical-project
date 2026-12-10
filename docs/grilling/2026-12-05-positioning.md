@@ -9,9 +9,9 @@ Grilling session, 2026-12-05. Goal: prepare the Product Positioning slides (poin
 
 ## Audience and persona
 
-3. **The customer is a small B2B services *sociedade***: 2–10 people, such as an IT, design, engineering or marketing consultancy, that sells to other companies on payment terms. It narrows the Problem slide's group ("small businesses that sell to other businesses on payment terms", decision 10 of the earlier record) and matches the 2027 stage of the Strategy slide ("small B2B service firms in Porto, directly and through accountants").
+3. **The 2027 beachhead customer is a small B2B services *sociedade*** in Porto: 2–10 people, such as an IT, design, engineering or marketing consultancy, that sells to other companies on payment terms. It narrows the Problem slide's group ("small businesses that sell to other businesses on payment terms", decision 10 of the earlier record) and matches the 2027 stage of the Strategy slide ("small B2B service firms in Porto, directly and through accountants"). In 2028–2029 it is the same kind of firm, nationally; sole traders stay in the Problem but outside the beachhead.
 4. **Its owner is both the user and the buyer.** In a firm of 2–10 people the owner or managing partner (*sócio-gerente*) runs the invoicing and pays for the tools. The lecture asks to tell users from buyers and influencers (slide 8); here they are the same person.
-5. **The *contabilista certificado* is the channel and an influencer, not the persona and not the buyer.** The accountant recommends the product and gives reach (the 2028 stage), but does not suffer the problem (decision 10 of the earlier record). On the slide it is a small "channel" box beside the persona.
+5. **The *contabilista certificado* is the channel and an influencer, not the persona and not the buyer.** The accountant is in the channel from 2027, and becomes the growth engine with national reach in 2028, but does not suffer the problem (decision 10 of the earlier record). On the slide it is a small "channel" box beside the persona.
 6. **One persona on the slide.** Cagan: "Focus on one target market or persona at a time." (p. 133, checked against the PDF in the earlier record.)
 7. **A named proto-persona, labelled as a hypothesis.** The lecture asks for a named persona with goals, needs, behaviours and frustrations, and warns that "A useful persona is grounded in research, not just guesswork." (slide 11). Nobody has been interviewed yet, so every trait is tied to a secondary source where one exists, and the slide says the persona is to be validated in 5–10 interviews in Porto (the experiment in `docs/product.md`, next step 3).
 8. **The persona card:**
@@ -40,7 +40,7 @@ Grilling session, 2026-12-05. Goal: prepare the Product Positioning slides (poin
 14. **The benchmark guides decisions** (lecture, slides 15–16). What it changes:
     - Risk reports are cheap and self-service (eInforma, €30 a report, 5 free on sign-up). A risk level alone is no differentiator, so the **recommended action** must carry it.
     - The interest calculation exists in Portugal (the Odoo module, €89.44) and injunção templates are free. Each piece exists somewhere, but no product chains them.
-    - Invoicing tools start at €3–3.50 a month, and InvoiceXpress's collection alerts need its €29 plan. That anchors the price the Market Opportunity slide sets.
+    - Invoicing tools start at €3–8.33 a month, and InvoiceXpress's collection alerts need its €29 plan. That anchors the price the Market Opportunity slide sets.
     - No dunning product supports Portuguese invoicing tools or the injunção.
 
 ## Differentiators and key strengths
@@ -76,7 +76,7 @@ Checked on 2026-12-05 against the pages below. Prices exclude VAT unless stated.
 | Claim | Source |
 |---|---|
 | InvoiceXpress from €3/month (X3, yearly), €9 (X10, monthly); collection alerts only from the X500 plan, €29/month (€24 yearly); API on all plans | [Plans](https://www.invoicexpress.com/planos-precos), [Alertas de cobrança](https://invoicexpress.com/alertas-cobranca) |
-| Moloni from €3.50/month (mOn, yearly) to €30.99; no reminders or late interest listed | [Plans](https://www.moloni.pt/planos/) |
+| Moloni from €8.33/month (Base, yearly) to €19.99 (Pro), checked 10 Dec 2026; the €3.50 mOn plan is gone; no reminders or late interest listed | [Plans](https://www.moloni.pt/planos/) |
 | Sage 50 PT sends automatic reminders before and after the due date (v2025.01) | [Sage community, v2025.01 release notes](https://communityhub.sage.com/pt/sage-50cloud-portugal/f/novidades/237825/sage-50---novidades-versao-2025-01) |
 | TOConline about €9/month, sold through the accountant; public API | [OCC price list, May 2026](https://www.occ.pt/sites/default/files/public/2026-05/TOConline-Precario.pdf), [API docs](https://api-docs.toconline.pt/) |
 | Odoo module "PT Juros de Mora", €89.44: DL 62/2013 interest, €40, demand letter | [Odoo Apps](https://apps.odoo.com/apps/modules/19.0/pt_juros_mora) |
@@ -94,8 +94,9 @@ Not found: TOConline's reminder and interest features, Blue Screen LMS's prices 
 ## To agree with teammates
 
 - **Everyone:** the persona (decisions 3–9), before the Market Opportunity slide sizes the SAM on it.
-- **Market Opportunity (C):** the competitor prices above as input for the €15/month placeholder. Invoicing tools start at €3–3.50 a month and collection alerts cost €29 a month at InvoiceXpress; eInforma sells a risk report for €30.
-- **Roadmap (D):** the persona interviews (decision 7) are the first experiment; the invoicing-tool integrations (key strength 2) are a Next initiative.
+- **Market Opportunity (C):** the competitor prices above as input for the price, now agreed at €15/month (€180 a year). Invoicing tools start at €3–8.33 a month and collection alerts cost €29 a month at InvoiceXpress; eInforma sells a risk report for €30.
+- **Roadmap (D):** the persona interviews (decision 7), with *sociedade* owners in the 2027 beachhead, are the first experiment. A SAF-T import belongs in year 1, because the 2027 baselines come from each customer's invoice history. Integrations with two or more invoicing tools (key strength 2) are the 2028 stage, so they are not a Next initiative on the year-1 roadmap. Accountants are in the channel from 2027.
+- **Accountant incentive (group decision, 10 Dec 2026):** the accountant recommends us because clients with healthy cash flow pay the accountant's fees on time. No referral fee, so the €15 economics don't change.
 - **MVP (E):** the demo should show differentiator 1, the chain, and the recommended action of differentiator 2.
 
 ## References

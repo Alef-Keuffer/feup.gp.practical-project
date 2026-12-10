@@ -117,5 +117,5 @@ Check before they reach a slide:
 
 1. Confirm the proposed decisions and ADRs with the group, then grill the remaining open decisions and extend the glossary (injunção, juros de mora, NIF…).
 2. Close the highest-value unverified items: invoicing-tool APIs, credit-bureau pricing, Blue Screen's SME offering, INE counts for TAM/SAM/SOM.
-3. Draft about five interview questions and interview 5–10 freelancers and SME owners in Porto. Include: "Would you ask a new client for a deposit if a tool told you they're high risk?"
+3. Draft about five interview questions and interview 5–10 owners of small B2B service *sociedades* in Porto (the 2027 beachhead, like Ana). Include: "Would you ask a new client for a deposit if a tool told you they're high risk?"
 4. Outline the deck: Problem → Vision → Positioning → Market Opportunity → Strategy → Budget → Stakeholders → Go/No-go → Roadmap → Metrics → MVP.
