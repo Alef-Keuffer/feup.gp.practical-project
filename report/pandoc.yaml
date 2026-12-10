@@ -2,6 +2,7 @@ input-files:
   - ${.}/problem.md
   - ${.}/vision.md
   - ${.}/strategy.md
+  - ${.}/market-and-business-case.md
 bibliography: ${.}/references.bib
 citeproc: true
 pdf-engine: lualatex
