@@ -53,29 +53,30 @@ The product decisions behind these bullets are proposed, pending group confirmat
 -->
 
 ---
-footer: "INE, Empresas em Portugal 2024, p. 3 · ADR-0001 & ADR-0002 · Competitor prices: benchmark backup."
+class: strategy
+footer: "INE, Empresas em Portugal 2024, p. 3 · €40 per late invoice: DL 62/2013, art. 7.º · Competitor prices: benchmark backup (Positioning)."
 ---
 
-# A €96 M serviceable market in Portugal, priced at €15/month to sit below every alternative.
+# A €96 M serviceable market in Portugal; at €15/month, five €40 late-payment fees pay for a year.
 
 **Market sizing (at €15/month = €180/year)**
-- **TAM — €284 M/year:** 1,576,606 non-financial enterprises in Portugal (532,174 *sociedades* + 1,044,432 sole traders, INE 2024).
-- **SAM — €96 M/year:** 532,174 *sociedades* — the segment eligible for full risk checks under GDPR (ADR-0002); B2B sole traders are upside.
-- **SOM (2029) — €1.44 M ARR:** 8,000 paying customers (≈ 1.5% of *sociedades*), starting from 300 small B2B service firms in Porto in 2027.
+- **TAM — €284 M/year (upper bound):** all 1,576,606 non-financial enterprises in Portugal (532,174 *sociedades* + 1,044,432 sole traders, INE 2024).
+- **SAM — €96 M/year (upper bound):** all 532,174 *sociedades*, nationally: the kind of firm we serve from 2028. The share that sells to businesses on credit is not yet measured.
+- **SOM (2029) — €1.44 M ARR:** 8,000 paying customers (≈ 1.5% of *sociedades*), starting from 300 small B2B service firms in Porto in 2027 (the beachhead).
 
 **Monetization (self-service only, no success fee — ADR-0001)**
-- **Core subscription:** **€15/month** (€150/year billed annually) — risk checks (capped/mo) + reminders + statutory interest + prefilled paper *injunção* pack.
-- **Flat filing & escalation upside (Phase 2):** flat fee per *injunção* pack and partner *solicitador*/lawyer referral for claims > €5,000 or contested cases.
-- **Why €15/month wins:** half of InvoiceXpress's alerts (€29/mo) and half of a single eInforma risk report (€30), while recovering 1 overdue invoice or 5 statutory €40 fees pays for the full year.
+- **One subscription:** **€15/month (€180/year)**: risk checks (capped per month), reminders, legal interest and €40 fee, and the prefilled court claim (*injunção*) pack, all included.
+- **Contested claims (Phase 2):** handed to a partner lawyer or *solicitador*; the customer pays them directly.
+- **Why Ana pays it:** it comes on top of her invoicing tool, not instead of it. Reminders alone cost €29/month at InvoiceXpress, and five €40 fees the law grants per late invoice cover a year.
 
 <!--
 Walk top to bottom: size of the prize first, then how we monetize it.
 
-TAM uses all 1.58 million Portuguese non-financial enterprises from INE 2024 at €180 a year. SAM narrows strictly to the 532 thousand sociedades, because ADR-0002 restricts risk levels to sociedades under GDPR; B2B sole traders can still use the recovery flow, so SAM is conservative. SOM matches our 2029 Strategy target: 8,000 paying customers, about 1.5% of sociedades, or €1.44 M ARR.
+TAM and SAM are upper bounds, not the market we expect to win. TAM is all 1.58 million Portuguese non-financial enterprises from INE 2024 at €180 a year. SAM is all 532 thousand sociedades, nationally, because from 2028 we sell to that kind of firm across Portugal; sole traders can still be customers, so they are upside. Both include firms that sell only to consumers: the share that sells to other businesses on payment terms is unknown, and the Porto interviews are the first step to measure it. Don't confuse these with the €370 M on the Problem slide: that is the cost of late payment, not our market. SOM matches our 2029 Strategy target: 8,000 paying customers, about 1.5% of sociedades, or €1.44 M ARR.
 
-On monetization: under Lei 10/2024 (ADR-0001), we never charge a success fee on recovered amounts. We anchor on €15 a month—validated against the competitor benchmark: basic invoicing tools are €3–3.50/mo with no recovery, InvoiceXpress charges €29/mo for alerts alone, and eInforma charges €30 for a single risk report. For Ana, avoiding one bad client or claiming the statutory €40 compensation on five late invoices covers the entire annual subscription.
+On monetization: we never take a share of the money recovered, because that would make us a debt collector under Lei 10/2024 (ADR-0001). One price, 15 euros a month or 180 a year, with the court claim pack included. We are not the cheapest: invoicing tools cost 3 to 8.33 euros a month and an Odoo module does the interest for about 88 euros once. Price is not our differentiator. Ana pays us on top of her invoicing tool. InvoiceXpress charges 29 euros a month for reminders alone, and five 40-euro fees on late invoices cover the year. 72% of firms never charge that fee, so the other half of the value is cash: late invoices paid sooner.
 
-If asked about unit economics or customer ROI, go to the "Pricing and unit economics" backup slide.
+If asked about unit economics or customer ROI, go to the "Backup: pricing, customer ROI, and unit economics" slide.
 -->
 
 ---
@@ -117,6 +118,7 @@ The product decisions behind this strategy are proposed, pending group confirmat
 -->
 
 ---
+class: strategy
 footer: "Team roles and salaries: course assignment ($300k ≈ €280k at ~0.93 EUR/USD) · Non-headcount costs: team estimates."
 ---
 
@@ -125,16 +127,16 @@ footer: "Team roles and salaries: course assignment ($300k ≈ €280k at ~0.93 
 | Cost category | Year 1 detail | Annual cost |
 |---|---|---|
 | **Core product team (7 FTEs)** | 1 PM ($45k), 4 Engineers ($160k), 1 Architect ($60k), 1 QA ($35k) | **$300k (≈ €280k)** |
-| **Non-headcount operating costs** | Cloud & LLM/public-data APIs (€15k), Lei 10/2024 & GDPR legal review (€15k), Porto pilot & accountant GTM (€15k) | **≈ €45k** |
+| **Non-headcount operating costs** | Cloud & data APIs (€15k), retained PT legal domain expert (€15k), Porto pilot & accountant GTM (€15k) | **≈ €45k** |
 | **Total Year 1 budget** | | **≈ €325k** |
 
 **Year 1 capacity allocation (Now → Next → Later)**
 - **Now (Q1, ~35%):** Core MVP (risk check on public data, reminders, 10.40% + €40 interest, paper *injunção* pack + DUC guide) and Porto customer interviews.
-- **Next (Q2–Q3, ~45%):** SAF-T PT import, first invoicing-tool API integrations, and accountant partner portal.
+- **Next (Q2–Q3, ~45%):** SAF-T PT import (the first integration, no partner needed) and accountant partner portal. API integrations with invoicing tools are 2028.
 - **Later (Q4+, ~20%):** Outcome-data pipeline for risk-model training and *solicitador* escalation workflow.
 
 <!--
-The assignment fixes the Year 1 technical team at 7 people costing $300k, which we convert to €280k to match the Strategy slide's break-even math. We add €45k in explicit non-headcount costs—legal review is non-negotiable given Lei 10/2024 and GDPR—bringing total Year 1 spend to €325k.
+The assignment fixes the Year 1 technical team at 7 people costing $300k (≈ €280k). Because none of the 7 is a legal domain expert, we budget €15k for a retained Portuguese lawyer/solicitador advisor from day one (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117), alongside €15k for cloud/APIs and €15k for the Porto pilot—bringing total Year 1 spend to €325k. Years 2 and 3 (€420k and €600k) keep the same 7-person team and add support, marketing and infrastructure as customers grow; these are team estimates, not hires we have planned in detail.
 
 Capacity follows our Now–Next–Later roadmap: Q1 proves the value hypothesis in Porto with the full-chain MVP; Q2–Q3 removes friction through SAF-T PT and invoicing integrations; Q4 prepares the outcome-data moat and Phase 2 escalation.
 -->
@@ -145,7 +147,7 @@ footer: "Stakeholder roles outside the core technical team, per course assignmen
 
 # Five shared internal stakeholders are critical to ship legally and scale through accountants.
 
-- **Legal & Compliance:** Signs off on Lei 10/2024 boundaries (self-service copy, no art. 12.º offence), GDPR/SCHUFA compliance (*sociedades*-only risk levels), and *solicitador* escalation agreements.
+- **Legal & Compliance (embedded domain expert):** keeps us a software tool, not an unlicensed debt collector; restricts risk levels to companies only; signs partner-lawyer agreements.
 - **Sales, Marketing & GTM:** Recruits the first 20 Porto accounting firms, manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
 - **Operations & Customer Support:** Guides customers through paper *injunção* filing (DUC payment + local court secretariat) and handles client disputes or data-correction requests.
 - **DevOps / Security:** Runs encrypted SAF-T PT ingestion, audit trails for sent notices, and public-register data pipelines.
@@ -154,14 +156,15 @@ footer: "Stakeholder roles outside the core technical team, per course assignmen
 <!--
 These are shared resources outside our 7-person product and engineering team.
 
-Two are existential for this specific product: Legal & Compliance, because crossing the line into third-party collection under Lei 10/2024 or scoring a sole trader under GDPR is a company-ending risk; and GTM, because at €15/month we cannot afford paid-ad CAC—accountants and invoicing partners are the only viable channel.
+The statutes behind Legal: Lei 10/2024 art. 12.º (advertising acts reserved to lawyers) and the GDPR as read in the CJEU SCHUFA case (ADR-0001, ADR-0002). Two are existential for this specific product: Legal & Compliance, because crossing the line into third-party collection under Lei 10/2024 or scoring a sole trader under GDPR is a company-ending risk; and GTM, because at €15/month we cannot afford paid-ad CAC—accountants and invoicing partners are the only viable channel.
 -->
 
 ---
+class: strategy
 footer: "Business case, scenarios and explicit assumptions after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110."
 ---
 
-# Recommendation: **Conditional GO** — €520k peak cash need, break-even in late Year 2, €1.44 M ARR by 2029.
+# Recommendation: **Conditional GO** — €520k peak cash need, break-even during 2029, €1.44 M ARR by 2029.
 
 | Metric (Base Case, €15/mo) | 2027 (Y1) | 2028 (Y2) | 2029 (Y3) | 3-Year Total |
 |---|---|---|---|---|
@@ -171,15 +174,15 @@ footer: "Business case, scenarios and explicit assumptions after Kittlaus & Fric
 | **Net cash flow** | **−€303k** | **−€213k** | **+€300k** | **−€216k** |
 
 **Why Conditional GO (not unconditional)**
-- **Strong upside:** Monthly run-rate break-even at **≈ 1,550 customers** (late 2028), cash-positive in 2029, and strategic acquisition value in outcome data + SME distribution.
-- **Downside capped via Stage-Gate:** Commit **€325k for Year 1 only**. Kill or pivot if Porto pilot fails our value hypothesis (< 150 paying customers or < 30% charging statutory interest by Q4 2027).
+- **Strong upside:** monthly break-even at **≈ 3,330 customers** (Year 3 costs, early 2029), cash-positive in 2029, and acquisition value in outcome data + SME distribution.
+- **Downside capped via Stage-Gate:** Commit **€325k for Year 1 only**. Kill or pivot if the Porto pilot fails our value hypothesis (< 150 paying customers or < 30% charging statutory interest by Q4 2027).
 
 <!--
 Following Kittlaus & Fricker, a credible business case compares costs against benefits with explicit assumptions and scenarios.
 
-In our base case—matching the Strategy targets of 300, 2,000, and 8,000 customers at €15/month—cash revenue lags ending ARR as customers ramp during each year. Cumulative peak cash need is about €520k across Years 1 and 2. We pass monthly run-rate break-even around 1,550 customers in late 2028, turn cash-flow positive in 2029 (+€300k), and exit at €1.44 M ARR.
+In our base case—matching the Strategy targets of 300, 2,000, and 8,000 customers at €15/month—cash revenue lags ending ARR as customers ramp during each year. Cumulative peak cash need is about €520k across Years 1 and 2. Break-even uses the full all-in cost (which already includes variable hosting, API, and support costs—consistent with an 80% software gross margin), not only the team: Year 2 costs 420 thousand euros, 35 thousand a month, so it needs about 2,330 customers at 15 euros, more than the 2,000 we plan for the end of 2028. Year 3 costs 600 thousand, 50 thousand a month, so about 3,330 customers, which we pass early in 2029. We turn cash-flow positive in 2029 (+€300k) and exit at €1.44 M ARR. The 1,550 on the Strategy backup covers only the year-1 team's cost, not the whole business.
 
-Our recommendation is a Conditional GO: approve Year 1 (€325k) to validate our riskiest assumption—that Portuguese small businesses will actually chase clients and charge interest when friction is removed. If we miss the Year 1 gate, we stop before committing Year 2–3 scale spend.
+Our recommendation is a Conditional GO: approve Year 1 (€325k) to validate our riskiest assumption—that Portuguese small businesses will actually chase clients and charge interest when friction is removed. If we miss the Year 1 gate, we stop before committing Year 2–3 scale spend. The gate is a floor, not the target: the Strategy target is 50% or more charging interest.
 
 If asked about Best/Worst cases or sensitivity, go to the "3-year scenarios and sensitivity" backup slide.
 -->
@@ -249,7 +252,7 @@ footer: "Backup · INE 2024, p. 3 · Informa D&B 2026, pp. 5–6 · Iberinform 2
 # Backup: where the targets come from
 
 **Customers**
-- Break-even: €280k year-1 team ÷ (€15/month × 12) ≈ 1,550 customers
+- Year-1 team covered: €280k ÷ (€15/month × 12) ≈ 1,550 customers. Full-cost break-even: ≈ 3,330, early 2029 (Go/No-go)
 - 8,000 customers ≈ 1.5% of the 532,174 *sociedades* (INE 2024)
 
 **Retention, churn and CAC payback:** common SaaS benchmarks. Team assumptions, no source.
@@ -258,16 +261,16 @@ footer: "Backup · INE 2024, p. 3 · Informa D&B 2026, pp. 5–6 · Iberinform 2
 
 **Charging interest:** nationally, 28% ever charge it, because 72% never do (Iberinform 2026).
 
-*€15/month is a placeholder price. If it changes, all the customer targets rescale.*
+*At €15/month (€180/year). If the price changes, all the customer targets rescale.*
 
 <!--
 Only for Q&A. The customer targets come from the price and the team's cost.
 
-At the €15 a month placeholder price, a customer pays €180 a year. The year-1 team costs about €280k, so it breaks even at about 1,550 paying customers. The 8,000 customers in 2029 are about 1.5% of Portugal's 532,174 sociedades.
+At 15 euros a month, a customer pays €180 a year. About 1,550 paying customers cover the year-1 team's €280k. That is not the business break-even: with operations, marketing and the growing costs of years 2 and 3, the monthly break-even is about 3,330 customers, early in 2029, as on the Go/No-go slide. The 8,000 customers in 2029 are about 1.5% of Portugal's 532,174 sociedades.
 
 Retention, churn and CAC payback are common SaaS benchmarks. They are our assumptions, and we have no source for them.
 
-The price is a placeholder, to agree with the Market Opportunity slide. If it changes, every customer target rescales.
+The price is the one on the Market Opportunity slide. If it changes, every customer target rescales.
 -->
 
 ---
@@ -284,16 +287,16 @@ A $1 B valuation at about 10× revenue needs about €100 M ARR, which is about 
 
 Giant growth would need EU expansion and a higher price per customer, a story beyond 2029.
 
-*€15/month is a placeholder price. If it changes, these figures rescale.*
+*At €15/month (€180/year). If the price changes, these figures rescale.*
 
 <!--
 Only for Q&A, if someone asks whether this can be a unicorn in three years. It can't, and we say so.
 
-A one-billion-dollar valuation at about ten times revenue needs about a hundred million euros of recurring revenue a year. At the €15 a month placeholder price, a customer pays €180 a year, so that is about 550 thousand customers: about 35% of all of Portugal's non-financial firms, sole traders included. Our 2029 target is 8,000.
+A one-billion-dollar valuation at about ten times revenue needs about a hundred million euros of recurring revenue a year. At 15 euros a month, a customer pays €180 a year, so that is about 550 thousand customers: about 35% of all of Portugal's non-financial firms, sole traders included. Our 2029 target is 8,000.
 
 Getting that big would need EU expansion and a higher price per customer. That is a story for after 2029, not part of this strategy.
 
-The ten-times multiple is a rule of thumb, our assumption with no source, and we take a dollar as roughly a euro. The price is a placeholder, to agree with the Market Opportunity slide; if it changes, these figures rescale.
+The ten-times multiple is a rule of thumb, our assumption with no source, and we take a dollar as roughly a euro. The price is the one on the Market Opportunity slide; if it changes, these figures rescale.
 -->
 
 ---
@@ -324,31 +327,31 @@ In every case the customer decides, approves and sends each message; we never co
 -->
 ---
 class: backup
-footer: "Backup · DL 62/2013 arts. 4.º & 7.º · DL 269/98 & RCP Tabela II (OCC Guia Prático 2024) · Competitor benchmark."
+footer: "Backup · DL 62/2013 arts. 4.º & 7.º · DL 269/98 · Court fees: RCP Tabela II (OCC Guia Prático 2024)."
 ---
 
 # Backup: pricing, customer ROI, and unit economics
 
 **Customer ROI for Ana (6-person B2B firm, €180/year cost)**
-- **≤ €5,000 threshold:** No lawyer required to file an *injunção* (art. 40.º CPC); upfront DUC is **€51** (0.5 UC) and reimbursed by the client.
+- **No lawyer needed to file** a court claim (*injunção*) for unpaid invoices; the court fee is **€51** for claims up to €5,000, recoverable from the client.
 - **Statutory recovery (DL 62/2013):** **€40 minimum compensation** per overdue invoice + **10.40% annual interest** (2H 2026), automatic without prior notice.
-- **Payback:** Avoiding 1 bad client (€1,500+) = **8×+ ROI**; claiming €40 on 5 late invoices = **€200** (subscription paid in full).
+- **Payback:** the €40 fee on 5 late invoices = **€200**, more than the €180 a year.
 
 **Unit economics (why the accountant channel is required)**
 - Paid ads CAC (€150–€300) breaks a €15/mo product (10–20 mo payback).
 - Accountant / invoicing-partner channel target CAC: **≈ €60** → **~5-month payback** at 80% gross margin.
-- At 24-month average lifetime (< 3% monthly churn): **LTV ≈ €288**, **LTV:CAC ≈ 4.8×**.
+- At a conservative 24-month average lifetime (≈ 4.2% monthly churn): **LTV ≈ €288**, **LTV:CAC ≈ 4.8×**.
 
 <!--
 Only for Q&A. Two key points if challenged on the €15/month price.
 
-First, customer ROI is grounded in Portuguese law from the OCC Practical Guide: under €5,000, Ana does not need a lawyer, pays only €51 for the DUC (which the client reimburses), and is legally owed €40 per late invoice plus 10.40% interest. One recovered invoice or five €40 fees covers the whole year. Note that non-lawyers file on paper at the local court secretariat—which is why our MVP generates a ready-to-print filing pack plus DUC guide.
+First, customer ROI is grounded in Portuguese law: Ana needs no lawyer to file an injunção (up to €15,000, DL 269/98). The court fee is €51 up to €5,000 and €102 above; it is recoverable if the client pays or is ordered to. A lawyer only becomes necessary if the client contests and the case goes to court. She is legally owed €40 per late invoice plus 10.40% interest; five €40 fees cover the whole year. 24 months is a conservative lifetime: our churn target is under 3% a month, which would give a longer one. Note that non-lawyers file on paper at the local court secretariat—which is why our MVP generates a ready-to-print filing pack plus DUC guide.
 
 Second, unit economics explain why ADR-0003 and the accountant channel are financially mandatory: €15/month cannot support paid-ad CAC, so distribution through accountants and invoicing tools keeps LTV:CAC above 3× and payback under 12 months.
 -->
 
 ---
-class: backup
+class: backup strategy
 footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110."
 ---
 
@@ -356,13 +359,13 @@ footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022,
 
 | Scenario | Key assumption | Y3 Customers | Y3 ARR | Peak Cash Need | Outcome |
 |---|---|---|---|---|---|
-| **Worst** | Firms fear losing clients; low adoption | 150 (Y1 kill) | €27k | €325k (Y1 cap) | **Kill / pivot at end of Y1** |
+| **Worst** | Firms fear losing clients; < 150 customers by Q4 2027 | — (killed) | — | €325k (Y1 cap) | **Kill / pivot at end of Y1** |
 | **Base** | €15/mo, accountant + 2 invoicing partners | 8,000 | €1.44 M | €516k | Cash-positive Y3; acquisition-ready |
-| **Best** | €20/mo or faster partner attach (+25%) | 10,000 | €2.40 M | €410k | Cumulative profit inside Y3 |
+| **Best** | €20/mo **and** faster partner attach (+25% customers) | 10,000 | €2.40 M | ≈ €365k | Cumulative profit inside Y3 |
 
 **Highest-sensitivity variables & contingencies**
-- **Price (€15 vs. €20/mo):** Raising ARPA by €5 cuts break-even from ~1,550 to ~1,170 customers.
-- **Episodic churn:** Mitigated by annual billing (€150/yr) and pre-deal risk checks creating monthly habit.
+- **Price (€15 vs. €20/mo):** at Year 3 costs, break-even falls from ~3,330 to ~2,500 customers.
+- **Episodic churn:** mitigated by annual billing (€180/yr) and pre-deal risk checks creating a monthly habit.
 - **Partner integration delay (ADR-0003):** Mitigated in Year 1 by SAF-T PT file import (no partner API required).
 
 <!--
