@@ -1,6 +1,6 @@
 # Positioning slides
 
-The two Positioning slides, the persona and the competition, and their three backup slides (the benchmark, "why won't Moloni copy us?" and "why not just buy a €30 risk report?"), in `slides/deck.md`. The decisions are in the grilling record (`docs/grilling/2026-12-05-positioning.md`); they are proposed, pending group confirmation.
+The two Positioning slides, the persona and the competition, and their four backup slides (the benchmark, "does €15 a month pay for itself for Ana?", "why won't Moloni copy us?" and "why not just buy a €30 risk report?"), in `slides/deck.md`. The decisions are in the grilling record (`docs/grilling/2026-12-05-positioning.md`); they are proposed, pending group confirmation.
 
 ## Course references
 
@@ -10,7 +10,7 @@ The slides follow the course's lecture on positioning, which the evaluators taug
 
 The persona has a name, goals, needs, behaviours and frustrations, as the lecture defines one [@melegati2026, slide 11]^["A product persona is a research-based, fictional profile representing a typical person who uses—or might use—a product. It summarizes relevant traits such as their goals, needs, behaviors, and frustrations, helping a product team make design and feature decisions with that user in mind."]. The same slide warns that "A useful persona is grounded in research, not just guesswork.". No one has been interviewed yet, so the slide labels Ana a proto-persona, ties her frustrations to published surveys, and names the interviews that would validate her.
 
-The slide shows one persona [@cagan2017]^["Focus on one target market or persona at a time." (p. 133)]. The accountant appears only as the channel.
+The slide shows one persona [@cagan2017, ch. 26]^["Focus on one target market or persona at a time." (p. 133)]. The accountant appears only as the channel.
 
 The competition covers direct competitors and substitutes [@melegati2026, slide 14]^["Competitors can sell very similar products (direct competition) or offer different alternatives that solve the same problem acting as substitute products tackling adjacent needs (indirect competition)."]. Doing nothing, a spreadsheet and email, is the main substitute.
 
@@ -24,13 +24,13 @@ The Cagan quotation was checked against the course PDF in the earlier grilling r
 
 ## Numbers
 
-Every number on the five slides and in their speaker notes, with its source. Prices exclude VAT unless stated, and were checked on the vendors' pages on 2026-12-05.
+Every number on the six slides and in their speaker notes, with its source. Prices exclude VAT unless stated, and were checked on the vendors' pages on 2026-12-05; Moloni's was checked again on 2026-12-10.
 
 | Number | Where | Source |
 |---|---|---|
-| 72% of firms never charge late-payment interest; two in three delay chasing to protect the relationship | Persona notes, competition notes, benchmark (28% ever charge it) | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
-| €40 compensation per late invoice | Competition slide, benchmark | DL 62/2013, art. 7.º (research §3) |
-| InvoiceXpress from €3/month (X3, yearly); collection alerts only from the X500 plan, €29/month | Benchmark, Moloni backup | [InvoiceXpress plans](https://www.invoicexpress.com/planos-precos), [Alertas de cobrança](https://invoicexpress.com/alertas-cobranca) |
+| 72% of firms never charge late-payment interest; two in three delay chasing to protect the relationship | Persona notes, competition notes, benchmark (28% ever charge it), €15 backup | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
+| €40 compensation per late invoice | Competition slide, benchmark, €15 backup | DL 62/2013, art. 7.º (research §3) |
+| InvoiceXpress from €3/month (X3, yearly); collection alerts only from the X500 plan, €29/month | Benchmark, Moloni backup, €15 backup | [InvoiceXpress plans](https://www.invoicexpress.com/planos-precos), [Alertas de cobrança](https://invoicexpress.com/alertas-cobranca) |
 | Moloni from €8.33/month (Base, €99.96 a year), Flex €13.49, Pro €19.99, excl. VAT, checked 10 Dec 2026; debt tracking on every plan, no reminders or late interest listed | Benchmark, €15 backup | [Moloni plans](https://www.moloni.pt/planos/) |
 | Sage 50 PT sends automatic reminders before and after the due date | Benchmark, Moloni backup | [Sage community, release notes v2025.01](https://communityhub.sage.com/pt/sage-50cloud-portugal/f/novidades/237825/sage-50---novidades-versao-2025-01) |
 | TOConline ≈ €9/month, through the accountant | Benchmark | [OCC price list, May 2026](https://www.occ.pt/sites/default/files/public/2026-05/TOConline-Precario.pdf) |
@@ -43,7 +43,10 @@ Every number on the five slides and in their speaker notes, with its source. Pri
 | Atradius Collections: success fee and set-up fee | Benchmark | [Atradius FAQ (UK)](https://agora.atradiuscollections.com/uk/faq) |
 | Free injunção form, €0 | Benchmark | [forms-legal.com](https://forms-legal.com/pt/portugal/financial/debt/requerimento-injuncao-portugal) |
 | €15/month (€180 a year), our price | Benchmark, €15 backup | Group decision, the same price as the Market Opportunity slide |
-| ≥ 40% less likely to go more than 30 days late | Risk-report notes | The 2029 key result on the Strategy slide, a team target |
+| ≥ 40% less likely to go more than 30 days late | Competition notes, risk-report notes | The 2029 key result on the Strategy slide, a team target |
+| 10.40% a year, statutory commercial late interest, 2H 2026 | €15 backup | Aviso n.º 16623/2026/2, DR 3 Jul 2026 (research §3) |
+| Late invoices paid ≥ 30% sooner than in the customer's own history | €15 backup | The 2027 key result on the Strategy slide, a team target |
+| Blue Screen LMS: legal case-management software, sold per user; price not found | Benchmark | `docs/product.md`, competitor 3 |
 | Ana: 38, 6 people, 30–60 day terms, 20–60 invoices a month, Moloni | Persona slide, notes | Assumptions of the proto-persona, to test in interviews |
 
 ## What the benchmark changes
@@ -59,6 +62,6 @@ Every number on the five slides and in their speaker notes, with its source. Pri
 - Not found: TOConline's reminder and interest features, Blue Screen LMS's prices or any SME plan, and Intrum Portugal's fees.
 - Sage 50 PT's price comes from a search snippet only, because its price page refused the request, so the benchmark says "not checked".
 - Atradius's fee model is from its UK FAQ, not a Portuguese page.
-- The benchmark puts Iberinform among products for small businesses because it sells a Lite plan; its price is well above eInforma's.
+- The competition map puts Iberinform among products for small businesses because it sells a Lite plan; its price is well above eInforma's.
 - forms-legal.com says the injunção can only be filed on Citius. That is true only for lawyers and *solicitadores*; a creditor may file on paper without a lawyer (Portaria 220-A/2008, art. 5.º; research §2).
-- The prices change; they were checked once, on 2026-12-05.
+- The prices change. They were checked on 2026-12-05, and Moloni's again on 2026-12-10, when its €3.50 plan was gone.

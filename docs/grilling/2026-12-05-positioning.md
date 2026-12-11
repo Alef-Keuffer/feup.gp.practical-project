@@ -5,7 +5,7 @@ Grilling session, 2026-12-05. Goal: prepare the Product Positioning slides (poin
 ## Framework
 
 1. **The slides follow the course's Lecture 6, *Product Positioning*** (Melegati & Neves, 2026/27): the audience (roles, organisations, users and buyers), a named persona, direct and indirect competition, a competitive benchmark that guides decisions, key strengths and differentiators. Where the lecture and the books overlap, the lecture is cited, because the evaluators taught it.
-2. **Two main slides**: one for the audience and persona, one for the competition, the differentiators and the key strengths. The assignment lists four items for positioning, and one slide would be too crowded for an executive audience. The detail goes on three backup slides.
+2. **Two main slides**: one for the audience and persona, one for the competition, the differentiators and the key strengths. The assignment lists four items for positioning, and one slide would be too crowded for an executive audience. The detail goes on four backup slides.
 
 ## Audience and persona
 
@@ -62,8 +62,10 @@ Grilling session, 2026-12-05. Goal: prepare the Product Positioning slides (poin
 ## Backup slides
 
 18. **(a) The full benchmark**: every competitor on the same criteria, with entry prices and sources.
-19. **(b) "Why won't Moloni copy us?"**: they could copy the reminders, but not the outcome data or the injunção end. Since we integrate with them, they are a channel and a possible acquirer.
-20. **(c) "Why not just buy a €30 risk report?"**: a report says who is risky, not what to do, and it doesn't connect to recovery or learn from outcomes.
+19. **(b) "Why won't Moloni copy us?"**: they could copy the reminders, and the interest and the injunção form are easy to copy too (an Odoo module and free forms exist). The defence is focus (an €8/month invoicing tool has little reason to build recovery and court workflows for a minority of its users) and, from 2029, the outcome data. In 2027 it is speed and the integration. Since we integrate with them, they are a channel and a possible acquirer. *(Revised 2026-12-10 after Alef's review: the injunção end is no longer called a moat.)*
+20. **(c) "Why not just buy a €30 risk report?"**: a report says who is risky, not what to do, and it doesn't connect to recovery. Learning from outcomes is the 2029 stage.
+
+    **(d) "Does €15 a month pay for itself for Ana?"** (added 2026-12-10): she pays it on top of her invoicing tool; reminders alone cost €29/month at InvoiceXpress; one €40 fee a month covers it twice; if she won't charge it, the value is invoices paid ≥ 30% sooner.
 
 ## Glossary
 

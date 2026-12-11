@@ -228,7 +228,8 @@ footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15�
 | eInforma (Informa D&B) | risk report | – | – | – | – | €30 a report, 5 free |
 | Iberinform | risk report | – | – | – | – | from €150 |
 | Chaser, Paidnice, Upflow | – | ✓ | Paidnice only | – | – | \$69 to €1,079/month, or a quote |
-| Collection agencies, law firms (Intrum, Atradius, Blue Screen LMS) | – | ✓ | ✓ | ✓, by a lawyer | – | success fee or a quote |
+| Collection agencies, law firms (Intrum, Atradius) | – | ✓ | ✓ | ✓, by a lawyer | – | success fee or a quote |
+| Blue Screen LMS, case software for lawyers | – | ✓ | – | ✓, for lawyers | – | per user, not found |
 | Free injunção templates | – | – | – | blank form | – | €0 |
 | **Us** | **risk level and recommended action** | **✓, the customer sends** | **✓** | **prefilled form** | **SAF-T, then APIs** | **€15/month** |
 
@@ -242,7 +243,7 @@ Not found: TOConline's reminder and interest features, Blue Screen's prices, Int
 
 ---
 class: backup
-footer: "Backup · Moloni and InvoiceXpress plans, checked 10 Dec 2026, excl. VAT · €40 per late invoice: DL 62/2013, art. 7.º · Interest 10.40%, 2H 2026 · Iberinform 2026."
+footer: "Backup · Excl. VAT; Moloni checked 10 Dec, InvoiceXpress 5 Dec 2026 · €40: DL 62/2013, art. 7.º · 10.40%: 2H 2026 · Iberinform 2026."
 ---
 
 # Backup: does €15 a month pay for itself for Ana?
