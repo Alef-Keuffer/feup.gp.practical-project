@@ -27,7 +27,7 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 | 23 days late on average, national | Slide, backup | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 5–6 |
 | 28% of firms ever charge late-payment interest (100% − 72%) | Slide, backup | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
 | 532,174 non-financial *sociedades*, 2024 | Backup, notes | [INE, *Empresas em Portugal 2024*](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
-| €15 a month per customer | Backup, notes | A placeholder price, to agree with the Market Opportunity slide (grilling record, decision 21), not a source |
+| €15 a month per customer | Backup, notes | The group's price, agreed on 10 Dec 2026 with the Market Opportunity slide, not a source |
 | €280k, the year-1 team's cost | Backup, notes | The team's capacity plan (grilling record, decision 21), not a source |
 | ≈ 1,550 customers to break even; ≈ 1.5% of *sociedades* | Backup, notes | Calculated below |
 | 300, 2,000 and 8,000 paying customers; ≥ 50%, ≥ 30%, ≥ 60% and ≥ 40% targets; more than 30 days late; 2 or more invoicing tools; 10 or fewer days late | Slide | The team's targets (grilling record, decision 20), not a source |
@@ -35,11 +35,11 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 
 ## Calculations
 
-- **Break-even:** €280k ÷ (€15 × 12) = €280k ÷ €180 ≈ 1,556, so **about 1,550 customers**.
+- **Break-even:** €280k ÷ (€15 × 12) = €280k ÷ €180 ≈ 1,556, so **about 1,550 customers**. This covers the year-1 team only; the full-cost monthly break-even is about 3,330 customers, early in 2029 (`report/market-and-business-case.md`).
 - **Share of *sociedades*:** 8,000 ÷ 532,174 ≈ 1.50%, so **about 1.5%**.
 - **Firms that ever charge interest:** 100% − 72% = **28%**.
 
-All customer targets depend on the €15 placeholder price. If the price changes, they rescale.
+All customer targets depend on the €15 price. If the price changes, they rescale.
 
 ## Caveats
 
@@ -58,7 +58,7 @@ For the Go/No-go slide, the grilling record cites Kittlaus and Fricker's busines
 
 Because absolute figures are uncertain, they ask for scenarios and a look at how sensitive the estimates are [@kittlaus2022, sec. 3.11.6]^["This can be done by looking at different scenarios (e.g. best, median, worst) and analyzing the risks, the sensitivity of the estimates to the risks, and contingencies, i.e. possible actions to mitigate those risks." (p. 109)]. The no-unicorn slide is one such scenario: it shows what the most ambitious outcome would take.
 
-A business case is credible only when its assumptions are explicit [@kittlaus2022, sec. 3.11.6]^["A business case is credible when it is complete, balanced with important scenarios elaborated, and with underlying assumptions made explicit and accepted by all stakeholders." (p. 110)]. That is why the slide states the €15 placeholder price and the notes call the 10× multiple an assumption. On the benefit side, the exit slide gives the Go/No-go slide the case for what the company is worth to a buyer: outcome data and distribution to small businesses.
+A business case is credible only when its assumptions are explicit [@kittlaus2022, sec. 3.11.6]^["A business case is credible when it is complete, balanced with important scenarios elaborated, and with underlying assumptions made explicit and accepted by all stakeholders." (p. 110)]. That is why the slide states the €15 price and the notes call the 10× multiple an assumption. On the benefit side, the exit slide gives the Go/No-go slide the case for what the company is worth to a buyer: outcome data and distribution to small businesses.
 
 ### Numbers
 
@@ -67,7 +67,7 @@ Every number on these two backup slides and in their speaker notes, with its sou
 | Number | Where | Source |
 |---|---|---|
 | 1,576,606 non-financial firms in Portugal, 2024, sole traders included | Backup, notes | [INE, *Empresas em Portugal 2024*](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
-| €15 a month per customer | Backup, notes | A placeholder price, to agree with the Market Opportunity slide (grilling record, decision 21), not a source |
+| €15 a month per customer | Backup, notes | The group's price, agreed on 10 Dec 2026 with the Market Opportunity slide, not a source |
 | $1 B valuation | Backup, notes | The usual meaning of a unicorn, not a source |
 | About 10× revenue | Backup, notes | A rule of thumb, the team's assumption with no source (grilling record, decision 22) |
 | ≈ €100 M ARR; ≈ 550k customers; ≈ 35% of firms | Backup, notes | Calculated below |
@@ -79,7 +79,7 @@ Every number on these two backup slides and in their speaker notes, with its sou
 - **Customers needed:** €100 M ÷ (€15 × 12) = €100 M ÷ €180 ≈ 555,600, so **about 550k customers**. Back the other way: 550,000 × €15 × 12 = €99 M ≈ €100 M.
 - **Share of firms:** 550,000 ÷ 1,576,606 ≈ 34.9%, so **about 35%**.
 
-All three depend on the €15 placeholder price. If the price changes, they rescale.
+All three depend on the €15 price. If the price changes, they rescale.
 
 ### Caveats
 
