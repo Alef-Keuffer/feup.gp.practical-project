@@ -22,3 +22,21 @@
 .slidev-layout.benchmark h1 { font-size: 26px; margin-bottom: 0.2em; }
 .slidev-layout.benchmark table { font-size: 14px; }
 .slidev-layout.benchmark th, .slidev-layout.benchmark td { padding: 3px 6px; line-height: 1.25; }
+/* Persona slide: a client file card for Ana; the "Uses it" and "Pays for it" tags carry the lecture's user-versus-buyer point. */
+.slidev-layout.persona { --ink: #1f2a30; --rule: #c9d6db; --tint: #eef3f5; --muted: #5b6970; }
+.slidev-layout.persona .persona-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 44px; margin-top: 22px; align-items: start; }
+.slidev-layout.persona p { margin: 0; }
+.slidev-layout.persona .persona-card { border: 1px solid var(--rule); border-radius: 12px; padding: 22px 24px; background: #fff; }
+.slidev-layout.persona .persona-head { display: flex; gap: 16px; align-items: center; }
+.slidev-layout.persona .monogram { flex: none; width: 78px; height: 78px; border-radius: 50%; background: var(--slidev-theme-primary); color: #fff; font-size: 42px; font-weight: 700; display: grid; place-items: center; }
+.slidev-layout.persona .persona-name { font-size: 34px; font-weight: 700; line-height: 1.15; color: var(--ink); }
+.slidev-layout.persona .persona-role { font-size: 20px; line-height: 1.35; color: var(--muted); }
+.slidev-layout.persona .persona-fact { font-size: 21px; margin-top: 18px; color: var(--ink); }
+.slidev-layout.persona .persona-tags { margin-top: 14px; display: flex; gap: 8px; }
+.slidev-layout.persona .persona-tags span { font-size: 18px; padding: 3px 14px; border-radius: 999px; background: var(--tint); color: var(--slidev-theme-primary); font-weight: 700; border: 1px solid var(--rule); }
+.slidev-layout.persona .persona-link { font-size: 17px; font-style: italic; color: var(--muted); margin: 0 0 0 38px; padding: 10px 0 10px 16px; border-left: 2px dashed var(--rule); }
+.slidev-layout.persona .channel-card { background: var(--tint); border-radius: 12px; padding: 16px 24px; font-size: 20px; line-height: 1.4; color: var(--ink); }
+.slidev-layout.persona .persona-right { font-size: 22px; line-height: 1.45; color: var(--ink); }
+.slidev-layout.persona .persona-right p + .persona-label { margin-top: 22px; }
+.slidev-layout.persona .persona-label { font-weight: 700; color: var(--slidev-theme-primary); margin-bottom: 2px; }
+.slidev-layout.persona .persona-note { margin-top: 26px; font-size: 18px; color: var(--muted); }

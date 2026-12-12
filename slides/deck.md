@@ -53,21 +53,41 @@ The product decisions behind these bullets are proposed, pending group confirmat
 -->
 
 ---
-class: positioning
+class: positioning persona
 footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 and 11 · One persona at a time: Cagan 2017, p. 133 · Frustrations: Iberinform 2026."
 ---
 
 # Our 2027 beachhead customer: Ana, who runs a small B2B services firm, uses the product and pays for it.
 
-**Ana, 38, *sócia-gerente* of a 6-person design and IT consultancy in Porto.** She sells to companies on 30–60 day terms.
+<div class="persona-grid">
+<div class="persona-left">
+<div class="persona-card">
+<div class="persona-head">
+<div class="monogram" aria-hidden="true">A</div>
+<div>
+<p class="persona-name">Ana, 38</p>
+<p class="persona-role"><em>Sócia-gerente</em> of a 6-person design and IT consultancy in Porto</p>
+</div>
+</div>
+<p class="persona-fact">Sells to companies on 30–60 day terms</p>
+<p class="persona-tags"><span>Uses it</span><span>Pays for it</span></p>
+</div>
+<p class="persona-link">recommends us to her</p>
+<div class="channel-card">
+<p><strong>Her <em>contabilista</em>, the channel.</strong> Clients with healthy cash flow pay the accountant's fees on time.</p>
+</div>
+</div>
+<div class="persona-right">
+<p class="persona-label">Today</p>
+<p>Invoices in Moloni, tracks late payments in a spreadsheet, chases by email when she remembers. Nobody in the firm works in finance.</p>
+<p class="persona-label">Frustrations</p>
+<p>Two or three clients always pay late. She doesn't charge the interest the law grants, to protect the relationship. She doesn't know how to take an unpaid invoice to court (the <em>injunção</em>).</p>
+<p class="persona-label">Goal</p>
+<p>Get paid on time without losing clients: know before the deal who is likely to pay late, then chase and charge interest quickly and politely.</p>
+</div>
+</div>
 
-- **Today:** invoices in Moloni, tracks late payments in a spreadsheet, chases by email when she remembers. Nobody in the firm works in finance.
-- **Frustrations:** two or three clients always pay late. She doesn't charge the interest the law grants, to protect the relationship. She doesn't know how to take an unpaid invoice to court (the *injunção*).
-- **Goal:** get paid on time without losing clients. She wants to know before the deal who is likely to pay late, and to chase and charge interest quickly and politely.
-
-**Channel:** her *contabilista certificado* recommends us: clients with healthy cash flow pay the accountant's fees on time.
-
-*Proto-persona: a hypothesis, to validate in 5–10 interviews in Porto.*
+<p class="persona-note"><em>Proto-persona: a hypothesis, to validate in 5–10 interviews in Porto.</em></p>
 
 <!--
 This slide narrows the Problem slide's group, small businesses that sell to other businesses on payment terms, to one persona. Ana is the 2027 beachhead, not the whole market. In 2027 we sell to small B2B service sociedades of about 2 to 10 people in Porto: IT, design, engineering and marketing consultancies, directly and through accountants. Ana is one instance. In 2028 and 2029 it is the same kind of firm, nationally, on the way to the Vision's every small business in Portugal.
