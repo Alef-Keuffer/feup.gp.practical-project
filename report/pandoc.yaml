@@ -4,6 +4,7 @@ input-files:
   - ${.}/positioning.md
   - ${.}/strategy.md
   - ${.}/market-and-business-case.md
+  - ${.}/roadmap.md
 bibliography: ${.}/references.bib
 citeproc: true
 pdf-engine: lualatex

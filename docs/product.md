@@ -106,12 +106,12 @@ Check before they reach a slide:
 
 - Persona: a freelancer, a small company, or an accountant as the channel?
 - Pricing and packaging: is the risk check part of the subscription or paid per check?
-- The kill criterion for the first experiment.
 - Whether to adopt any of the tougher selection criteria.
 - **AI negotiation with the client** (option to investigate, outside the 3-year strategy; the AI drafts and the customer sends, per [ADR-0001](adr/0001-self-service-only.md)): should an AI agent negotiate, and with how much autonomy? Messages the AI drafts and the creditor approves and sends are self-service. An agent negotiating on its own in the creditor's name is a grey zone: art. 4.º n.º 6 treats a creditor's own agents as acting in its interest, unless collection is their main activity, and a collection-software vendor may fail that test (untested interpretation). Negotiating in our own name is third-party collection.
 - **Sole-trader clients** (options to explore): a risk level after a DPIA and prior consultation with the CNPD, or an opt-in "good payer" profile that a sole trader shows prospective suppliers.
 - **The national figure** (long-term ambition, not a target): being built into an invoicing platform by default, publishing aggregated sector benchmarks on how *sociedades* pay, or policy work could move Portugal's on-time share. None is proven.
-- Roadmap shape (Now–Next–Later): Now = MVP plus the interview experiment; Next = the risk check and a SAF-T import. Integrations with invoicing tools are 2028, outside the year-1 roadmap. Later = the *solicitador* e-filing partnership (proposal only). A possible Later option, not a commitment: an *art. 9.º sociedade* subsidiary, the only legal route to third-party collection and a success fee.
+- Roadmap shape (Now–Next–Later), proposed in [the Roadmap grilling record](grilling/2026-12-12-roadmap.md), pending group confirmation: Now = reminders with interest and the court claim (Phase 1), plus the interview experiment; Next = the risk check on public data, a SAF-T import, the accountant partner portal and AI-adapted reminders. Integrations with invoicing tools are 2028, outside the year-1 roadmap. Later = outcome data and escalation to a partner *solicitador*. A possible Later option, not a commitment: an *art. 9.º sociedade* subsidiary, the only legal route to third-party collection and a success fee.
+- The kill criterion for the first experiment, proposed in [the interview pass/fail record](grilling/2026-12-12-interview-success-metric.md): pass if ≥ 40% of owners would send a reminder charging interest + €40 on one of their own overdue invoices; if not, lead with the risk check before building more.
 
 ## Next steps
 
