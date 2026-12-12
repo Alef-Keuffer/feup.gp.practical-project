@@ -33,6 +33,16 @@ _Avoid_: Company (ambiguous with sole trader)
 A natural person who trades in their own name. The GDPR applies, so the product never gives one a risk level.
 _Avoid_: ENI, freelancer (a freelancer is one kind of sole trader)
 
+### Legal expertise
+
+**Legal & Compliance team**:
+The company's shared internal legal team, a stakeholder from outside the technical team. It gives the product a set share of its time each year.
+_Avoid_: Embedded domain expert, legal person in the team
+
+**Retained legal specialist**:
+An outside Portuguese *solicitador* or lawyer, paid from the operating budget, who knows Lei 10/2024 and the *injunção*. A generalist **Legal & Compliance team** lacks that knowledge.
+_Avoid_: Embedded domain expert, partner lawyer (the partner handles **Escalation**)
+
 ### Before the deal
 
 **Risk check**:
