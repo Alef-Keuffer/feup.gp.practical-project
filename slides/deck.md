@@ -289,7 +289,7 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
   <div class="bar g3 phase" style="grid-column: 3 / 5; grid-row: 4"><span>Risk check · Phase 1: public data, <i>sociedades</i> only ⟶</span></div>
   <div class="bar g1g2" style="grid-column: 3 / 5; grid-row: 2"><span>SAF-T PT import: invoice history in</span></div>
   <div class="bar g1" style="grid-column: 3 / 5; grid-row: 3"><span>AI-adapted reminders, customer approves</span></div>
-  <div class="bar g1 phase" style="grid-column: 5; grid-row: 3"><span>⟶ Court claim · Phase 2: escalation to a partner <i>solicitador</i>: e-filing, contested claims</span></div>
+  <div class="bar g1 phase" style="grid-column: 5; grid-row: 3"><span>⟶ Court claim · Phase 2: escalation to a partner lawyer or <i>solicitador</i> (e-filing, contested claims)</span></div>
   <div class="bar g3 phase" style="grid-column: 5; grid-row: 4"><span>⟶ Risk check · Phase 2: outcome data</span></div>
 
   <div class="tl-lane" style="grid-row: 5">Learning</div>
@@ -352,7 +352,7 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
   </div>
   <div class="col">
     <div class="col-h later">LATER <span>≈ Q4+ · a direction, not a promise</span></div>
-    <div class="card big"><div class="tags"><span class="tag g3">G3</span><span class="tag g1">G1</span></div><b>We don't know what recovers money, and some court steps need a lawyer.</b><i>Outcome data feeds the risk check (Phase 2) · escalation to a partner <i>solicitador</i> for e-filing or a contested claim (court claim, Phase 2).</i><div class="metric">Share of closed cases with an outcome recorded</div></div>
+    <div class="card big"><div class="tags"><span class="tag g3">G3</span><span class="tag g1">G1</span></div><b>We don't know what recovers money, and some court steps need a lawyer or <i>solicitador</i>.</b><i>Outcome data feeds the risk check (Phase 2) · escalation to a partner lawyer or <i>solicitador</i> for e-filing or a contested claim (court claim, Phase 2).</i><div class="metric">Share of closed cases with an outcome recorded</div></div>
   </div>
 </div>
 
@@ -750,7 +750,7 @@ footer: "Backup · Influence × interest map after Melegati & Neves 2026, Lectur
 | **Low influence** | **Monitor:** none | **Keep informed:** Operations & Customer Support (usability) |
 
 - **Keep satisfied:** Finance & Executive Leadership governs the Year 1 gate.
-- **Manage closely:** at the quarterly roadmap reviews. The Legal & Compliance team approves the launch and signs the partner agreements that the court claim's Phase 2 depends on; Sales, Marketing & GTM recruits the first 20 Porto accounting firms; DevOps / Security runs the SAF-T PT ingestion and audit trails.
+- **Manage closely:** at the quarterly roadmap reviews. The Legal & Compliance team approves the launch and signs the partner-lawyer agreements that the court claim's Phase 2 depends on; Sales, Marketing & GTM recruits the first 20 Porto accounting firms; DevOps / Security runs the SAF-T PT ingestion and audit trails.
 - **Keep informed:** Operations & Customer Support guides customers through the paper *injunção* filing.
 - In brackets, the product risk each one helps cover. The retained legal specialist is an outside paid specialist, not an internal stakeholder, so is not on the map.
 
