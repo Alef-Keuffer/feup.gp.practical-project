@@ -1,0 +1,67 @@
+# Positioning slides
+
+The two Positioning slides, the persona and the competition, and their four backup slides (the benchmark, "does €15 a month pay for itself for Ana?", "why won't Moloni copy us?" and "why not just buy a €30 risk report?"), in `slides/deck.md`. The decisions are in the grilling record (`docs/grilling/2026-12-05-positioning.md`); they are proposed, pending group confirmation.
+
+## Course references
+
+The persona slide's footer reads "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 and 11 · One persona at a time: Cagan 2017, p. 133 · Frustrations: Iberinform 2026.". The competition slide's footer reads "Direct and indirect competition, key strengths, differentiators after Melegati & Neves 2026, Lecture 6, slides 14, 19 and 20".
+
+The slides follow the course's lecture on positioning, which the evaluators taught. It asks to tell the people who use a product from those who buy it or only influence the purchase [@melegati2026, slide 8]^["Users can also be buyers or not, and that will certainly have impact on your strategy, as sometimes users will need a tool, but will just be influencers and not the buyers."]. In a firm of six, the managing partner both uses and buys the product, and the accountant is an influencer and a channel.
+
+The persona has a name, goals, needs, behaviours and frustrations, as the lecture defines one [@melegati2026, slide 11]^["A product persona is a research-based, fictional profile representing a typical person who uses—or might use—a product. It summarizes relevant traits such as their goals, needs, behaviors, and frustrations, helping a product team make design and feature decisions with that user in mind."]. The same slide warns that "A useful persona is grounded in research, not just guesswork.". No one has been interviewed yet, so the slide labels Ana a proto-persona, ties her frustrations to published surveys, and names the interviews that would validate her.
+
+The slide shows one persona [@cagan2017, ch. 26]^["Focus on one target market or persona at a time." (p. 133)]. The accountant appears only as the channel.
+
+The competition covers direct competitors and substitutes [@melegati2026, slide 14]^["Competitors can sell very similar products (direct competition) or offer different alternatives that solve the same problem acting as substitute products tackling adjacent needs (indirect competition)."]. Doing nothing, a spreadsheet and email, is the main substitute.
+
+The benchmark compares every product on the same criteria and is meant to guide decisions [@melegati2026, slide 15]^["A product competitive benchmark compares your product with competing products using the same criteria, in a straightforward manner." and "The benchmark should guide decisions, not simply produce a scorecard."]. What it changes is listed under [What the benchmark changes](#what-the-benchmark-changes).
+
+The key strengths are named as the lecture names them, as a reflection on the product rather than a comparison [@melegati2026, slide 19]^["This concept is also called “unfair advantages” in some contexts and is not necessarily about comparing with the competition, but for a reflection around the product."].
+
+The differentiators are things the customer cares about and that are hard to copy, and price is not one of them [@melegati2026, slide 20]^["A product differentiator should not, in theory, be easily copiable by the competition." and "competition by price is normally not a good differentiator in the long-term"]. That is why the main slides carry no prices.
+
+The Cagan quotation was checked against the course PDF in the earlier grilling record. The lecture quotations were checked against the text of the lecture PDF on 2026-12-05. `citation-check` reads only books by ISBN, so it doesn't check the lecture.
+
+## Numbers
+
+Every number on the six slides and in their speaker notes, with its source. Prices exclude VAT unless stated, and were checked on the vendors' pages on 2026-12-05; Moloni's was checked again on 2026-12-10.
+
+| Number | Where | Source |
+|---|---|---|
+| 72% of firms never charge late-payment interest; two in three delay chasing to protect the relationship | Persona notes, competition notes, benchmark (28% ever charge it), €15 backup | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
+| €40 compensation per late invoice | Competition slide, benchmark, €15 backup | DL 62/2013, art. 7.º (research §3) |
+| InvoiceXpress from €3/month (X3, yearly); collection alerts only from the X500 plan, €29/month | Benchmark, Moloni backup, €15 backup | [InvoiceXpress plans](https://www.invoicexpress.com/planos-precos), [Alertas de cobrança](https://invoicexpress.com/alertas-cobranca) |
+| Moloni from €8.33/month (Base, €99.96 a year), Flex €13.49, Pro €19.99, excl. VAT, checked 10 Dec 2026; debt tracking on every plan, no reminders or late interest listed | Benchmark, €15 backup | [Moloni plans](https://www.moloni.pt/planos/) |
+| Sage 50 PT sends automatic reminders before and after the due date | Benchmark, Moloni backup | [Sage community, release notes v2025.01](https://communityhub.sage.com/pt/sage-50cloud-portugal/f/novidades/237825/sage-50---novidades-versao-2025-01) |
+| TOConline ≈ €9/month, through the accountant | Benchmark | [OCC price list, May 2026](https://www.occ.pt/sites/default/files/public/2026-05/TOConline-Precario.pdf) |
+| Odoo module "PT Juros de Mora", €89.44 once | Benchmark, notes | [Odoo Apps](https://apps.odoo.com/apps/modules/19.0/pt_juros_mora) |
+| eInforma: €30 a risk report, plans from €11/month, 5 free reports on sign-up | Benchmark, risk-report backup | [eInforma](https://www.einforma.pt/seleccao-contrato) |
+| Iberinform Insight View Lite from €150 | Benchmark | [Iberinform](https://www.iberinform.pt/produtos/insightview) |
+| Chaser €239 to €1,079/month (monthly billing) | Benchmark | [Chaser pricing](https://www.chaserhq.com/pricing) |
+| Paidnice from $69/month; late fees on all plans | Benchmark | [Paidnice pricing](https://www.paidnice.com/pricing) |
+| Upflow: quote only | Benchmark | [Upflow pricing](https://upflow.io/pricing) |
+| Atradius Collections: success fee and set-up fee | Benchmark | [Atradius FAQ (UK)](https://agora.atradiuscollections.com/uk/faq) |
+| Free injunção form, €0 | Benchmark | [forms-legal.com](https://forms-legal.com/pt/portugal/financial/debt/requerimento-injuncao-portugal) |
+| €15/month (€180 a year), our price | Benchmark, €15 backup | Group decision, the same price as the Market Opportunity slide |
+| ≥ 40% less likely to go more than 30 days late | Competition notes, risk-report notes | The 2029 key result on the Strategy slide, a team target |
+| 10.40% a year, statutory commercial late interest, 2H 2026 | €15 backup | Aviso n.º 16623/2026/2, DR 3 Jul 2026 (research §3) |
+| Late invoices paid ≥ 30% sooner than in the customer's own history | €15 backup | The 2027 key result on the Strategy slide, a team target |
+| Blue Screen LMS: legal case-management software, sold per user; price not found | Benchmark | `docs/product.md`, competitor 3 |
+| Ana: 38, 6 people, 30–60 day terms, 20–60 invoices a month, Moloni | Persona slide, notes | Assumptions of the proto-persona, to test in interviews |
+
+## What the benchmark changes
+
+- **Risk reports are cheap and self-service.** eInforma sells one for €30 and gives five free on sign-up, so a risk level alone is no differentiator. The recommended action carries differentiator 2.
+- **Each piece of the chain exists alone.** The Odoo module calculates the interest and the €40 for Odoo users, and injunção forms are free to download. No product checked chains the risk check, the reminders, the interest and the injunção form from the customer's own invoices, so the chain is differentiator 1.
+- **Invoicing tools are cheap.** They start at €3–8.33 a month, and InvoiceXpress charges €29 a month for its collection alerts. Ana pays our €15 on top of her invoicing tool, not instead of it; the backup "Does €15 a month pay for itself for Ana?" gives the answer. One €40 fee per late invoice (DL 62/2013, art. 7.º) covers the price more than twice.
+- **Foreign dunning software doesn't fit.** None of Chaser, Paidnice or Upflow supports Portuguese invoicing tools or the injunção, which is differentiator 3.
+
+## Caveats
+
+- Ana is a proto-persona: her age, firm size, terms, invoice volume and tool are assumptions until the interviews.
+- Not found: TOConline's reminder and interest features, Blue Screen LMS's prices or any SME plan, and Intrum Portugal's fees.
+- Sage 50 PT's price comes from a search snippet only, because its price page refused the request, so the benchmark says "not checked".
+- Atradius's fee model is from its UK FAQ, not a Portuguese page.
+- The competition map puts Iberinform among products for small businesses because it sells a Lite plan; its price is well above eInforma's.
+- forms-legal.com says the injunção can only be filed on Citius. That is true only for lawyers and *solicitadores*; a creditor may file on paper without a lawyer (Portaria 220-A/2008, art. 5.º; research §2).
+- The prices change. They were checked on 2026-12-05, and Moloni's again on 2026-12-10, when its €3.50 plan was gone.
