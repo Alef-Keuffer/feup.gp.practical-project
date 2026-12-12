@@ -8,6 +8,10 @@ The terms the slides, the documents and the MVP use for a product that helps Por
 A creditor recovering its own overdue invoices with the product: reminders in its own name, the statutory interest, and its own injunção form. It is legal for anyone, because the creditor acts in its own interest (Lei 10/2024, art. 4.º n.º 5).
 _Avoid_: Debt collection, cobrança
 
+**Injunção** (court claim):
+Portugal's fast-track court procedure for an unpaid invoice. The creditor files it itself on the paper form, with no lawyer needed up to €15,000, and gets an enforceable order if the client does not contest.
+_Avoid_: Injunction (a false friend: in English law it orders someone to do or stop doing something), lawsuit
+
 **Escalation**:
 The creditor handing a case to a partner *solicitador* or lawyer, who files the injunção or represents the creditor.
 
