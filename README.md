@@ -37,10 +37,10 @@ pandoc -d report/pandoc.yaml -o report/justification.pdf
 
 ### Checking citations
 
-[`citation-check`](https://github.com/Alef-Keuffer/citation-check) checks that each passage quoted in `report/` is in the chapter or section its citation names. Cite books as `[@key, sec. 3.1.3]^["passage" (p. 55)]`: `cite.py` reads only `ch.` and `sec.` locators, so the printed page goes in the note.
+[`citation-check`](https://github.com/Alef-Keuffer/citation-check) checks that each passage quoted in `report/` is in the chapter or section its citation names. Cite books as `[@key, sec. 3.1.3]^["passage" (p. 55)]`: `cite.py` reads only `ch.` and `sec.` locators, so the printed page goes in the note. Cite lecture slides as `[@key, slide 8]^["passage"]`.
 
 1. Clone `citation-check`.
-2. Put the course PDFs, or symlinks to them, in `docs/books/`. It is gitignored: the repo is public and the books never enter it. `cite.py` finds each book by the ISBN it prints.
+2. Put the course PDFs, or symlinks to them, in `docs/books/`. It is gitignored: the repo is public and the books never enter it. `cite.py` finds each book by the ISBN it prints, and a deck of lecture slides by the `file` field of its `report/references.bib` entry.
 3. From anywhere in this repo, list the citations; it exits 1 on a `FAIL`:
 
    ```sh
