@@ -18,8 +18,8 @@ The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and
 | Invoicing tools €3–€8.33/mo (Moloni Base €8.33, checked 10 Dec 2026); InvoiceXpress alerts €29/mo; Odoo "PT Juros de Mora" €89.44 once (checked 5 Dec 2026) | Market slide, notes | `report/positioning.md` (benchmark backup) and `docs/research/late-payment-recovery.md` §5 |
 | €15/month (€180/year) subscription price, court claim pack included | Market, Go/No-go, backups | Group decision (10 Dec 2026), not a source |
 | $300k Year 1 team (1 PM $45k, 4 Eng $40k, 1 Arch $60k, 1 QA $35k) ≈ €280k | Budget slide, Go/No-go | Course assignment (`docs/assignment.md`); EUR conversion aligned with `report/strategy.md` |
-| No lawyer needed to file an *injunção* up to €15,000; court fee €51 (0.5 UC) up to €5,000, €102 above | ROI backup | DL 269/98, art. 1.º; OCC, *Guia Prático: Procedimento de Injunção* (Sep 2024), pp. 16, 20, 28, 47; RCP Tabela II (DL 34/2008); `docs/research/late-payment-recovery.md` §3 |
-| 10.40% statutory commercial interest (2H 2026) + €40 minimum compensation | ROI backup | Aviso n.º 16623/2026/2 (DR 03-07-2026); DL 62/2013 art. 7.º |
+| No lawyer needed to file an *injunção* up to €15,000; court fee €51 (0.5 UC) up to €5,000, €102 above | Unit economics backup | DL 269/98, art. 1.º; OCC, *Guia Prático: Procedimento de Injunção* (Sep 2024), pp. 16, 20, 28, 47; RCP Tabela II (DL 34/2008); `docs/research/late-payment-recovery.md` §3 |
+| 10.40% statutory commercial interest (2H 2026) + €40 minimum compensation | Market notes; "pays for itself" backup (`report/positioning.md`) | Aviso n.º 16623/2026/2 (DR 03-07-2026); DL 62/2013 art. 7.º |
 | €45k Y1 non-headcount ops; Y2 €420k & Y3 €600k total cost; €60 channel CAC; 80% gross margin | Budget, Go/No-go, backups | Team assumptions, no external source |
 
 ## Calculations

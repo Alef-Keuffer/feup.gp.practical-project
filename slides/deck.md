@@ -159,7 +159,7 @@ TAM and SAM are upper bounds, not the market we expect to win. TAM is all 1.58 m
 
 On monetization: we never take a share of the money recovered, because that would make us a debt collector under Lei 10/2024 (ADR-0001). One price, 15 euros a month or 180 a year, with the court claim pack included. We are not the cheapest: invoicing tools cost 3 to 8.33 euros a month and an Odoo module does the interest for about 89 euros once. Price is not our differentiator. Ana pays us on top of her invoicing tool. InvoiceXpress charges 29 euros a month for reminders alone, and five 40-euro fees on late invoices cover the year. 72% of firms never charge that fee, so the other half of the value is cash: late invoices paid sooner.
 
-If asked about unit economics or customer ROI, go to the "Backup: pricing, customer ROI, and unit economics" slide.
+If asked whether 15 euros pays for itself for Ana, go to the backup "Does €15 a month pay for itself for Ana?". If asked about unit economics or what filing the injunção costs, go to the "Backup: unit economics, and filing an injunção without a lawyer" slide.
 -->
 
 ---
@@ -507,27 +507,26 @@ In every case the customer decides, approves and sends each message; we never co
 -->
 ---
 class: backup
-footer: "Backup · DL 62/2013 arts. 4.º & 7.º · DL 269/98 · Court fees: RCP Tabela II (OCC Guia Prático 2024)."
+footer: "Backup · DL 269/98 · Court fees: RCP Tabela II (OCC Guia Prático 2024)."
 ---
 
-# Backup: pricing, customer ROI, and unit economics
-
-**Customer ROI for Ana (6-person B2B firm, €180/year cost)**
-- **No lawyer needed to file** a court claim (*injunção*) for unpaid invoices; the court fee is **€51** for claims up to €5,000, recoverable from the client.
-- **Statutory recovery (DL 62/2013):** **€40 minimum compensation** per overdue invoice + **10.40% annual interest** (2H 2026), automatic without prior notice.
-- **Payback:** the €40 fee on 5 late invoices = **€200**, more than the €180 a year.
+# Backup: unit economics, and filing an *injunção* without a lawyer
 
 **Unit economics (why the accountant channel is required)**
 - Paid ads CAC (€150–€300) breaks a €15/mo product (10–20 mo payback).
 - Accountant / invoicing-partner channel target CAC: **≈ €60** → **~5-month payback** at 80% gross margin.
 - At a conservative 24-month average lifetime (≈ 4.2% monthly churn): **LTV ≈ €288**, **LTV:CAC ≈ 4.8×**.
 
+**Filing the court claim (*injunção*)**
+- **No lawyer needed to file** for unpaid invoices up to **€15,000** (DL 269/98).
+- **Court fee:** **€51** for claims up to €5,000, **€102** above, recoverable from the client.
+
 <!--
-Only for Q&A. Two key points if challenged on the €15/month price.
+Only for Q&A, if challenged on how a €15/month product can make money, or on what the court claim pack costs Ana. Whether 15 euros pays for itself for her is the other backup, "does €15 a month pay for itself for Ana?".
 
-First, customer ROI is grounded in Portuguese law: Ana needs no lawyer to file an injunção (up to €15,000, DL 269/98). The court fee is €51 up to €5,000 and €102 above; it is recoverable if the client pays or is ordered to. A lawyer only becomes necessary if the client contests and the case goes to court. She is legally owed €40 per late invoice plus 10.40% interest; five €40 fees cover the whole year. 24 months is a conservative lifetime: our churn target is under 3% a month, which would give a longer one. Note that non-lawyers file on paper at the local court secretariat—which is why our MVP generates a ready-to-print filing pack plus DUC guide.
+First, unit economics explain why ADR-0003 and the accountant channel are financially mandatory: €15/month cannot support paid-ad CAC, so distribution through accountants and invoicing tools keeps LTV:CAC above 3× and payback under 12 months. 24 months is a conservative lifetime: our churn target is under 3% a month, which would give a longer one.
 
-Second, unit economics explain why ADR-0003 and the accountant channel are financially mandatory: €15/month cannot support paid-ad CAC, so distribution through accountants and invoicing tools keeps LTV:CAC above 3× and payback under 12 months.
+Second, the injunção pack in the price works because Ana needs no lawyer to file an injunção up to 15,000 euros (DL 269/98). The court fee is 51 euros up to 5,000 and 102 above; it is recoverable if the client pays or is ordered to. A lawyer only becomes necessary if the client contests and the case goes to court. Non-lawyers file on paper at the local court secretariat, which is why our MVP generates a ready-to-print filing pack plus DUC guide.
 -->
 
 ---
