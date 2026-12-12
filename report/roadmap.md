@@ -4,7 +4,7 @@ The three Roadmap slides (the 1-year roadmap, the Now–Next–Later board and h
 
 ## Course references
 
-The 1-year roadmap slide's footer reads "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27". The board's footer reads "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slides 28–30 · Leading and lagging metrics: Lecture 7, slide 17". The third slide's footer reads "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24".
+The 1-year roadmap slide's footer reads "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27". The board's footer reads "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slide 29 · Leading and lagging metrics: Lecture 7, slide 17". The third slide's footer reads "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24".
 
 The assignment asks for "a visual representation of a high-level 1-year roadmap and right after a quarterly roadmap with what you are going to do on the Now (more important), Next (coming next) and later (can wait)" (`docs/assignment.md`, "Continuous roadmap"). The first slide is the high-level year; the second is the quarterly board.
 
@@ -20,7 +20,7 @@ Most metrics are a pair: a leading one, seen within weeks, and a lagging one tha
 
 The interviews are an experiment with a pass line and a fail action, so they give a clear answer [@melegati2026success, slide 23]^["clear answers that help you solve the initial problem."]. The assignment asks the same ("the output should always be to have clear answers that help you solve the initial problem", `docs/assignment.md`, "Measuring success").
 
-The order comes from ICE [@melegati2026success, slide 24]^["ICE: Scores Impact × Confidence × Ease. A quicker, rougher method often used for experiments or early-stage ideas."]. RICE needs an estimate of how many users each item affects [@melegati2026success, slide 24]^["Useful for comparing roadmap items when you can estimate how many users each will affect."], and we have no usage data yet.
+The order comes from ICE [@melegati2026success, slide 24]^["ICE: Scores Impact × Confidence × Ease. A quicker, rougher method often used for experiments or early-stage ideas."]. RICE needs an estimate of how many users each item affects [@melegati2026success, slide 24]^["Useful for comparing roadmap items when you can estimate how many users each will affect."], and we have no usage data yet. Ease is the inverse of the effort for the 7-person team: the less work, the higher the score. The scores are on the ICE backup slide.
 
 The stakeholder backup slide uses the lecture's influence × interest map (Lecture 8, slide 10) and its four product risks [@melegati2026requirements, slide 17]^["Each stakeholder may reveal several risks"]. Stakeholders shape the roadmap [@melegati2026requirements, slide 9]^["Stakeholders’ needs and constraints heavily influence the roadmap"].
 
@@ -43,7 +43,7 @@ Every number on the six slides and in their speaker notes, with its source.
 | 5–10 interviews in Porto | 1-year slide, board | `docs/product.md`, next step 3 |
 | Pass: ≥ 40% would send a reminder charging interest + €40 on one of their own overdue invoices | Board, notes | `docs/grilling/2026-12-12-interview-success-metric.md`: between the 30% gate and the 50% target |
 | ≥ 60% send a first reminder within 7 days | Board | Part D's choice: above the 50% key result, because only a customer who sends a reminder can charge interest (grilling record, decision 5) |
-| ≥ 30% of customers run a risk check | Board | Part D's choice: half of the 2029 key result (≥ 60% of new *sociedade* clients risk-checked, Strategy slide) |
+| ≥ 30% of new *sociedade* clients risk-checked before the first invoice | Board | Part D's choice: half of the 2029 key result (≥ 60% of new *sociedade* clients risk-checked before the first invoice, Strategy slide) |
 | ≥ 70% import their invoice history | Board | Part D's choice: "paid sooner" is measured against imported history, so it should cover most customers; set at the retention key result |
 | % of invoices paid within 14 days, AI vs template | Board | Part D's choice of A/B window |
 | ICE scores (504, 343, 252, 210, 160, 144, 54) | Third slide, ICE backup | Team estimates, 1–10 each, with the reason on the backup slide |
@@ -57,7 +57,7 @@ Every number on the six slides and in their speaker notes, with its source.
 | The injunção data sheet follows the annex field list and is not yet compared with the official form (Portaria 21/2020) | Court-claim backup | `mvp/README.md` (PR #25) |
 | The risk check on public data is in Next | All three slides | `docs/grilling/2026-12-12-capacity-roadmap-overlap.md`, decision 4 |
 | Electronic injunção filing (Citius) is open only to lawyers and *solicitadores* | Court-claim backup | `docs/research/late-payment-recovery.md` |
-| If the client contests (*oposição*), a lawyer can become mandatory; Phase 2 hands the case to a partner lawyer or *solicitador*, paid by the customer directly | 1-year slide notes, board, court-claim backup | Market and business case section, Caveats (Part C); Market Opportunity slide |
+| Phase 2 starts where the law needs a lawyer or *solicitador*: the partner files electronically for customers who don't want the paper route, and represents the customer if the client contests (*oposição*); the customer pays the partner directly | 1-year slide and notes, board, court-claim backup | Electronic filing: `docs/research/late-payment-recovery.md`; contested claims: Market and business case section, Caveats (Part C), and the Market Opportunity slide; no third-party collection: ADR-0001 |
 | API integrations with invoicing tools are 2028 | Not on the slides; why only SAF-T is in Next | Budget slide, Strategy slide |
 
 ## Caveats

@@ -285,11 +285,11 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
 
   <div class="tl-lane" style="grid-row: 2 / 5">Product</div>
   <div class="bar g1" style="grid-column: 2; grid-row: 2"><span>Core MVP: reminders + 10.40% + €40</span></div>
-  <div class="bar g1 phase" style="grid-column: 2; grid-row: 3"><span>Court claim · Phase 1: paper <i>injunção</i> ⟶</span></div>
+  <div class="bar g1 phase" style="grid-column: 2; grid-row: 3"><span>Court claim (<i>injunção</i>) · Phase 1: paper form ⟶</span></div>
   <div class="bar g3 phase" style="grid-column: 3 / 5; grid-row: 4"><span>Risk check · Phase 1: public data, <i>sociedades</i> only ⟶</span></div>
   <div class="bar g1g2" style="grid-column: 3 / 5; grid-row: 2"><span>SAF-T PT import: invoice history in</span></div>
   <div class="bar g1" style="grid-column: 3 / 5; grid-row: 3"><span>AI-adapted reminders, customer approves</span></div>
-  <div class="bar g1 phase" style="grid-column: 5; grid-row: 3"><span>⟶ Court claim · Phase 2: escalation to a partner <i>solicitador</i></span></div>
+  <div class="bar g1 phase" style="grid-column: 5; grid-row: 3"><span>⟶ Court claim · Phase 2: escalation to a partner <i>solicitador</i>: e-filing, contested claims</span></div>
   <div class="bar g3 phase" style="grid-column: 5; grid-row: 4"><span>⟶ Risk check · Phase 2: outcome data</span></div>
 
   <div class="tl-lane" style="grid-row: 5">Learning</div>
@@ -322,14 +322,14 @@ In the middle of the year we make it easy to bring invoices in from SAF-T, we re
 
 In the last quarter we start recording what happens to every late invoice. That is the groundwork for preventing late payments in 2029.
 
-Two initiatives are phased. The court claim: in Phase 1 the customer files a prefilled paper form; in Phase 2, if the client contests, the customer escalates the case to a partner lawyer or solicitador and pays them directly. The risk check: Phase 1 uses public data; Phase 2 learns from the outcome data we record.
+Two initiatives are phased. The court claim: in Phase 1 the customer files a prefilled paper form; Phase 2 starts where the law needs a lawyer or solicitador: the customer escalates the case to a partner, who files electronically for customers who don't want the paper route, and represents the customer if the client contests. The customer pays the partner directly; we never collect for anyone. The risk check: Phase 1 uses public data; Phase 2 learns from the outcome data we record.
 
 We review the roadmap every quarter, and the year ends with the Go/Kill gate from the Go/No-go slide.
 -->
 
 ---
 class: roadmap
-footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slides 28–30 · Leading and lagging metrics: Lecture 7, slide 17 · Goals: 2027 key results, Strategy slide · 28%: Iberinform 2026."
+footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slide 29 · Leading and lagging metrics: Lecture 7, slide 17 · Goals: 2027 key results, Strategy slide · 28%: Iberinform 2026."
 ---
 
 # Every initiative solves a problem and carries a metric tied to a 2027 goal.
@@ -339,12 +339,12 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
     <div class="col-h now">NOW <span>≈ Q1 · specific, our MVP</span></div>
     <div class="exp-badge"><b>Experiment:</b> 5–10 interviews in Porto, about one of the owner's own overdue invoices. <b>Pass:</b> ≥ 40% would send a reminder charging interest + €40, now. <b>Fail:</b> lead with the risk check (prevention) before building more. <i>Also validates Ana.</i></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Small firms don't chase late invoices.</b><i>Reminders from templates + automatic 10.40% interest + €40.</i><div class="metric">≥ 60% send a 1st reminder within 7 days → <b>≥ 50% charge interest</b> (vs 28%)</div></div>
-    <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>The court claim is too hard to prepare.</b><i>Prefilled paper <i>injunção</i> · Phase 1.</i><div class="metric">Claim packs a month → % paid within 30 days (target set from Q1 baseline)</div></div>
+    <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>The court claim is too hard to prepare.</b><i>Prefilled paper <i>injunção</i> · Phase 1.</i><div class="metric">Court claim packs a month → % paid within 30 days (target set from Q1 baseline)</div></div>
   </div>
   <div class="col">
     <div class="col-h next">NEXT <span>≈ Q2–Q3 · broader, needs discovery</span></div>
     <div class="next-grid">
-    <div class="card"><div class="tags"><span class="tag g3">G3</span></div><b>Firms can't see a client's risk before the deal.</b><i>Risk check · Phase 1: public data, <i>sociedades</i> only.</i><div class="metric">Share of customers who run a risk check: ≥ 30%, on the way to 2029</div></div>
+    <div class="card"><div class="tags"><span class="tag g3">G3</span></div><b>Firms can't see a client's risk before the deal.</b><i>Risk check · Phase 1: public data, <i>sociedades</i> only.</i><div class="metric">≥ 30% of new <i>sociedade</i> clients risk-checked before the first invoice: half of the 2029 key result</div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span><span class="tag g2">G2</span></div><b>Bringing invoice history in is a chore.</b><i>SAF-T PT import.</i><div class="metric">≥ 70% import their history → <b>paid ≥ 30% sooner</b> · <b>≥ 70% retained at 6 months</b></div></div>
     <div class="card"><div class="tags"><span class="tag g2">G2</span></div><b>Owners like Ana are hard to reach one by one.</b><i>Accountant partner portal, first 20 Porto firms.</i><div class="metric">20 firms active → <b>300 paying customers</b></div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Generic reminders may not get clients to pay.</b><i>AI adapts the tone; the customer approves every message.</i><div class="metric">A/B test: % of invoices paid within 14 days, AI vs template</div></div>
@@ -352,7 +352,7 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
   </div>
   <div class="col">
     <div class="col-h later">LATER <span>≈ Q4+ · a direction, not a promise</span></div>
-    <div class="card big"><div class="tags"><span class="tag g3">G3</span><span class="tag g1">G1</span></div><b>We don't know what recovers money, and contested claims need a lawyer.</b><i>Outcome data feeds the risk check (Phase 2) · escalation to a partner <i>solicitador</i> (court claim, Phase 2).</i><div class="metric">Share of closed cases with an outcome recorded</div></div>
+    <div class="card big"><div class="tags"><span class="tag g3">G3</span><span class="tag g1">G1</span></div><b>We don't know what recovers money, and some court steps need a lawyer.</b><i>Outcome data feeds the risk check (Phase 2) · escalation to a partner <i>solicitador</i> for e-filing or a contested claim (court claim, Phase 2).</i><div class="metric">Share of closed cases with an outcome recorded</div></div>
   </div>
 </div>
 
@@ -361,7 +361,7 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
 <!--
 Here is the same year as a Now-Next-Later board. Each card is a product initiative, written as a problem to solve, not a feature promise, and tagged with the 2027 goal it serves. The goals are the 2027 key results on the Strategy slide.
 
-Each card has two metrics: a leading one we see within weeks, and a lagging one that proves the outcome. For example, if at least 60% of new customers send their first reminder within a week, we expect half of them to charge interest, against 28% of Portuguese firms today. Where we have no baseline yet, like the court claim, we set the target after the first quarter instead of guessing.
+Each card has two metrics: a leading one we see within weeks, and a lagging one that proves the outcome. For example, if at least 60% of new customers send their first reminder within a week, we expect at least half of all customers to charge interest, against 28% of Portuguese firms today. Where we have no baseline yet, like the court claim, we set the target after the first quarter instead of guessing.
 
 Now is specific and tests only the value hypothesis: charging interest and getting paid sooner. Next is broader: SAF-T import, accountants to reach customers like Ana, the basic risk check, and AI. The risk check has no 2027 key result, so it comes after the value test, still within 2027. The demo shows the Now column, plus a first look at the risk check. AI comes once we have a baseline from the templates, so we can prove it really helps. Later is deliberately open, so it has a metric but no target yet.
 
@@ -402,7 +402,7 @@ footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE s
 </div>
 
 <!--
-Why this order? We scored each initiative with ICE: impact, confidence and ease. The class slides call it the quicker method for early-stage ideas, which suits a product with no usage data yet. The ranking matches the Now-Next-Later split on the Budget slide.
+Why this order? We scored each initiative with ICE: impact, confidence and ease. The class slides call it the quicker method for early-stage ideas, which suits a product with no usage data yet. The ranking matches the capacity split on the Budget slide.
 
 The one exception is our riskiest assumption, which we always test first. That is why the interviews start on day one.
 
@@ -715,7 +715,7 @@ footer: "Backup · ICE: Melegati & Neves 2026, Lecture 7, slide 24 · Scores 1�
 | Phase 2 + outcome data | 6 | 3 | 3 | **54** | Later: partners and data pipeline, least certain |
 
 <!--
-Impact: how much the initiative moves its 2027 goal. Confidence: how much evidence we have today. Ease: how much of it the MVP already shows. The interviews are not scored: the riskiest assumption is always tested first.
+Impact: how much the initiative moves its 2027 goal. Confidence: how much evidence we have today. Ease: the inverse of the effort for our 7-person team; the less work, the higher the score. The interviews are not scored: the riskiest assumption is always tested first.
 -->
 
 ---
@@ -727,14 +727,14 @@ footer: "Backup · Initiative brief after Melegati & Neves 2026, Lecture 4, slid
 
 | | Phase 1 · Now (Q1) | Phase 2 · Later (Q4+) |
 |---|---|---|
-| **Problem** | After the reminders, the client still doesn't pay, and the *injunção* is tedious | The client contests (*oposição*): the case goes to court, where a lawyer can become mandatory |
-| **Idea** | Prefilled paper *injunção* + guide to paying the court fee (DUC) | Escalation to a partner lawyer or *solicitador*, paid by the customer directly |
-| **Metric** | Claim packs a month → % paid within 30 days (target from Q1 baseline) | Share of closed cases with an outcome recorded |
-| **Out of scope** | Electronic filing (Citius is open only to lawyers and *solicitadores*); filing for the customer | Third-party collection (ADR-0001) |
+| **Problem** | After the reminders, the client still doesn't pay, and the *injunção* is tedious | The next step needs a lawyer or *solicitador*: electronic filing (Citius), or court if the client contests (*oposição*) |
+| **Idea** | Prefilled paper *injunção* + guide to paying the court fee (DUC) | Escalation to a partner lawyer or *solicitador*, paid by the customer directly: files electronically if the customer doesn't want the paper route; represents the customer if the client contests |
+| **Metric** | Court claim packs a month → % paid within 30 days (target from Q1 baseline) | Share of escalated cases that end paid (no target: no baseline yet) |
+| **Out of scope** | Electronic filing (Citius is open only to lawyers and *solicitadores*: Phase 2); filing for the customer | Third-party collection (ADR-0001) |
 | **Risk** | The data sheet follows the annex field list and is not yet compared with the official form (Portaria 21/2020) | No partner-lawyer agreement signed yet |
 
 <!--
-The assignment asks for at least one initiative with a phased approach. The court claim is one: Phase 1 is what a customer can do alone, on paper; Phase 2 starts when the client contests: the case goes to court, where a lawyer can become mandatory, so the customer escalates it to a partner lawyer or solicitador and pays them directly. That is the same hand-off as on the Market Opportunity slide and in C's caveats.
+The assignment asks for at least one initiative with a phased approach. The court claim is one: Phase 1 is what a customer can do alone, on paper; Phase 2 starts where the law needs a lawyer or solicitador. The customer escalates the case to a partner, who files electronically for customers who don't want the paper route, and represents the customer if the client contests. The customer pays the partner directly, so we never do third-party collection. The contested case is the same hand-off as on the Market Opportunity slide and in C's caveats. Its metric is the share of escalated cases that end paid; it has no target until we have a baseline.
 -->
 
 ---
@@ -746,11 +746,11 @@ footer: "Backup · Influence × interest map after Melegati & Neves 2026, Lectur
 
 | | **Low interest** | **High interest** |
 |---|---|---|
-| **High influence** | **Keep satisfied:** Legal & Compliance team (viability) · Finance & Executive Leadership (viability) | **Manage closely:** Sales, Marketing & GTM (value) · DevOps / Security (feasibility) |
+| **High influence** | **Keep satisfied:** Finance & Executive Leadership (viability) | **Manage closely:** Legal & Compliance team (viability) · Sales, Marketing & GTM (value) · DevOps / Security (feasibility) |
 | **Low influence** | **Monitor:** none | **Keep informed:** Operations & Customer Support (usability) |
 
-- **Keep satisfied:** the Legal & Compliance team approves the launch; Finance & Executive Leadership governs the Year 1 gate.
-- **Manage closely:** at the quarterly roadmap reviews. Sales, Marketing & GTM recruits the first 20 Porto accounting firms; DevOps / Security runs the SAF-T PT ingestion and audit trails.
+- **Keep satisfied:** Finance & Executive Leadership governs the Year 1 gate.
+- **Manage closely:** at the quarterly roadmap reviews. The Legal & Compliance team approves the launch and signs the partner agreements that the court claim's Phase 2 depends on; Sales, Marketing & GTM recruits the first 20 Porto accounting firms; DevOps / Security runs the SAF-T PT ingestion and audit trails.
 - **Keep informed:** Operations & Customer Support guides customers through the paper *injunção* filing.
 - In brackets, the product risk each one helps cover. The retained legal specialist is an outside paid specialist, not an internal stakeholder, so is not on the map.
 
