@@ -218,7 +218,7 @@ footer: "Team roles and salaries: course assignment ($300k ≈ €280k at ~0.93 
 <!--
 The assignment fixes the Year 1 technical team at 7 people costing $300k (≈ €280k). None of the 7 is a lawyer, and we add no legal person to the team. Instead we budget €15k for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). This sits alongside €15k for cloud/APIs and €15k for the Porto pilot—bringing total Year 1 spend to €325k. For the PM hire we prefer someone with a background in Portuguese commercial law. Years 2 and 3 (€420k and €600k) keep the same 7-person team and add support, marketing and infrastructure as customers grow; these are team estimates, not hires we have planned in detail.
 
-The capacity split, about 35% Now, 45% Next and 20% Later, follows Part D's Now–Next–Later roadmap, which lists what goes in each.
+The capacity split follows Part D's Now–Next–Later roadmap.
 -->
 
 ---
