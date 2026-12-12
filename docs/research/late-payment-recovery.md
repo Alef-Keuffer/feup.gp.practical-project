@@ -171,7 +171,7 @@ Under the old law, third-party debt-collection companies were in effect *procura
 | TOConline | UNVERIFIED (accountant-licensed) | No | No | ~€9/mo |
 | Vendus | Not listed | No | No | €6.25–9/mo |
 | Cegid PHC / Primavera-Jasmin | UNVERIFIED | UNVERIFIED | No | quote |
-| Odoo app "PT Juros de Mora" | demand letter | **Yes** (ECB+8pp, €40) | No | €87.77 one-off |
+| Odoo app "PT Juros de Mora" | demand letter | **Yes** (ECB+8pp, €40) | No | €89.44 one-off (checked 5 Dec 2026) |
 
 **(b) Dunning/AR SaaS:**
 - Upflow (quote), Chaser (€239–1,079/mo), Paidnice ($69–389/mo; has late fees/interest), Kolleno ($545+/user/mo).
