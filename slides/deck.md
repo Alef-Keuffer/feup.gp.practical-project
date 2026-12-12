@@ -210,7 +210,7 @@ footer: "Team roles and salaries: course assignment ($300k ≈ €280k at ~0.93 
 | Cost category | Year 1 detail | Annual cost |
 |---|---|---|
 | **Core product team (7 FTEs)** | 1 PM ($45k), 4 Engineers ($160k), 1 Architect ($60k), 1 QA ($35k) | **$300k (≈ €280k)** |
-| **Non-headcount operating costs** | Cloud & data APIs (€15k), retained PT legal domain expert (€15k), Porto pilot & accountant GTM (€15k) | **≈ €45k** |
+| **Non-headcount operating costs** | Cloud & data APIs (€15k), retained legal specialist (€15k), Porto pilot & accountant GTM (€15k) | **≈ €45k** |
 | **Total Year 1 budget** | | **≈ €325k** |
 
 **Year 1 capacity allocation (Now → Next → Later)**
@@ -219,7 +219,7 @@ footer: "Team roles and salaries: course assignment ($300k ≈ €280k at ~0.93 
 - **Later (Q4+, ~20%):** Outcome-data pipeline for risk-model training and *solicitador* escalation workflow.
 
 <!--
-The assignment fixes the Year 1 technical team at 7 people costing $300k (≈ €280k). Because none of the 7 is a legal domain expert, we budget €15k for a retained Portuguese lawyer/solicitador advisor from day one (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117), alongside €15k for cloud/APIs and €15k for the Porto pilot—bringing total Year 1 spend to €325k. Years 2 and 3 (€420k and €600k) keep the same 7-person team and add support, marketing and infrastructure as customers grow; these are team estimates, not hires we have planned in detail.
+The assignment fixes the Year 1 technical team at 7 people costing $300k (≈ €280k). None of the 7 is a lawyer, and we add no legal person to the team. Instead we budget €15k for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). This sits alongside €15k for cloud/APIs and €15k for the Porto pilot—bringing total Year 1 spend to €325k. For the PM hire we prefer someone with a background in Portuguese commercial law. Years 2 and 3 (€420k and €600k) keep the same 7-person team and add support, marketing and infrastructure as customers grow; these are team estimates, not hires we have planned in detail.
 
 Capacity follows our Now–Next–Later roadmap: Q1 proves the value hypothesis in Porto with the full-chain MVP; Q2–Q3 removes friction through SAF-T PT and invoicing integrations; Q4 prepares the outcome-data moat and Phase 2 escalation.
 -->
@@ -230,7 +230,7 @@ footer: "Stakeholder roles outside the core technical team, per course assignmen
 
 # Five shared internal stakeholders are critical to ship legally and scale through accountants.
 
-- **Legal & Compliance (embedded domain expert):** keeps us a software tool, not an unlicensed debt collector; restricts risk levels to companies only; signs partner-lawyer agreements.
+- **Legal & Compliance team:** approves launch; keeps us a software tool, not an unlicensed debt collector; restricts risk levels to companies only; signs partner-lawyer agreements.
 - **Sales, Marketing & GTM:** Recruits the first 20 Porto accounting firms, manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
 - **Operations & Customer Support:** Guides customers through paper *injunção* filing (DUC payment + local court secretariat) and handles client disputes or data-correction requests.
 - **DevOps / Security:** Runs encrypted SAF-T PT ingestion, audit trails for sent notices, and public-register data pipelines.
@@ -238,6 +238,8 @@ footer: "Stakeholder roles outside the core technical team, per course assignmen
 
 <!--
 These are shared resources outside our 7-person product and engineering team.
+
+The Legal & Compliance team is the company's shared internal legal team. In Year 1 it gives us about 2 days a month, plus a sign-off sprint in Q1 before the Porto launch; that is a team estimate. It approves the product before launch, reviews the GDPR side of risk levels, which we give to sociedades only (ADR-0002), and signs the partner-lawyer agreements. The Lei 10/2024 and injunção detail comes from the retained legal specialist on the Budget slide.
 
 The statutes behind Legal: Lei 10/2024 art. 12.º (advertising acts reserved to lawyers) and the GDPR as read in the CJEU SCHUFA case (ADR-0001, ADR-0002). Two are existential for this specific product: Legal & Compliance, because crossing the line into third-party collection under Lei 10/2024 or scoring a sole trader under GDPR is a company-ending risk; and GTM, because at €15/month we cannot afford paid-ad CAC—accountants and invoicing partners are the only viable channel.
 -->
