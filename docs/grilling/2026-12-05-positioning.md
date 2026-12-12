@@ -18,7 +18,7 @@ Grilling session, 2026-12-05. Goal: prepare the Product Positioning slides (poin
 
     > **Ana, 38, *sócia-gerente* of a 6-person design and IT consultancy in Porto.** Sells to companies on 30–60 day terms.
     > - **Behaviour today:** invoices in Moloni, tracks late payments in a spreadsheet, chases by email when she remembers. Nobody in the firm works in finance.
-    > - **Frustrations:** two or three clients always pay late; she doesn't charge the interest the law grants, to protect the relationship; she doesn't know what an injunção involves.
+    > - **Frustrations:** two or three clients always pay late; she doesn't charge the interest the law grants, to protect the relationship; she doesn't know how to take an unpaid invoice to court (the *injunção*).
     > - **Goal:** get paid on time without losing clients. She wants to know before the deal who is likely to pay late, and to chase and charge interest quickly and politely.
 
     The frustrations follow the Problem slide's sources: 72% of firms never charge late-payment interest and two in three delay chasing to protect the relationship (Iberinform 2026). The firm size, the terms and the invoicing tool are assumptions. "20–60 invoices a month" stays in the notes as an assumption, not on the slide.
@@ -57,7 +57,7 @@ Grilling session, 2026-12-05. Goal: prepare the Product Positioning slides (poin
     3. **Legal design for Portugal**: self-service under Lei 10/2024 ([ADR-0001](../adr/0001-self-service-only.md)) and risk levels for *sociedades* only under the GDPR ([ADR-0002](../adr/0002-risk-levels-for-sociedades-only.md)), so the product is legal to sell and to use.
 
     These match the backup slide "Why an acquirer would want us" (outcome data and distribution).
-17. **Honesty about the moat goes in the notes**: the strongest strength, outcome data, is built over time and is thin at launch. The slide doesn't claim it today.
+17. **Honesty about the moat goes in the notes**: the strongest strength, outcome data, is built over time and is thin at launch. The slide dates it to 2029.
 
 ## Backup slides
 
@@ -96,9 +96,9 @@ Not found: TOConline's reminder and interest features, Blue Screen LMS's prices 
 ## To agree with teammates
 
 - **Everyone:** the persona (decisions 3–9), before the Market Opportunity slide sizes the SAM on it.
-- **Market Opportunity (C):** the competitor prices above as input for the price, now agreed at €15/month (€180 a year). Invoicing tools start at €3–8.33 a month and collection alerts cost €29 a month at InvoiceXpress; eInforma sells a risk report for €30.
+- **Market Opportunity (C):** the competitor prices above as input for the price, proposed at €15/month (€180 a year). Invoicing tools start at €3–8.33 a month and collection alerts cost €29 a month at InvoiceXpress; eInforma sells a risk report for €30.
 - **Roadmap (D):** the persona interviews (decision 7), with *sociedade* owners in the 2027 beachhead, are the first experiment. A SAF-T import belongs in year 1, because the 2027 baselines come from each customer's invoice history. Integrations with two or more invoicing tools (key strength 2) are the 2028 stage, so they are not a Next initiative on the year-1 roadmap. Accountants are in the channel from 2027.
-- **Accountant incentive (group decision, 10 Dec 2026):** the accountant recommends us because clients with healthy cash flow pay the accountant's fees on time. No referral fee, so the €15 economics don't change.
+- **Accountant incentive (proposed by João, 10 Dec 2026, pending group confirmation):** the accountant recommends us because clients with healthy cash flow pay the accountant's fees on time. No referral fee, so the €15 economics don't change.
 - **MVP (E):** the demo should show differentiator 1, the chain, and the recommended action of differentiator 2.
 
 ## References

@@ -117,8 +117,8 @@ footer: "Direct and indirect competition, key strengths, differentiators after M
 
 | **Differentiators:** why Ana picks us | **Key strengths:** why it lasts |
 |---|---|
-| The whole chain, from her own invoices: risk check, reminders, legal interest and €40 fee per late invoice, prefilled court claim (*injunção*) | **Outcome data** that compounds: more customers, better recommended actions |
-| A recommended action (deposit, shorter terms, contract clause), not a bare risk report | **Distribution** (to build, 2028): inside the invoicing tools and through the accountants Ana already uses |
+| The whole chain, from her own invoices: risk check, reminders, legal interest and €40 fee per late invoice, prefilled court claim (*injunção*) | **Outcome data** (from 2029) that compounds: more customers, better recommended actions |
+| A recommended action (deposit, shorter terms, contract clause), not a bare risk report | **Distribution:** through the accountants Ana already uses (2027); inside the invoicing tools (to build, 2028) |
 | Built for Portuguese law and Portuguese invoicing tools | **Legal to sell as software:** the customer sends every message (no collection licence); risk levels for companies only (no personal credit scores) |
 
 <!--
@@ -258,7 +258,7 @@ Only for Q&A. Every product on the same criteria, as the lecture's benchmark ask
 
 What it changes for us. Risk reports are cheap and self-service, 30 euros at eInforma, so what we sell with the risk level is the recommended action. The interest calculation exists in an Odoo module and injunção templates are free, but no product chains the pieces from the customer's own invoices. Invoicing tools start at 3 to 8.33 euros a month. Ana pays our 15 euros on top of her invoicing tool, not instead of it: see the backup on whether 15 euros pays for itself. No dunning product supports Portuguese invoicing tools or the injunção.
 
-Not found: TOConline's reminder and interest features, Blue Screen's prices, Intrum's fees. Sage 50's price is not on the slide because we could not read its price page. Moloni's price was rechecked on 10 December 2026: Base is 8.33 euros a month excl. VAT, and the old 3.50-euro plan is gone. Our price, 15 euros a month or 180 a year, is the one on the Market Opportunity slide.
+Not found: TOConline's reminder and interest features, Blue Screen's prices, Intrum's fees. Sage 50's price is not on the slide because we could not read its price page. Moloni's price was rechecked on 10 December 2026: Base is 8.33 euros a month excl. VAT, and the old 3.50-euro plan is gone. Our price, 15 euros a month or 180 a year.
 -->
 
 ---
@@ -292,8 +292,9 @@ footer: "Backup · ADR-0003, integrate with invoicing tools, proposed, pending g
 
 **What they can't copy quickly**
 
-- **Outcome data:** they know when an invoice was paid, not what made it paid: which reminder worked, whether interest was charged, how the injunção ended.
-- **Focus:** an €8/month invoicing tool has little reason to build recovery and court workflows for the minority of its users who chase late invoices.
+- **2027: speed and the integration.** We ship first and read their SAF-T export. No partnership is signed yet.
+- **Outcome data (2029):** they know when an invoice was paid, not what made it paid.
+- **Focus:** an €8.33/month invoicing tool has little reason to build recovery and court workflows for the minority of its users who chase late invoices.
 
 **Why it matters less:** we integrate with them and sell through them, which makes them our channel and a possible acquirer.
 
