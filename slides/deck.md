@@ -213,15 +213,12 @@ footer: "Team roles and salaries: course assignment ($300k ≈ €280k at ~0.93 
 | **Non-headcount operating costs** | Cloud & data APIs (€15k), retained legal specialist (€15k), Porto pilot & accountant GTM (€15k) | **≈ €45k** |
 | **Total Year 1 budget** | | **≈ €325k** |
 
-**Year 1 capacity allocation (Now → Next → Later)**
-- **Now (Q1, ~35%):** Core MVP (risk check on public data, reminders, 10.40% + €40 interest, paper *injunção* pack + DUC guide) and Porto customer interviews.
-- **Next (Q2–Q3, ~45%):** SAF-T PT import (the first integration, no partner needed) and accountant partner portal. API integrations with invoicing tools are 2028.
-- **Later (Q4+, ~20%):** Outcome-data pipeline for risk-model training and *solicitador* escalation workflow.
+**Year 1 capacity: ~35% Now · ~45% Next · ~20% Later (roadmap in part D)**
 
 <!--
 The assignment fixes the Year 1 technical team at 7 people costing $300k (≈ €280k). None of the 7 is a lawyer, and we add no legal person to the team. Instead we budget €15k for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). This sits alongside €15k for cloud/APIs and €15k for the Porto pilot—bringing total Year 1 spend to €325k. For the PM hire we prefer someone with a background in Portuguese commercial law. Years 2 and 3 (€420k and €600k) keep the same 7-person team and add support, marketing and infrastructure as customers grow; these are team estimates, not hires we have planned in detail.
 
-Capacity follows our Now–Next–Later roadmap: Q1 proves the value hypothesis in Porto with the full-chain MVP; Q2–Q3 removes friction through SAF-T PT and invoicing integrations; Q4 prepares the outcome-data moat and Phase 2 escalation.
+The capacity split follows Part D's Now–Next–Later roadmap.
 -->
 
 ---
