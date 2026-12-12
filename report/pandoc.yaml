@@ -1,6 +1,7 @@
 input-files:
   - ${.}/problem.md
   - ${.}/vision.md
+  - ${.}/positioning.md
   - ${.}/strategy.md
   - ${.}/market-and-business-case.md
 bibliography: ${.}/references.bib
