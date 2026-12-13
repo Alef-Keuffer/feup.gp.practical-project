@@ -64,6 +64,9 @@ const year1Cost = teamEur + sum(Object.values(inputs.year1))
 const fixedOther = inputs.year1.cloud + inputs.year1.legalSpecialist
 const variableShare = 1 - inputs.grossMargin
 
+// The outcome guarantee's expected refunds per new customer: the claim rate of the first months' price (decision 9).
+const guaranteeCost = (price) => inputs.claimRate * inputs.guaranteeMonths * price
+
 /**
  * The 3-year plan. Year 1 costs its budget; Years 2 and 3 cost the team, the other fixed costs, the variable share of
  * revenue, and the CAC of each new customer (grilling record 2026-12-13, decision 4). `guarantee` adds the outcome
@@ -76,7 +79,7 @@ function plan({ price = inputs.price, scale = 1, cac = inputs.cac, churn = input
   const netNew = targets.map((t, i) => t - (targets[i - 1] ?? 0))
   const churned = average.map((c) => c * churn * 12)
   const newCustomers = netNew.map((n, i) => n + churned[i])
-  const perNewCustomer = cac + (guarantee ? inputs.claimRate * inputs.guaranteeMonths * price : 0)
+  const perNewCustomer = cac + (guarantee ? guaranteeCost(price) : 0)
   const variable = revenue.map((r) => r * variableShare)
   const acquisition = newCustomers.map((n) => n * perNewCustomer)
   const costs = revenue.map((_, i) => (i === 0 ? year1Cost : teamEur + fixedOther + variable[i] + acquisition[i]))
@@ -118,10 +121,10 @@ const lateInterest = (lateCash * inputs.statutoryRate * inputs.averageDaysLate) 
 const margin = inputs.price * inputs.grossMargin
 const ltv = margin * inputs.lifetimeMonths
 
-// The outcome guarantee (decision 9): the refund, its expected cost per new customer at the claim rate, the CAC it must
-// bring the channel CAC below to pay for itself (rounded down: €31.50 gives €31), and its cost in the 2027 pilot.
+// The outcome guarantee (decision 9): the refund, its expected cost per new customer, the CAC it must bring the channel
+// CAC below to pay for itself (rounded down, so "about" never overstates it), and its cost in the 2027 pilot.
 const guaranteeRefund = inputs.guaranteeMonths * inputs.price
-const guaranteeCostPerCustomer = inputs.claimRate * guaranteeRefund
+const guaranteeCostPerCustomer = guaranteeCost(inputs.price)
 const guaranteeCac = Math.floor(inputs.cac - guaranteeCostPerCustomer)
 const pilotRefunds = base.targets[0] * guaranteeCostPerCustomer
 
