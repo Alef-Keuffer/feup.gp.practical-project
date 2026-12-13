@@ -1,6 +1,6 @@
 # Grading rubric
 
-A self-assessment of the deliverables in [`docs/assignment.md`](assignment.md), applied once, before submission; each gap becomes an issue. It describes a strong answer to the assignment for any group's product, so it is never bent to fit what a deck already does. The decisions behind it are in [`docs/grilling/2026-12-13-assignment-rubric.md`](grilling/2026-12-13-assignment-rubric.md).
+A self-assessment of the deliverables in [`docs/assignment.md`](assignment.md), against the assignment and its grading criteria, applied once, before submission; each gap becomes an issue. It describes a strong answer to the assignment for any group's product, so it is never bent to fit what a deck already does. The decisions behind it are in [`docs/grilling/2026-12-13-assignment-rubric.md`](grilling/2026-12-13-assignment-rubric.md), amended by [`docs/grilling/2026-12-13-professors-grading-criteria.md`](grilling/2026-12-13-professors-grading-criteria.md).
 
 It covers every deliverable: the deck PDF (main and backup slides), the live 15-minute talk, the MVP demo, the MVP prompt and the optional justification PDF. The live talk gets only checkable criteria, never delivery style.
 
@@ -10,7 +10,7 @@ It covers every deliverable: the deck PDF (main and backup slides), the live 15-
 
 Every criterion carries one tier, with its source in brackets.
 
-- **Assignment:** stated outright in `docs/assignment.md`.
+- **Assignment:** stated outright in the assignment or its grading criteria (both in `docs/assignment.md`, the criteria under "Assessment").
 - **Inferred:** a direct reading of the assignment's wording. Example: "executives with less time" means each slide title states its message.
 - **Course:** what the lectures and course books teach. The graders taught it, so they will probably look for it. Cited as "L4 s11" (Melegati & Neves 2026, Lecture 4, slide 11) or by book and chapter. Lectures 3 and 5 have no slides. Course material is cited here, never copied.
 - **Professor:** feedback the professor gave the group, written so it applies to any product.
@@ -18,7 +18,7 @@ Every criterion carries one tier, with its source in brackets.
 
 ### Levels
 
-Three levels, unweighted: **Missing / Meets / Strong**. The assignment publishes no weights, so the rubric invents none.
+Three levels, unweighted: **Missing / Meets / Strong**. The grading criteria weight only their two parts, so the rubric invents no per-item weights.
 
 One rule sets the line between them:
 
@@ -27,6 +27,14 @@ One rule sets the line between them:
 
 Each row's descriptors are written to fit that rule. A Strong descriptor may name the section it must agree with.
 
+### Weights
+
+The grading criteria split the grade into two parts: Deliverables, 75%, and Application of course content, 25% (see Graded items). The split is used only to order the gap issues, never to score a row:
+
+1. Missing rows in the Deliverables part come first.
+2. Any other gap in a row a graded item names comes next.
+3. Gaps in rows no graded item names come last.
+
 ### Row template
 
 Each section is a table, one row per criterion, one line per level cell:
@@ -34,6 +42,33 @@ Each section is a table, one row per criterion, one line per level cell:
 | Criterion | Tier (source) | Missing | Meets | Strong |
 | --- | --- | --- | --- | --- |
 | What is assessed | Tier (where it comes from) | What a failing answer looks like | Present and correct | Survives the first follow-up question |
+
+## Graded items
+
+The grading criteria list 20 graded items. Each maps to the sections and rows that assess it. Rows that no item names, such as Capacity & stakeholders' Cost and Effort fits capacity rows, and the Justification PDF section, are ungraded.
+
+| Graded item | Part | Sections and rows that assess it |
+| --- | --- | --- |
+| Problem / Opportunity | Deliverables | Problem (all rows) |
+| Product Vision | Deliverables | Vision (all rows) |
+| Product Positioning | Deliverables | Positioning (all rows) |
+| Product Investment Case | Deliverables | Market Opportunity (all rows); Go/No-go (all rows) |
+| Product Strategy (2-3 years) | Deliverables | Strategy (all rows) |
+| Annual roadmap (Now-Next-Later) | Deliverables | Roadmap & success metrics: Both views, A visual, Initiatives, not features, A phased initiative, Now is earned, Experiments that validate assumptions, Horizons, not promises, Dependencies |
+| Success metrics per key initiative | Deliverables | Roadmap & success metrics: A metric for each initiative, Outcome, not output, Leading and lagging, The year-end metric is the problem, Targets have a basis |
+| Stakeholders needed | Deliverables | Capacity & stakeholders: Role fit, Shared stakeholders booked, Stakeholders from outside the team, Stakeholder concerns |
+| MVP (demo) | Deliverables | MVP (all rows); Live talk: Demo slot |
+| MVP prompt / AI process | Deliverables | MVP prompt (all rows); MVP: Working MVP built with AI |
+| Executive presentation quality | Deliverables | The deck as a whole (all rows); Story & consistency (all rows); Live talk (all rows); each section's Executive read row |
+| Q&A handling | Deliverables | Q&A backup (all rows) |
+| Product role and lifecycle | Application of course content | Application of course content: Product role and lifecycle |
+| Personas, segments and benchmark | Application of course content | Application of course content: Personas, segments and benchmark |
+| MVP and product-market fit thinking | Application of course content | Application of course content: MVP and product-market fit thinking |
+| Vision, strategy and roadmap logic | Application of course content | Application of course content: Vision, strategy and roadmap logic |
+| Metrics and KPIs | Application of course content | Application of course content: Metrics and KPIs |
+| Stakeholder management | Application of course content | Application of course content: Stakeholder management |
+| Requirements and product scope | Application of course content | Application of course content: Requirements and product scope |
+| Use of AI for the MVP | Application of course content | Application of course content: Use of AI for the MVP |
 
 ## Problem
 
@@ -230,6 +265,26 @@ Cohesion is a property between sections, not a degree of depth: a slide can be s
 | One term per thing | Inferred (an executive who meets two names for one thing assumes two things) | Avoided terms appear in the deliverables. | No avoided term appears in the deck. | No avoided term appears in the deck, the report or the MVP. |
 | One value per figure | Inferred (an executive who sees two values for one figure trusts neither) | A figure has different values across deliverables. | Every figure in the deck and report comes from the model. | The MVP's constants also match the model's inputs, so every figure has one value everywhere. |
 
+## Application of course content
+
+The grading criteria give a quarter of the grade to applying the course's content, in eight topics, one row each. These rows replace the general level rule with this one:
+
+- **Meets:** the concept is visibly applied in a deliverable.
+- **Strong:** it is also named in the course's own term and cited, by lecture and slide or by book and chapter, in the slide's citation footer or in that slide's speaker notes.
+
+The justification PDF counts only as extra: a citation found only there does not reach Strong, because graders may never open an optional PDF. Five topics are already assessed by other sections, so their rows point to those rows instead of repeating them.
+
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| Product role and lifecycle | Assignment (Assessment: "Product role and lifecycle"); Course (L2 s5–15; L8 s22–23; Kittlaus 2.6, 4.5) | The deliverables never say where the product sits in its lifecycle, or the plan does work that belongs to another stage. | The deck places the product at a lifecycle stage, and the plan does that stage's work, such as discovery and validation with customers for a new product, with the product manager owning the outcomes. | Also uses the lecture's stage names (conception and creation, market introduction, growth, maturity, decline, withdrawal) and cites them, and the requirements put first fit the stage (L8 s22). |
+| Personas, segments and benchmark | Assignment (Assessment: "Personas, segments and benchmark"); Course (as in the rows named) | Any of the rows named in Meets is Missing. | Positioning's Persona, User and buyer, Target segment and Competition benchmark rows are at Meets or above. | Those rows are at Meets or above, and persona, customer segment and competition benchmark are named in the course's terms and cited. |
+| MVP and product-market fit thinking | Assignment (Assessment: "MVP and product-market fit thinking"; Your first workable and presentable MVP: "to see if it can reach product-market fit"); Course (L4 s33; L7 s22; Ries Ch 6, Ch 8) | The MVP is shown as a first release, with no assumption it tests and no route to product-market fit. | The MVP is shown as the smallest version that tests an important assumption, and the deck says what evidence of product-market fit would let the product scale. | Also names minimum viable product, build-measure-learn and product-market fit in the course's terms and cites them, and the evidence agrees with Go/No-go's kill gate. |
+| Vision, strategy and roadmap logic | Assignment (Assessment: "Vision, strategy and roadmap logic"); Course (as in the rows named) | Any of the rows named in Meets is Missing. | The Vision and Strategy rows, Roadmap & success metrics' Both views and Initiatives, not features rows, and Story & consistency's Unbroken thread row are at Meets or above. | Those rows are at Meets or above, and product vision, strategic pillars and Now-Next-Later are named in the course's terms and cited. |
+| Metrics and KPIs | Assignment (Assessment: "Metrics and KPIs"); Course (as in the rows named) | Any of the rows named in Meets is Missing. | Strategy's Measurable row and Roadmap & success metrics' A metric for each initiative, Outcome, not output and Leading and lagging rows are at Meets or above. | Those rows are at Meets or above, and outcome metrics and leading and lagging metrics are named in the course's terms and cited. |
+| Stakeholder management | Assignment (Assessment: "Stakeholder management"); Course (as in the rows named) | Any of the rows named in Meets is Missing. | Capacity & stakeholders' Shared stakeholders booked, Stakeholders from outside the team and Stakeholder concerns rows, and Q&A backup's Other functions' concerns row, are at Meets or above. | Those rows are at Meets or above, and stakeholder mapping and the four product risks are named in the course's terms and cited. |
+| Requirements and product scope | Assignment (Assessment: "Requirements and product scope"); Course (L8 s12–15, s18–21; Kittlaus 3.5) | Scope is never stated: nothing says what the product does and what it does not. | The deck states the product's functional and quality scope and what is out of it, and each requirement in scope traces from the vision through an initiative. | Also names functional and quality requirements and the chain from vision to requirement in the course's terms and cites them. |
+| Use of AI for the MVP | Assignment (Assessment: "Use of AI for the MVP"; Your first workable and presentable MVP: "you should use AI for this") | Any of the rows named in Meets is Missing. | MVP's Working MVP built with AI row and MVP prompt's Regenerating prompt and Generated at the end rows are at Meets or above. | Those rows are at Meets or above, and the deck or its notes show how AI was used, backed by the prompt log. No lecture or book covers building with AI, so there is no course term to cite. |
+
 ## Source map
 
 The lectures (Melegati & Neves 2026) and course book chapters that cover each section. Lectures 1, 2, 4, 6, 7 and 8 have slides; 3 and 5 were in-class exercises without slides. The files are in the main checkout's `docs/books/`, which is gitignored (see `README.md`, under "Checking citations").
@@ -253,3 +308,4 @@ Books: Cagan, _INSPIRED_ (2017); Kittlaus & Fricker, _Software Product Managemen
 | Q&A backup | L8 s17 (stakeholders and the four product risks); L2 s27–40 (typical conflicts with each function) | Cagan Ch 56 (Testing Business Viability), Ch 61 (Managing Stakeholders) |
 | The deck as a whole | L4 s10 (product identity); L4 s26 (visual, easy to read for executives) | Cagan Ch 31 (Product Evangelism) |
 | Story & consistency | L8 s12–15 (a visible thread from vision to scope); L4 s29 (connect roadmap items to strategy pillars); L7 s14 (metrics connect to a product goal) | Perri Ch 12 (Creating a Good Strategic Framework); Cagan Ch 24 (Product Vision and Product Strategy) |
+| Application of course content | L2 s5–15 (product lifecycle, the product role); L4 s33 (MVP); L7 s22 (build-measure-learn, product-market fit); L8 s12–15, s18–23 (vision to requirements, functional and quality requirements, lifecycle stage and requirements); the other topics as in their sections | Kittlaus 2.6 (The Role and Organization of SPM), 3.5 (Product Definition), 4.5 (Product Life Cycle Management); Ries Ch 6 (Test), Ch 8 (Pivot (or Persevere)) |
