@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     # Not only slides: the deck's figures come from model/, a Slidev or actions bump changes the build, and this workflow's own edits must deploy too.
-    # `.github/scripts/` is the publish step, so a change there has to go out as well. `mvp/` is built into the site at mvp/.
+    # `.github/scripts/` holds the build and the publish step, so a change there has to go out as well. `mvp/` is built into the site at mvp/.
     paths: ["slides/**", "model/**", "mvp/**", "package.json", "package-lock.json", ".github/workflows/deck.yml", ".github/scripts/**"]
   workflow_dispatch:
 
@@ -27,15 +27,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      # Hash routing is set here, not in the deck: with `routerMode: hash` in the deck, `slidev export-notes` prints one wrong page.
-      # `--out` is relative to the deck's folder; the exports' `--output` is relative to the working directory.
-      - run: npx slidev build slides/deck.md --base /feup.gp.practical-project/ --router-mode hash --out ../_site
-      - run: npx slidev export slides/deck.md --output _site/deck.pdf
-      - run: npx slidev export-notes slides/deck.md --output _site/deck-notes.pdf
-      # Each slide with its notes. It fails if it holds a different number of slides than deck.pdf.
-      - run: node slides/export-handout.mjs _site/deck.pdf _site/deck-handout.pdf
-      # The MVP demo, served at mvp/ beside the deck. It has its own package.json, and its base "./" works under any path.
-      - run: npm ci --prefix mvp && npm run build --prefix mvp && cp -r mvp/dist _site/mvp
+      - run: .github/scripts/build-site.sh /feup.gp.practical-project/
       - uses: actions/upload-artifact@v7
         with:
           name: site
