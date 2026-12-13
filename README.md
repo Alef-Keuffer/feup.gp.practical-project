@@ -39,7 +39,7 @@ pandoc -d report/pandoc.yaml -o report/justification.pdf
 
 ### Figures
 
-Every figure that is an input to a calculation, or the result of one, comes from `model/` and is written `{{name}}`, with no spaces inside the braces, in the deck and the report; figures that feed no calculation stay as text.
+Every figure that is an input to a calculation, or the result of one, comes from `model/` and is written `{{name}}`, with no spaces inside the braces, in the deck and the report. A decided threshold repeated in more than one place also comes from the model, even when no calculation uses it. Every other figure that feeds no calculation stays as text.
 
 - `model/inputs.mjs`: the inputs, each with a comment naming its source.
 - `model/figures.mjs`: the derived figures, the named formatters (`eur` gives `€19`, `euros` gives `19 euros` for the speaker notes, `plain` gives `228`, and `eurK`, `eurM`, `thousand`, `pct`, `word` and the rest give `€516k`, `€1.44 M`, `420 thousand`, `1.5%`, `five`), and `figures`, the map from each placeholder name to its text.

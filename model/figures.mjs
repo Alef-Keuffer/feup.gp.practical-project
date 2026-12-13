@@ -284,6 +284,10 @@ export const figures = {
   guarantee_net_y3_eur_k: signedEurK(sensitivity.guarantee.net[2]),
   guarantee_peak_cash_eur_k: eurK(sensitivity.guarantee.peakCash),
 
+  // Year-1 Go/Kill gate (Q4 2027)
+  gate_customers: plain(inputs.gateCustomers),
+  gate_charging_share: pct(inputs.gateChargingShare),
+
   // The report's worked calculations: unrounded steps and the best case year by year
   tam_eur: eur(tam),
   sam_eur: eur(sam),
