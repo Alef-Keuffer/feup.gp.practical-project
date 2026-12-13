@@ -183,7 +183,7 @@ footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qu
 <li>≥ 50% of new customers come through partners or accountants</li>
 <li>CAC payback &lt; 12 months, monthly churn &lt; 3%</li>
 </ul></div>
-<div class="stage"><div class="stage-h">2029 · Prevention</div><p class="stage-o">Safer terms before the deal, learned from outcome data</p><p class="stage-c">Risk check Phase 2: a recommended action trained on outcome data; risk levels for <em>sociedades</em> only</p><ul>
+<div class="stage"><div class="stage-h">2029 · Prevention</div><p class="stage-o">Safer terms before the deal, learned from outcome data</p><p class="stage-c">Risk check Phase 2: a risk level and a recommended action learned from outcome data, for <em>sociedades</em> only</p><ul>
 <li>{{target_y3}} paying customers</li>
 <li>≥ 60% of new <em>sociedade</em> clients risk-checked before the first invoice</li>
 <li>Invoices where the recommended action was followed are ≥ 40% less likely to go more than 30 days late</li>
@@ -584,7 +584,7 @@ Only for Q&A. Invoicing tools are the biggest threat: they own the customer and 
 
 Be honest: the interest calculation and the injunção form are easy to copy. An Odoo module already does the interest and the {{late_fee_euros}}, and the forms are free. What we sell is all the pieces in one chain, which is differentiator 1. The defence is focus and, from 2029, the outcome data: they know when an invoice was paid, not what made it paid. In 2027, before that data exists, the defence is speed and the integration with their tools.
 
-If asked how much outcome data there is: by the end of 2027, {{target_y1}} customers with about {{late_invoices_per_month}} late invoice a month each, as on Ana's backup, give about {{outcomes_y1}} outcomes a year ({{target_y1}} × 12). That is thin in 2027; the 2027 defence is speed and the integration; the data moat starts in 2028, when {{target_y2}} customers give about {{outcomes_y2}} a year.
+If asked how much outcome data there is: by the end of 2027, {{target_y1}} customers with about {{late_invoices_per_month}} late invoice a month each, as on Ana's backup, give about {{outcomes_y1}} outcomes a year ({{target_y1}} customers × 12 months). We start recording outcomes only in the last quarter, so 2027 itself records a fraction of that. That is thin in 2027; the 2027 defence is speed and the integration; the data moat starts in 2028, when {{target_y2}} customers give about {{outcomes_y2}} a year.
 
 That is why we integrate with them, first by importing the SAF-T export and later through their APIs, and sell through them and through accountants. A tool that adds us gives its customers a reason to stay, and a tool that buys us gets the outcome data. This decision is ADR-0003, proposed, pending group confirmation.
 -->
