@@ -116,36 +116,12 @@ jobs:
           done < plan.txt
           printf 'deploy=%s\n' "$any" >> "$GITHUB_OUTPUT"
 
-  # Only the deploy holds the lock shared with "Deck": the publish step retries a rejected push, so it needs none.
-  # GitHub keeps one pending job per group and cancels the older one. Each deploy checks out deck-previews
-  # when it starts, so the deploy that replaces a cancelled one carries that run's changes.
-  # Keep this job in step with the deploy job in deck.yml.
   deploy:
     needs: publish
     if: needs.publish.outputs.deploy == 'true'
-    runs-on: ubuntu-latest
-    concurrency:
-      group: pages
-      cancel-in-progress: false
+    uses: ./.github/workflows/pages-deploy.yml
+    # A called workflow can only lower the caller's permissions, so the job grants what the deploy needs.
     permissions:
       contents: read
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: deck-previews
-          path: site
-          persist-credentials: false
-      # Previews are untrusted files: drop links. A tree with no index.html would replace the live site.
-      - run: |
-          find site -type l -delete
-          test -f site/index.html
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
-      - id: deployment
-        uses: actions/deploy-pages@v5

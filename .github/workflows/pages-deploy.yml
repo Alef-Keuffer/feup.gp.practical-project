@@ -1,0 +1,40 @@
+name: Pages deploy
+
+# Called by "Deck" and "Deck preview publish" once they have updated deck-previews. Never runs on its own.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  # Only the deploy holds the `pages` lock: the publish script retries a rejected push, so updates to deck-previews need none.
+  # GitHub keeps one pending job per group and cancels the older one. Each deploy checks out deck-previews
+  # when it starts, so the deploy that replaces a cancelled one carries that run's changes.
+  deploy:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: deck-previews
+          path: site
+          persist-credentials: false
+      # Previews are untrusted files: drop links. A tree with no index.html would replace the live site.
+      - run: |
+          find site -type l -delete
+          test -f site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5

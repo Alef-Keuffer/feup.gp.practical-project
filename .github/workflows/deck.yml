@@ -3,9 +3,9 @@ name: Deck
 on:
   push:
     branches: [main]
-    # Not only slides: the deck's figures come from model/, a Slidev or actions bump changes the build, and this workflow's own edits must deploy too.
+    # Not only slides: the deck's figures come from model/, a Slidev or actions bump changes the build, and this workflow's own edits must deploy too, and so must those to pages-deploy.yml, the deploy it calls.
     # `.github/scripts/` holds the build and the publish step, so a change there has to go out as well. `mvp/` is built into the site at mvp/.
-    paths: ["slides/**", "model/**", "mvp/**", "package.json", "package-lock.json", ".github/workflows/deck.yml", ".github/scripts/**"]
+    paths: ["slides/**", "model/**", "mvp/**", "package.json", "package-lock.json", ".github/workflows/deck.yml", ".github/workflows/pages-deploy.yml", ".github/scripts/**"]
   workflow_dispatch:
 
 permissions:
@@ -59,33 +59,12 @@ jobs:
           SITE: ${{ github.workspace }}/_site
         run: bash .github/scripts/publish-deck-preview.sh
 
-  # Shared with "Deck preview publish", whose deploy job explains the lock. Keep this job in step with that one.
   deploy:
     needs: assemble
     if: needs.assemble.outputs.deploy == 'true'
-    runs-on: ubuntu-latest
-    concurrency:
-      group: pages
-      cancel-in-progress: false
+    uses: ./.github/workflows/pages-deploy.yml
+    # A called workflow can only lower the caller's permissions, so the job grants what the deploy needs.
     permissions:
       contents: read
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: deck-previews
-          path: site
-          persist-credentials: false
-      # Previews are untrusted files: drop links. A tree with no index.html would replace the live site.
-      - run: |
-          find site -type l -delete
-          test -f site/index.html
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
-      - id: deployment
-        uses: actions/deploy-pages@v5
