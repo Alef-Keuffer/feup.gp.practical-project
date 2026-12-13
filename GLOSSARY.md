@@ -12,6 +12,9 @@ _Avoid_: Debt collection, cobrança
 Portugal's fast-track court procedure for an unpaid invoice. The creditor files it itself on the paper form, with no lawyer needed up to €15,000, and gets an enforceable order if the client does not contest.
 _Avoid_: Injunction (a false friend: in English law it orders someone to do or stop doing something), lawsuit
 
+**Citius**:
+The Portuguese courts' web portal. Lawyers and *solicitadores* file there electronically; anyone can search its insolvency notices for free, which is the risk check's Phase 1 public data.
+
 **Escalation**:
 The creditor handing a case to a partner *solicitador* or lawyer, who files the injunção or represents the creditor.
 
