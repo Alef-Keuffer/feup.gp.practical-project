@@ -42,7 +42,7 @@ Every number on the six slides and in their speaker notes, with its source. Pric
 | Upflow: quote only | Benchmark | [Upflow pricing](https://upflow.io/pricing) |
 | Atradius Collections: success fee and set-up fee | Benchmark | [Atradius FAQ (UK)](https://agora.atradiuscollections.com/uk/faq) |
 | Free injunção form, €0 | Benchmark | [forms-legal.com](https://forms-legal.com/pt/portugal/financial/debt/requerimento-injuncao-portugal) |
-| {{price_eur}}/month ({{price_year_eur}} a year), our price | Benchmark, {{price_eur}} backup | Proposed; to agree with the Market Opportunity slide |
+| {{price_eur}}/month ({{price_year_eur}} a year), our price | Benchmark, {{price_eur}} backup | ADR-0005: proposed at {{rejected_price_eur}}, raised to {{price_eur}} after the Year 2 and Year 3 cost check; the Market Opportunity slide's price |
 | ≥ 40% less likely to go more than 30 days late | Competition notes, risk-report notes | The 2029 key result on the Strategy slide, a team target |
 | {{statutory_rate}} a year, statutory commercial late interest, 2H 2026 | {{price_eur}} backup | Aviso n.º 16623/2026/2, DR 3 Jul 2026 (research §3) |
 | Late invoices paid ≥ 30% sooner than in the customer's own history | {{price_eur}} backup | The 2027 key result on the Strategy slide, a team target |

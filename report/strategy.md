@@ -27,7 +27,7 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 | {{days_late}} days late on average, national | Slide, backup | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 5–6 |
 | {{ever_charge_share}} of firms ever charge late-payment interest (100% − {{never_charge_share}}) | Slide, backup | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
 | {{sociedades}} non-financial *sociedades*, 2024 | Backup, notes | [INE, *Empresas em Portugal 2024*](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
-| {{price_eur}} a month per customer | Backup, notes | The group's price, agreed on 10 Dec 2026 with the Market Opportunity slide, not a source |
+| {{price_eur}} a month per customer | Backup, notes | The group's price (ADR-0005): proposed at {{rejected_price_eur}}, raised to {{price_eur}} after the cost check; the Market Opportunity slide's price, not a source |
 | {{team_eur_k}}, the year-1 team's cost | Backup, notes | The team's capacity plan (grilling record, decision 21), not a source |
 | ≈ {{team_break_even}} customers to break even; ≈ {{target_y3_share}} of *sociedades* | Backup, notes | Calculated below |
 | {{target_y1}}, {{target_y2}} and {{target_y3}} paying customers; ≥ 50%, ≥ 30%, ≥ 60% and ≥ 40% targets; more than 30 days late; 2 or more invoicing tools; 10 or fewer days late | Slide | The team's targets (grilling record, decision 20), not a source |
@@ -35,7 +35,7 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 
 ## Calculations
 
-- **Break-even:** {{team_eur_k}} ÷ ({{price_eur}} × 12) = {{team_eur_k}} ÷ {{price_year_eur}} ≈ {{team_break_even_exact}}, so **about {{team_break_even}} customers**. This covers the year-1 team only; the full-cost monthly break-even is about {{break_even_y3}} customers, early in 2029 (`report/market-and-business-case.md`).
+- **Break-even:** {{team_eur_k}} ÷ ({{price_eur}} × 12) = {{team_eur_k}} ÷ {{price_year_eur}} ≈ {{team_break_even_exact}}, so **about {{team_break_even}} customers**. This covers the year-1 team only; the full-cost monthly break-even is about {{monthly_break_even}} customers, around {{break_even_month}} 2029 (`report/market-and-business-case.md`).
 - **Share of *sociedades*:** {{target_y3}} ÷ {{sociedades}} ≈ {{target_y3_share_2dp}}, so **about {{target_y3_share}}**.
 - **Firms that ever charge interest:** 100% − {{never_charge_share}} = **{{ever_charge_share}}**.
 
@@ -67,7 +67,7 @@ Every number on these two backup slides and in their speaker notes, with its sou
 | Number | Where | Source |
 |---|---|---|
 | {{enterprises}} non-financial firms in Portugal, 2024, sole traders included | Backup, notes | [INE, *Empresas em Portugal 2024*](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
-| {{price_eur}} a month per customer | Backup, notes | The group's price, agreed on 10 Dec 2026 with the Market Opportunity slide, not a source |
+| {{price_eur}} a month per customer | Backup, notes | The group's price (ADR-0005): proposed at {{rejected_price_eur}}, raised to {{price_eur}} after the cost check; the Market Opportunity slide's price, not a source |
 | {{unicorn_valuation_usd_b}} valuation | Backup, notes | The usual meaning of a unicorn, not a source |
 | About {{revenue_multiple}}× revenue | Backup, notes | A rule of thumb, the team's assumption with no source (grilling record, decision 22) |
 | ≈ {{unicorn_arr_eur_m}} ARR; ≈ {{unicorn_customers_k}} customers; ≈ {{unicorn_share}} of firms | Backup, notes | Calculated below |

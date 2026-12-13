@@ -55,35 +55,66 @@ const priceYear = inputs.price * 12
 const enterprises = inputs.sociedades + inputs.soleTraders
 const tam = enterprises * priceYear
 const sam = inputs.sociedades * priceYear
-const bestPriceYear = inputs.bestPrice * 12
 const roles = Object.values(inputs.team)
 const teamUsd = sum(roles.map((role) => role.count * role.usd))
 // The plan rounds to €10k: $300k × 0.93 = €279k, taken as €280k.
 const teamEur = roundTo(teamUsd * inputs.eurPerUsd, 1e4)
 const year1Cost = teamEur + sum(Object.values(inputs.year1))
-const costs = [year1Cost, inputs.costY2, inputs.costY3]
+// Years 2 and 3 keep the retained legal specialist and the base cloud.
+const fixedOther = inputs.year1.cloud + inputs.year1.legalSpecialist
+const variableShare = 1 - inputs.grossMargin
 
-/** The 3-year plan at a price, with every customer count scaled by `scale`. */
-function plan(price, scale = 1) {
+/**
+ * The 3-year plan. Year 1 costs its budget; Years 2 and 3 cost the team, the other fixed costs, the variable share of
+ * revenue, and the CAC of each new customer (grilling record 2026-12-13, decision 4). `guarantee` adds the outcome
+ * guarantee's refunds to each new customer from 2028; the 2027 pilot pays its own from the Year 1 budget (decision 9).
+ */
+function plan({ price = inputs.price, scale = 1, cac = inputs.cac, churn = inputs.churn, guarantee = false } = {}) {
   const targets = inputs.targets.map((t) => t * scale)
   const average = inputs.averageCustomers.map((c) => c * scale)
   const revenue = average.map((c) => c * 12 * price)
+  const netNew = targets.map((t, i) => t - (targets[i - 1] ?? 0))
+  const churned = average.map((c) => c * churn * 12)
+  const newCustomers = netNew.map((n, i) => n + churned[i])
+  const perNewCustomer = cac + (guarantee ? inputs.claimRate * inputs.guaranteeMonths * price : 0)
+  const variable = revenue.map((r) => r * variableShare)
+  const acquisition = newCustomers.map((n) => n * perNewCustomer)
+  const costs = revenue.map((_, i) => (i === 0 ? year1Cost : teamEur + fixedOther + variable[i] + acquisition[i]))
   const net = revenue.map((r, i) => r - costs[i])
   let cash = 0
   let peakCash = 0
   for (const n of net) peakCash = Math.max(peakCash, -(cash += n))
-  return { targets, average, arr: targets.map((t) => t * 12 * price), revenue, net, peakCash }
+  const arr = targets.map((t) => t * 12 * price)
+  return { targets, average, arr, revenue, netNew, churned, newCustomers, variable, acquisition, costs, net, peakCash }
 }
-/** Customers whose monthly payments cover a year's cost. */
-const breakEven = (cost, price) => roundTo(cost / 12 / price, 10)
 
-const base = plan(inputs.price)
-const best = plan(inputs.bestPrice, 1 + inputs.bestCustomerUplift)
+const base = plan()
+const best = plan({ scale: 1 + inputs.bestCustomerUplift })
+const highChurn = Math.round(1000 / inputs.lifetimeMonths) / 1000 // the LTV's churn, as shown: 4.2%
+const sensitivity = {
+  highCac: plan({ cac: inputs.highCac }),
+  highChurn: plan({ churn: highChurn }),
+  rejectedPrice: plan({ price: inputs.rejectedPrice }),
+  guarantee: plan({ guarantee: true }),
+}
+
+// Monthly break-even in 2029, growing by the same net new customers each month: price × N covers the monthly fixed
+// costs, the variable share of N's revenue, and the CAC of the month's net new customers and of those replacing churn.
+const netNewPerMonth = base.netNew[2] / 12
+const breakEven =
+  ((teamEur + fixedOther) / 12 + inputs.cac * netNewPerMonth) /
+  (inputs.price * inputs.grossMargin - inputs.cac * inputs.churn)
+const breakEvenMonth = new Date(Date.UTC(2029, Math.ceil((breakEven - base.targets[1]) / netNewPerMonth) - 1))
+  .toLocaleString('en-US', { month: 'long', timeZone: 'UTC' })
+// The channel CAC at which 2029 nets zero, and the round threshold below it at which paid growth slows.
+const breakEvenCac = (base.revenue[2] - teamEur - fixedOther - base.variable[2]) / base.newCustomers[2]
+const cacSlowdown = Math.floor(breakEvenCac / 5) * 5
 
 const lateCash = inputs.sociedadesTurnover * inputs.lateRevenueShare
 const lateInterest = (lateCash * inputs.statutoryRate * inputs.averageDaysLate) / 365
 
-const ltv = inputs.price * inputs.grossMargin * inputs.lifetimeMonths
+const margin = inputs.price * inputs.grossMargin
+const ltv = margin * inputs.lifetimeMonths
 
 const unicornArr = inputs.unicornValuation / inputs.revenueMultiple
 const unicornCustomers = roundTo(unicornArr / priceYear, 1e4)
@@ -145,35 +176,51 @@ export const figures = {
   arr_y3_eur_m: eurM(base.arr[2]),
   revenue_y1_eur_k: eurK(base.revenue[0]),
   revenue_y2_eur_k: eurK(base.revenue[1]),
-  revenue_y3_eur_k: eurK(base.revenue[2]),
+  revenue_y3_eur_m: eurM(base.revenue[2]),
   revenue_total_eur_m: eurM(sum(base.revenue)),
-  cost_y1_eur_k: eurK(costs[0]),
-  cost_y2_eur_k: eurK(costs[1]),
-  cost_y3_eur_k: eurK(costs[2]),
-  cost_total_eur_m: eurM(sum(costs)),
+  cost_y1_eur_k: eurK(base.costs[0]),
+  cost_y2_eur_k: eurK(base.costs[1]),
+  cost_y3_eur_m: eurM(base.costs[2]),
+  cost_total_eur_m: eurM(sum(base.costs)),
   net_y1_eur_k: signedEurK(base.net[0]),
   net_y2_eur_k: signedEurK(base.net[1]),
   net_y3_eur_k: signedEurK(base.net[2]),
   net_total_eur_k: signedEurK(sum(base.net)),
 
+  // The Year 2 and Year 3 cost drivers
+  fixed_other_eur_k: eurK(fixedOther),
+  variable_cost_share: pct(variableShare),
+  churn: pct(inputs.churn),
+  variable_y2_eur_k: eurK(base.variable[1]),
+  variable_y3_eur_k: eurK(base.variable[2]),
+  net_new_y2: plain(base.netNew[1]),
+  net_new_y3: plain(base.netNew[2]),
+  churned_y2: plain(Math.round(base.churned[1])),
+  churned_y3: plain(Math.round(base.churned[2])),
+  new_customers_y2: plain(Math.round(base.newCustomers[1])),
+  new_customers_y3: plain(Math.round(base.newCustomers[2])),
+  acquisition_y2_eur_k: eurK(base.acquisition[1]),
+  acquisition_y3_eur_k: eurK(base.acquisition[2]),
+
   // Break-even and peak cash
   peak_cash_eur_k: eurK(base.peakCash),
-  break_even_y2: plain(breakEven(costs[1], inputs.price)),
-  break_even_y3: plain(breakEven(costs[2], inputs.price)),
-  cost_y2_thousand: thousand(costs[1]),
-  cost_y3_thousand: thousand(costs[2]),
-  cost_y2_month_thousand: thousand(costs[1] / 12),
-  cost_y3_month_thousand: thousand(costs[2] / 12),
+  net_new_per_month: plain(netNewPerMonth),
+  monthly_break_even: plain(roundTo(breakEven, 10)),
+  break_even_month: breakEvenMonth,
   team_break_even: plain(roundTo(teamEur / priceYear, 10)),
+  break_even_cac_eur: eur(Math.round(breakEvenCac)),
+  cac_slowdown_eur: eur(cacSlowdown),
 
   // Unit economics
   cac_eur: eur(inputs.cac),
+  cac_euros: euros(inputs.cac),
   paid_cac_low_eur: eur(inputs.paidAdsCac[0]),
   paid_cac_high_eur: eur(inputs.paidAdsCac[1]),
-  paid_payback_low: plain(Math.round(inputs.paidAdsCac[0] / (inputs.price * inputs.grossMargin))),
-  paid_payback_high: plain(Math.round(inputs.paidAdsCac[1] / (inputs.price * inputs.grossMargin))),
+  paid_payback_low: plain(Math.round(inputs.paidAdsCac[0] / margin)),
+  paid_payback_high: plain(Math.round(inputs.paidAdsCac[1] / margin)),
   gross_margin: pct(inputs.grossMargin),
-  cac_payback_months: plain(Math.round(inputs.cac / (inputs.price * inputs.grossMargin))),
+  margin_eur: `€${fixed(margin, 2)}`,
+  cac_payback_months: plain(Math.round(inputs.cac / margin)),
   lifetime_months: plain(inputs.lifetimeMonths),
   lifetime_churn: pct(1 / inputs.lifetimeMonths, 1),
   ltv_eur: eur(Math.round(ltv)),
@@ -190,13 +237,31 @@ export const figures = {
   unicorn_customers_thousand: thousand(unicornCustomers),
   unicorn_share: pct(unicornCustomers / enterprises),
 
-  // Scenarios
-  best_price_eur: eur(inputs.bestPrice),
+  // Scenarios and sensitivity
   best_uplift: pct(inputs.bestCustomerUplift),
+  best_target_y1: plain(best.targets[0]),
+  best_target_y2: plain(best.targets[1]),
   best_target_y3: plain(best.targets[2]),
   best_arr_y3_eur_m: eurM(best.arr[2]),
+  best_net_y3_eur_k: signedEurK(best.net[2]),
   best_peak_cash_eur_k: eurK(best.peakCash),
-  best_break_even_y3: plain(breakEven(costs[2], inputs.bestPrice)),
+  high_cac_eur: eur(inputs.highCac),
+  high_cac_euros: euros(inputs.highCac),
+  high_cac_net_y3_eur_k: signedEurK(sensitivity.highCac.net[2]),
+  high_cac_peak_cash_eur_k: eurK(sensitivity.highCac.peakCash),
+  high_churn: pct(highChurn, 1),
+  high_churn_net_y3_eur_k: signedEurK(sensitivity.highChurn.net[2]),
+  high_churn_peak_cash_eur_k: eurK(sensitivity.highChurn.peakCash),
+  rejected_price_eur: eur(inputs.rejectedPrice),
+  rejected_price_euros: euros(inputs.rejectedPrice),
+  rejected_price_net_y3_eur_k: signedEurK(sensitivity.rejectedPrice.net[2]),
+  rejected_price_peak_cash_eur_k: eurK(sensitivity.rejectedPrice.peakCash),
+  rejected_price_arr_y3_eur_m: eurM(sensitivity.rejectedPrice.arr[2]),
+  claim_rate: pct(inputs.claimRate),
+  guarantee_months: plain(inputs.guaranteeMonths),
+  guarantee_refund_eur: eur(inputs.guaranteeMonths * inputs.price),
+  guarantee_net_y3_eur_k: signedEurK(sensitivity.guarantee.net[2]),
+  guarantee_peak_cash_eur_k: eurK(sensitivity.guarantee.peakCash),
 
   // The report's worked calculations: unrounded steps and the best case year by year
   tam_eur: eur(tam),
@@ -207,24 +272,20 @@ export const figures = {
   avg_customers_y3: plain(inputs.averageCustomers[2]),
   net_y2_term_eur_k: termEurK(base.net[1]),
   cash_y2_eur_k: signedEurK(base.net[0] + base.net[1]),
-  cost_y2_month_eur_k: eurK(costs[1] / 12),
-  cost_y3_month_eur_k: eurK(costs[2] / 12),
   team_break_even_exact: plain(Math.round(teamEur / priceYear)),
-  best_price_year_eur: eur(bestPriceYear),
   best_avg_customers_y1: plain(Math.round(best.average[0])),
   best_avg_customers_y2: plain(Math.round(best.average[1])),
   best_avg_customers_y3: plain(Math.round(best.average[2])),
   best_revenue_y1_eur_k: eurK(best.revenue[0]),
   best_revenue_y2_eur_k: eurK(best.revenue[1]),
-  best_revenue_y3_eur_m_1dp: eurM(best.revenue[2], 1),
+  best_revenue_y3_eur_m: eurM(best.revenue[2]),
+  best_cost_y2_eur_k: eurK(best.costs[1]),
+  best_cost_y3_eur_m: eurM(best.costs[2]),
   best_net_y1_eur_k: signedEurK(best.net[0]),
   best_net_y2_eur_k: signedEurK(best.net[1]),
-  best_net_y3_eur_k: signedEurK(best.net[2]),
   best_cash_y2_eur_k: signedEurK(best.net[0] + best.net[1]),
-  best_cash_y3_eur_k: signedEurK(sum(best.net)),
-  best_arr_y3_eur_m_1dp: eurM(best.arr[2], 1),
-  best_price_only_arr_y3_eur_m: eurM(plan(inputs.bestPrice).arr[2]),
-  best_growth_only_arr_y3_eur_m_1dp: eurM(plan(inputs.price, 1 + inputs.bestCustomerUplift).arr[2], 1),
+  best_new_customers_y2: plain(Math.round(best.newCustomers[1])),
+  best_new_customers_y3: plain(Math.round(best.newCustomers[2])),
   unicorn_arr_usd_m: `$${plain(unicornArr / 1e6)} M`,
   unicorn_customers_nearest_100: plain(roundTo(unicornArr / priceYear, 100)),
   unicorn_customers: plain(unicornCustomers),

@@ -1,6 +1,6 @@
 # Market opportunity, budget and business case
 
-The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and Go/No-go slides, plus their two Q&A backup slides, in `slides/deck.md`. All figures match the {{price_eur}}/month price ({{price_year_eur}} a year, agreed by the group on 10 Dec 2026) and the 2027–2029 customer targets in `report/strategy.md` and the legal constraints in `docs/adr/0001-self-service-only.md` through `0003-integrate-with-invoicing-tools.md`.
+The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and Go/No-go slides, plus their two Q&A backup slides, in `slides/deck.md`. All figures match the {{price_eur}}/month price ({{price_year_eur}} a year, billed monthly; ADR-0005) and the 2027–2029 customer targets in `report/strategy.md` and the legal constraints in `docs/adr/0001-self-service-only.md` through `0003-integrate-with-invoicing-tools.md`.
 
 ## Book references
 
@@ -16,11 +16,11 @@ The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and
 |---|---|---|
 | {{enterprises}} non-financial enterprises ({{sociedades}} *sociedades*; {{sole_traders}} sole traders), 2024 | Market slide | [INE, *Empresas em Portugal 2024*](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
 | Invoicing tools €3–€8.33/mo (Moloni Base €8.33, checked 10 Dec 2026); InvoiceXpress alerts €29/mo; Odoo "PT Juros de Mora" €89.44 once (checked 5 Dec 2026) | Market slide, notes | `report/positioning.md` (benchmark backup) and `docs/research/late-payment-recovery.md` §5 |
-| {{price_eur}}/month ({{price_year_eur}}/year) subscription price, court claim pack included | Market, Go/No-go, backups | Group decision (10 Dec 2026), not a source |
+| {{price_eur}}/month ({{price_year_eur}}/year) subscription price, billed monthly, court claim pack included | Market, Go/No-go, backups | Proposed at {{rejected_price_eur}}, raised to {{price_eur}} after the Year 2 and Year 3 cost check (ADR-0005; `docs/grilling/2026-12-13-issue-63.md`, decision 1), not a source |
 | {{team_usd_k}} Year 1 team (1 PM {{pm_usd_k}}, {{engineers}} Eng {{engineer_usd_k}}, 1 Arch {{architect_usd_k}}, 1 QA {{qa_usd_k}}) ≈ {{team_eur_k}} | Budget slide, Go/No-go | Course assignment (`docs/assignment.md`); EUR conversion aligned with `report/strategy.md` |
 | No lawyer needed to file an *injunção* up to €15,000; court fee €51 (0.5 UC) up to €5,000, €102 above | Unit economics backup | DL 269/98, art. 1.º; OCC, *Guia Prático: Procedimento de Injunção* (Sep 2024), pp. 16, 20, 28, 47; RCP Tabela II (DL 34/2008); `docs/research/late-payment-recovery.md` §3 |
 | {{statutory_rate}} statutory commercial interest (2H 2026) + {{late_fee_eur}} minimum compensation | Market notes ({{late_fee_eur}} only); Budget slide; "where the euro figures come from" backup ({{statutory_rate}} only); "pays for itself" backup (`report/positioning.md`) | Aviso n.º 16623/2026/2 (DR 03-07-2026); DL 62/2013 art. 7.º |
-| {{year1_other_eur_k}} Y1 non-headcount ops; Y2 {{cost_y2_eur_k}} & Y3 {{cost_y3_eur_k}} total cost; {{cac_eur}} channel CAC; {{gross_margin}} gross margin | Budget, Go/No-go, backups | Team assumptions, no external source |
+| {{year1_other_eur_k}} Y1 non-headcount ops; {{fixed_other_eur_k}} Y2–Y3 other fixed costs; {{cac_eur}} channel CAC; {{gross_margin}} gross margin; {{churn}} monthly churn; average customers {{avg_customers_y1}}, {{avg_customers_y2}}, {{avg_customers_y3}} | Budget, Go/No-go, backups | Team assumptions, no external source (`docs/grilling/2026-12-13-issue-63.md`, decision 4) |
 
 ## Calculations
 
@@ -30,19 +30,40 @@ The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and
 - **Base-case cash revenue** (using average active customers per year rather than ending ARR):
   - 2027 (0 → {{target_y1}}, avg ~{{avg_customers_y1}}): {{avg_customers_y1}} × {{price_year_eur}} ≈ **{{revenue_y1_eur_k}}** (Ending ARR: {{arr_y1_eur_k}}).
   - 2028 ({{target_y1}} → {{target_y2}}, avg ~{{avg_customers_y2}}): {{avg_customers_y2}} × {{price_year_eur}} = **{{revenue_y2_eur_k}}** (Ending ARR: {{arr_y2_eur_k}}).
-  - 2029 ({{target_y2}} → {{target_y3}}, avg ~{{avg_customers_y3}}): {{avg_customers_y3}} × {{price_year_eur}} = **{{revenue_y3_eur_k}}** (Ending ARR: {{arr_y3_eur_m}}).
-- **Peak cumulative cash need (Base):** {{net_y1_eur_k}} (Y1) {{net_y2_term_eur_k}} (Y2) = **{{cash_y2_eur_k}}**.
-- **Monthly break-even on full all-in cost** (total costs already include variable hosting, API, and support expenses, consistent with an {{gross_margin}} software gross margin): Year 2: {{cost_y2_eur_k}} ÷ 12 = {{cost_y2_month_eur_k}}/month ÷ {{price_eur}} ≈ **{{break_even_y2}} customers** (above the {{target_y2}} planned for end 2028). Year 3: {{cost_y3_eur_k}} ÷ 12 = {{cost_y3_month_eur_k}}/month ÷ {{price_eur}} ≈ **{{break_even_y3}} customers**, passed early in 2029 ({{target_y2}} → {{target_y3}} during the year). At {{best_price_eur}}/month: {{cost_y3_month_eur_k}} ÷ {{best_price_eur}} = **{{best_break_even_y3}}**. The ≈ {{team_break_even}} in `report/strategy.md` covers only the {{team_eur_k}} year-1 team.
-- **Best case** ({{best_price_eur}}/month = {{best_price_year_eur}}/year, and {{best_uplift}} more customers each year: average {{best_avg_customers_y1}}, {{best_avg_customers_y2}}, {{best_avg_customers_y3}}):
-  - Y1: {{best_avg_customers_y1}} × {{best_price_year_eur}} = {{best_revenue_y1_eur_k}} − {{cost_y1_eur_k}} = {{best_net_y1_eur_k}}.
-  - Y2: {{best_avg_customers_y2}} × {{best_price_year_eur}} ≈ {{best_revenue_y2_eur_k}} − {{cost_y2_eur_k}} = {{best_net_y2_eur_k}} (cumulative {{best_cash_y2_eur_k}}, the **peak ≈ {{best_peak_cash_eur_k}}**).
-  - Y3: {{best_avg_customers_y3}} × {{best_price_year_eur}} = {{best_revenue_y3_eur_m_1dp}} − {{cost_y3_eur_k}} = {{best_net_y3_eur_k}} (cumulative **{{best_cash_y3_eur_k}}**, profit inside Y3).
-  - Ending: {{best_target_y3}} × {{best_price_year_eur}} = **{{best_arr_y3_eur_m_1dp}} ARR**. It needs both the higher price and the faster growth; either alone gives {{best_price_only_arr_y3_eur_m}} or {{best_growth_only_arr_y3_eur_m_1dp}}.
-- **Unit economics:** LTV = {{price_eur}} × {{gross_margin}} gross margin × {{lifetime_months}} months = **{{ltv_eur}}** ({{lifetime_months}} months is conservative: it means ≈ {{lifetime_churn}} monthly churn, above the < 3% target); LTV:CAC = {{ltv_eur}} ÷ {{cac_eur}} = **{{ltv_cac}}**; CAC payback = {{cac_eur}} ÷ ({{price_eur}} × {{gross_margin}}) = **{{cac_payback_months}} months**.
+  - 2029 ({{target_y2}} → {{target_y3}}, avg ~{{avg_customers_y3}}): {{avg_customers_y3}} × {{price_year_eur}} = **{{revenue_y3_eur_m}}** (Ending ARR: {{arr_y3_eur_m}}).
+- **Year 1 cost:** the {{cost_y1_eur_k}} budget (Budget slide).
+- **Year 2 and Year 3 cost, from drivers:** the same team, the other fixed costs, {{variable_cost_share}} of cash revenue (the {{gross_margin}} gross margin), and {{cac_eur}} CAC for each new customer: the net new customers plus those replacing a {{churn}} monthly churn ({{churn}} × 12 × average customers).
+
+  | Driver | 2028 | 2029 |
+  |---|---|---|
+  | Average customers | {{avg_customers_y2}} | {{avg_customers_y3}} |
+  | Cash revenue (average × 12 × {{price_eur}}) | {{revenue_y2_eur_k}} | {{revenue_y3_eur_m}} |
+  | Team ({{team_size}} people) | {{team_eur_k}} | {{team_eur_k}} |
+  | Other fixed costs (retained legal specialist, base cloud) | {{fixed_other_eur_k}} | {{fixed_other_eur_k}} |
+  | {{variable_cost_share}} of cash revenue | {{variable_y2_eur_k}} | {{variable_y3_eur_k}} |
+  | New customers: net new + replacing churn | {{net_new_y2}} + {{churned_y2}} = {{new_customers_y2}} | {{net_new_y3}} + {{churned_y3}} = {{new_customers_y3}} |
+  | Acquisition ({{cac_eur}} × new customers) | {{acquisition_y2_eur_k}} | {{acquisition_y3_eur_k}} |
+  | **Total cost** | **{{cost_y2_eur_k}}** | **{{cost_y3_eur_m}}** |
+
+- **Net cash flow:** {{net_y1_eur_k}}, {{net_y2_eur_k}}, {{net_y3_eur_k}}; over 3 years {{revenue_total_eur_m}} − {{cost_total_eur_m}} = **{{net_total_eur_k}}**.
+- **Peak cumulative cash need (Base):** {{net_y1_eur_k}} (Y1) {{net_y2_term_eur_k}} (Y2) = **{{cash_y2_eur_k}}**, at the end of 2028.
+- **Monthly break-even in 2029**, adding {{net_new_per_month}} customers a month ({{net_new_y3}} ÷ 12): with N customers, {{price_eur}} × N covers ({{team_eur_k}} + {{fixed_other_eur_k}}) ÷ 12, {{variable_cost_share}} of the revenue, and {{cac_eur}} × ({{net_new_per_month}} + {{churn}} × N). So N = ((team + fixed) ÷ 12 + {{cac_eur}} × {{net_new_per_month}}) ÷ ({{price_eur}} × {{gross_margin}} − {{cac_eur}} × {{churn}}) ≈ **{{monthly_break_even}} customers**, reached around **{{break_even_month}} 2029**. The ≈ {{team_break_even}} in `report/strategy.md` covers only the {{team_eur_k}} year-1 team.
+- **Best case** ({{best_uplift}} more customers each year at {{price_eur}}/month: average {{best_avg_customers_y1}}, {{best_avg_customers_y2}}, {{best_avg_customers_y3}}; ending {{best_target_y1}}, {{best_target_y2}}, {{best_target_y3}}):
+  - Y1: {{best_avg_customers_y1}} × {{price_year_eur}} = {{best_revenue_y1_eur_k}} − {{cost_y1_eur_k}} = {{best_net_y1_eur_k}}.
+  - Y2: {{best_avg_customers_y2}} × {{price_year_eur}} ≈ {{best_revenue_y2_eur_k}} − {{best_cost_y2_eur_k}} ({{best_new_customers_y2}} new customers) = {{best_net_y2_eur_k}} (cumulative {{best_cash_y2_eur_k}}, the **peak ≈ {{best_peak_cash_eur_k}}**).
+  - Y3: {{best_avg_customers_y3}} × {{price_year_eur}} = {{best_revenue_y3_eur_m}} − {{best_cost_y3_eur_m}} ({{best_new_customers_y3}} new customers) = **{{best_net_y3_eur_k}}**.
+  - Ending: {{best_target_y3}} × {{price_year_eur}} = **{{best_arr_y3_eur_m}} ARR**.
+- **Sensitivity** (the base case with one driver changed; 2029 net, peak cash need):
+  - CAC {{high_cac_eur}} instead of {{cac_eur}}: **{{high_cac_net_y3_eur_k}}**, {{high_cac_peak_cash_eur_k}}.
+  - Churn {{high_churn}} (the LTV's {{lifetime_months}}-month lifetime) instead of {{churn}}: **{{high_churn_net_y3_eur_k}}**, {{high_churn_peak_cash_eur_k}}.
+  - Price {{rejected_price_eur}}, the price first proposed: **{{rejected_price_net_y3_eur_k}}**, {{rejected_price_peak_cash_eur_k}}, {{rejected_price_arr_y3_eur_m}} ARR. This is why the price is {{price_eur}}.
+  - The outcome guarantee for every new customer from 2028, with {{claim_rate}} claiming {{guarantee_months}} months ({{guarantee_refund_eur}}) back: **{{guarantee_net_y3_eur_k}}**, {{guarantee_peak_cash_eur_k}}.
+- **CAC contingency:** 2029 nets zero at a CAC of ({{revenue_y3_eur_m}} − {{team_eur_k}} − {{fixed_other_eur_k}} − {{variable_y3_eur_k}}) ÷ {{new_customers_y3}} ≈ **{{break_even_cac_eur}}**. Above about {{cac_slowdown_eur}}, slow paid growth and lean on accountants.
+- **Unit economics:** LTV = {{price_eur}} × {{gross_margin}} gross margin × {{lifetime_months}} months = **{{ltv_eur}}** ({{lifetime_months}} months is more cautious than the base case on purpose: it means ≈ {{lifetime_churn}} monthly churn, above the {{churn}} the cost model assumes); LTV:CAC = {{ltv_eur}} ÷ {{cac_eur}} = **{{ltv_cac}}**; CAC payback = {{cac_eur}} ÷ ({{price_eur}} × {{gross_margin}} = {{margin_eur}}) ≈ **{{cac_payback_months}} months**; paid-ad CAC ({{paid_cac_low_eur}}–{{paid_cac_high_eur}}) pays back in {{paid_payback_low}}–{{paid_payback_high}} months.
 
 ## Caveats
 
 - **Paper filing constraint:** Per the OCC *Guia Prático* (pp. 26–27, 48–49), non-lawyers cannot submit *injunção* forms electronically via CITIUS; they must deliver the paper form with the DUC and proof of payment to the local court secretariat. No lawyer is needed to file at any value up to €15,000 (DL 269/98). If the client contests (*oposição*), the case goes to court, where a lawyer can become mandatory; that is the Phase 2 hand-off to a partner lawyer or *solicitador*, paid by the customer directly.
-- **Price sensitivity:** every TAM/SAM/SOM, ARR and break-even figure rescales linearly with the price.
+- **Price sensitivity:** every TAM/SAM/SOM and ARR figure rescales linearly with the price; the costs do not, so the net cash flow and break-even move faster (see the {{rejected_price_eur}} row above).
 - **TAM and SAM are upper bounds:** INE counts every enterprise, including those that sell only to consumers. The share that sells to other businesses on payment terms is unknown.
-- **Unverified costs:** Non-headcount Year 1 operating costs ({{year1_other_eur_k}}), Year 2–3 scaling costs ({{cost_y2_eur_k}}, {{cost_y3_eur_k}}: the same 7-person team plus support, marketing and infrastructure), and accountant-channel CAC ({{cac_eur}}) are team estimates to validate during the Porto pilot.
+- **Unverified costs:** Non-headcount Year 1 operating costs ({{year1_other_eur_k}}), the Year 2–3 drivers ({{fixed_other_eur_k}} other fixed costs, {{churn}} monthly churn, the average customers each year), and accountant-channel CAC ({{cac_eur}}) are team estimates to validate during the Porto pilot.

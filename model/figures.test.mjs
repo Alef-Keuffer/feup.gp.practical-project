@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { inputs } from './inputs.mjs'
 import { eur, fill, figures } from './figures.mjs'
 
-test('the price input is 15 euros a month', () => {
-  assert.equal(inputs.price, 15)
+test('the price input is 19 euros a month', () => {
+  assert.equal(inputs.price, 19)
 })
 
 test('eur formats euros with the sign and thousands commas', () => {
@@ -13,7 +13,7 @@ test('eur formats euros with the sign and thousands commas', () => {
 })
 
 test('fill replaces each placeholder with its figure', () => {
-  assert.equal(fill('at {{price_eur}}/month, {{price_euros}} a month'), 'at €15/month, 15 euros a month')
+  assert.equal(fill('at {{price_eur}}/month, {{price_euros}} a month'), 'at €19/month, 19 euros a month')
 })
 
 test('fill rejects an unknown placeholder and names it', () => {
@@ -21,121 +21,146 @@ test('fill rejects an unknown placeholder and names it', () => {
 })
 
 test('the yearly price is twelve months of the price', () => {
-  assert.equal(fill('{{price_year_eur}}/year, {{price_year}} a year'), '€180/year, 180 a year')
+  assert.equal(fill('{{price_year_eur}}/year, {{price_year}} a year'), '€228/year, 228 a year')
 })
 
 test('fill leaves a spaced Vue mustache alone', () => {
   assert.equal(fill('{{ $page }} {{ total }}'), '{{ $page }} {{ total }}')
 })
 
-// Today's figures at €15 with the top-down Year 2 and Year 3 costs, as the deck showed them before the model.
+// The figures in the grilling record (docs/grilling/2026-12-13-issue-63.md, "The figures"): €19 a month, with the
+// Year 2 and Year 3 costs built from drivers.
 const pinned = (expected) => () => {
   for (const [name, text] of Object.entries(expected)) assert.equal(figures[name], text, name)
 }
 
 test('market sizing: TAM, SAM, SOM and the late-payment cost', pinned({
-  tam_eur_m: '€284 M',
-  sam_eur_m: '€96 M',
+  tam_eur_m: '€359 M',
+  sam_eur_m: '€121 M',
   enterprises: '1,576,606',
   enterprises_million: '1.58 million',
   sociedades: '532,174',
   sociedades_thousand: '532 thousand',
   sole_traders: '1,044,432',
-  arr_y3_eur_m: '€1.44 M',
+  arr_y3_eur_m: '€1.82 M',
   target_y3_share: '1.5%',
   late_cash_eur_bn: '€57 bn',
   late_interest_eur_m: '€370 M',
-  fees_per_year: 'five',
+  fees_per_year: 'six',
+  late_fee_covers_price: 'twice',
 }))
 
-test('the yearly table', pinned({
+test('the base-case yearly table', pinned({
   target_y1: '300',
   target_y2: '2,000',
   target_y3: '8,000',
-  arr_y1_eur_k: '€54k',
-  arr_y2_eur_k: '€360k',
-  revenue_y1_eur_k: '€22k',
-  revenue_y2_eur_k: '€207k',
-  revenue_y3_eur_k: '€900k',
-  revenue_total_eur_m: '€1.13 M',
+  arr_y1_eur_k: '€68k',
+  arr_y2_eur_k: '€456k',
+  revenue_y1_eur_k: '€27k',
+  revenue_y2_eur_k: '€262k',
+  revenue_y3_eur_m: '€1.14 M',
+  revenue_total_eur_m: '€1.43 M',
   cost_y1_eur_k: '€325k',
-  cost_y2_eur_k: '€420k',
-  cost_y3_eur_k: '€600k',
-  cost_total_eur_m: '€1.35 M',
-  net_y1_eur_k: '−€303k',
-  net_y2_eur_k: '−€213k',
-  net_y3_eur_k: '+€300k',
-  net_total_eur_k: '−€216k',
+  cost_y2_eur_k: '€489k',
+  cost_y3_eur_m: '€1.01 M',
+  cost_total_eur_m: '€1.82 M',
+  net_y1_eur_k: '−€298k',
+  net_y2_eur_k: '−€227k',
+  net_y3_eur_k: '+€134k',
+  net_total_eur_k: '−€391k',
   year1_other_eur_k: '€45k',
 }))
 
-test('break-even and peak cash', pinned({
-  peak_cash_eur_k: '€516k',
-  break_even_y2: '2,330',
-  break_even_y3: '3,330',
-  cost_y2_thousand: '420 thousand',
-  cost_y2_month_thousand: '35 thousand',
-  cost_y3_month_thousand: '50 thousand',
-  team_break_even: '1,560',
+test('the Year 2 and Year 3 cost drivers', pinned({
+  fixed_other_eur_k: '€30k',
+  variable_cost_share: '20%',
+  churn: '3%',
+  variable_y2_eur_k: '€52k',
+  variable_y3_eur_k: '€228k',
+  net_new_y2: '1,700',
+  net_new_y3: '6,000',
+  churned_y2: '414',
+  churned_y3: '1,800',
+  new_customers_y2: '2,114',
+  new_customers_y3: '7,800',
+  acquisition_y2_eur_k: '€127k',
+  acquisition_y3_eur_k: '€468k',
+}))
+
+test('peak cash and the monthly break-even', pinned({
+  peak_cash_eur_k: '€525k',
+  net_new_per_month: '500',
+  monthly_break_even: '4,170',
+  break_even_month: 'May',
+  team_break_even: '1,230',
 }))
 
 test('unit economics', pinned({
-  ltv_eur: '€288',
-  ltv_cac: '4.8×',
-  cac_payback_months: '5',
-  paid_payback_low: '13',
-  paid_payback_high: '25',
+  ltv_eur: '€365',
+  ltv_cac: '6.1×',
+  cac_payback_months: '4',
+  paid_payback_low: '10',
+  paid_payback_high: '20',
   lifetime_churn: '4.2%',
 }))
 
 test('the unicorn backup', pinned({
   unicorn_arr_eur_m: '€100 M',
   unicorn_arr_words: 'a hundred million',
-  unicorn_customers_k: '560k',
-  unicorn_customers_thousand: '560 thousand',
-  unicorn_share: '36%',
+  unicorn_customers_k: '440k',
+  unicorn_customers_thousand: '440 thousand',
+  unicorn_share: '28%',
 }))
 
-test('the scenario rows', pinned({
+test('the scenarios and sensitivity table', pinned({
+  best_target_y1: '375',
+  best_target_y2: '2,500',
   best_target_y3: '10,000',
-  best_arr_y3_eur_m: '€2.40 M',
-  best_peak_cash_eur_k: '€364k',
-  best_break_even_y3: '2,500',
+  best_net_y3_eur_k: '+€245k',
+  best_peak_cash_eur_k: '€497k',
+  best_arr_y3_eur_m: '€2.28 M',
+  net_y3_eur_k: '+€134k',
+  peak_cash_eur_k: '€525k',
+  cost_y1_eur_k: '€325k',
+  high_cac_eur: '€90',
+  high_cac_net_y3_eur_k: '−€100k',
+  high_cac_peak_cash_eur_k: '€688k',
+  high_churn: '4.2%',
+  high_churn_net_y3_eur_k: '+€91k',
+  high_churn_peak_cash_eur_k: '€535k',
+  rejected_price_eur: '€15',
+  rejected_price_net_y3_eur_k: '−€58k',
+  rejected_price_peak_cash_eur_k: '€633k',
+  rejected_price_arr_y3_eur_m: '€1.44 M',
+  claim_rate: '50%',
+  guarantee_net_y3_eur_k: '−€88k',
+  guarantee_peak_cash_eur_k: '€673k',
 }))
 
-// The report's worked calculations, as report/ showed them before the model.
+test('the CAC contingency', pinned({
+  break_even_cac_eur: '€77',
+  cac_slowdown_eur: '€75',
+}))
+
+// The report's worked calculations.
 test('the report calculations', pinned({
-  tam_eur: '€283,789,080',
-  sam_eur: '€95,791,320',
+  tam_eur: '€359,466,168',
+  sam_eur: '€121,335,672',
   target_y3_share_2dp: '1.50%',
   avg_customers_y1: '120',
   avg_customers_y2: '1,150',
   avg_customers_y3: '5,000',
-  net_y2_term_eur_k: '− €213k',
-  cash_y2_eur_k: '−€516k',
-  cost_y2_month_eur_k: '€35k',
-  cost_y3_month_eur_k: '€50k',
-  team_break_even_exact: '1,556',
-  best_price_year_eur: '€240',
+  net_y2_term_eur_k: '− €227k',
+  cash_y2_eur_k: '−€525k',
+  team_break_even_exact: '1,228',
   best_avg_customers_y1: '150',
   best_avg_customers_y2: '1,438',
   best_avg_customers_y3: '6,250',
-  best_revenue_y1_eur_k: '€36k',
-  best_revenue_y2_eur_k: '€345k',
-  best_revenue_y3_eur_m_1dp: '€1.5 M',
-  best_net_y1_eur_k: '−€289k',
-  best_net_y2_eur_k: '−€75k',
-  best_net_y3_eur_k: '+€900k',
-  best_cash_y2_eur_k: '−€364k',
-  best_cash_y3_eur_k: '+€536k',
-  best_arr_y3_eur_m_1dp: '€2.4 M',
-  best_price_only_arr_y3_eur_m: '€1.92 M',
-  best_growth_only_arr_y3_eur_m_1dp: '€1.8 M',
   unicorn_arr_usd_m: '$100 M',
-  unicorn_customers_nearest_100: '555,600',
-  unicorn_customers: '560,000',
-  unicorn_check_arr_eur_m: '€101 M',
-  unicorn_share_1dp: '35.5%',
+  unicorn_customers_nearest_100: '438,600',
+  unicorn_customers: '440,000',
+  unicorn_check_arr_eur_m: '€100 M',
+  unicorn_share_1dp: '27.9%',
 }))
 
 test('the team cost comes from the assignment salaries', pinned({
@@ -149,11 +174,9 @@ test('the team cost comes from the assignment salaries', pinned({
   team_size: '7',
   eur_per_usd: '0.93',
   team_eur_k: '€280k',
-  team_break_even_exact: '1,556',
 }))
 
-test('the share of firms that charge interest, and how often the fee covers the price', pinned({
+test('the share of firms that charge interest', pinned({
   never_charge_share: '72%',
   ever_charge_share: '28%',
-  late_fee_covers_price: 'twice',
 }))
