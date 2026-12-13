@@ -21,7 +21,7 @@ Who: small businesses, sole traders and small sociedades, that sell to other bus
 
 The problem has two sides: credit given blind before the deal, and the legal remedies left unused after the due date. That is why the product has a part before the deal and a part after the due date.
 
-The euro figures are estimates, marked with an asterisk. If asked, go to the backup slide: {{late_interest_eur_m}} is an upper bound. Both {{late_interest_eur_m}} and {{late_cash_eur_bn}} include large companies, so read them as an upper bound for small businesses, not as our market (TAM).
+The euro figures are estimates, marked with an asterisk. If asked, go to the backup slide. Both {{late_interest_eur_m}} and {{late_cash_eur_bn}} include large companies, so read them as an upper bound for small businesses, not as our market (TAM).
 
 The product decisions behind the rest of the deck (the baseline, risk levels for sociedades only, outcome data as the moat, integrating with invoicing tools, the AI drafts and the customer sends) are proposed, pending group confirmation. Present them as our proposal, not as settled.
 -->
