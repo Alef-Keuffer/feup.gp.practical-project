@@ -11,13 +11,14 @@ import PrintSlide from '@slidev/client/internals/PrintSlide.vue'
 
 const { slides } = useNav()
 
-// A4 is 210 mm wide; less the 15 mm side margins, 180 mm at 96 px per inch.
-const boxWidth = 180 / 25.4 * 96
+// A4 is 210 mm wide; less the side margins, at 96 px per inch.
+const marginMm = 15
+const boxWidth = (210 - 2 * marginMm) / 25.4 * 96
 const scale = computed(() => boxWidth / slideWidth.value)
 provideLocal(injectionSlideScale, scale)
 
 useStyleTag(`
-@page { size: A4 portrait; margin: 15mm; }
+@page { size: A4 portrait; margin: ${marginMm}mm; }
 * { -webkit-print-color-adjust: exact; }
 html, html body, html #app, html #page-root { height: auto; overflow: auto !important; }
 `)
