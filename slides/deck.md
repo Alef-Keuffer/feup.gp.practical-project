@@ -188,25 +188,27 @@ If asked whether {{price_euros}} pays for itself for Ana, go to the backup "Back
 ---
 class: strategy
 graded: ["Product Strategy (2-3 years)"]
-course: ["Vision, strategy and roadmap logic", "Metrics and KPIs", "MVP and product-market fit thinking"]
-footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, p. 117 · Value and growth hypotheses: Ries 2011, p. 76 · {{days_late}}: Informa D&B 2026 · {{ever_charge_share}}: Iberinform 2026."
+course: ["Vision, strategy and roadmap logic", "Metrics and KPIs", "MVP and product-market fit thinking", "Product role and lifecycle"]
+footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Lifecycle stages: Melegati & Neves 2026, Lecture 2, slides 7–12 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, p. 117 · Value and growth hypotheses: Ries 2011, p. 76 · {{days_late}}: Informa D&B 2026 · {{ever_charge_share}}: Iberinform 2026."
 ---
 
 # **Overall metric:** average days late on our customers' invoices, from {{days_late}} (national) to 10 or fewer by 2029.
 
+<p class="stage-now"><strong>Today · Conception and creation</strong> — pre-launch, proto-persona, MVP on synthetic data; entering market introduction with the 2027 Porto pilot.</p>
+
 <div class="stages">
-<div class="stage"><div class="stage-h">2027 · Recovery</div><p class="stage-o">Small businesses chase late invoices and charge interest</p><p class="stage-c">Value hypothesis; small B2B service firms in Porto, directly and through accountants; basic risk check on public data</p><ul>
+<div class="stage"><div class="stage-h">2027 · Recovery · Market introduction</div><p class="stage-o">Small businesses chase late invoices and charge interest</p><p class="stage-c">Value hypothesis; small B2B service firms in Porto, directly and through accountants; basic risk check on public data</p><ul>
 <li>{{target_y1}} paying customers</li>
 <li>≥ 50% of customers charge statutory interest on at least one late invoice (nationally only {{ever_charge_share}} ever do)</li>
 <li>Customers' late invoices paid ≥ 30% sooner than in their own history</li>
 <li>6-month retention ≥ 70%</li>
 </ul></div>
-<div class="stage"><div class="stage-h">2028 · Distribution</div><p class="stage-o">Getting paid is built into the tools small businesses already use</p><p class="stage-c">Growth hypothesis; integrations with 2 or more invoicing tools, an accountant channel, national reach</p><ul>
+<div class="stage"><div class="stage-h">2028 · Distribution · Growth</div><p class="stage-o">Getting paid is built into the tools small businesses already use</p><p class="stage-c">Growth hypothesis; integrations with 2 or more invoicing tools, an accountant channel, national reach</p><ul>
 <li>{{target_y2}} paying customers</li>
 <li>≥ 50% of new customers come through partners or accountants</li>
 <li>CAC payback &lt; 12 months, monthly churn &lt; 3%</li>
 </ul></div>
-<div class="stage"><div class="stage-h">2029 · Prevention</div><p class="stage-o">Safer terms before the deal, learned from outcome data</p><p class="stage-c">Risk check Phase 2: a risk level and a recommended action learned from outcome data, for <em>sociedades</em> only</p><ul>
+<div class="stage"><div class="stage-h">2029 · Prevention · Growth</div><p class="stage-o">Safer terms before the deal, learned from outcome data</p><p class="stage-c">Risk check Phase 2: a risk level and a recommended action learned from outcome data, for <em>sociedades</em> only</p><ul>
 <li>{{target_y3}} paying customers</li>
 <li>≥ 60% of new <em>sociedade</em> clients risk-checked before the first invoice</li>
 <li>Invoices where the recommended action was followed are ≥ 40% less likely to go more than 30 days late</li>
@@ -215,11 +217,11 @@ footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qu
 </div>
 
 <!--
-Course content: Vision, strategy and roadmap logic; Metrics and KPIs; MVP and product-market fit thinking.
+Course content: Vision, strategy and roadmap logic; Metrics and KPIs; MVP and product-market fit thinking; Product role and lifecycle.
 
 Start with the overall metric: average days late on our customers' invoices, from the national {{days_late}} days to 10 or fewer by 2029. It is our own choice of one number that runs across the three stages, not a metric from the readings.
 
-Then the three stages, one a year, in the order we plan to deliver them. Each has one qualitative objective and key results that measure outcomes, not features shipped. Each key result has a baseline and a target, and the baselines come from each customer's own invoice history, which they import when they sign up.
+Today we are in Conception and creation — pre-launch, with a proto-persona and an MVP on synthetic data. Then the three stages, one a year, in the order we plan to deliver them: Market introduction in 2027, then Growth across 2028 and 2029 (Melegati & Neves 2026, Lecture 2, slides 7–12). Each has one qualitative objective and key results that measure outcomes, not features shipped. Each key result has a baseline and a target, and the baselines come from each customer's own invoice history, which they import when they sign up.
 
 Recovery comes before prevention. A risk model is only as good as its outcome data, and recovery is where that data comes from: which reminder worked, whether interest was charged and paid, how the case ended. A basic risk check on public data still ships in 2027, so the differentiator is visible in the MVP.
 
@@ -227,7 +229,7 @@ Recovery comes before prevention. A risk model is only as good as its outcome da
 
 If asked how we know the 40% comes from the recommended action and not from anything else: a staggered rollout. When the outcome-trained recommended action launches (the risk check's Phase 2), it reaches customer cohorts one after another over a few months. The cohorts not yet switched are the control, and every customer gets it in the end. We don't hold it back from a group of customers for good: withholding advice from paying customers would be hard to defend.
 
-In every stage the customer decides, approves and sends each message. If asked where the targets come from, go to the backup slide. If asked about a unicorn or an exit, go to the backup slides "No unicorn in 3 years" and "Why an acquirer would want us".
+In every stage the customer decides, approves and sends each message. If asked where the targets come from, go to the backup slide. If asked about our lifecycle stage or PM role, go to the backup slide "Where we are in the lifecycle". If asked about a unicorn or an exit, go to the backup slides "No unicorn in 3 years" and "Why an acquirer would want us".
 -->
 
 ---
@@ -765,6 +767,39 @@ At {{price_euros}} a month, a customer pays {{price_year_eur}} a year. About {{t
 Retention, churn and CAC payback are common SaaS benchmarks. They are our assumptions, and we have no source for them.
 
 The price is the one on the Market Opportunity slide. If it changes, every customer target rescales.
+-->
+
+---
+class: backup positioning
+graded: ["Product Strategy (2-3 years)"]
+course: ["Product role and lifecycle", "Requirements and product scope"]
+footer: "Backup · Lifecycle stages & PM role: Melegati & Neves 2026, Lecture 2, slides 7–12 and 15 · Requirements by stage & exercise: Lecture 8, slides 22–23 · Rules not ML: ADR-0007."
+---
+
+# Backup: where we are in the lifecycle
+
+- **Stage now — Conception and creation** (moving into **Market introduction** in 2027): observable signals are no launch yet, a proto-persona (Ana), and an MVP on synthetic data.
+- **PM tasks we are doing (L2, slides 7–8):**
+  - *Conception and creation:* the Porto interviews are **early discovery**; the investment case is **opportunity evaluation**.
+  - *Market introduction (2027):* the Porto pilot is **validation with customers** (and testing the accountant channel).
+- **Requirements we put first now (L8, slide 22):** an exploratory, discovery-driven **MVP scope** — fixed rules and templates, no ML (ADR-0007) — to test the value hypothesis cheaply.
+- **What changes in later stages (L2, slides 9–10; L8, slide 22):**
+  - *Growth (2028–2029):* invoicing-tool integrations, scaling technology and operations, and the outcome-data risk model (Phase 2).
+  - *Maturity (post-2029):* cost control, optimisation, and portfolio decisions.
+- **The product role (L2, slide 15):** the PM owns the **average days late** outcome across stages and decides where to invest at each — as the ICE slide and the Q4 2027 gate do.
+
+<!--
+Course content: Product role and lifecycle; Requirements and product scope.
+
+Only for Q&A, answering the lifecycle exercise from Lecture 8, slide 23.
+
+Today we are in Conception and creation (Lecture 2, slide 7): nothing is launched, Ana is a proto-persona, and the MVP runs on synthetic data. The PM tasks map directly: our Porto interviews are early discovery, the investment case is opportunity evaluation, and the 2027 Porto pilot is Market introduction — validation of the product with customers and testing the accountant channel (Lecture 2, slide 8).
+
+Following Lecture 8, slide 22, early stages call for exploratory, discovery-driven requirements and a tight MVP scope. That is why Phase 1 uses transparent rules and templates rather than ML (ADR-0007): we validate whether small businesses actually chase invoices and charge interest before investing in a model.
+
+In Growth (2028–2029; Lecture 2, slide 9), priorities shift to scaling technology and operations: invoicing-tool API integrations, the accountant channel, and the outcome-data model for Phase 2 risk levels. In Maturity (post-2029; Lecture 2, slide 10), priorities shift again to optimisation, cost control, and portfolio decisions.
+
+Across every stage, the PM role (Lecture 2, slide 15) is to own the customer and business outcome — average days late on our customers' invoices — and decide where to invest at each stage, which is what the ICE scores and the Q4 2027 Go/Kill gate do.
 -->
 
 ---

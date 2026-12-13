@@ -113,9 +113,11 @@
 .slidev-layout.roadmap .tree-note { margin-top: 22px; font-size: 16px; font-style: italic; color: var(--muted); line-height: 1.45; }
 .slidev-layout.roadmap .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 /* Strategy slide: the three stages as columns, 2027 / 2028 / 2029. */
-.slidev-layout.strategy .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 14px; font-size: 20px; }
+.slidev-layout.strategy p.stage-now { font-size: 16px; color: #5b6970; margin: 4px 0 8px; }
+.slidev-layout.strategy p.stage-now strong { color: var(--slidev-theme-primary); }
+.slidev-layout.strategy .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 8px; font-size: 19px; }
 .slidev-layout.strategy .stage { border-top: 4px solid var(--slidev-theme-primary); padding-top: 8px; }
-.slidev-layout.strategy .stage-h { font-size: 21px; font-weight: 700; color: var(--slidev-theme-primary); }
+.slidev-layout.strategy .stage-h { font-size: 18px; font-weight: 700; color: var(--slidev-theme-primary); line-height: 1.25; }
 .slidev-layout.strategy .stage p.stage-o { font-weight: 700; margin: 4px 0 2px; }
 .slidev-layout.strategy .stage p.stage-c { font-size: 14px; font-style: italic; color: #5b6970; margin: 0 0 6px; min-height: 3.2em; }
 .slidev-layout.strategy .stage ul { padding-left: 1.1em; }
