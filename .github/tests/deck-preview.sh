@@ -17,11 +17,12 @@ workflow_step() {
 
 gh() {
   case "$1 $2" in
-    "pr list") printf '1\n2\n3\n' ;;
+    "pr list") printf '1\n2\n3\n4\n' ;;
     "pr view")
       local author=alice cross=false
       [[ "$3" != 2 ]] || author=app/dependabot
       [[ "$3" != 3 ]] || cross=true
+      [[ "$3" != 4 ]] || author='dependabot[bot]'
       jq -nr --arg login "$author" --argjson cross "$cross" --arg sha "$GITHUB_SHA" \
         "{author:{login:\$login},isCrossRepository:\$cross,headRefOid:\$sha,state:\"OPEN\",mergeable:\"MERGEABLE\"} | ${!#}" ;;
     "run download") mkdir -p "${!#}"; cp "$SITE/index.html" "${!#}/" ;;
@@ -56,8 +57,10 @@ preview_exists() {
 publish production 0
 publish preview 1
 preview_exists 1
-publish preview 2
-if preview_exists 2; then echo "Automatic Dependabot preview" >&2; exit 1; fi
+for pr in 2 4; do
+  publish preview "$pr"
+  if preview_exists "$pr"; then echo "Automatic Dependabot preview" >&2; exit 1; fi
+done
 publish preview 3
 if preview_exists 3; then echo "Fork preview" >&2; exit 1; fi
 if (plan 3); then echo "Named fork accepted" >&2; exit 1; fi
