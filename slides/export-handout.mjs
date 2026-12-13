@@ -12,7 +12,8 @@ const [deckPdf, output] = process.argv.slice(2)
 if (!deckPdf || !output) throw new Error('usage: node slides/export-handout.mjs <deck.pdf> <deck-handout.pdf>')
 
 // The CLI, not Slidev's Node API: only the CLI loads `setup/preparser.ts`, which fills the figures.
-const server = spawn('npx', ['slidev', 'slides/deck.md'], { stdio: ['ignore', 'pipe', 'inherit'] })
+// Its own process group: on Linux `npx` leaves Slidev as a grandchild, which outlives a plain kill and keeps this script running.
+const server = spawn('npx', ['slidev', 'slides/deck.md'], { stdio: ['ignore', 'pipe', 'inherit'], detached: true })
 const browser = await chromium.launch()
 try {
   const url = await new Promise((resolve, reject) => {
@@ -36,5 +37,6 @@ try {
   console.log(`exported ${handoutSlides} slides to ${output}`)
 } finally {
   await browser.close()
-  server.kill()
+  // The group may be gone already if Slidev failed to start; that error must not hide the real one.
+  try { process.kill(-server.pid) } catch {}
 }
