@@ -49,23 +49,56 @@ Each section is a table, one row per criterion, one line per level cell:
 
 ## Vision
 
-_Rows to be drafted in ticket 1b._
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| Vision statement | Assignment (Product Vision); Course (L4 s14; Kittlaus 3.1) | No vision, or a feature list or delivery plan. | One sentence on the future the product helps create: who it serves and how their situation is better. | It names the same people as the Problem section and the end state in which their problem is gone. |
+| Vision, not solution | Course (L4 s14; Cagan Ch 25) | The vision names features, technology or the product's mechanics. | The vision describes an outcome for its users, with no feature in it. | It would stay true if the first solution failed and the team changed course, because it is anchored on the problem. |
+| Long-term direction | Course (L4 s16; Cagan Ch 25; Perri Ch 14) | The vision is a goal the team could reach in months. | The vision reaches beyond the strategy's 2–3 years. | The strategy is presented as the first stage of the vision, and each strategic pillar names the part of the vision it advances (see Strategy). |
+| Why it will succeed | Course (Kittlaus 3.1; Cagan Ch 25) | No reason the vision is reachable. | Names the trend or change that makes the vision reachable. | The trend is sourced and dated, and it agrees with the Problem section's "why now". |
+| Short and shared | Course (Pichler Ch 2, elevator test); Inferred ("executives with less time … straightforward slides") | The slide title is a topic label, such as "Vision", or the vision is a paragraph. | The slide title states the vision in one sentence that passes the elevator test. | A reader of that slide alone can say who benefits, what changes for them and which problem it ends. |
+| Vision guides requirements | Course (L4 s16; L8 s12) | Strategy, roadmap and MVP never refer back to the vision. | The strategy and the roadmap are framed as steps toward the vision. | Every roadmap initiative traces to the vision through a strategic pillar, with no orphan (see the trace matrix in Story & consistency). |
 
 ## Positioning
 
 | Criterion | Tier (source) | Missing | Meets | Strong |
 | --- | --- | --- | --- | --- |
+| Persona | Assignment (Persona(s)); Course (L6 s11) | No persona, or only a demographic segment. | A named persona with goals, needs, behaviours and frustrations, who would find the product most useful. | The persona is grounded in research: interviews, a survey or a cited data source, not guesswork. |
+| User and buyer | Assignment (Persona(s): "differentiate the ideal user from the ideal buyer"); Course (L6 s8; Kittlaus 3.3) | User and buyer are never distinguished. | States whether the user and the buyer are the same person, and names both if not. | Also says why the buyer pays, and agrees with the monetization in Market Opportunity. |
+| Target segment | Course (L6 s5–10; Kittlaus 3.7) | The audience is "everyone" or left unnamed. | Names the customer segments, with the roles and kinds of organisation that use the product. | Names the first segment to win and its size, matching the serviceable market in Market Opportunity. |
+| Competition benchmark | Assignment (Market/competition benchmark); Course (L6 s14–16) | No competitors, or a claim that there is no competition. | Compares direct competitors and at least one substitute, including what customers do today, on the same criteria. | The criteria are ones the persona cares about, the evidence for each cell is sourced, and the gap the product fills is named. |
+| Key strengths | Assignment (Key strengths); Course (L6 s19) | No strengths, or only generic ones such as "a great team". | Names the product's unfair advantages. | Each strength says how it brings market gains, with evidence that it holds. |
+| Differentiator customers value | Assignment (Key differentiators: "competition by price is normally not a good differentiator"); Course (L6 s20; Kittlaus 3.7) | No differentiator, or price alone. | Names a differentiator other than price that customers care about. | It relieves the persona's main pain from the Problem section, with evidence that customers value it. |
 | Defensible differentiator | Professor (feedback on the group's idea, made generic); Assignment (Key differentiators) | No differentiator, or one the incumbent platform could ship next quarter. | Names a differentiator and says why the incumbent platform would not copy it quickly. | The defence is concrete (data, distribution, regulation or switching cost) and sourced or quantified. |
-
-_Further rows to be drafted in ticket 1b._
+| Survives general-purpose AI | Guess (a product manager in 2026 asks why a free AI assistant would not do this) | The question is not addressed. | Says why a general-purpose AI tool does not replace the product. | The answer rests on something such a tool lacks, such as proprietary data, workflow ownership or legal accountability, and is evidenced. |
+| Executive read | Course (Kittlaus 3.7: "a clear, distinctive, and desirable place … in the minds of target customers"); Inferred ("executives with less time … straightforward slides") | The slide title is a topic label, such as "Positioning". | The slide title states, in one sentence, for whom the product is and how it differs. | A reader of that slide alone can name the target customer, the main alternative and why they would choose this product. |
 
 ## Market Opportunity
 
-_Rows to be drafted in ticket 1c._
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| TAM, SAM and SOM | Assignment (Market Opportunity: "TAM … SAM … SOM"); Course (L6 s24) | One or more of the three is missing, or they are not nested. | All three are given, each narrowed from the one above by segment, geography or share. | Each is built bottom-up, buyers counted times price, with the step from the source to the figure shown. |
+| Reliable sources | Assignment (Market Opportunity: "relevant and reliable sources") | Market figures have no source. | Every market figure names its source. | The sources are independent, such as a statistics office, a regulator or an industry analyst (Kittlaus 5.6), and each is dated. |
+| Audience | Assignment (Audience: "who will use your product and for what purpose"); Course (L6 s23) | The audience is named but not counted. | Says who uses the product, for what purpose, with a ball-park count. | Gives the count for each year of the strategy, and the buyer is told apart from the user, as in Positioning's personas. |
+| Money behind the problem | Assignment (Audience: "the total amount behind the problem you're solving") | The size of the problem is never given in money or people. | States the total amount at stake in the problem. | The amount matches the pain size in Problem, and says what share of it the product recovers or saves. |
+| Market share | Assignment (Market share: "considering your differentiators against the competition"); Course (L6 s25) | A share is asserted with no basis, or none is given. | States the share of SAM the product takes, and over what period. | The share is justified by the differentiators in Positioning and by a comparable product's or competitor's share. |
+| Monetization | Assignment (Monetization: "who will pay for it and with which specific model"); Course (L6 s22; Kittlaus 3.10) | No payer, model or price. | Names who pays, the model and the price. | The price is set against the value to the customer or the competitors' prices, and its metric follows the customer's value (Kittlaus 3.10). |
+| Revenue and profit, year by year | Course (L6 s27–28) | No revenue figure. | Revenue for each of the first 3 years: paying customers × price × 12. | Also the profit after third-party costs, and the same figures feed Go/No-go's return vs. cost. |
+| Forecast assumptions | Guess (a product manager tests a forecast by asking where its conversion and churn rates come from) | The forecast's assumptions are hidden. | The assumptions behind the forecast are listed, such as conversion and churn. | Each assumption is sourced or comes from the group's own test, and the weakest one is the one Go/No-go's sensitivity moves. |
+| Executive read | Inferred ("executives with less time … straightforward slides") | The slide title is a topic label, such as "Market". | The slide title states the size of the prize in one sentence. | A reader of that slide alone can say who pays, how much and how big the prize is. |
 
 ## Strategy
 
-_Rows to be drafted in ticket 1c._
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| Outcomes, not outputs | Assignment (Product Strategy: "outcomes (not just outputs)"); Course (Cagan Ch 28; Perri Ch 12) | The strategy is a list of features or deliverables. | Each objective states a change in customer or business behaviour. | Each outcome also names the part of the problem it moves (see Problem). |
+| How the vision is reached | Course (L4 s17, s20) | The strategy restates the vision or lists roadmap items. | Covers the four choices: which customers and problems, what value, how it stands out, which outcomes show progress. | "How it stands out" is the differentiator in Positioning, in the same words. |
+| A 2–3 year horizon | Assignment (Product Strategy: "usually takes 2-3 years"); Course (L4 s18) | No horizon, or one year only. | Covers 2–3 years and says what each year achieves. | Each year's target agrees with the yearly forecast in Market Opportunity. |
+| Goal and pillars | Assignment (Product Strategy: "strategic pillars/workstreams/objectives"); Course (L4 s21) | No pillars, or a long list with no common goal. | One overarching goal and no more than 3–4 pillars. | Each pillar is a durable focus area with its own metric, and together they reach the goal. |
+| Measurable | Assignment (Product Strategy: "clearly identified and measurable"); Course (Cagan Ch 28) | No metric. | Each pillar or objective has a quantitative key result. | Each key result has a baseline, a target and a date, with 1–3 per objective. |
+| Focus and what not to pursue | Course (L4 s18: "deciding what not to pursue"; Cagan Ch 26) | Tries to serve every segment, and nothing is ruled out. | Names the customers and problems to focus on first. | Also names what it will not pursue, and when later segments are added. |
+| Fits the business model and go-to-market | Course (Cagan Ch 26) | The strategy is silent on how it earns money or reaches customers. | States how it earns money and reaches customers, as in Market Opportunity's monetization. | The go-to-market channel is named, and its cost or shared stakeholder appears in Capacity & stakeholders. |
+| Sequence of learning | Guess (a product manager asks what must be proven before the next year's money is spent) | Every pillar starts at once, with no order. | Says what Year 1 validates before Year 2 scales. | Tests the riskiest assumption first and names the evidence that unlocks the next stage, matching Go/No-go's kill gate. |
+| Executive read | Inferred ("executives with less time … straightforward slides") | The slide title is a topic label, such as "Strategy". | The slide title states the strategy's goal in one sentence. | A reader of that slide alone can name the pillars and the end-of-strategy target. |
 
 ## Capacity & stakeholders
 
