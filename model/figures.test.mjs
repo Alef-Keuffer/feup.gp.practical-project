@@ -180,3 +180,11 @@ test('the share of firms that charge interest', pinned({
   never_charge_share: '72%',
   ever_charge_share: '28%',
 }))
+
+// Grilling record 2026-12-13-issue-34, decision 14: the end-of-2027 customers, each with about one late invoice a month
+// (Ana's backup), give the outcomes a year behind the data moat.
+test('the outcome data: thin in 2027, growing from 2028', pinned({
+  late_invoices_per_month: 'one',
+  outcomes_y1: '3,600',
+  outcomes_y2: '24,000',
+}))

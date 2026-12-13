@@ -47,6 +47,9 @@ export const inputs = {
   lateRevenueShare: 0.1027, // of revenue received late: Intrum 2026, via DN/Lusa
   averageDaysLate: 23, // Informa D&B 2026
   neverChargeShare: 0.72, // of firms never charge late-payment interest: Iberinform, Jun 2026
+  // Late invoices per customer a month: Ana's backup, "two or three clients always pay late, so one €40 fee a month is
+  // realistic". A team assumption about the persona, no source.
+  lateInvoicesPerMonth: 1,
 
   // Unicorn backup. A $1 B valuation at about 10× revenue: a rule of thumb, no source; $1 ≈ €1.
   unicornValuation: 1e9,

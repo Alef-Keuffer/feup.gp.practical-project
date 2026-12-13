@@ -48,6 +48,7 @@ Every number on the six slides and in their speaker notes, with its source. Pric
 | Late invoices paid ≥ 30% sooner than in the customer's own history | {{price_eur}} backup | The 2027 key result on the Strategy slide, a team target |
 | Blue Screen LMS: legal case-management software, sold per user; price not found | Benchmark | `docs/product.md`, competitor 3 |
 | Ana: 38, 6 people, 30–60 day terms, 20–60 invoices a month, Moloni | Persona slide, notes | Assumptions of the proto-persona, to test in interviews |
+| About {{outcomes_y1}} outcomes a year by the end of 2027 ({{target_y1}} customers × {{late_invoices_per_month}} late invoice a month × 12); about {{outcomes_y2}} by the end of 2028 ({{target_y2}} customers) | Moloni backup notes | Calculated from the Strategy slide's targets and the {{price_eur}} backup's "one {{late_fee_eur}} fee a month": a team assumption about the persona, not a source (grilling record `docs/grilling/2026-12-13-issue-34.md`, decision 14) |
 
 ## What the benchmark changes
 
@@ -64,4 +65,5 @@ Every number on the six slides and in their speaker notes, with its source. Pric
 - Atradius's fee model is from its UK FAQ, not a Portuguese page.
 - The competition map puts Iberinform among products for small businesses because it sells a Lite plan; its price is well above eInforma's.
 - forms-legal.com says the injunção can only be filed on Citius. That is true only for lawyers and *solicitadores*; a creditor may file on paper without a lawyer (Portaria 220-A/2008, art. 5.º; research §2).
+- The outcome count assumes every customer has about {{late_invoices_per_month}} late invoice a month, like Ana, and that each one ends with a recorded outcome. It is a yearly rate at the year's end: 2027 records fewer, because customers ramp through the year and outcome recording starts in its last quarter.
 - The prices change. They were checked on 2026-12-05, and Moloni's again on 2026-12-10, when its €3.50 plan was gone.
