@@ -284,7 +284,7 @@ The statutes behind the Legal & Compliance team: Lei 10/2024 art. 12.º (adverti
 
 ---
 graded: ["MVP (demo)", "MVP prompt / AI process"]
-course: ["MVP and product-market fit thinking", "Use of AI for the MVP"]
+course: ["MVP and product-market fit thinking", "Use of AI for the MVP", "Requirements and product scope"]
 footer: "MVP: synthetic data, rules only, no language model · Sheet checked against the official form, Portaria 21/2020 · Court fee unit €102: Lei 73-A/2025, art. 242.º."
 ---
 
@@ -304,7 +304,9 @@ footer: "MVP: synthetic data, rules only, no language model · Sheet checked aga
 </div>
 
 <!--
-Course content: MVP and product-market fit thinking; Use of AI for the MVP.
+Course content: MVP and product-market fit thinking; Use of AI for the MVP; Requirements and product scope.
+
+MVP scope — In scope: the risk check on public data (sourced red flags and a recommended action for sociedades only, ADR-0002 and ADR-0007; synthetic data in the demo), template reminders the customer approves and sends (ADR-0001), and the prefilled paper injunção sheet (self-service, ADR-0001). Out of scope: electronic filing (Citius is open only to lawyers and solicitadores; we never file or collect for the customer, ADR-0001), risk levels (deferred to Phase 2 on outcome data, ADR-0007; never for sole traders, ADR-0002), and a language model (deterministic rules and templates only; AI-adapted reminders are in Next and never negotiate on their own, ADR-0001).
 
 This is the working MVP. It walks the demo flow end to end: a risk check by NIF before the deal, the customer's invoices, and an overdue case with statutory interest, a reminder and the injunção sheet. All the data is synthetic.
 
