@@ -3,6 +3,14 @@
 import { inputs } from './inputs.mjs'
 
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 })
+const fixed = (n, digits) =>
+  new Intl.NumberFormat('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n)
+// Rounds in whole units of the last digit, so 1.345 M gives 1.35, not the 1.34 that 1.345 as a float gives.
+const scaled = (n, unit, digits) => Math.round((n / unit) * 10 ** digits) / 10 ** digits
+const sum = (xs) => xs.reduce((a, b) => a + b, 0)
+const roundTo = (n, step) => Math.round(n / step) * step
+// The deck rounds customer counts down: "≈ 1,550" for 1,556.
+const floorTo = (n, step) => Math.floor(n / step) * step
 
 /** €1,576,606 */
 export const eur = (n) => `€${number.format(n)}`
@@ -10,14 +18,158 @@ export const eur = (n) => `€${number.format(n)}`
 export const euros = (n) => `${number.format(n)} euros`
 /** 1,550, for a count or a bare amount */
 export const plain = (n) => number.format(n)
+/** €516k */
+export const eurK = (n) => `€${plain(Math.round(n / 1e3))}k`
+/** −€303k or +€300k, with a minus sign, not a hyphen */
+export const signedEurK = (n) => `${n < 0 ? '−' : '+'}${eurK(Math.abs(n))}`
+/** €1.44 M, with `digits` decimals */
+export const eurM = (n, digits = 2) => `€${fixed(scaled(n, 1e6, digits), digits)} M`
+/** €57 bn */
+export const eurBn = (n, digits = 0) => `€${fixed(scaled(n, 1e9, digits), digits)} bn`
+/** 550k */
+export const k = (n) => `${plain(Math.round(n / 1e3))}k`
+/** 420 thousand, for the speaker notes */
+export const thousand = (n) => `${plain(Math.round(n / 1e3))} thousand`
+/** 1.58 million, for the speaker notes */
+export const million = (n, digits = 2) => `${fixed(scaled(n, 1e6, digits), digits)} million`
+/** 10.40% from 0.104, with `digits` decimals */
+export const pct = (x, digits = 0) => `${fixed(scaled(x, 0.01, digits), digits)}%`
+/** 4.8× */
+export const times = (n, digits = 0) => `${fixed(n, digits)}×`
+
+const WORDS = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 100: 'a hundred' }
+/** five; throws on a number it has no word for, so a changed input can't print a wrong word */
+export const word = (n) => {
+  if (!Object.hasOwn(WORDS, n)) throw new Error(`No word for ${n}: add it to WORDS in model/figures.mjs`)
+  return WORDS[n]
+}
 
 const priceYear = inputs.price * 12
+const enterprises = inputs.sociedades + inputs.soleTraders
+const year1Cost = sum(Object.values(inputs.year1))
+const costs = [year1Cost, inputs.costY2, inputs.costY3]
+
+/** The 3-year plan at a price, with every customer count scaled by `scale`. */
+function plan(price, scale = 1) {
+  const targets = inputs.targets.map((t) => t * scale)
+  const revenue = inputs.averageCustomers.map((c) => c * scale * 12 * price)
+  const net = revenue.map((r, i) => r - costs[i])
+  let cash = 0
+  let peakCash = 0
+  for (const n of net) peakCash = Math.max(peakCash, -(cash += n))
+  return { targets, arr: targets.map((t) => t * 12 * price), revenue, net, peakCash }
+}
+/** Customers whose monthly payments cover a year's cost. */
+const breakEven = (cost, price) => floorTo(cost / 12 / price, 10)
+
+const base = plan(inputs.price)
+const best = plan(inputs.bestPrice, 1 + inputs.bestCustomerUplift)
+
+const lateCash = inputs.sociedadesTurnover * inputs.lateRevenueShare
+const lateInterest = (lateCash * inputs.statutoryRate * inputs.averageDaysLate) / 365
+
+const ltv = inputs.price * inputs.grossMargin * inputs.lifetimeMonths
+
+const unicornArr = inputs.unicornValuation / inputs.revenueMultiple
+const unicornCustomers = floorTo(unicornArr / priceYear, 1e4)
 
 export const figures = {
   price_eur: eur(inputs.price),
   price_euros: euros(inputs.price),
+  price: plain(inputs.price),
   price_year_eur: eur(priceYear),
   price_year: plain(priceYear),
+
+  // Market sizing
+  enterprises: plain(enterprises),
+  enterprises_million: million(enterprises),
+  sociedades: plain(inputs.sociedades),
+  sociedades_thousand: thousand(inputs.sociedades),
+  sole_traders: plain(inputs.soleTraders),
+  tam_eur_m: eurM(enterprises * priceYear, 0),
+  sam_eur_m: eurM(inputs.sociedades * priceYear, 0),
+  target_y3_share: pct(inputs.targets[2] / inputs.sociedades, 1),
+  late_fee_eur: eur(inputs.lateFee),
+  late_fee: plain(inputs.lateFee),
+  fees_per_year: word(Math.ceil(priceYear / inputs.lateFee)),
+
+  // The cost of late payment
+  turnover_eur_bn: eurBn(inputs.sociedadesTurnover, 1),
+  late_revenue_share: pct(inputs.lateRevenueShare, 2),
+  statutory_rate: pct(inputs.statutoryRate, 2),
+  days_late: plain(inputs.averageDaysLate),
+  late_cash_eur_bn: eurBn(lateCash),
+  late_interest_eur_m: eurM(roundTo(lateInterest, 1e7), 0),
+
+  // Budget
+  team_eur_k: eurK(inputs.year1.team),
+  cloud_eur_k: eurK(inputs.year1.cloud),
+  legal_specialist_eur_k: eurK(inputs.year1.legalSpecialist),
+  pilot_eur_k: eurK(inputs.year1.pilot),
+  year1_other_eur_k: eurK(year1Cost - inputs.year1.team),
+
+  // The yearly table, base case
+  target_y1: plain(base.targets[0]),
+  target_y2: plain(base.targets[1]),
+  target_y3: plain(base.targets[2]),
+  arr_y1_eur_k: eurK(base.arr[0]),
+  arr_y2_eur_k: eurK(base.arr[1]),
+  arr_y3_eur_m: eurM(base.arr[2]),
+  revenue_y1_eur_k: eurK(base.revenue[0]),
+  revenue_y2_eur_k: eurK(base.revenue[1]),
+  revenue_y3_eur_k: eurK(base.revenue[2]),
+  revenue_total_eur_m: eurM(sum(base.revenue)),
+  cost_y1_eur_k: eurK(costs[0]),
+  cost_y2_eur_k: eurK(costs[1]),
+  cost_y3_eur_k: eurK(costs[2]),
+  cost_total_eur_m: eurM(sum(costs)),
+  net_y1_eur_k: signedEurK(base.net[0]),
+  net_y2_eur_k: signedEurK(base.net[1]),
+  net_y3_eur_k: signedEurK(base.net[2]),
+  net_total_eur_k: signedEurK(sum(base.net)),
+
+  // Break-even and peak cash
+  peak_cash_eur_k: eurK(base.peakCash),
+  break_even_y2: plain(breakEven(costs[1], inputs.price)),
+  break_even_y3: plain(breakEven(costs[2], inputs.price)),
+  cost_y2_thousand: thousand(costs[1]),
+  cost_y3_thousand: thousand(costs[2]),
+  cost_y2_month_thousand: thousand(costs[1] / 12),
+  cost_y3_month_thousand: thousand(costs[2] / 12),
+  team_break_even: plain(floorTo(inputs.year1.team / priceYear, 10)),
+
+  // Unit economics
+  cac_eur: eur(inputs.cac),
+  paid_cac_low_eur: eur(inputs.paidAdsCac[0]),
+  paid_cac_high_eur: eur(inputs.paidAdsCac[1]),
+  // On the price, not the margin, as the deck has it.
+  paid_payback_low: plain(Math.round(inputs.paidAdsCac[0] / inputs.price)),
+  paid_payback_high: plain(Math.round(inputs.paidAdsCac[1] / inputs.price)),
+  gross_margin: pct(inputs.grossMargin),
+  cac_payback_months: plain(Math.round(inputs.cac / (inputs.price * inputs.grossMargin))),
+  lifetime_months: plain(inputs.lifetimeMonths),
+  lifetime_churn: pct(1 / inputs.lifetimeMonths, 1),
+  ltv_eur: eur(Math.round(ltv)),
+  ltv_cac: times(ltv / inputs.cac, 1),
+
+  // Unicorn backup
+  unicorn_valuation_usd_b: `$${plain(inputs.unicornValuation / 1e9)} B`,
+  unicorn_valuation_words: `${word(inputs.unicornValuation / 1e9)}-billion-dollar`,
+  revenue_multiple: plain(inputs.revenueMultiple),
+  revenue_multiple_word: word(inputs.revenueMultiple),
+  unicorn_arr_eur_m: eurM(unicornArr, 0),
+  unicorn_arr_words: `${word(unicornArr / 1e6)} million`,
+  unicorn_customers_k: k(unicornCustomers),
+  unicorn_customers_thousand: thousand(unicornCustomers),
+  unicorn_share: pct(unicornCustomers / enterprises),
+
+  // Scenarios
+  best_price_eur: eur(inputs.bestPrice),
+  best_uplift: pct(inputs.bestCustomerUplift),
+  best_target_y3: plain(best.targets[2]),
+  best_arr_y3_eur_m: eurM(best.arr[2]),
+  best_peak_cash_eur_k: eurK(roundTo(best.peakCash, 5e3)),
+  best_break_even_y3: plain(breakEven(costs[2], inputs.bestPrice)),
 }
 
 // No spaces inside the braces, so a Vue mustache such as `{{ $page }}` is left alone.

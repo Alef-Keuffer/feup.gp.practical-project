@@ -41,7 +41,7 @@ pandoc -d report/pandoc.yaml -o report/justification.pdf
 Every figure that is an input to a calculation, or the result of one, comes from `model/` and is written `{{name}}`, with no spaces inside the braces, in the deck and the report; figures that feed no calculation stay as text.
 
 - `model/inputs.mjs`: the inputs, each with a comment naming its source.
-- `model/figures.mjs`: the derived figures, the named formatters (`eur` gives `€15`, `euros` gives `15 euros` for the speaker notes, `plain` gives `180`), and `figures`, the map from each placeholder name to its text.
+- `model/figures.mjs`: the derived figures, the named formatters (`eur` gives `€15`, `euros` gives `15 euros` for the speaker notes, `plain` gives `180`, and `eurK`, `eurM`, `thousand`, `pct`, `word` and the rest give `€516k`, `€1.44 M`, `420 thousand`, `1.5%`, `five`), and `figures`, the map from each placeholder name to its text.
 - `slides/setup/preparser.ts`: a Slidev preparser that fills the deck's slides, notes and frontmatter such as `footer`, in `slidev`, `build`, `export` and `export-notes`.
 - `report/figures.lua`: a pandoc filter that runs `node model/print.mjs` and fills the report from the JSON it prints. Building the report needs Node.js.
 
