@@ -1,5 +1,6 @@
 // Run from the repository root after npm ci on the Ubuntu runner.
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright-chromium'
 
@@ -9,15 +10,13 @@ async function checkRendering() {
     const page = await browser.newPage()
     // Load the bundled stylesheets from the same file origin as the page.
     await page.goto(pathToFileURL('slides/style.css').href)
-    for (const css of ['pt-serif/400', 'pt-serif/400-italic', 'pt-serif/700', 'pt-serif/700-italic', 'pt-mono/400']) {
-      await page.addStyleTag({ url: import.meta.resolve(`@fontsource/${css}.css`) })
+    const css = readFileSync('slides/style.css', 'utf8')
+    for (const [, path] of css.matchAll(/@import\s+['"](@fontsource\/[^'"]+)['"]/g)) {
+      await page.addStyleTag({ url: import.meta.resolve(path) })
     }
     await page.evaluate(async () => {
-      for (const style of ['400', 'italic 400', '700', 'italic 700']) {
-        const font = `${style} 16px "PT Serif"`
-        if (!(await document.fonts.load(font)).length) throw new Error(`Missing ${font}`)
-      }
-      if (!(await document.fonts.load('16px "PT Mono"')).length) throw new Error('Missing PT Mono')
+      if (!document.fonts.size) throw new Error('No bundled deck fonts found')
+      await Promise.all([...document.fonts].map(face => face.load()))
       // Slidev also uses the runner's sans-serif font in the notes and handout.
       for (const name of ['DejaVu Sans', 'DejaVu Sans Bold']) {
         try {
