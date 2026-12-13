@@ -16,8 +16,8 @@ export const eur = (n) => `€${number.format(n)}`
 export const euros = (n) => `${number.format(n)} euros`
 /** 1,550, for a count or a bare amount */
 export const plain = (n) => number.format(n)
-/** €516k */
-export const eurK = (n) => `€${plain(Math.round(n / 1e3))}k`
+/** €516k, or €8.6k with `digits` decimals */
+export const eurK = (n, digits = 0) => `€${fixed(scaled(n, 1e3, digits), digits)}k`
 /** −€303k or +€300k, with a minus sign, not a hyphen */
 export const signedEurK = (n) => `${n < 0 ? '−' : '+'}${eurK(Math.abs(n))}`
 /** − €213k or + €213k: a term after another in a sum, its sign as the operator */
@@ -117,6 +117,13 @@ const lateInterest = (lateCash * inputs.statutoryRate * inputs.averageDaysLate) 
 
 const margin = inputs.price * inputs.grossMargin
 const ltv = margin * inputs.lifetimeMonths
+
+// The outcome guarantee (decision 9): the refund, its expected cost per new customer at the claim rate, the CAC it must
+// bring the channel CAC below to pay for itself (rounded down: €31.50 gives €31), and its cost in the 2027 pilot.
+const guaranteeRefund = inputs.guaranteeMonths * inputs.price
+const guaranteeCostPerCustomer = inputs.claimRate * guaranteeRefund
+const guaranteeCac = Math.floor(inputs.cac - guaranteeCostPerCustomer)
+const pilotRefunds = base.targets[0] * guaranteeCostPerCustomer
 
 const unicornArr = inputs.unicornValuation / inputs.revenueMultiple
 const unicornCustomers = roundTo(unicornArr / priceYear, 1e4)
@@ -266,7 +273,11 @@ export const figures = {
   rejected_price_arr_y3_eur_m: eurM(sensitivity.rejectedPrice.arr[2]),
   claim_rate: pct(inputs.claimRate),
   guarantee_months: plain(inputs.guaranteeMonths),
-  guarantee_refund_eur: eur(inputs.guaranteeMonths * inputs.price),
+  guarantee_refund_eur: eur(guaranteeRefund),
+  guarantee_refund_euros: euros(guaranteeRefund),
+  guarantee_cost_per_customer_eur: `€${fixed(guaranteeCostPerCustomer, 2)}`,
+  guarantee_cac_eur: eur(guaranteeCac),
+  pilot_refunds_eur_k: eurK(pilotRefunds, 1),
   guarantee_net_y3_eur_k: signedEurK(sensitivity.guarantee.net[2]),
   guarantee_peak_cash_eur_k: eurK(sensitivity.guarantee.peakCash),
 
