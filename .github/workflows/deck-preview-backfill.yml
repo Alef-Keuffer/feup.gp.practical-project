@@ -141,15 +141,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      # This runs the pull request's copy of the script. That adds little: the build already runs its code (npm ci, slidev) with a read-only token.
       - env:
           PR: ${{ matrix.item.pr }}
-        run: npx slidev build slides/deck.md --base "/feup.gp.practical-project/pr-preview/pr-${PR}/" --router-mode hash --out ../_site
-      - run: npx slidev export slides/deck.md --output _site/deck.pdf
-      - run: npx slidev export-notes slides/deck.md --output _site/deck-notes.pdf
-      # Each slide with its notes. It fails if it holds a different number of slides than deck.pdf.
-      - run: node slides/export-handout.mjs _site/deck.pdf _site/deck-handout.pdf
-      # The MVP demo, served at mvp/ beside the deck. It has its own package.json, and its base "./" works under any path.
-      - run: npm ci --prefix mvp && npm run build --prefix mvp && cp -r mvp/dist _site/mvp
+        run: .github/scripts/build-site.sh "/feup.gp.practical-project/pr-preview/pr-${PR}/"
       - uses: actions/upload-artifact@v7
         with:
           name: preview-${{ matrix.item.pr }}
