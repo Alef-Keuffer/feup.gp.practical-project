@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       deploy: ${{ steps.publish.outputs.deploy }}
+      failed: ${{ steps.publish.outputs.failed }}
     permissions:
       actions: read
       checks: read
@@ -91,6 +92,7 @@ jobs:
             exit 0
           fi
           any=false
+          failed=""
           while IFS= read -r line; do
             [[ "$line" =~ ^pr=([0-9]+)\ sha=([0-9a-f]{40})$ ]] || continue
             pr="${BASH_REMATCH[1]}"
@@ -106,15 +108,18 @@ jobs:
             GITHUB_OUTPUT="$out_file" MODE=preview PR="$pr" EXPECTED_SHA="$sha" SITE="$dir" bash .github/scripts/publish-deck-preview.sh
             code=$?
             set -e
+            # Go on to the next pull request: the ones already pushed must still be deployed.
+            # The backfill-failed job fails the run afterwards.
             if [[ "$code" != 0 ]]; then
               echo "Publish failed for #${pr}." >&2
-              exit 1
+              failed+="#${pr} "
             fi
             if grep -qx 'deploy=true' "$out_file"; then
               any=true
             fi
           done < plan.txt
           printf 'deploy=%s\n' "$any" >> "$GITHUB_OUTPUT"
+          printf 'failed=%s\n' "${failed% }" >> "$GITHUB_OUTPUT"
 
   deploy:
     needs: publish
@@ -125,3 +130,15 @@ jobs:
       contents: read
       pages: write
       id-token: write
+
+  # A separate job, so the publish job succeeds and the deploy still runs for the pull requests that were published.
+  backfill-failed:
+    needs: publish
+    if: needs.publish.outputs.failed != ''
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          FAILED: ${{ needs.publish.outputs.failed }}
+        run: |
+          echo "Publish failed for ${FAILED}. See the publish job's log." >&2
+          exit 1
