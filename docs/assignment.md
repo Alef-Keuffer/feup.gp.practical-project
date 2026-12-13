@@ -17,6 +17,7 @@
   - [Your first workable and presentable MVP](#your-first-workable-and-presentable-mvp)
 - [Practical project deliverables](#practical-project-deliverables)
 - [Timeline](#timeline)
+- [Assessment](#assessment)
 
 Groups should have 4-5 members.
 
@@ -127,3 +128,17 @@ The goal with this application is to show the main functionalities - even if the
 
 - Final presentation will occur on December 14th.
 - Optional (highly recommended): in order to get early feedback from your teachers during the classes, you can finish all deliverables up to the product strategy by the last class of November.
+
+## Assessment
+
+The professors sent this list by 2026-12-13, separately from the assignment PDF; it is not in `docs/assets/assignment.pdf`. The text is theirs, unchanged.
+
+> The assessment will be based on:
+>
+> Deliverables - 75%:
+>
+> Problem / Opportunity; Product Vision; Product Positioning; Product Investment Case; Product Strategy (2-3 years); Annual roadmap (Now-Next-Later); Success metrics per key initiative; Stakeholders needed; MVP (demo); MVP prompt / AI process; Executive presentation quality; Q&A handling
+>
+> Application of course content - 25%:
+>
+> Product role and lifecycle; Personas, segments and benchmark; MVP and product-market fit thinking; Vision, strategy and roadmap logic; Metrics and KPIs; Stakeholder management; Requirements and product scope; Use of AI for the MVP
