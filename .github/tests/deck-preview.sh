@@ -17,7 +17,12 @@ workflow_step() {
 
 gh() {
   case "$1 $2" in
-    "pr list") printf '1\n2\n3\n4\n' ;;
+    "pr list") if [[ "$3" == --head ]]; then
+        [[ "$4" == feature ]]
+        jq -n --arg sha "$GITHUB_SHA" '[{number:1,headRefOid:$sha,isCrossRepository:false}]'
+        return
+      fi
+      printf '1\n2\n3\n4\n' ;;
     "pr view")
       local author=alice cross=false
       [[ "$3" != 2 ]] || author=app/dependabot
@@ -58,8 +63,9 @@ preview_exists() {
 }
 
 checkout="$tmp/deck-previews-branch"
-git init -q -b deck-previews "$checkout"
-git -C "$checkout" remote add origin "$PAGES_REMOTE"
+prepare=$(workflow_step pages-deploy prepare)
+(ACTION=production eval "$prepare")
+test -d "$checkout/.git"
 record() {
   bash .github/scripts/record-deck-deployment.sh
   rm -f "$tmp/preview-comments"
@@ -114,6 +120,11 @@ grep -Fx "sha=$GITHUB_SHA" "$GITHUB_OUTPUT"
 (ARTIFACT_ID=54 HEAD_SHA=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb eval "$request")
 test ! -s "$GITHUB_OUTPUT"
 
+# GitHub can omit the PR association. Require a unique same-repo head match.
+echo '{"workflow_run":{"pull_requests":[],"head_branch":"feature"}}' > "$GITHUB_EVENT_PATH"
+(ARTIFACT_ID=54 eval "$request")
+grep -Fx 'pr=1' "$GITHUB_OUTPUT"
+
 # Ignore a run superseded while queued for Pages.
 EXPECTED_SHA=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb publish preview 1
 if [[ -d "$checkout/pr-preview/pr-1" ]]; then echo "Stale preview" >&2; exit 1; fi
@@ -139,3 +150,11 @@ record
 git --git-dir="$PAGES_REMOTE" show deck-previews:pr-preview/pr-1/index.html | grep -Fx updated
 grep -F "$GITHUB_SHA" "$tmp/comments"
 grep -F "PATCH repos/example/deck/issues/comments/10" "$tmp/comments"
+
+# A failed replacement cannot delete the deployed copy in a partial backfill.
+mv() { return 1; }
+export -f mv
+export PLAN=$(jq -Rn --arg sha "$GITHUB_SHA" '"pr=1 sha=\($sha)"')
+export EVENT=workflow_dispatch
+(cd "$tmp" && eval "$step")
+grep -Fx updated "$checkout/pr-preview/pr-1/index.html"

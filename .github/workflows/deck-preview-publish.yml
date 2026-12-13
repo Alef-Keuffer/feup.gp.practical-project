@@ -24,6 +24,7 @@ jobs:
     permissions:
       actions: read
       checks: read
+      pull-requests: read
       contents: read
     steps:
       - id: meta
@@ -61,6 +62,11 @@ jobs:
           if [[ "$RUN_PATH" == .github/workflows/deck-check.yml ]]; then
             # Only trust the PR associated by GitHub with this run, never an artifact's claim.
             pr=$(jq -r --arg sha "$HEAD_SHA" '.workflow_run.pull_requests | select(length == 1) | .[0] | select(.head.sha == $sha) | .number' "$GITHUB_EVENT_PATH")
+            if jq -e '.workflow_run.pull_requests | length == 0' "$GITHUB_EVENT_PATH" >/dev/null; then
+              branch=$(jq -er '.workflow_run.head_branch' "$GITHUB_EVENT_PATH")
+              pr=$(gh pr list --head "$branch" --state open --repo "$GITHUB_REPOSITORY" --json number,headRefOid,isCrossRepository |
+                jq -r --arg sha "$HEAD_SHA" 'map(select(.headRefOid == $sha and .isCrossRepository == false)) | select(length == 1) | .[0].number')
+            fi
             [[ "$pr" =~ ^[0-9]+$ ]] || exit 0
             artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?name=deck" --jq '.artifacts[] | select(.name == "deck" and .expired == false) | .id')
             [[ "$artifact" =~ ^[0-9]+$ ]] || exit 0
