@@ -28,7 +28,7 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: node .github/scripts/setup-chromium.mjs
       - run: .github/scripts/build-site.sh /feup.gp.practical-project/
       - uses: actions/upload-artifact@v7
         with:

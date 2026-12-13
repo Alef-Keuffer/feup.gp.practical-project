@@ -37,7 +37,7 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: node .github/scripts/setup-chromium.mjs
       # Same build as main, with the preview path as the base, so asset URLs resolve under pr-preview/pr-<number>/.
       - env:
           PR: ${{ github.event.pull_request.number }}

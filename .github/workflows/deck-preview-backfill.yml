@@ -140,7 +140,7 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: node .github/scripts/setup-chromium.mjs
       # This runs the pull request's copy of the script. That adds little: the build already runs its code (npm ci, slidev) with a read-only token.
       - env:
           PR: ${{ matrix.item.pr }}

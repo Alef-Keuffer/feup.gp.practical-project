@@ -43,7 +43,7 @@ jobs:
       - if: steps.diff.outputs.skip != 'true'
         run: npm test
       - if: steps.diff.outputs.skip != 'true'
-        run: npx playwright install --with-deps chromium
+        run: node .github/scripts/setup-chromium.mjs
       - if: steps.diff.outputs.skip != 'true'
         run: .github/scripts/build-site.sh /feup.gp.practical-project/
       # The MVP's tests. The build script has installed its packages.

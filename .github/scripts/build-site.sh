@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the whole site into _site: the deck, deck.pdf, deck-notes.pdf, deck-handout.pdf and mvp/.
 # Usage: .github/scripts/build-site.sh <base>, for example /feup.gp.practical-project/ or /feup.gp.practical-project/pr-preview/pr-<number>/.
-# Run it from the repository root after `npm ci` and `npx playwright install --with-deps chromium`.
+# Run it from the repository root after `npm ci` and `node .github/scripts/setup-chromium.mjs`.
 set -euo pipefail
 
 base="${1:?usage: build-site.sh <base>}"
