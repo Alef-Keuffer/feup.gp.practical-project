@@ -9,8 +9,6 @@ const fixed = (n, digits) =>
 const scaled = (n, unit, digits) => Math.round((n / unit) * 10 ** digits) / 10 ** digits
 const sum = (xs) => xs.reduce((a, b) => a + b, 0)
 const roundTo = (n, step) => Math.round(n / step) * step
-// The deck rounds customer counts down: "≈ 1,550" for 1,556.
-const floorTo = (n, step) => Math.floor(n / step) * step
 
 /** €1,576,606 */
 export const eur = (n) => `€${number.format(n)}`
@@ -77,7 +75,7 @@ function plan(price, scale = 1) {
   return { targets, average, arr: targets.map((t) => t * 12 * price), revenue, net, peakCash }
 }
 /** Customers whose monthly payments cover a year's cost. */
-const breakEven = (cost, price) => floorTo(cost / 12 / price, 10)
+const breakEven = (cost, price) => roundTo(cost / 12 / price, 10)
 
 const base = plan(inputs.price)
 const best = plan(inputs.bestPrice, 1 + inputs.bestCustomerUplift)
@@ -88,7 +86,7 @@ const lateInterest = (lateCash * inputs.statutoryRate * inputs.averageDaysLate) 
 const ltv = inputs.price * inputs.grossMargin * inputs.lifetimeMonths
 
 const unicornArr = inputs.unicornValuation / inputs.revenueMultiple
-const unicornCustomers = floorTo(unicornArr / priceYear, 1e4)
+const unicornCustomers = roundTo(unicornArr / priceYear, 1e4)
 
 export const figures = {
   price_eur: eur(inputs.price),
@@ -166,15 +164,14 @@ export const figures = {
   cost_y3_thousand: thousand(costs[2]),
   cost_y2_month_thousand: thousand(costs[1] / 12),
   cost_y3_month_thousand: thousand(costs[2] / 12),
-  team_break_even: plain(floorTo(teamEur / priceYear, 10)),
+  team_break_even: plain(roundTo(teamEur / priceYear, 10)),
 
   // Unit economics
   cac_eur: eur(inputs.cac),
   paid_cac_low_eur: eur(inputs.paidAdsCac[0]),
   paid_cac_high_eur: eur(inputs.paidAdsCac[1]),
-  // On the price, not the margin, as the deck has it.
-  paid_payback_low: plain(Math.round(inputs.paidAdsCac[0] / inputs.price)),
-  paid_payback_high: plain(Math.round(inputs.paidAdsCac[1] / inputs.price)),
+  paid_payback_low: plain(Math.round(inputs.paidAdsCac[0] / (inputs.price * inputs.grossMargin))),
+  paid_payback_high: plain(Math.round(inputs.paidAdsCac[1] / (inputs.price * inputs.grossMargin))),
   gross_margin: pct(inputs.grossMargin),
   cac_payback_months: plain(Math.round(inputs.cac / (inputs.price * inputs.grossMargin))),
   lifetime_months: plain(inputs.lifetimeMonths),
@@ -198,7 +195,7 @@ export const figures = {
   best_uplift: pct(inputs.bestCustomerUplift),
   best_target_y3: plain(best.targets[2]),
   best_arr_y3_eur_m: eurM(best.arr[2]),
-  best_peak_cash_eur_k: eurK(roundTo(best.peakCash, 5e3)),
+  best_peak_cash_eur_k: eurK(best.peakCash),
   best_break_even_y3: plain(breakEven(costs[2], inputs.bestPrice)),
 
   // The report's worked calculations: unrounded steps and the best case year by year

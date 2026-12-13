@@ -76,30 +76,30 @@ test('break-even and peak cash', pinned({
   cost_y2_thousand: '420 thousand',
   cost_y2_month_thousand: '35 thousand',
   cost_y3_month_thousand: '50 thousand',
-  team_break_even: '1,550',
+  team_break_even: '1,560',
 }))
 
 test('unit economics', pinned({
   ltv_eur: '€288',
   ltv_cac: '4.8×',
   cac_payback_months: '5',
-  paid_payback_low: '10',
-  paid_payback_high: '20',
+  paid_payback_low: '13',
+  paid_payback_high: '25',
   lifetime_churn: '4.2%',
 }))
 
 test('the unicorn backup', pinned({
   unicorn_arr_eur_m: '€100 M',
   unicorn_arr_words: 'a hundred million',
-  unicorn_customers_k: '550k',
-  unicorn_customers_thousand: '550 thousand',
-  unicorn_share: '35%',
+  unicorn_customers_k: '560k',
+  unicorn_customers_thousand: '560 thousand',
+  unicorn_share: '36%',
 }))
 
 test('the scenario rows', pinned({
   best_target_y3: '10,000',
   best_arr_y3_eur_m: '€2.40 M',
-  best_peak_cash_eur_k: '€365k',
+  best_peak_cash_eur_k: '€364k',
   best_break_even_y3: '2,500',
 }))
 
@@ -133,9 +133,9 @@ test('the report calculations', pinned({
   best_growth_only_arr_y3_eur_m_1dp: '€1.8 M',
   unicorn_arr_usd_m: '$100 M',
   unicorn_customers_nearest_100: '555,600',
-  unicorn_customers: '550,000',
-  unicorn_check_arr_eur_m: '€99 M',
-  unicorn_share_1dp: '34.9%',
+  unicorn_customers: '560,000',
+  unicorn_check_arr_eur_m: '€101 M',
+  unicorn_share_1dp: '35.5%',
 }))
 
 test('the team cost comes from the assignment salaries', pinned({
