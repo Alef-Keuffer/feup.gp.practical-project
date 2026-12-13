@@ -1,62 +1,72 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
-import { LATE_INTEREST_RATE, courtFee, eur, factsDraft, ptDate } from "./logic.js";
+import { LATE_INTEREST_RATE, eur, factsDraft, injuncaoClaim, ptDate } from "./logic.js";
 import { customer } from "./data.js";
 
 const BLANK = "______________________________";
 const BOX = "☐";
 
 /**
- * Print-only sheet laid out like the data the requerimento de injunção asks for
- * (DL 269/98, annex art. 10.º n.º 2). It is NOT the official form (Portaria
- * 21/2020): the creditor copies it onto that form. Fields we cannot know are
- * left blank or as empty boxes for the creditor to complete.
+ * Print-only sheet that follows the official requerimento de injunção (Portaria
+ * 21/2020) field by field, in the form's order, with its Portuguese labels. It
+ * is NOT the form itself: the creditor copies it onto the official form. Fields
+ * we cannot know are left blank or as empty boxes for the creditor to complete.
  */
-export default function InjuncaoSheet({ inv, client, days, owed, sent, today, onDone }) {
+export default function InjuncaoSheet({ inv, client, days, sent, onDone }) {
   useEffect(() => {
     window.addEventListener("afterprint", onDone, { once: true });
     window.print();
     return () => window.removeEventListener("afterprint", onDone);
   }, [onDone]);
 
-  const rate = (LATE_INTEREST_RATE * 100).toFixed(2);
-  const fee = courtFee(owed.total);
+  const rate = (LATE_INTEREST_RATE * 100).toFixed(2).replace(".", ",");
+  const claim = injuncaoClaim(inv, days);
   const reminders = sent.length
     ? sent.map((s) => `no. ${s.stage} on ${new Date(s.at).toLocaleDateString("pt-PT")}`).join("; ")
     : "None recorded";
+  const yesNo = `${BOX} Sim   ${BOX} Não`;
 
   const sections = [
-    ["1. Court (secretaria)", [
-      ["Competent court", BLANK],
-      ["Choose one", `${BOX} court of the place of performance   ${BOX} the debtor's domicile   ${BOX} Balcão Nacional de Injunções`],
+    ["1. Secretaria", [
+      ["Senhor Secretário de Justiça de", BLANK],
+      ["Where you may file (guidance)", "the court of the place of performance, the debtor's domicile, or the Balcão Nacional de Injunções"],
     ]],
-    ["2. Requerente (creditor)", [
-      ["Name", customer.name], ["NIF", customer.nif], ["Address", customer.address],
-      ["Email for notifications", customer.email],
-      ["Address is a domicílio convencionado?", `${BOX} yes   ${BOX} no`],
+    ["2. Requerente", [
+      ["Nome / Designação", customer.name], ["Endereço de correio eletrónico", customer.email],
+      ["Domicílio, CP", customer.address], ["Telf. / Fax", BLANK], ["NIF", customer.nif],
+      ["Mandatário", "Leave blank if you file without a lawyer"],
     ]],
-    ["3. Requerido (debtor)", [
-      ["Name", client.name], ["NIF", inv.clientNif],
-      ["Address for notification", client.address],
-      ["Address is a domicílio convencionado?", `${BOX} yes   ${BOX} no`],
+    ["3. Requerido", [
+      ["Nome / Designação", client.name], ["Endereço de correio eletrónico", client.email || BLANK],
+      ["Domicílio, CP", client.address], ["Telf. / Fax / BI", BLANK], ["NIF", inv.clientNif],
     ]],
-    ["4. Short statement of facts (draft: edit it)", null],
-    ["5. Claim", [
-      ["Invoice", `${inv.no}, issued ${ptDate(inv.issueDate)}, due ${ptDate(inv.dueDate)}`],
-      ["Capital", eur(inv.amount)],
-      ["Interest due to " + today.toLocaleDateString("pt-PT"), `${eur(owed.interest)} (${rate}% a year, ${days} days)`],
-      ["Other amounts: fixed compensation", `${eur(owed.compensation)} (DL 62/2013)`],
-      ["Total claimed", eur(owed.total)],
-      ["Taxa de justiça", `${eur(fee)} estimated, standard column of Tabela II. Check the current amount before paying.`],
-      ["Transaction under DL 62/2013 (commercial)?", "Yes"],
+    ["4. Distribuição e notificação", [
+      ["Apresentar à distribuição no caso de frustração da notificação do requerido", yesNo],
+      ["Tribunal para distribuição", BLANK],
+      ["Notificação a efetuar por agente de execução", yesNo],
+      ["Notificação a efetuar por mandatário judicial", yesNo],
     ]],
-    ["6. Options", [
-      ["If notification fails, send the case to distribution", `${BOX} yes   ${BOX} no`],
-      ["Notification by agente de execução", `${BOX} yes   ${BOX} no`],
-      ["Consumer contract with cláusulas contratuais gerais", `${BOX} yes   ${BOX} no`],
+    ["5. Quantia pedida", [
+      ["Quantia (sum of the lines below)", eur(claim.total)],
+      ["Capital", eur(claim.capital)],
+      ["Juros de mora", `${eur(claim.interest)} à taxa de ${rate}%, desde ${ptDate(claim.interestFrom)} até à presente data`],
+      ["Taxa de justiça paga", `${eur(claim.fee)}: Tabela II, standard column, UC = 102 € (2026). Check the amount before paying.`],
+      ["Outras quantias", `${eur(claim.other)} (indemnização fixa, DL 62/2013)`],
     ]],
-    ["7. Signature", [
-      ["Date", BLANK], ["Signature of the requerente", BLANK],
+    ["6. Causa", [
+      ["Contrato de", "9. Fornecimento de bens ou serviços (check it)"],
+      ["Origem do crédito: contrato n.º, data, período", BLANK],
+      ["Invoice (for Obs.)", `${inv.no}, issued ${ptDate(inv.issueDate)}, due ${ptDate(inv.dueDate)}`],
+    ]],
+    ["7. Obs. / Descrição sumária (draft: edit it)", null],
+    ["8. Declarações", [
+      ["Obrigação emergente de transação comercial abrangida pelo DL 62/2013", "Sim"],
+      ["Domicílio convencionado", yesNo],
+      ["Contrato celebrado com consumidor", yesNo],
+      ["Comportando cláusulas contratuais gerais", yesNo],
+    ]],
+    ["9. Assinatura", [
+      ["Em (place), aos (date)", BLANK], ["O requerente", BLANK],
     ]],
   ];
 
@@ -65,8 +75,8 @@ export default function InjuncaoSheet({ inv, client, days, owed, sent, today, on
     <section className="sheet">
       <h2>Injunção: prefilled data sheet</h2>
       <p>
-        Draft aid only, not the official form. Copy these values onto the official requerimento de injunção (Portaria 21/2020) and
-        check it, and the court fee, before filing. The creditor files on paper and signs.
+        Draft aid that follows the official requerimento de injunção (Portaria 21/2020) field by field; it is not the form itself.
+        Copy these values onto the official form, check them and the court fee, then file on paper and sign.
       </p>
       {sections.map(([title, rows]) => (
         <div key={title} className="sheet-section">

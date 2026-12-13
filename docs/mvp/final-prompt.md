@@ -91,15 +91,17 @@ If no invoice is selected: a card "Pick an overdue invoice in step 2 first." wit
 
 ### Injunção sheet (print only)
 
-Clicking the button renders `InjuncaoSheet` through `createPortal` into `document.body` (outside `#root`) and calls `window.print()`; when `afterprint` fires the sheet unmounts. CSS: the sheet is `display: none` on screen; in `@media print` hide `#root` and show the sheet. The sheet is **not** the official form. Its heading is "Injunção: prefilled data sheet" and its first paragraph says it is a draft aid only, not the official form, to be copied onto the official *requerimento de injunção* (Portaria 21/2020) after checking it and the court fee, and that the creditor files on paper and signs. Seven sections, each a heading plus a two-column label/value list (blank lines are `______________________________`, empty boxes are `☐`):
+Clicking the button renders `InjuncaoSheet` through `createPortal` into `document.body` (outside `#root`) and calls `window.print()`; when `afterprint` fires the sheet unmounts. CSS: the sheet is `display: none` on screen; in `@media print` hide `#root` and show the sheet. The sheet follows the official *requerimento de injunção* (Portaria 21/2020) field by field, in the form's order and with its Portuguese labels, but it is **not** the form itself. Its heading is "Injunção: prefilled data sheet" and its first paragraph says it is a draft aid that follows the official form field by field but is not the form itself, that the values are copied onto the official form after checking them and the court fee, and that the creditor files on paper and signs. Nine sections, each a heading plus a two-column label/value list (blank lines are `______________________________`, empty boxes are `☐`, and a yes/no choice is `☐ Sim   ☐ Não`):
 
-1. **Court (secretaria):** Competent court (blank); Choose one: ☐ court of the place of performance ☐ the debtor's domicile ☐ Balcão Nacional de Injunções.
-2. **Requerente (creditor):** Name, NIF, Address, Email for notifications (all from the customer); "Address is a domicílio convencionado?" ☐ yes ☐ no.
-3. **Requerido (debtor):** Name, NIF, Address for notification; "Address is a domicílio convencionado?" ☐ yes ☐ no.
-4. **Short statement of facts (draft: edit it):** the text from `factsDraft` (section 4).
-5. **Claim:** Invoice (number, issue date, due date); Capital; "Interest due to <today>" with "(10.40% a year, N days)"; "Other amounts: fixed compensation" with "(DL 62/2013)"; Total claimed; Taxa de justiça ("<fee> estimated, standard column of Tabela II. Check the current amount before paying."); "Transaction under DL 62/2013 (commercial)?" Yes.
-6. **Options** (each ☐ yes ☐ no): "If notification fails, send the case to distribution"; "Notification by agente de execução"; "Consumer contract with cláusulas contratuais gerais".
-7. **Signature:** Date (blank); Signature of the requerente (blank).
+1. **Secretaria:** "Senhor Secretário de Justiça de" (blank); "Where you may file (guidance)": the court of the place of performance, the debtor's domicile, or the Balcão Nacional de Injunções.
+2. **Requerente:** Nome / Designação, Endereço de correio eletrónico, "Domicílio, CP", NIF (all from the customer); "Telf. / Fax" (blank); Mandatário: "Leave blank if you file without a lawyer".
+3. **Requerido:** Nome / Designação, Endereço de correio eletrónico, "Domicílio, CP", NIF (from the client); "Telf. / Fax / BI" (blank).
+4. **Distribuição e notificação** (each a yes/no choice, except the court): "Apresentar à distribuição no caso de frustração da notificação do requerido"; "Tribunal para distribuição" (blank); "Notificação a efetuar por agente de execução"; "Notificação a efetuar por mandatário judicial".
+5. **Quantia pedida**, from `injuncaoClaim` (section 4): "Quantia (sum of the lines below)"; Capital; "Juros de mora": "<interest> à taxa de 10,40%, desde <the day after the due date> até à presente data"; "Taxa de justiça paga": "<fee>: Tabela II, standard column, UC = 102 € (2026). Check the amount before paying."; "Outras quantias": "<compensation> (indemnização fixa, DL 62/2013)".
+6. **Causa:** "Contrato de": "9. Fornecimento de bens ou serviços (check it)"; "Origem do crédito: contrato n.º, data, período" (blank); "Invoice (for Obs.)": number, issue date, due date.
+7. **Obs. / Descrição sumária (draft: edit it):** the text from `factsDraft` (section 4).
+8. **Declarações:** "Obrigação emergente de transação comercial abrangida pelo DL 62/2013": Sim; then yes/no choices for "Domicílio convencionado", "Contrato celebrado com consumidor" and "Comportando cláusulas contratuais gerais".
+9. **Assinatura:** "Em (place), aos (date)" (blank); "O requerente" (blank).
 
 After the sections, one muted line: "Reminders sent by the requerente, for your records (not a field of the form): <list or None recorded>." The sheet must never invent a value it cannot know: unknown fields stay blank or as empty boxes.
 
@@ -127,7 +129,8 @@ Export named functions and constants; no default export, no DOM. Dates are compa
   - Stage 2 (firm): "está em atraso há N dias"; pay by the end of next week; under DL 62/2013 statutory late interest at 10.40% is due (state the amount so far) plus the fixed compensation (state it).
   - Stage 3 (final): despite earlier contact the invoice is still unpaid after N days; state the total owed with the split (capital, interest, compensation); if not settled in 8 days the customer will turn to the injunção procedure.
   - The English gloss is one or two sentences summarising the same stage. Euros are formatted with `toLocaleString("pt-PT", { style: "currency", currency: "EUR" })` and dates with `toLocaleDateString("pt-PT")`; export these as `eur` and `ptDate`.
-- `courtFee(claimValue)`: the taxa de justiça from RCP Tabela II, standard column, with `UC_EUR = 102`: claim up to 5000 costs 0.5 UC, up to 15000 costs 1 UC, above that 1.5 UC (so 51, 102, 153 euros).
+- `courtFee(claimValue)`: the taxa de justiça from RCP Tabela II, standard column, with `UC_EUR = 102` (the 2026 value: Lei 73-A/2025, art. 242.º, keeps the 2025 value in force): claim up to 5000 costs 0.5 UC, up to 15000 costs 1 UC, above that 1.5 UC (so 51, 102, 153 euros).
+- `injuncaoClaim(invoice, days)`: the claim lines of the official form: `{ capital, interest, interestFrom, fee, other, total }`, where `interest` and `other` (the fixed compensation) come from `statutoryInterest`, `interestFrom` is the ISO date of the day after the due date, `fee` is `courtFee` of the amount owed, and `total` is the sum of the four amounts.
 - `factsDraft({ customer, client, invoice, days, reminded })`: a Portuguese paragraph for the statement of facts: the requerente supplied goods or services to the requerida and issued invoice <no> on <issue date> for <amount> due on <due date>; the requerida did not pay and has been in default for N days (add ", apesar de interpelada" **only** if `reminded` is true); it is a commercial transaction under Decreto-Lei n.º 62/2013, so statutory default interest and the fixed compensation of 40 euros are due.
 
 ## 5. Synthetic demo data (`src/data.js`)
@@ -164,7 +167,7 @@ Expected risk results: 501234560 is Low (score 20); 502345675 is Medium (55: 20 
 
 ## 6. Tests (`src/logic.test.js`)
 
-Using `node:test` and `node:assert`, import `logic.js` and `data.js`. Cover at least: NIF validation (a valid NIF passes, a wrong check digit and a short string fail, and every NIF in `data.js` including the customer's is valid); `nifKind`; `statutoryInterest` for the two examples above; `daysLate` (zero before the due date, and counting to the paid date when paid); the four risk levels above; a sole trader gets `level === null` and `recommended === null` and at least two facts; `reminderStage` boundaries (0, 10, 30, 80 give null, 1, 2, 3) and that the stage 3 draft mentions "injunção"; that **no reminder draft in any stage, Portuguese or English, matches `/cobrança|debt collection|we collect/i`**; `courtFee` bands (2494.71 gives 51, 5000 gives 51, 5000.01 gives 102, 15000.01 gives 153); and that `factsDraft` names the invoice and "62/2013".
+Using `node:test` and `node:assert`, import `logic.js` and `data.js`. Cover at least: NIF validation (a valid NIF passes, a wrong check digit and a short string fail, and every NIF in `data.js` including the customer's is valid); `nifKind`; `statutoryInterest` for the two examples above; `daysLate` (zero before the due date, and counting to the paid date when paid); the four risk levels above; a sole trader gets `level === null` and `recommended === null` and at least two facts; `reminderStage` boundaries (0, 10, 30, 80 give null, 1, 2, 3) and that the stage 3 draft mentions "injunção"; that **no reminder draft in any stage, Portuguese or English, matches `/cobrança|debt collection|we collect/i`**; `courtFee` bands (2494.71 gives 51, 5000 gives 51, 5000.01 gives 102, 15000.01 gives 153); that `factsDraft` names the invoice and "62/2013"; and that `injuncaoClaim({ amount: 2400, dueDate: "2026-09-24" }, 80)` gives capital 2400, interest 54.71 from 2026-09-25, fee 51, other 40 and total 2545.71.
 
 ## 7. How to work
 
@@ -179,11 +182,11 @@ Using `node:test` and `node:assert`, import `logic.js` and `data.js`. Cover at l
 - NIF `504567896` shows a red "High risk" pill and the action "Ask for payment in advance". NIF `223456780` shows no pill and no score. NIF `123456780` shows the invalid-NIF message.
 - After the import, four invoices are listed; the open case for FT 2026/101 shows 80 days late and **"Owed today" 2494,71 €** (2400 + 54,71 interest + 40).
 - The reminder for FT 2026/101 is stage 3 and mentions the injunção; for FT 2026/115 (10 days late) it is stage 1. "I sent it" adds a line to the timeline and survives a page refresh.
-- "Prepare injunção sheet" is disabled for FT 2026/115 (10 days late) and enabled for FT 2026/101. The printed sheet has the seven sections, a taxa de justiça of 51,00 € for FT 2026/101, and blank fields where the app cannot know the value.
+- "Prepare injunção sheet" is disabled for FT 2026/115 (10 days late) and enabled for FT 2026/101. The printed sheet has the nine sections, a taxa de justiça of 51,00 € for FT 2026/101, and blank fields where the app cannot know the value.
 - Nowhere in the app does any text say or imply that the product collects debts, sends messages for the customer, negotiates, or takes a percentage.
 
 ## 9. Known gaps (state these in the README, do not "fix" them)
 
-No real data sources (the registry is synthetic); no language model (the risk model is a transparent rule set and the reminders are templates, so the demo cannot fail on a network or a key); the SAF-T PT import is a built-in sample, not a parser; the injunção sheet follows the field list of the procedure but has not been compared with the official form, and the 2026 court-fee unit is unverified.
+No real data sources (the registry is synthetic); no language model (the risk model is a transparent rule set and the reminders are templates, so the demo cannot fail on a network or a key); the SAF-T PT import is a built-in sample, not a parser; the injunção sheet follows the official form (Portaria 21/2020) field by field but is not the form itself.
 
 When you finish, reply with: the commands to run it, the test count, anything you chose on your own, and anything you could not verify.

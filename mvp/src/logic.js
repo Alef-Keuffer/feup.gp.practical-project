@@ -147,11 +147,28 @@ export function reminderDraft(stage, ctx) {
 }
 
 // Court fee (taxa de justiça) for an injunção, RCP Tabela II, standard column.
-// Source: docs/research/late-payment-recovery.md. The 2026 UC value is UNVERIFIED there.
+// UC = €102 in 2026: Lei 73-A/2025 (OE 2026) art. 242.º keeps the 2025 value in force.
+// Source: docs/research/late-payment-recovery.md.
 export const UC_EUR = 102;
 export function courtFee(claimValue) {
   const ucs = claimValue <= 5000 ? 0.5 : claimValue <= 15000 ? 1 : 1.5;
   return Math.round(ucs * UC_EUR * 100) / 100;
+}
+
+/**
+ * The claim lines of the official requerimento de injunção (Portaria 21/2020):
+ * capital, interest since the day after the due date, the court fee paid, other
+ * amounts (the fixed compensation), and the amount requested, which is their sum.
+ */
+export function injuncaoClaim(invoice, days) {
+  const owed = statutoryInterest(invoice.amount, days);
+  const from = new Date(invoice.dueDate + "T00:00:00Z");
+  from.setUTCDate(from.getUTCDate() + 1);
+  const fee = courtFee(owed.total);
+  return {
+    capital: invoice.amount, interest: owed.interest, interestFrom: from.toISOString().slice(0, 10),
+    fee, other: owed.compensation, total: round2(owed.total + fee),
+  };
 }
 
 /** Draft "short statement of facts" for the requerimento; the creditor edits it. */

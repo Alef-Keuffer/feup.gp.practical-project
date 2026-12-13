@@ -77,7 +77,7 @@ function CaseBody({ inv, sent, today, onSent }) {
         {days < 30 && <span className="muted" style={{ marginLeft: 10 }}>Available once an invoice is 30 days late.</span>}
       </div>
 
-      {sheet && <InjuncaoSheet inv={inv} client={client} days={days} owed={owed} sent={sent} today={today} onDone={() => setSheet(false)} />}
+      {sheet && <InjuncaoSheet inv={inv} client={client} days={days} sent={sent} onDone={() => setSheet(false)} />}
     </>
   );
 }

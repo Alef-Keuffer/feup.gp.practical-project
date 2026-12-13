@@ -55,7 +55,7 @@ Every number on the six slides and in their speaker notes, with its source.
 |---|---|---|
 | The MVP's reminders come from templates; no LLM; AI tone adaptation is the next step | Board, 1-year slide | `mvp/README.md` and `docs/mvp/prompt-log.md` (PR #25) |
 | The MVP's SAF-T import is a sample, not a parser | Board, ICE backup | `mvp/README.md` (PR #25) |
-| The injunção data sheet follows the annex field list and is not yet compared with the official form (Portaria 21/2020) | Court-claim backup | `mvp/README.md` (PR #25) |
+| The injunção data sheet follows the official form (Portaria 21/2020) field by field but is not the form itself | Court-claim backup, MVP slide | `docs/research/late-payment-recovery.md` §2; `mvp/README.md` |
 | The risk check on public data is in Next | All three slides | `docs/grilling/2026-12-12-capacity-roadmap-overlap.md`, decision 4 |
 | Electronic injunção filing (Citius) is open only to lawyers and *solicitadores* | Court-claim backup | `docs/research/late-payment-recovery.md` |
 | Phase 2 starts where the law needs a lawyer or *solicitador*: the partner files electronically for customers who don't want the paper route, and represents the customer if the client contests (*oposição*); the customer pays the partner directly | 1-year slide and notes, board, court-claim backup | Electronic filing: `docs/research/late-payment-recovery.md`; contested claims: Market and business case section, Caveats (Part C), and the Market Opportunity slide; no third-party collection: ADR-0001 |

@@ -83,6 +83,7 @@ Under the old law, third-party debt-collection companies were in effect *procura
   - creditor's domicile; email for notifications; whether to send the case to distribution if notification fails;
   - competent court; optional notification by agente de execução; consumer contracts with cláusulas gerais; signature.
   - The claim cannot be changed during the procedure (n.º 3).
+- **Official form (Portaria 21/2020)** [27]: compared field by field with the MVP's injunção sheet on 13-12-2026. Beyond the list above, the form also asks for the requerente's and requerido's phone, fax and email, the requerido's BI, a mandatário (optional), notification by mandatário judicial, the court for distribution, the interest rate and its start date, the contract type (14 options, "9. Fornecimento de bens ou serviços" among them), the origin of the credit (contract number, date, period), whether DL 32/2003 applies, and, separately, "Contrato celebrado com consumidor" and "Comportando cláusulas contratuais gerais". The amount requested is the sum of capital, interest, the taxa de justiça paid and other amounts.
 - **Fees (RCP Tabela II, UC = €102)** [8][15]:
 
   | Claim value | Standard | Firms with ≥200 filings/yr (Tabela II-B) |
@@ -91,7 +92,7 @@ Under the old law, third-party debt-collection companies were in effect *procura
   | €5,000.01 – €15,000 | 1 UC = **€102** | 1.5 UC = €153 |
   | ≥ €15,000.01 | 1.5 UC = **€153** | 2.25 UC = €229.50 |
 
-  The UC value of €102 is from e-Justice (updated 2025) [15]. **2026 UC value: UNVERIFIED** (assumed unchanged). The RCP was last amended by DL 164/2026, which did not change Tabela II (Tabela II wording is from DL 126/2013) [8].
+  The UC value of €102 is from e-Justice (updated 2025) [15]. **2026 UC value: €102.** The 2026 State Budget keeps it: "Mantém-se a suspensão da atualização automática da unidade de conta processual […], mantendo-se em vigor o valor das custas vigente em 2025, até à entrada em vigor do novo regulamento" (Lei n.º 73-A/2025, art. 242.º) [26]. The RCP was last amended by DL 164/2026, which did not change Tabela II (Tabela II wording is from DL 126/2013) [8].
 - **Timelines (annex arts. 12.º–14.º)** [7]:
   - The secretaria notifies the debtor **within 5 days**.
   - The debtor has **15 days** to pay or oppose.
@@ -237,3 +238,5 @@ Under the old law, third-party debt-collection companies were in effect *procura
 23. Public-sector PMP (press) — https://eco.sapo.pt/2026/05/26/governo-aperta-cerco-aos-pagamentos-em-atraso-e-vai-divulgar-lista-negra-de-entidades-incumpridoras/ · https://executivedigest.sapo.pt/?p=489285
 24. Council doc. 15343/26 ADD 1 = Commission Work Programme 2027 annexes, COM(2026) 710, Annex III item 8 — https://data.consilium.europa.eu/doc/document/ST-15343-2026-ADD-1/en/pdf · EUR-Lex procedure 2023/0323(COD) — https://eur-lex.europa.eu/procedure/EN/2023_323
 25. Atradius, Payment Practices Barometer Western Europe 2026 — https://group.atradius.com/knowledge-and-research/news/four-in-five-companies-in-western-europe-faced-with-late-payments
+26. Lei n.º 73-A/2025, de 30 de dezembro (Orçamento do Estado para 2026), art. 242.º, Diário da República n.º 250/2025, Suplemento, Série I — https://files.diariodarepublica.pt/1s/2025/12/25002/0000200271.pdf
+27. Portaria n.º 21/2020, de 28 de janeiro — https://diariodarepublica.pt/dr/detalhe/portaria/21-2020-128515655 · the form as distributed by Citius — https://www.citius.mj.pt/portal/downloads/injuncoes/Modelo_Requerimento_Injuncao_Portaria_21-2020.doc

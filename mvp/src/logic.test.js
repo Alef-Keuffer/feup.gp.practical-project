@@ -76,3 +76,8 @@ test("facts draft names the invoice and DL 62/2013", () => {
   assert.match(t, new RegExp(inv.no));
   assert.match(t, /62\/2013/);
 });
+
+test("injunção claim lines follow the official form: capital, interest from the day after the due date, fee paid, other amounts, and their sum", () => {
+  const c = L.injuncaoClaim({ amount: 2400, dueDate: "2026-09-24" }, 80);
+  assert.deepEqual(c, { capital: 2400, interest: 54.71, interestFrom: "2026-09-25", fee: 51, other: 40, total: 2545.71 });
+});
