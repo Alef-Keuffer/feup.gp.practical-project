@@ -617,7 +617,7 @@ footer: "Backup · Lei 10/2024, arts. 4.º, 9.º and 12.º · ADR-0001, ADR-0002
 <!--
 Only for Q&A, if asked whether the product is legal or why now.
 
-The law is Lei 10/2024. Negotiating to collect a debt counts as an act of lawyers and solicitadores only when it is done in the interest of third parties, as a profession (art. 4.º n.º 5). Our customer chases its own invoices, so it acts in its own interest, and we don't negotiate at all: we are the software it uses. Collecting for others is allowed only to lawyers, solicitadores, or a sociedade whose sole business is collection (art. 9.º). We are none of them, and the product never sends a message in our name, negotiates, or receives the money. Recommended actions and, from 2029, risk levels go only to sociedades, because a score on a sole trader is a score on a person under the GDPR (ADR-0002).
+The law is Lei 10/2024. Negotiating to collect a debt counts as an act of lawyers and solicitadores only when it is done in the interest of third parties, as a profession (art. 4.º n.º 5). Our customer chases its own invoices, so it acts in its own interest, and we don't negotiate at all: we are the software it uses. Collecting for others is allowed only to lawyers, solicitadores, or a sociedade whose sole business is collection (art. 9.º). We are none of them, and the product never sends a message in our name, negotiates, or receives the money. Recommended actions and, from 2029, risk levels go only to sociedades. A score on a sole trader is a score on a person under the GDPR (ADR-0002).
 
 Be honest that no lawyer has reviewed this yet. The Legal & Compliance team signs off in the Q1 sprint before the Porto launch, and the retained legal specialist on the Budget slide covers Lei 10/2024 and the injunção.
 
