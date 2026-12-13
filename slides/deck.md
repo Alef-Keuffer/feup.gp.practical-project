@@ -142,13 +142,13 @@ footer: "INE, Empresas em Portugal 2024, p. 3 · €40 per late invoice: DL 62/2
 
 # A €96 M serviceable market in Portugal; at {{price_eur}}/month, five €40 late-payment fees pay for a year.
 
-**Market sizing (at {{price_eur}}/month = €180/year)**
+**Market sizing (at {{price_eur}}/month = {{price_year_eur}}/year)**
 - **TAM — €284 M/year (upper bound):** all 1,576,606 non-financial enterprises in Portugal (532,174 *sociedades* + 1,044,432 sole traders, INE 2024).
 - **SAM — €96 M/year (upper bound):** all 532,174 *sociedades*, nationally: the kind of firm we serve from 2028. The share that sells to businesses on credit is not yet measured.
 - **SOM (2029) — €1.44 M ARR:** 8,000 paying customers (≈ 1.5% of *sociedades*), starting from 300 small B2B service firms in Porto in 2027 (the beachhead).
 
 **Monetization (self-service only, no success fee — ADR-0001)**
-- **One subscription:** **{{price_eur}}/month (€180/year)**: risk checks (capped per month), reminders, legal interest and €40 fee, and the prefilled court claim (*injunção*) pack, all included.
+- **One subscription:** **{{price_eur}}/month ({{price_year_eur}}/year)**: risk checks (capped per month), reminders, legal interest and €40 fee, and the prefilled court claim (*injunção*) pack, all included.
 - **Contested claims (Phase 2):** handed to a partner lawyer or *solicitador*; the customer pays them directly.
 - **Why Ana pays it:** it comes on top of her invoicing tool, not instead of it. Reminders alone cost €29/month at InvoiceXpress, and five €40 fees the law grants per late invoice cover a year.
 
@@ -157,7 +157,7 @@ Walk top to bottom: size of the prize first, then how we monetize it.
 
 TAM and SAM are upper bounds, not the market we expect to win. TAM is all 1.58 million Portuguese non-financial enterprises from INE 2024 at €180 a year. SAM is all 532 thousand sociedades, nationally, because from 2028 we sell to that kind of firm across Portugal; sole traders can still be customers, so they are upside. Both include firms that sell only to consumers: the share that sells to other businesses on payment terms is unknown, and the Porto interviews are the first step to measure it. Don't confuse these with the €370 M on the Problem slide: that is the cost of late payment, not our market. SOM matches our 2029 Strategy target: 8,000 paying customers, about 1.5% of sociedades, or €1.44 M ARR.
 
-On monetization: we never take a share of the money recovered, because that would be third-party collection under Lei 10/2024 (ADR-0001). One price, {{price_euros}} a month or 180 a year, with the court claim pack included. We are not the cheapest: invoicing tools cost 3 to 8.33 euros a month and an Odoo module does the interest for about 89 euros once. Price is not our differentiator. Ana pays us on top of her invoicing tool. InvoiceXpress charges 29 euros a month for reminders alone, and five 40-euro fees on late invoices cover the year. 72% of firms never charge that fee, so the other half of the value is cash: late invoices paid sooner.
+On monetization: we never take a share of the money recovered, because that would be third-party collection under Lei 10/2024 (ADR-0001). One price, {{price_euros}} a month or {{price_year}} a year, with the court claim pack included. We are not the cheapest: invoicing tools cost 3 to 8.33 euros a month and an Odoo module does the interest for about 89 euros once. Price is not our differentiator. Ana pays us on top of her invoicing tool. InvoiceXpress charges 29 euros a month for reminders alone, and five 40-euro fees on late invoices cover the year. 72% of firms never charge that fee, so the other half of the value is cash: late invoices paid sooner.
 
 If asked whether {{price_euros}} pays for itself for Ana, go to the backup "Backup: does €15 a month pay for itself for Ana?". If asked about unit economics or what filing the injunção costs, go to the "Backup: unit economics, and filing an injunção without a lawyer" slide.
 -->

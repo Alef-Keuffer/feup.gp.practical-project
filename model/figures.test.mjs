@@ -19,3 +19,11 @@ test('fill replaces each placeholder with its figure', () => {
 test('fill rejects an unknown placeholder and names it', () => {
   assert.throws(() => fill('at {{prcie_eur}}/month'), /prcie_eur/)
 })
+
+test('the yearly price is twelve months of the price', () => {
+  assert.equal(fill('{{price_year_eur}}/year, {{price_year}} a year'), '€180/year, 180 a year')
+})
+
+test('fill leaves a spaced Vue mustache alone', () => {
+  assert.equal(fill('{{ $page }} {{ total }}'), '{{ $page }} {{ total }}')
+})
