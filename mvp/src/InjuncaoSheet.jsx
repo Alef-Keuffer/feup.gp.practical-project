@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
-import { LATE_INTEREST_RATE, eur, factsDraft, injuncaoClaim, ptDate } from "./logic.js";
+import { LATE_INTEREST_RATE, UC_EUR, eur, factsDraft, injuncaoClaim, ptDate } from "./logic.js";
 import { customer } from "./data.js";
 
 const BLANK = "______________________________";
@@ -50,7 +50,7 @@ export default function InjuncaoSheet({ inv, client, days, sent, onDone }) {
       ["Quantia (sum of the lines below)", eur(claim.total)],
       ["Capital", eur(claim.capital)],
       ["Juros de mora", `${eur(claim.interest)} à taxa de ${rate}%, desde ${ptDate(claim.interestFrom)} até à presente data`],
-      ["Taxa de justiça paga", `${eur(claim.fee)}: Tabela II, standard column, UC = 102 € (2026). Check the amount before paying.`],
+      ["Taxa de justiça paga", `${eur(claim.fee)}: Tabela II, standard column, UC = ${eur(UC_EUR)} (2026). Check the amount before paying.`],
       ["Outras quantias", `${eur(claim.other)} (indemnização fixa, DL 62/2013)`],
     ]],
     ["6. Causa", [
@@ -60,6 +60,7 @@ export default function InjuncaoSheet({ inv, client, days, sent, onDone }) {
     ]],
     ["7. Obs. / Descrição sumária (draft: edit it)", null],
     ["8. Declarações", [
+      ["Obrigação emergente de transação comercial abrangida pelo DL 32/2003", "Não"],
       ["Obrigação emergente de transação comercial abrangida pelo DL 62/2013", "Sim"],
       ["Domicílio convencionado", yesNo],
       ["Contrato celebrado com consumidor", yesNo],

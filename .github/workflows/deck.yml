@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     # Not only slides: a Slidev or actions bump changes the build, and this workflow's own edits must deploy too.
-    # `.github/scripts/` is the publish step, so a change there has to go out as well.
+    # `.github/scripts/` is the publish step, so a change there has to go out as well. `mvp/` is built into the site at mvp/.
     paths: ["slides/**", "mvp/**", "package.json", "package-lock.json", ".github/workflows/deck.yml", ".github/scripts/**"]
   workflow_dispatch:
 
