@@ -45,7 +45,7 @@ Each section is a table, one row per criterion, one line per level cell:
 
 ## Graded items
 
-The grading criteria list 20 graded items. Each maps to the sections and rows that assess it. Rows that no item names, such as Capacity & stakeholders' Cost and Effort fits capacity rows, and the Justification PDF section, are ungraded.
+Each graded item in the grading criteria maps to the sections and rows that assess it. Rows that no item names, such as Capacity & stakeholders' Cost and Effort fits capacity rows, and the Justification PDF section, are ungraded.
 
 | Graded item | Part | Sections and rows that assess it |
 | --- | --- | --- |
@@ -246,7 +246,7 @@ No row judges how answers are delivered: only what was prepared is checked.
 | Slide count | Assignment (Deliverables: "a 15-minute presentation", "a few slides") | The main slides cannot fit 15 minutes with the demo. | The main slides fit 15 minutes including the demo, at about one minute a slide. | The same, with no slide carrying more than one message. |
 | Required contents | Assignment (Deliverables: the list of contents) | A listed content item has no main slide. | Every item in the deliverables list has a main slide. | Nothing on the main slides falls outside the list, so the 15 minutes go to what is assessed. |
 | Visual and straightforward | Inferred ("visual and straightforward slides"); Course (L4 s26) | Slides are paragraphs of text, or text is cut off. | Each main slide leads with a visual, and nothing is cut off or overlaps. | Each visual shows the number its title claims, so the visual proves the title. |
-| Reads from the PDF alone | Assignment (Deliverables: the presentation "should be submitted in PDF"); Course (L4 s26) | Slides make sense only with the talk. | Each main slide can be understood from the PDF without the speaker. | The speaker notes are submitted with it, so a grader reading later finds what was said. |
+| Reads from the PDF alone | Assignment (Deliverables: the presentation "should be submitted in PDF"); Course (L4 s26) | Slides make sense only with the talk. | Each main slide can be understood from the PDF without the speaker. | What was said reaches a grader reading later through the speaker notes; see the Notes submitted row. |
 | Sources on the slide | Assignment (Market Opportunity: "relevant and reliable sources") | External figures carry no source. | Every external figure has its source on its slide. | Sources are primary (a regulator, a statistics office, a filed report), with a full reference in the backup. |
 | Product identity | Course (L4 s10; Cagan Ch 31) | Sections read as separate documents, with no common story. | The deck opens with the problem and closes with the ask, telling one story. | The closing slide repeats the problem and the value proposition in the same words as the opening. |
 | Notes submitted | Inferred (Deliverables: the presentation "should be submitted in PDF"; a grader who reads it later finds what was said only in the notes) | Only `deck.pdf` is submitted, so the speaker notes never reach a grader. | `deck-handout.pdf`, each slide with its notes beside it, is submitted with `deck.pdf`. | Every slide, main and backup, has its page in the handout, so handout page *n* is slide *n* of `deck.pdf`. |
