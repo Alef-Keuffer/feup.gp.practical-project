@@ -33,11 +33,11 @@ A business that a customer invoices. When it pays late, it is the debtor.
 _Avoid_: Debtor (outside legal text), payer
 
 **Sociedade**:
-A company with its own legal personality. It is outside the GDPR, so the product may give it a risk level.
+A company with its own legal personality. It is outside the GDPR, so the product may give it a risk level or a recommended action.
 _Avoid_: Company (ambiguous with sole trader)
 
 **Sole trader** (*empresário em nome individual*, *trabalhador independente*):
-A natural person who trades in their own name. The GDPR applies, so the product never gives one a risk level.
+A natural person who trades in their own name. The GDPR applies, so the product never gives one a risk level or a recommended action.
 _Avoid_: ENI, freelancer (a freelancer is one kind of sole trader)
 
 ### Legal expertise
@@ -53,8 +53,12 @@ _Avoid_: Embedded domain expert, partner lawyer (the partner handles **Escalatio
 ### Before the deal
 
 **Risk check**:
-A check of a prospective client by NIF, before the deal, that returns a risk level and a recommended action for a *sociedade*, and only facts and sector benchmarks for a sole trader.
+A check of a prospective client by NIF, before the deal. For a *sociedade* it shows red flags and a recommended action, and from Phase 2 a risk level learned from outcome data. For a sole trader it shows only facts and sector benchmarks.
 _Avoid_: Credit score, rating
+
+**Red flag**:
+A sourced fact that changes the recommended action: a Citius insolvency, PER or PEVE notice, or the customer's own late-payment history with the client.
+_Avoid_: Risk factor, score
 
 **Recommended action**:
 The protective term a risk check suggests: a deposit or advance payment, shorter payment terms, or a contract clause.
