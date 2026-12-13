@@ -1,49 +1,56 @@
 name: Deck check
 
 # Runs on every PR, not with a `paths` filter: branch protection requires `build-deck`,
-# and a check filtered out by `paths` stays pending and blocks the merge. A skipped job passes.
+# and a check filtered out by `paths` stays pending and blocks the merge.
 on:
   pull_request:
 
 permissions:
   contents: read
-  pull-requests: read
+
+concurrency:
+  group: deck-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
-  changes:
-    runs-on: ubuntu-latest
-    outputs:
-      deck: ${{ steps.diff.outputs.deck }}
-    steps:
-      - id: diff
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-        run: |
-          # If the file list cannot be read, build anyway, so the required check is never passed unchecked.
-          # Keep this list in step with the paths filter in deck-preview.yml and the grep in deck-preview-backfill.yml.
-          if ! files=$(gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only) || grep -qE '^(slides/|model/|mvp/|package\.json$|package-lock\.json$|\.github/workflows/|\.github/scripts/)' <<< "$files"; then
-            echo deck=true >> "$GITHUB_OUTPUT"
-          fi
-
   build-deck:
-    needs: changes
-    if: needs.changes.outputs.deck == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+        with:
+          # Include the PR merge commit's parents so we can compare it to its base.
+          fetch-depth: 2
+          persist-credentials: false
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Skip only for a nonempty diff with no site changes. Errors fall through to the full check.
+          # Keep these paths in step with deck-preview.yml and deck-preview-backfill.yml.
+          if git diff --quiet --no-renames "$BASE" HEAD -- slides/ model/ mvp/ package.json package-lock.json .github/workflows/ .github/scripts/ &&
+             files=$(git diff --name-only "$BASE" HEAD) && [[ -n "$files" ]]; then
+            echo "No site changes."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.diff.outputs.skip != 'true'
+        uses: actions/setup-node@v7
         with:
           node-version: lts/*
           cache: npm
-      - run: npm ci
+      - if: steps.diff.outputs.skip != 'true'
+        run: npm ci
       # The figure model's unit tests (ADR-0006). They need no browser.
-      - run: npm test
-      - run: npx playwright install --with-deps chromium
-      - run: .github/scripts/build-site.sh /feup.gp.practical-project/
+      - if: steps.diff.outputs.skip != 'true'
+        run: npm test
+      - if: steps.diff.outputs.skip != 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.diff.outputs.skip != 'true'
+        run: .github/scripts/build-site.sh /feup.gp.practical-project/
       # The MVP's tests. The build script has installed its packages.
-      - run: npm test --prefix mvp
-      - uses: actions/upload-artifact@v7
+      - if: steps.diff.outputs.skip != 'true'
+        run: npm test --prefix mvp
+      - if: steps.diff.outputs.skip != 'true'
+        uses: actions/upload-artifact@v7
         with:
           name: deck
           path: _site
