@@ -58,6 +58,10 @@ The protective term a risk check suggests: a deposit or advance payment, shorter
 
 ### After the due date
 
+**Outcome guarantee**:
+The promise that the product pays for itself in a **Customer**'s first 3 months: if the late-payment interest and €40 fees the customer recovers in that time don't cover what it paid, those months are refunded. It refunds a fixed fee and never takes a share of what is recovered.
+_Avoid_: Success fee, "no win, no fee", free trial
+
 **Days late**:
 The days between an invoice's due date and its payment; zero when the client pays within terms.
 _Avoid_: Delay, DSO
