@@ -4,6 +4,7 @@
 // and Dependabot merges minor Slidev bumps on its own, so a bump must not break the handout silently.
 import { spawn } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
+import { stripVTControlCharacters } from 'node:util'
 import { PDFDocument } from 'pdf-lib'
 import { chromium } from 'playwright-chromium'
 
@@ -17,11 +18,13 @@ try {
   const url = await new Promise((resolve, reject) => {
     let log = ''
     server.stdout.on('data', (chunk) => {
+      // On GitHub Actions Slidev colours its output, with a code inside the URL: `localhost:\e[1m3030\e[22m/`.
       log += chunk
-      const match = log.match(/http:\/\/localhost:\d+\//)
+      const match = stripVTControlCharacters(log).match(/http:\/\/localhost:\d+\//)
       if (match) resolve(match[0])
     })
     server.on('exit', code => reject(new Error(`slidev exited with ${code} before it served the deck:\n${log}`)))
+    setTimeout(() => reject(new Error(`slidev printed no URL within 60 s:\n${log}`)), 60_000).unref()
   })
   const page = await browser.newPage()
   await page.goto(`${url}handout`, { waitUntil: 'networkidle', timeout: 60_000 })
