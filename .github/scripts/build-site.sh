@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 # Build the whole site into _site: the deck, deck.pdf, deck-notes.pdf, deck-handout.pdf and mvp/.
-# Usage: .github/scripts/build-site.sh <base>, for example /feup.gp.practical-project/ or /feup.gp.practical-project/pr-preview/pr-<number>/.
+# Relative assets let the same files run at the production URL and under pr-preview/pr-<number>/.
 # Run it from the repository root after `npm ci` and `node .github/scripts/setup-chromium.mjs`.
 set -euo pipefail
-
-base="${1:?usage: build-site.sh <base>}"
 
 # A bare wait loses failures. Reap every job even if a sibling fails.
 wait_all() {
@@ -27,7 +25,7 @@ mvp_pid=$!
   echo "Building deck"
   # Hash routing in the deck makes export-notes print one wrong page.
   # --out is relative to the deck's folder. --output uses the working directory.
-  npx slidev build slides/deck.md --base "$base" --router-mode hash --out ../_site
+  npx slidev build slides/deck.md --base ./ --router-mode hash --out ../_site
 
   npx slidev export slides/deck.md --output _site/deck.pdf &
   slides_pid=$!

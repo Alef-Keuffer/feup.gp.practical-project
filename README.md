@@ -30,7 +30,7 @@ Build the site, the three deck PDFs and the justification PDF (also pandoc and a
 ```sh
 npm ci
 npx playwright install chromium
-npx slidev build slides/deck.md --base /feup.gp.practical-project/ --router-mode hash --out ../_site
+npx slidev build slides/deck.md --base ./ --router-mode hash --out ../_site
 npx slidev export slides/deck.md --output slides/deck.pdf
 npx slidev export-notes slides/deck.md --output slides/deck-notes.pdf
 node slides/export-handout.mjs slides/deck.pdf slides/deck-handout.pdf

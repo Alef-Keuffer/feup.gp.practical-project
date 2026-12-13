@@ -38,10 +38,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node .github/scripts/setup-chromium.mjs
-      # Same build as main, with the preview path as the base, so asset URLs resolve under pr-preview/pr-<number>/.
-      - env:
-          PR: ${{ github.event.pull_request.number }}
-        run: .github/scripts/build-site.sh "/feup.gp.practical-project/pr-preview/pr-${PR}/"
+      - run: .github/scripts/build-site.sh
       - uses: actions/upload-artifact@v7
         with:
           name: preview

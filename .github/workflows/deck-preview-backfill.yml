@@ -142,6 +142,7 @@ jobs:
       - run: npm ci
       - run: node .github/scripts/setup-chromium.mjs
       # This runs the pull request's copy of the script. That adds little: the build already runs its code (npm ci, slidev) with a read-only token.
+      # Older PRs still require the base argument. Portable builds ignore it.
       - env:
           PR: ${{ matrix.item.pr }}
         run: .github/scripts/build-site.sh "/feup.gp.practical-project/pr-preview/pr-${PR}/"

@@ -2,6 +2,8 @@
 theme: seriph
 layout: default
 canvasWidth: 1280
+# Slidev preloads the original filename, but Vite ships the fingerprinted screenshot.
+preloadImages: false
 fonts:
   provider: none
 graded: ["Problem / Opportunity"]
@@ -292,7 +294,7 @@ footer: "MVP: synthetic data, rules only, no language model · Sheet checked aga
 
 <div class="text-[21px]">
 
-- **Try it live:** [alef-keuffer.github.io/<wbr>feup.gp.practical-project/mvp/](https://alef-keuffer.github.io/feup.gp.practical-project/mvp/)
+- **Try it live:** <DemoLink />
 - Check a client before the deal, then chase an overdue invoice: interest owed, a reminder Ana approves and sends herself, and a sheet for the paper *injunção* (court claim).
 - **Built with AI:** the prompt that rebuilds it is in `docs/mvp/final-prompt.md`.
 
