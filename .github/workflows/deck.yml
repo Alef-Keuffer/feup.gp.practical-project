@@ -11,6 +11,13 @@ on:
 permissions:
   contents: read
 
+# The assemble job replaces the whole deck on deck-previews, so runs go in order: an older build must not push last.
+# A pending run that a newer one replaces loses nothing, since the newer one builds main as it is then.
+# The deploy job also holds the `pages` lock.
+concurrency:
+  group: deck
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -52,7 +59,7 @@ jobs:
           SITE: ${{ github.workspace }}/_site
         run: bash .github/scripts/publish-deck-preview.sh
 
-  # Shared with "Deck preview publish", whose deploy job explains the lock. Keep the two jobs the same.
+  # Shared with "Deck preview publish", whose deploy job explains the lock. Keep this job in step with that one.
   deploy:
     needs: assemble
     if: needs.assemble.outputs.deploy == 'true'

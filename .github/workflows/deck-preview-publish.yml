@@ -119,6 +119,7 @@ jobs:
   # Only the deploy holds the lock shared with "Deck": the publish step retries a rejected push, so it needs none.
   # GitHub keeps one pending job per group and cancels the older one. Each deploy checks out deck-previews
   # when it starts, so the deploy that replaces a cancelled one carries that run's changes.
+  # Keep this job in step with the deploy job in deck.yml.
   deploy:
     needs: publish
     if: needs.publish.outputs.deploy == 'true'

@@ -33,13 +33,10 @@ if [[ "$MODE" != production ]]; then
     : "${EXPECTED_SHA:?}"
     # The artifact is built by the pull request workflow, which that workflow can rewrite.
     # Only the pull request whose head is this run may be published or removed.
-    read -r actual_sha actual_state < <(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefOid,state --jq '[.headRefOid, .state] | @tsv')
+    actual_sha=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
     if [[ "$actual_sha" != "$EXPECTED_SHA" ]]; then
       echo "Refusing to update pull request #${PR}: its head is not this run." >&2
       exit 1
-    fi
-    if [[ "$MODE" == preview && "$actual_state" != OPEN ]]; then
-      MODE=remove
     fi
   fi
 fi
@@ -122,18 +119,26 @@ apply_remove() {
   rmdir "${dir}/pr-preview" 2>/dev/null || true
 }
 
-case "$MODE" in
-  production) message="Publish the deck." ;;
-  preview) message="Publish the preview for pull request #${PR}." ;;
-  remove) message="Remove the preview for pull request #${PR}." ;;
-esac
-
 committed=0
 existed=0
 ok=0
 for attempt in 1 2 3 4 5; do
   echo "Publishing ${MODE}, attempt ${attempt}."
   clone_branch
+  # Read the state after each clone, not once before the loop: no lock holds the branch,
+  # and a retry must not publish again a preview that a close run has just removed.
+  # GitHub marks the pull request closed before the close run starts, so the clone cannot hold a removal the state misses.
+  if [[ "$MODE" == preview && "${SKIP_PR_CHECK:-}" != 1 ]]; then
+    state=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json state --jq .state)
+    if [[ "$state" != OPEN ]]; then
+      MODE=remove
+    fi
+  fi
+  case "$MODE" in
+    production) message="Publish the deck." ;;
+    preview) message="Publish the preview for pull request #${PR}." ;;
+    remove) message="Remove the preview for pull request #${PR}." ;;
+  esac
   this_existed=0
   if [[ "$MODE" == remove && -d "${dir}/pr-preview/pr-${PR}" ]]; then
     this_existed=1
