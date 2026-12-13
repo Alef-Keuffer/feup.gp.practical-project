@@ -33,7 +33,16 @@ if [[ "$MODE" != production ]]; then
     : "${EXPECTED_SHA:?}"
     # The artifact is built by the pull request workflow, which that workflow can rewrite.
     # Only the pull request whose head is this run may be published or removed.
-    actual_sha=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
+    info=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefOid,isCrossRepository,author --jq '[.headRefOid, (.isCrossRepository|tostring), (.author.login // "-")] | @tsv')
+    read -r actual_sha cross author <<< "$info"
+    if [[ "$cross" != false ]]; then
+      echo "Skipping #${PR} from another repository."
+      exit 0
+    fi
+    if [[ "$MODE" == preview && "${NAMED_PR:-}" != "$PR" && ( "$author" == "app/dependabot" || "$author" == "dependabot[bot]" ) ]]; then
+      echo "Skipping automatic Dependabot preview for #${PR}."
+      exit 0
+    fi
     if [[ "$actual_sha" != "$EXPECTED_SHA" ]]; then
       echo "Refusing to update pull request #${PR}: its head is not this run." >&2
       exit 1
