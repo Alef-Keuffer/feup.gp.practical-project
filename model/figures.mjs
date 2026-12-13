@@ -46,25 +46,28 @@ export const word = (n) => {
 
 const priceYear = inputs.price * 12
 const enterprises = inputs.sociedades + inputs.soleTraders
+const tam = enterprises * priceYear
+const sam = inputs.sociedades * priceYear
+const bestPriceYear = inputs.bestPrice * 12
 const year1Cost = sum(Object.values(inputs.year1))
 const costs = [year1Cost, inputs.costY2, inputs.costY3]
 
 /** The 3-year plan at a price, with every customer count scaled by `scale`. */
 function plan(price, scale = 1) {
   const targets = inputs.targets.map((t) => t * scale)
-  const revenue = inputs.averageCustomers.map((c) => c * scale * 12 * price)
+  const average = inputs.averageCustomers.map((c) => c * scale)
+  const revenue = average.map((c) => c * 12 * price)
   const net = revenue.map((r, i) => r - costs[i])
   let cash = 0
   let peakCash = 0
   for (const n of net) peakCash = Math.max(peakCash, -(cash += n))
-  return { targets, arr: targets.map((t) => t * 12 * price), revenue, net, peakCash }
+  return { targets, average, arr: targets.map((t) => t * 12 * price), revenue, net, peakCash }
 }
 /** Customers whose monthly payments cover a year's cost. */
 const breakEven = (cost, price) => floorTo(cost / 12 / price, 10)
 
 const base = plan(inputs.price)
 const best = plan(inputs.bestPrice, 1 + inputs.bestCustomerUplift)
-const bestAverage = inputs.averageCustomers.map((c) => c * (1 + inputs.bestCustomerUplift))
 
 const lateCash = inputs.sociedadesTurnover * inputs.lateRevenueShare
 const lateInterest = (lateCash * inputs.statutoryRate * inputs.averageDaysLate) / 365
@@ -87,8 +90,8 @@ export const figures = {
   sociedades: plain(inputs.sociedades),
   sociedades_thousand: thousand(inputs.sociedades),
   sole_traders: plain(inputs.soleTraders),
-  tam_eur_m: eurM(enterprises * priceYear, 0),
-  sam_eur_m: eurM(inputs.sociedades * priceYear, 0),
+  tam_eur_m: eurM(tam, 0),
+  sam_eur_m: eurM(sam, 0),
   target_y3_share: pct(inputs.targets[2] / inputs.sociedades, 1),
   late_fee_eur: eur(inputs.lateFee),
   late_fee: plain(inputs.lateFee),
@@ -174,8 +177,8 @@ export const figures = {
   best_break_even_y3: plain(breakEven(costs[2], inputs.bestPrice)),
 
   // The report's worked calculations: unrounded steps and the best case year by year
-  tam_eur: eur(enterprises * priceYear),
-  sam_eur: eur(inputs.sociedades * priceYear),
+  tam_eur: eur(tam),
+  sam_eur: eur(sam),
   target_y3_share_2dp: pct(inputs.targets[2] / inputs.sociedades, 2),
   avg_customers_y1: plain(inputs.averageCustomers[0]),
   avg_customers_y2: plain(inputs.averageCustomers[1]),
@@ -184,10 +187,10 @@ export const figures = {
   cost_y2_month_eur_k: eurK(costs[1] / 12),
   cost_y3_month_eur_k: eurK(costs[2] / 12),
   team_break_even_exact: plain(Math.round(inputs.year1.team / priceYear)),
-  best_price_year_eur: eur(inputs.bestPrice * 12),
-  best_avg_y1: plain(Math.round(bestAverage[0])),
-  best_avg_y2: plain(Math.round(bestAverage[1])),
-  best_avg_y3: plain(Math.round(bestAverage[2])),
+  best_price_year_eur: eur(bestPriceYear),
+  best_avg_customers_y1: plain(Math.round(best.average[0])),
+  best_avg_customers_y2: plain(Math.round(best.average[1])),
+  best_avg_customers_y3: plain(Math.round(best.average[2])),
   best_revenue_y1_eur_k: eurK(best.revenue[0]),
   best_revenue_y2_eur_k: eurK(best.revenue[1]),
   best_revenue_y3_eur_m_1dp: eurM(best.revenue[2], 1),
@@ -200,7 +203,7 @@ export const figures = {
   best_price_only_arr_y3_eur_m: eurM(plan(inputs.bestPrice).arr[2]),
   best_growth_only_arr_y3_eur_m_1dp: eurM(plan(inputs.price, 1 + inputs.bestCustomerUplift).arr[2], 1),
   unicorn_arr_usd_m: `$${plain(unicornArr / 1e6)} M`,
-  unicorn_customers_exact: plain(roundTo(unicornArr / priceYear, 100)),
+  unicorn_customers_nearest_100: plain(roundTo(unicornArr / priceYear, 100)),
   unicorn_customers: plain(unicornCustomers),
   unicorn_check_arr_eur_m: eurM(unicornCustomers * priceYear, 0),
   unicorn_share_1dp: pct(unicornCustomers / enterprises, 1),

@@ -76,7 +76,7 @@ Every number on these two backup slides and in their speaker notes, with its sou
 ### Calculations
 
 - **Revenue needed:** {{unicorn_valuation_usd_b}} ÷ {{revenue_multiple}} = {{unicorn_arr_usd_m}} a year, taken as **about {{unicorn_arr_eur_m}} ARR**.
-- **Customers needed:** {{unicorn_arr_eur_m}} ÷ ({{price_eur}} × 12) = {{unicorn_arr_eur_m}} ÷ {{price_year_eur}} ≈ {{unicorn_customers_exact}}, so **about {{unicorn_customers_k}} customers**. Back the other way: {{unicorn_customers}} × {{price_eur}} × 12 = {{unicorn_check_arr_eur_m}} ≈ {{unicorn_arr_eur_m}}.
+- **Customers needed:** {{unicorn_arr_eur_m}} ÷ ({{price_eur}} × 12) = {{unicorn_arr_eur_m}} ÷ {{price_year_eur}} ≈ {{unicorn_customers_nearest_100}}, so **about {{unicorn_customers_k}} customers**. Back the other way: {{unicorn_customers}} × {{price_eur}} × 12 = {{unicorn_check_arr_eur_m}} ≈ {{unicorn_arr_eur_m}}.
 - **Share of firms:** {{unicorn_customers}} ÷ {{enterprises}} ≈ {{unicorn_share_1dp}}, so **about {{unicorn_share}}**.
 
 All three depend on the {{price_eur}} price. If the price changes, they rescale.
