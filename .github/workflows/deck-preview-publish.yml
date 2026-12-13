@@ -11,22 +11,17 @@ on:
 permissions:
   contents: read
 
-# Shared with "Deck". Both upload the whole site.
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
   publish:
     if: github.event.workflow_run.head_repository.full_name == github.repository && ((github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success') || ((github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') && github.event.workflow_run.path == '.github/workflows/deck-preview-backfill.yml' && (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')))
     runs-on: ubuntu-latest
     outputs:
       deploy: ${{ steps.publish.outputs.deploy }}
+      failed: ${{ steps.publish.outputs.failed }}
     permissions:
       actions: read
       checks: read
       contents: write
-      pages: write
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
@@ -97,7 +92,7 @@ jobs:
             exit 0
           fi
           any=false
-          last_site=""
+          failed=""
           while IFS= read -r line; do
             [[ "$line" =~ ^pr=([0-9]+)\ sha=([0-9a-f]{40})$ ]] || continue
             pr="${BASH_REMATCH[1]}"
@@ -113,38 +108,37 @@ jobs:
             GITHUB_OUTPUT="$out_file" MODE=preview PR="$pr" EXPECTED_SHA="$sha" SITE="$dir" bash .github/scripts/publish-deck-preview.sh
             code=$?
             set -e
+            # Go on to the next pull request: the ones already pushed must still be deployed.
+            # The backfill-failed job fails the run afterwards.
             if [[ "$code" != 0 ]]; then
               echo "Publish failed for #${pr}." >&2
-              exit 1
+              failed+="#${pr} "
             fi
-            deploy=$(grep '^deploy=' "$out_file" | tail -1 | cut -d= -f2-)
-            site=$(grep '^site=' "$out_file" | tail -1 | cut -d= -f2-)
-            if [[ "$deploy" == true && -n "$site" ]]; then
+            if grep -qx 'deploy=true' "$out_file"; then
               any=true
-              last_site="$site"
             fi
           done < plan.txt
-          if [[ "$any" == true ]]; then
-            printf 'deploy=true\n' >> "$GITHUB_OUTPUT"
-            printf 'site=%s\n' "$last_site" >> "$GITHUB_OUTPUT"
-          else
-            printf 'deploy=false\n' >> "$GITHUB_OUTPUT"
-          fi
-      - if: steps.publish.outputs.deploy == 'true'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: ${{ steps.publish.outputs.site }}
+          printf 'deploy=%s\n' "$any" >> "$GITHUB_OUTPUT"
+          printf 'failed=%s\n' "${failed% }" >> "$GITHUB_OUTPUT"
 
   deploy:
     needs: publish
     if: needs.publish.outputs.deploy == 'true'
-    runs-on: ubuntu-latest
+    uses: ./.github/workflows/pages-deploy.yml
+    # A called workflow can only lower the caller's permissions, so the job grants what the deploy needs.
     permissions:
+      contents: read
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+
+  # A separate job, so the publish job succeeds and the deploy still runs for the pull requests that were published.
+  backfill-failed:
+    needs: publish
+    if: needs.publish.outputs.failed != ''
+    runs-on: ubuntu-latest
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+      - env:
+          FAILED: ${{ needs.publish.outputs.failed }}
+        run: |
+          echo "Publish failed for ${FAILED}. See the publish job's log." >&2
+          exit 1

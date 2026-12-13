@@ -3,17 +3,19 @@ name: Deck
 on:
   push:
     branches: [main]
-    # Not only slides: the deck's figures come from model/, a Slidev or actions bump changes the build, and this workflow's own edits must deploy too.
+    # Not only slides: the deck's figures come from model/, a Slidev or actions bump changes the build, and this workflow's own edits must deploy too, and so must those to pages-deploy.yml, the deploy it calls.
     # `.github/scripts/` holds the build and the publish step, so a change there has to go out as well. `mvp/` is built into the site at mvp/.
-    paths: ["slides/**", "model/**", "mvp/**", "package.json", "package-lock.json", ".github/workflows/deck.yml", ".github/scripts/**"]
+    paths: ["slides/**", "model/**", "mvp/**", "package.json", "package-lock.json", ".github/workflows/deck.yml", ".github/workflows/pages-deploy.yml", ".github/scripts/**"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Shared with "Deck preview publish". The two deploys upload the whole site, so they must not overlap.
+# The assemble job replaces the whole deck on deck-previews, so runs go in order: an older build must not push last.
+# A pending run that a newer one replaces loses nothing, since the newer one builds main as it is then.
+# The deploy job also holds the `pages` lock.
 concurrency:
-  group: pages
+  group: deck
   cancel-in-progress: false
 
 jobs:
@@ -41,7 +43,6 @@ jobs:
     permissions:
       actions: read
       contents: write
-      pages: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -50,28 +51,20 @@ jobs:
         with:
           name: site
           path: _site
-      # Keep pr-preview/ from the deck-previews branch, then upload that tree. The branch is not the Pages source.
+      # Keep pr-preview/ from the deck-previews branch. The deploy job uploads that tree. The branch is not the Pages source.
       - id: publish
         env:
           GITHUB_TOKEN: ${{ github.token }}
           MODE: production
           SITE: ${{ github.workspace }}/_site
         run: bash .github/scripts/publish-deck-preview.sh
-      - if: steps.publish.outputs.deploy == 'true'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: ${{ steps.publish.outputs.site }}
 
   deploy:
     needs: assemble
     if: needs.assemble.outputs.deploy == 'true'
-    runs-on: ubuntu-latest
+    uses: ./.github/workflows/pages-deploy.yml
+    # A called workflow can only lower the caller's permissions, so the job grants what the deploy needs.
     permissions:
+      contents: read
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
