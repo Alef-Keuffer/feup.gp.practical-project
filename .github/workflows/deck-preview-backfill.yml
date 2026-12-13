@@ -1,6 +1,6 @@
 name: Deck preview backfill
 
-# "Deck preview" runs only when a pull request is opened, reopened, or pushed to.
+# "Deck check" runs only when a pull request is opened, reopened, or pushed to.
 # A pull request that already changed the deck gets no run. This workflow, on main,
 # builds that pull request without pushing to its branch.
 # The build stays in this run. A run started with the Actions token does not trigger
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       pr:
-        description: Pull request number. Empty means every open pull request from this repository that changes the deck.
+        description: Pull request number. Leave empty for open deck changes from this repository excluding Dependabot.
         required: false
         type: string
   push:
@@ -58,14 +58,14 @@ jobs:
             # Right after main moves, GitHub reports mergeable as UNKNOWN. One look would skip every open pull request.
             info=""
             for merge_try in 1 2 3 4 5; do
-              info=$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json headRefOid,isCrossRepository,state,mergeable --jq '[.headRefOid, (.isCrossRepository|tostring), .state, (.mergeable|tostring)] | @tsv')
+              info=$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json headRefOid,isCrossRepository,state,mergeable,author --jq '[.headRefOid, (.author.login // "-"), (.isCrossRepository|tostring), .state, (.mergeable|tostring)] | @tsv')
               mergeable=${info##*$'\t'}
               if [[ "$mergeable" != "UNKNOWN" && "$mergeable" != "null" && -n "$mergeable" ]]; then
                 break
               fi
               sleep 3
             done
-            read -r sha cross state mergeable <<< "$info"
+            read -r sha author cross state mergeable <<< "$info"
             state=$(printf '%s' "$state" | tr '[:lower:]' '[:upper:]')
             if [[ ! "$sha" =~ ^[0-9a-f]{40}$ || "$cross" != "false" || "$state" != "OPEN" || ( "$mergeable" != "MERGEABLE" && "$mergeable" != "true" ) ]]; then
               echo "Skipping #${pr}: sha=${sha} cross=${cross} state=${state} mergeable=${mergeable}."
@@ -75,7 +75,11 @@ jobs:
               continue
             fi
             if [[ -z "$PR_INPUT" ]]; then
-              # Keep this list in step with deck-preview.yml and deck-check.yml.
+              if [[ "$author" == "app/dependabot" || "$author" == "dependabot[bot]" ]]; then
+                echo "Skipping #${pr}: name this Dependabot PR explicitly to preview it."
+                continue
+              fi
+              # Keep this list in step with deck-check.yml.
               files=$(gh pr diff "$pr" --repo "$GITHUB_REPOSITORY" --name-only)
               if ! grep -qE '^(slides/|model/|mvp/|package\.json$|package-lock\.json$|\.github/workflows/|\.github/scripts/)' <<< "$files"; then
                 echo "Skipping #${pr}: it does not change the deck."
@@ -83,7 +87,7 @@ jobs:
               fi
             fi
             items=$(jq -c --arg pr "$pr" --arg sha "$sha" '. + [{pr:$pr,sha:$sha}]' <<<"$items")
-            summary+="pr=${pr} sha=${sha}"$'\n'
+            summary+="pr=${pr} sha=${sha}${PR_INPUT:+ named}"$'\n'
             echo "Will preview #${pr} at ${sha}."
           done <<< "$nums"
           printf 'prs=%s\n' "$items" >> "$GITHUB_OUTPUT"
@@ -140,8 +144,9 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: node .github/scripts/setup-chromium.mjs
       # This runs the pull request's copy of the script. That adds little: the build already runs its code (npm ci, slidev) with a read-only token.
+      # Older PRs still require the base argument. Portable builds ignore it.
       - env:
           PR: ${{ matrix.item.pr }}
         run: .github/scripts/build-site.sh "/feup.gp.practical-project/pr-preview/pr-${PR}/"

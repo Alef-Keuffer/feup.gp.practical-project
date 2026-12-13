@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 
-# The assemble job replaces the whole deck on deck-previews, so runs go in order: an older build must not push last.
+# The deploy job replaces the whole deck on deck-previews, so runs go in order: an older build must not push last.
 # A pending run that a newer one replaces loses nothing, since the newer one builds main as it is then.
 # The deploy job also holds the `pages` lock.
 concurrency:
@@ -28,43 +28,21 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: .github/scripts/build-site.sh /feup.gp.practical-project/
+      - run: node .github/scripts/setup-chromium.mjs
+      - run: .github/scripts/build-site.sh
       - uses: actions/upload-artifact@v7
         with:
           name: site
           path: _site
 
-  assemble:
+  deploy:
     needs: build
-    runs-on: ubuntu-latest
-    outputs:
-      deploy: ${{ steps.publish.outputs.deploy }}
+    uses: ./.github/workflows/pages-deploy.yml
+    with:
+      action: production
     permissions:
       actions: read
       contents: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v8
-        with:
-          name: site
-          path: _site
-      # Keep pr-preview/ from the deck-previews branch. The deploy job uploads that tree. The branch is not the Pages source.
-      - id: publish
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          MODE: production
-          SITE: ${{ github.workspace }}/_site
-        run: bash .github/scripts/publish-deck-preview.sh
-
-  deploy:
-    needs: assemble
-    if: needs.assemble.outputs.deploy == 'true'
-    uses: ./.github/workflows/pages-deploy.yml
-    # A called workflow can only lower the caller's permissions, so the job grants what the deploy needs.
-    permissions:
-      contents: read
+      pull-requests: write
       pages: write
       id-token: write
