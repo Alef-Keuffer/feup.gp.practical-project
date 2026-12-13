@@ -229,7 +229,8 @@ footer: "Internal stakeholders from outside the technical team, as the course as
 
 # Five shared internal stakeholders are critical to ship legally and scale through accountants.
 
-- **Legal & Compliance team:** approves launch; keeps us a software tool that never does third-party collection; restricts risk levels to *sociedades* only; signs partner-lawyer agreements.
+- **Legal & Compliance team:** approves launch; keeps us a software tool that never does third-party collection; keeps recommended actions and, from 2029, risk levels for *sociedades* only; signs partner-lawyer agreements.
+  - Q1 sign-off includes permission to reuse Citius insolvency notices: a launch dependency.
 - **Sales, Marketing & GTM:** Recruits the first 20 Porto accounting firms, manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
 - **Operations & Customer Support:** Guides customers through paper *injunção* filing (DUC payment + local court secretariat) and handles client disputes or data-correction requests.
 - **DevOps / Security:** Runs encrypted SAF-T PT ingestion, audit trails for sent notices, and public-register data pipelines.
@@ -238,7 +239,9 @@ footer: "Internal stakeholders from outside the technical team, as the course as
 <!--
 These are shared resources outside our 7-person product and engineering team.
 
-The Legal & Compliance team is the company's shared internal legal team. In Year 1 it gives us about 2 days a month, plus a sign-off sprint in Q1 before the Porto launch; that is a team estimate. It approves the product before launch, reviews the GDPR side of risk levels, which we give to sociedades only (ADR-0002), and signs the partner-lawyer agreements. The Lei 10/2024 and injunção detail comes from the retained legal specialist on the Budget slide.
+The Legal & Compliance team is the company's shared internal legal team. In Year 1 it gives us about 2 days a month, plus a sign-off sprint in Q1 before the Porto launch; that is a team estimate. It approves the product before launch, reviews the GDPR side of the risk check, recommended actions and, from 2029, risk levels for sociedades only (ADR-0002), and signs the partner-lawyer agreements. The Lei 10/2024 and injunção detail comes from the retained legal specialist on the Budget slide.
+
+The Q1 sign-off also covers permission to reuse the Citius insolvency notices: Citius has no API and no reuse licence, so this is a launch dependency. The fallback: each check is one lookup per NIF on demand, not bulk reuse; if permission is refused, the check links the customer to the Citius search pre-filled with the NIF.
 
 The statutes behind the Legal & Compliance team: Lei 10/2024 art. 12.º (advertising acts reserved to lawyers) and the GDPR as read in the CJEU SCHUFA case (ADR-0001, ADR-0002). Two are existential for this specific product: Legal & Compliance, because crossing the line into third-party collection under Lei 10/2024 or scoring a sole trader under GDPR is a company-ending risk; and GTM, because at {{price_eur}}/month paid-ad CAC ({{paid_cac_low_eur}}–{{paid_cac_high_eur}}) takes {{paid_payback_low}} to {{paid_payback_high}} months to pay back, and 2029 turns negative once CAC passes about {{break_even_cac_eur}}—accountants and invoicing partners are the only viable channel.
 -->
@@ -593,9 +596,11 @@ footer: "Backup · eInforma price list, checked on 5 Dec 2026 · Sources in the 
 <!--
 Only for Q&A. eInforma, from Informa D&B, sells a company risk report for 30 euros, with plans from 11 euros a month and five free reports on sign-up.
 
-In 2027 the recommended action comes from public company data and fixed rules, not from outcome data. We add the recommended action tied to the terms of the deal, the recovery flow if the client pays late anyway, and outcome data that shows which actions worked. That last part is the 2029 stage of the Strategy: invoices where the recommended action was followed are at least 40% less likely to go more than 30 days late.
+If asked "how do you get a risk level from one signal?": "We don't. In 2027 the check gives no risk level. It shows red flags with their source: a Citius insolvency notice, and your own payment history with that client. The rules turn them into a recommended action: ask for payment in advance, ask for a deposit with shorter terms, or use standard terms with the interest clause. A score built from one public signal would claim more than it knows. The risk level comes in 2029, learned from outcome data: what actually happened after invoices went late. A €30 report gives you a level. We give you the terms to put in the quote, and the recovery flow if the client pays late anyway."
 
-Risk levels are given only to sociedades. A sole-trader client gets facts and sector benchmarks, because of the GDPR.
+The same outcome data shows which actions worked. That is the 2029 stage of the Strategy: invoices where the recommended action was followed are at least 40% less likely to go more than 30 days late.
+
+We give recommended actions and, from 2029, risk levels for sociedades only. A sole-trader client gets facts and sector benchmarks, because of the GDPR.
 -->
 
 ---
