@@ -213,6 +213,11 @@ export const figures = {
   break_even_cac_eur: eur(Math.round(breakEvenCac)),
   cac_slowdown_eur: eur(cacSlowdown),
 
+  // Outcome data a year: the customers at the end of the year, each with its late invoices (decision 14, issue #34)
+  late_invoices_per_month: word(inputs.lateInvoicesPerMonth),
+  outcomes_y1: plain(base.targets[0] * inputs.lateInvoicesPerMonth * 12),
+  outcomes_y2: plain(base.targets[1] * inputs.lateInvoicesPerMonth * 12),
+
   // Unit economics
   cac_eur: eur(inputs.cac),
   cac_euros: euros(inputs.cac),

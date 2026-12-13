@@ -171,22 +171,25 @@ footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qu
 
 # **Overall metric:** average days late on our customers' invoices, from {{days_late}} (national) to 10 or fewer by 2029.
 
-**2027 · Recovery: small businesses chase late invoices and charge interest** (value hypothesis; small B2B service firms in Porto, directly and through accountants; basic risk check on public data)
-- {{target_y1}} paying customers
-- ≥ 50% of customers charge statutory interest on at least one late invoice (nationally only {{ever_charge_share}} ever do)
-- Customers' late invoices paid ≥ 30% sooner than in their own history
-- 6-month retention ≥ 70%
-
-**2028 · Distribution: getting paid is built into the tools small businesses already use** (growth hypothesis; integrations with 2 or more invoicing tools, an accountant channel, national reach)
-- {{target_y2}} paying customers
-- ≥ 50% of new customers come through partners or accountants
-- CAC payback < 12 months, monthly churn < 3%
-
-**2029 · Prevention: safer terms before the deal, learned from outcome data**
-- {{target_y3}} paying customers
-- ≥ 60% of new *sociedade* clients risk-checked before the first invoice
-- Invoices where the recommended action was followed are ≥ 40% less likely to go more than 30 days late
-- Average days late ≤ 10
+<div class="stages">
+<div class="stage"><div class="stage-h">2027 · Recovery</div><p class="stage-o">Small businesses chase late invoices and charge interest</p><p class="stage-c">Value hypothesis; small B2B service firms in Porto, directly and through accountants; basic risk check on public data</p><ul>
+<li>{{target_y1}} paying customers</li>
+<li>≥ 50% of customers charge statutory interest on at least one late invoice (nationally only {{ever_charge_share}} ever do)</li>
+<li>Customers' late invoices paid ≥ 30% sooner than in their own history</li>
+<li>6-month retention ≥ 70%</li>
+</ul></div>
+<div class="stage"><div class="stage-h">2028 · Distribution</div><p class="stage-o">Getting paid is built into the tools small businesses already use</p><p class="stage-c">Growth hypothesis; integrations with 2 or more invoicing tools, an accountant channel, national reach</p><ul>
+<li>{{target_y2}} paying customers</li>
+<li>≥ 50% of new customers come through partners or accountants</li>
+<li>CAC payback &lt; 12 months, monthly churn &lt; 3%</li>
+</ul></div>
+<div class="stage"><div class="stage-h">2029 · Prevention</div><p class="stage-o">Safer terms before the deal, learned from outcome data</p><p class="stage-c">Risk check Phase 2: a risk level and a recommended action learned from outcome data, for <em>sociedades</em> only</p><ul>
+<li>{{target_y3}} paying customers</li>
+<li>≥ 60% of new <em>sociedade</em> clients risk-checked before the first invoice</li>
+<li>Invoices where the recommended action was followed are ≥ 40% less likely to go more than 30 days late</li>
+<li>Average days late ≤ 10</li>
+</ul></div>
+</div>
 
 <!--
 Start with the overall metric: average days late on our customers' invoices, from the national {{days_late}} days to 10 or fewer by 2029. It is our own choice of one number that runs across the three stages, not a metric from the readings.
@@ -196,6 +199,8 @@ Then the three stages, one a year, in the order we plan to deliver them. Each ha
 Recovery comes before prevention. A risk model is only as good as its outcome data, and recovery is where that data comes from: which reminder worked, whether interest was charged and paid, how the case ended. A basic risk check on public data still ships in 2027, so the differentiator is visible in the MVP.
 
 2027 tests the value hypothesis: do small businesses use it and pay for it? We start with small B2B service firms in Porto, sold directly and through accountants. 2028 tests the growth hypothesis: integrations with invoicing tools and the accountant channel take it national. 2029 turns the outcome data into safer terms before the deal.
+
+If asked how we know the 40% comes from the recommended action and not from anything else: a staggered rollout. When the outcome-trained recommended action launches (the risk check's Phase 2), it reaches customer cohorts one after another over a few months. The cohorts not yet switched are the control, and every customer gets it in the end. We don't hold it back from a group of customers for good: withholding advice from paying customers would be hard to defend.
 
 In every stage the customer decides, approves and sends each message. If asked where the targets come from, go to the backup slide. If asked about a unicorn or an exit, go to the backup slides "No unicorn in 3 years" and "Why an acquirer would want us".
 
@@ -578,6 +583,8 @@ footer: "Backup · ADR-0003, integrate with invoicing tools, proposed, pending g
 Only for Q&A. Invoicing tools are the biggest threat: they own the customer and the invoice data, and two of them already send reminders. They could copy that layer quickly.
 
 Be honest: the interest calculation and the injunção form are easy to copy. An Odoo module already does the interest and the {{late_fee_euros}}, and the forms are free. What we sell is all the pieces in one chain, which is differentiator 1. The defence is focus and, from 2029, the outcome data: they know when an invoice was paid, not what made it paid. In 2027, before that data exists, the defence is speed and the integration with their tools.
+
+If asked how much outcome data there is: by the end of 2027, {{target_y1}} customers with about {{late_invoices_per_month}} late invoice a month each, as on Ana's backup, give about {{outcomes_y1}} outcomes a year ({{target_y1}} customers × 12 months). We start recording outcomes only in the last quarter, so 2027 itself records a fraction of that. That is thin in 2027; the 2027 defence is speed and the integration; the data moat starts in 2028, when {{target_y2}} customers give about {{outcomes_y2}} a year.
 
 That is why we integrate with them, first by importing the SAF-T export and later through their APIs, and sell through them and through accountants. A tool that adds us gives its customers a reason to stay, and a tool that buys us gets the outcome data. This decision is ADR-0003, proposed, pending group confirmation.
 -->

@@ -48,6 +48,14 @@ All customer targets depend on the {{price_eur}} price. If the price changes, th
 - Retention, churn and CAC payback have no source: they are the team's reading of common SaaS benchmarks.
 - No source shows that charging interest changes how clients pay, so the 2029 target on average days late is an ambition the 2027 and 2028 results will test.
 
+## The control for the ≥ 40% key result
+
+The 2029 key result, invoices where the recommended action was followed are at least 40% less likely to go more than 30 days late, needs a control group, or the drop could come from anything else that changed (decision 10 of `docs/grilling/2026-12-13-issue-34.md`). The control is a staggered rollout. When the outcome-trained recommended action launches (the risk check's Phase 2), it rolls out to customer cohorts over a few months. The cohorts not yet switched are the control, and every customer gets it in the end.
+
+A permanent holdout, a group of customers who never get the recommended action, was rejected: "you withhold advice from paying customers?" is an easy attack, and the staggered rollout answers the same question without it. The Strategy slide's speaker notes give the same answer.
+
+The slide shows the three stages as a table, one column a year from 2027 to 2029, under the overall metric as its title (decision 5 of the same record).
+
 ## Backup slides: no unicorn, and the exit story
 
 The two Q&A backup slides on ambition and exit, in `slides/deck.md`: no unicorn in 3 years (grilling record, decision 22) and why an acquirer would want us (decision 23), from `docs/grilling/2026-11-30-problem-vision-strategy.md`. The exit story stays off the Strategy slide and every other main slide. The product decisions behind it, outcome data as the moat and integrating with invoicing tools, are proposed, pending group confirmation.
