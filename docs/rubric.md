@@ -74,11 +74,31 @@ Each section is a table, one row per criterion, one line per level cell:
 
 ## Market Opportunity
 
-_Rows to be drafted in ticket 1c._
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| TAM, SAM and SOM | Assignment (Market Opportunity: "TAM … SAM … SOM"); Course (L6 s24) | One or more of the three is missing, or they are not nested. | All three are given, each narrowed from the one above by segment, geography or share. | Each is built bottom-up, buyers counted times price, with the step from the source to the figure shown. |
+| Reliable sources | Assignment (Market Opportunity: "relevant and reliable sources") | Market figures have no source. | Every market figure names its source. | The sources are independent, such as a statistics office, a regulator or an industry analyst (Kittlaus 5.6), and each is dated. |
+| Audience | Assignment (Audience: "who will use your product and for what purpose"); Course (L6 s23) | The audience is named but not counted. | Says who uses the product, for what purpose, with a ball-park count. | Gives the count for each year of the strategy, and the buyer is told apart from the user, as in Positioning's personas. |
+| Money behind the problem | Assignment (Audience: "the total amount behind the problem you're solving") | The size of the problem is never given in money or people. | States the total amount at stake in the problem. | The amount matches the pain size in Problem, and says what share of it the product recovers or saves. |
+| Market share | Assignment (Market share: "considering your differentiators against the competition"); Course (L6 s25) | A share is asserted with no basis, or none is given. | States the share of SAM the product takes, and over what period. | The share is justified by the differentiators in Positioning and by a comparable product's or competitor's share. |
+| Monetization | Assignment (Monetization: "who will pay for it and with which specific model"); Course (L6 s22; Kittlaus 3.10) | No payer, model or price. | Names who pays, the model and the price. | The price is set against the value to the customer or the competitors' prices, and its metric follows the customer's value (Kittlaus 3.10). |
+| Revenue and profit, year by year | Course (L6 s27–28) | No revenue figure. | Revenue for each of the first 3 years: paying customers × price × 12. | Also the profit after third-party costs, and the same figures feed Go/No-go's return vs. cost. |
+| Forecast assumptions | Guess (a product manager tests a forecast by asking where its conversion and churn rates come from) | The forecast's assumptions are hidden. | The assumptions behind the forecast are listed, such as conversion and churn. | Each assumption is sourced or comes from the group's own test, and the weakest one is the one Go/No-go's sensitivity moves. |
+| Executive read | Inferred ("executives with less time … straightforward slides") | The slide title is a topic label, such as "Market". | The slide title states the size of the prize in one sentence. | A reader of that slide alone can say who pays, how much and how big the prize is. |
 
 ## Strategy
 
-_Rows to be drafted in ticket 1c._
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| Outcomes, not outputs | Assignment (Product Strategy: "outcomes (not just outputs)"); Course (Cagan Ch 28; Perri Ch 12) | The strategy is a list of features or deliverables. | Each objective states a change in customer or business behaviour. | Each outcome also names the part of the problem it moves (see Problem). |
+| How the vision is reached | Course (L4 s17, s20) | The strategy restates the vision or lists roadmap items. | Covers the four choices: which customers and problems, what value, how it stands out, which outcomes show progress. | "How it stands out" is the differentiator in Positioning, in the same words. |
+| A 2–3 year horizon | Assignment (Product Strategy: "usually takes 2-3 years"); Course (L4 s18) | No horizon, or one year only. | Covers 2–3 years and says what each year achieves. | Each year's target agrees with the yearly forecast in Market Opportunity. |
+| Goal and pillars | Assignment (Product Strategy: "strategic pillars/workstreams/objectives"); Course (L4 s21) | No pillars, or a long list with no common goal. | One overarching goal and no more than 3–4 pillars. | Each pillar is a durable focus area with its own metric, and together they reach the goal. |
+| Measurable | Assignment (Product Strategy: "clearly identified and measurable"); Course (Cagan Ch 28) | No metric. | Each pillar or objective has a quantitative key result. | Each key result has a baseline, a target and a date, with 1–3 per objective. |
+| Focus and what not to pursue | Course (L4 s18: "deciding what not to pursue"; Cagan Ch 26) | Tries to serve every segment, and nothing is ruled out. | Names the customers and problems to focus on first. | Also names what it will not pursue, and when later segments are added. |
+| Fits the business model and go-to-market | Course (Cagan Ch 26) | The strategy is silent on how it earns money or reaches customers. | States how it earns money and reaches customers, as in Market Opportunity's monetization. | The go-to-market channel is named, and its cost or shared stakeholder appears in Capacity & stakeholders. |
+| Sequence of learning | Guess (a product manager asks what must be proven before the next year's money is spent) | Every pillar starts at once, with no order. | Says what Year 1 validates before Year 2 scales. | Tests the riskiest assumption first and names the evidence that unlocks the next stage, matching Go/No-go's kill gate. |
+| Executive read | Inferred ("executives with less time … straightforward slides") | The slide title is a topic label, such as "Strategy". | The slide title states the strategy's goal in one sentence. | A reader of that slide alone can name the pillars and the end-of-strategy target. |
 
 ## Capacity & stakeholders
 
