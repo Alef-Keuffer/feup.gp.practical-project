@@ -1,0 +1,186 @@
+# Grading rubric
+
+A self-assessment of the deliverables in [`docs/assignment.md`](assignment.md), applied once, before submission; each gap becomes an issue. It describes a strong answer to the assignment for any group's product, so it is never bent to fit what a deck already does. The decisions behind it are in [`docs/grilling/2026-12-13-assignment-rubric.md`](grilling/2026-12-13-assignment-rubric.md).
+
+It covers every deliverable: the deck PDF (main and backup slides), the live 15-minute talk, the MVP demo, the MVP prompt and the optional justification PDF. The live talk gets only checkable criteria, never delivery style.
+
+## How to read it
+
+### Source tiers
+
+Every criterion carries one tier, with its source in brackets.
+
+- **Assignment:** stated outright in `docs/assignment.md`.
+- **Inferred:** a direct reading of the assignment's wording. Example: "executives with less time" means each slide title states its message.
+- **Course:** what the lectures and course books teach. The graders taught it, so they will probably look for it. Cited as "L4 s11" (Melegati & Neves 2026, Lecture 4, slide 11) or by book and chapter. Lectures 3 and 5 have no slides. Course material is cited here, never copied.
+- **Professor:** feedback the professor gave the group, written so it applies to any product.
+- **Guess:** what the two external product managers will probably probe. Each Guess row carries a one-line reason, so a reader can discount it.
+
+### Levels
+
+Three levels, unweighted: **Missing / Meets / Strong**. The assignment publishes no weights, so the rubric invents none.
+
+One rule sets the line between them:
+
+- **Meets:** the requirement is present and correct.
+- **Strong:** it also survives an executive's first follow-up question, because it is sourced, quantified or tied back to the problem.
+
+Each row's descriptors are written to fit that rule. A Strong descriptor may name the section it must agree with.
+
+### Row template
+
+Each section is a table, one row per criterion, one line per level cell:
+
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| What is assessed | Tier (where it comes from) | What a failing answer looks like | Present and correct | Survives the first follow-up question |
+
+## Problem
+
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| Problem statement | Assignment (Problem/Opportunity); Course (L4 s11) | No statement, or only a product idea. | States who has the problem, in what situation, and why it matters. | Also gives the size of the pain, in money, time or people, with a source. |
+| Problem, not solution | Course (L4 s11) | The statement names a feature or the product. | The statement describes the problem without prescribing a solution. | The same statement would hold for a competitor's or substitute's solution. |
+| The problem is real | Assignment ("a real world problem"); Course (L4 s13) | Asserted with no evidence. | At least one external source or observation shows the problem exists. | Evidence is quantified from a reliable source, and the unvalidated parts are named with how they will be tested. |
+| Where the pain occurs | Course (L7 s8, s13) | No customer step or job is identified. | Names the step of the customer journey, sales funnel or job to be done where the pain occurs. | Also gives what that step costs the customer today and what they use instead. |
+| Why now | Guess (an investor-minded product manager asks why nobody has solved it yet) | No reason the problem is open now. | Names what changed: a law, a technology, a market shift. | The change is dated and sourced, and it explains why incumbents have not closed the gap. |
+| Executive read | Inferred ("executives with less time … straightforward slides") | The slide title is a topic label, such as "Problem". | The slide title states the problem in one sentence. | A reader of that slide alone can say who suffers, what it costs and why it matters. |
+| The anchor for success | Assignment (Measuring success: "never forgetting about the problem") | Later sections never return to the problem. | Later sections use the same words for the problem. | The year-end success metric measures this problem directly (see Roadmap & success metrics). |
+
+## Vision
+
+_Rows to be drafted in ticket 1b._
+
+## Positioning
+
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| Defensible differentiator | Professor (feedback on the group's idea, made generic); Assignment (Key differentiators) | No differentiator, or one the incumbent platform could ship next quarter. | Names a differentiator and says why the incumbent platform would not copy it quickly. | The defence is concrete (data, distribution, regulation or switching cost) and sourced or quantified. |
+
+_Further rows to be drafted in ticket 1b._
+
+## Market Opportunity
+
+_Rows to be drafted in ticket 1c._
+
+## Strategy
+
+_Rows to be drafted in ticket 1c._
+
+## Capacity & stakeholders
+
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| Cost | Assignment (Annual budget / Capacity plan) | No Year-1 total, or the team cost is missing. | Shows the team, the other costs and a Year-1 total. | Each non-headcount line is justified. |
+| Effort fits capacity | Inferred ("useful to understand how much time you will estimate for the work") | The roadmap's effort is not estimated. | The roadmap's effort is estimated. | The arithmetic is shown: available person-weeks (7 FTE × working weeks, minus about 20% for bugs, support and unplanned work) against the sized initiatives, with Now staffed first. |
+| Role fit | Inferred (the assignment fixes the team's roles) | The work needs roles the team lacks, and nothing covers the gap. | The work needs the roles the team has. | Any skill outside the team is covered by a named stakeholder or cost line. |
+| Shared stakeholders booked | Assignment (Internal stakeholders needed: "usually shared resources") | Stakeholders are listed without justification, or not at all. | Each stakeholder is justified. | Each stakeholder has the share of its time the product needs and the quarter it is needed. |
+
+_Further rows to be drafted in ticket 1d._
+
+## Go/No-go
+
+The assignment uses "investment case" for the size of the prize ("a low investment case may not be worth pursuing"), so the recommendation weighs the market opportunity's revenue against the costs.
+
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| The call and the ask | Guess (an investor-minded product manager asks for the ask first); Course (L4 s23–25) | No explicit Go or No-go, or no amount. | An explicit Go or No-go, how much money, for what period and what it buys. | The ask is staged: it funds Year 1 only, and Year 2 is unlocked by a gate. |
+| Return vs. cost | Assignment (Go / No-go: "investment vs costs") | Revenue and cost are never compared. | Revenue is compared with the Year-1 cost. | Over the strategy's 2–3 years: peak cash need, break-even date and payback, each traceable to the market and capacity sections. |
+| Sensitivity | Guess (a product manager tests the call by moving its weakest assumption); Course (L4 s32) | No assumption is named. | Names the assumption the call depends on most. | Gives the break-point where the call flips. |
+| Kill gate | Guess (a product manager asks what would make the team stop); Course (L4 s33) | No gate. | A gate exists. | The gate has a numeric threshold, a date, and the evidence that would change the call. |
+
+_Further rows to be drafted in ticket 1c._
+
+## Roadmap & success metrics
+
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| Both views | Assignment ("a high-level 1-year roadmap and right after a quarterly roadmap") | Only one view, or not in Now-Next-Later. | Both views, on one slide or two, in Now-Next-Later with Now ≈ Q1, Next ≈ Q2–Q3 and Later ≈ Q4+. | The success metrics are on the visual itself. |
+
+_Further rows to be drafted in ticket 1d._
+
+## MVP
+
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| Working MVP built with AI | Assignment (Your first workable and presentable MVP: "you should use AI for this", "the working product will give you bonus points") | No MVP or prototype, or not built with AI. | Built with AI and shows the main functions. | The core flow runs live, end to end. |
+
+Whether the product itself contains AI is the group's decision, not a criterion.
+
+_Further rows to be drafted in ticket 1e._
+
+## MVP prompt
+
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| Regenerating prompt | Assignment (Deliverables: "a prompt to generate the same output on another model … understand your thought process") | No prompt, or one that depends on the earlier conversation. | Self-contained, and would regenerate the app as shown. | Also shows the thought process: the key decisions and the alternatives dropped, backed by the prompt log. |
+
+Re-running the prompt on a second model is not a criterion: it costs a full rebuild and can't be checked from the files.
+
+_Further rows to be drafted in ticket 1e._
+
+## Justification PDF
+
+The assignment makes this document optional, so its rows use **Not submitted / Meets / Strong**, and "Not submitted" carries no penalty.
+
+_Rows to be drafted in ticket 1e._
+
+## Live talk
+
+_Rows to be drafted in ticket 1e._
+
+## Q&A backup
+
+_Rows to be drafted in ticket 1e._
+
+## The deck as a whole
+
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| Slide count | Assignment (Deliverables: "a 15-minute presentation", "a few slides") | The main slides cannot fit 15 minutes with the demo. | The main slides fit 15 minutes including the demo, at about one minute a slide. | The same, with no slide carrying more than one message. |
+
+Backup slides never count against the slide count, because the assignment asks for them.
+
+_Further rows to be drafted in ticket 1e._
+
+## Story & consistency
+
+Cohesion is a property between sections, not a degree of depth: a slide can be shallow yet consistent, or deep yet contradict the roadmap. It is scored here with three instruments, each of which points to the exact place where a thread breaks.
+
+1. **Title-only read:** read the main slides' titles in order, with nothing else, and write down the argument they make.
+2. **Trace matrix:** a table with one column per link, problem → vision → strategy pillar → roadmap initiative → success metric → back to the problem. Fill one row per pillar and one per initiative. Every orphan is a finding: a pillar with no initiative, an initiative with no pillar, a metric that doesn't tie to the problem.
+3. **Mechanical checks,** run as commands over the deck, the report and the MVP:
+   - every term the group's glossary marks to avoid (in this repository, the `_Avoid_` lines of `GLOSSARY.md`);
+   - every figure typed literally where the group's figure model should supply it (in this repository, `AGENTS.md` and ADR-0006);
+   - every MVP constant that differs from the model's inputs (in this repository, `model/inputs.mjs`).
+
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| Titles carry the argument | Inferred ("executives with less time … straightforward slides") | Titles are topic labels; read alone, they make no argument. | Read in order and alone, the titles make the whole argument. | Each title also carries its section's key number or claim, so no title needs its slide body. |
+| Unbroken thread | Assignment (Measuring success: "never forgetting about the problem"); Course (L8 s14; L4 s29) | The trace matrix has orphans in more than one link. | Every pillar has an initiative, every initiative has a pillar, and every initiative has a metric. | Every metric also ties back to the problem, with no orphan anywhere in the matrix. |
+| One term per thing | Inferred (an executive who meets two names for one thing assumes two things) | Avoided terms appear in the deliverables. | No avoided term appears in the deck. | No avoided term appears in the deck, the report or the MVP. |
+| One value per figure | Inferred (an executive who sees two values for one figure trusts neither) | A figure has different values across deliverables. | Every figure in the deck and report comes from the model. | The MVP's constants also match the model's inputs, so every figure has one value everywhere. |
+
+## Source map
+
+The lectures (Melegati & Neves 2026) and course book chapters that cover each section. Lectures 1, 2, 4, 6, 7 and 8 have slides; 3 and 5 were in-class exercises without slides. The files are in the main checkout's `docs/books/`, which is gitignored (see `README.md`, under "Checking citations").
+
+Books: Cagan, _INSPIRED_ (2017); Kittlaus & Fricker, _Software Product Management_ (2nd ed.); Pichler, _Agile Product Management with Scrum_ (2010); Perri, _Escaping the Build Trap_; Ries, _The Lean Startup_ (2011); Blank & Dorf, _The Startup Owner's Manual_, Strategy Guide.
+
+| Section | Lectures (slides) | Books (chapters) |
+| --- | --- | --- |
+| Problem | L4 s10–13 (product identity, problem/opportunity statement); L7 s8–13 (pain points, customer journey, sales funnel, jobs to be done) | Cagan Ch 35 (Opportunity Assessment); Perri Ch 17 (Problem Exploration); Blank Ch 4 (Introduction to Customer Discovery) |
+| Vision | L4 s14–16 (product vision); L8 s12 (vision to requirements) | Cagan Ch 24–25 (vision and strategy, principles of vision); Kittlaus 3.1 (Product Vision); Pichler Ch 2 (Envisioning the Product); Perri Ch 14 (Product Vision and Portfolio) |
+| Positioning | L6 s4–13 (audience, segments, personas); L6 s14–18 (competition, benchmark); L6 s19–20 (key strengths, differentiators) | Kittlaus 3.3 (Customers), 3.7 (Positioning); Cagan Ch 13 (Product Marketing Managers); Pichler Ch 2 |
+| Market Opportunity | L6 s21–28 (market opportunity, monetization, audience size, TAM/SAM/SOM, market share) | Kittlaus 2.4 (Business Models), 3.4 (Market), 3.10 (Pricing), 5.6 (Market Analysis); Cagan Ch 35 |
+| Strategy | L4 s17–22 (product strategy, strategic pillars); L8 s13–15 (strategy into requirements) | Cagan Ch 26 (Principles of Product Strategy), Ch 28 (The OKR Technique); Perri Ch 10–13 (strategy); Kittlaus 3.15 (Product Strategy Processes and Documentation) |
+| Capacity & stakeholders | L4 s23–24 (annual budget, capacity plan); L7 s3–5 (inside and outside the product org); L2 s15–40 (the product role and the functions it works with); L8 s9–10, s17 (stakeholders, mapping, risks) | Cagan Ch 14 (The Supporting Roles), Ch 61 (Managing Stakeholders); Kittlaus 5.4 (Resource Management), Ch 6 (Orchestration of Functional Areas); Perri Ch 23 (Budgeting) |
+| Go/No-go | L4 s23–25 (capacity plan, go/no-go decision); L4 s32–33 (initiative business case, MVP to continue or stop) | Kittlaus 3.11 (Financial Management), 3.14 (Performance and Risk Management); Cagan Ch 56 (Testing Business Viability); Ries Ch 8 (Pivot (or Persevere)); Blank Ch 6 (Pivot or Proceed?) |
+| Roadmap & success metrics | L4 s26–32 (continuous roadmap, Now-Next-Later, initiatives); L7 s14–21 (product metrics, leading and lagging); L7 s24 (prioritization) | Cagan Ch 22–23 (roadmaps and the alternative), Ch 28–29 (OKRs); Kittlaus 4.4 (Roadmapping); Perri Ch 16 (Setting Success Metrics), Ch 20 (Outcome-Focused Communication); Pichler Ch 4 (Planning the Release); Ries Ch 7 (Measure) |
+| MVP | L4 s33–35 (MVP, experimentation, AI initiatives); L7 s22 (build-measure-learn) | Ries Ch 4–6 (Experiment, Leap, Test); Cagan Ch 45–49 (prototypes); Perri Ch 18 (Solution Exploration) |
+| MVP prompt | No lecture covers the prompt; the source is the assignment's Deliverables. Nearest: L4 s35 (AI features, guardrails, evals) | None covers it; nearest Cagan Ch 45 (Principles of Prototypes) |
+| Justification PDF | No lecture covers it; the source is the assignment's Deliverables | Kittlaus 3.15 (Product Strategy Processes and Documentation) |
+| Live talk | L4 s26 (a roadmap executives read without asking questions); L4 s10 (a product identity tells a compelling story) | Cagan Ch 31 (Product Evangelism) |
+| Q&A backup | L8 s17 (stakeholders and the four product risks); L2 s27–40 (typical conflicts with each function) | Cagan Ch 56 (Testing Business Viability), Ch 61 (Managing Stakeholders) |
+| The deck as a whole | L4 s10 (product identity); L4 s26 (visual, easy to read for executives) | Cagan Ch 31 (Product Evangelism) |
+| Story & consistency | L8 s12–15 (a visible thread from vision to scope); L4 s29 (connect roadmap items to strategy pillars); L7 s14 (metrics connect to a product goal) | Perri Ch 12 (Creating a Good Strategic Framework); Cagan Ch 24 (Product Vision and Product Strategy) |
