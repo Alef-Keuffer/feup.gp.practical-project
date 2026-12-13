@@ -1,7 +1,8 @@
 /* SYNTHETIC demo data. Every company, person and figure here is invented; the
  NIFs only have valid check digits so the validator accepts them. At launch the
  Citius notice comes from the public Citius insolvency notices and the sector
- figure from Banco de Portugal's Quadros do Setor (ADR-0007). */
+ figure from Banco de Portugal's Quadros do Setor (ADR-0007). Citius has no reuse
+ licence: permission is a launch dependency. */
 const daysAgo = (n) => {
   const d = new Date();
   d.setDate(d.getDate() - n);

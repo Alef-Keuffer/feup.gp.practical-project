@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert";
 import * as L from "./logic.js";
 import * as D from "./data.js";
-const today = new Date();
 
 test("NIF validation", () => {
   assert.ok(L.isValidNif("501234560"));

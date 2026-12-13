@@ -56,13 +56,14 @@ export function riskCheck(nif, profile, history) {
   if (kind === "other" || (kind === "sociedade" && !profile)) return { kind, recommended: null, noData: true, facts: [] };
 
   const own = summariseHistory(history || []);
+  const paysLate = own.count > 0 && own.avgDaysLate > 15;
   const notice = profile && profile.citiusNotice;
   const facts = [
     {
-      label: "Public insolvency notice", source: SOURCE.citius, redFlag: !!notice,
+      label: "Citius notice", source: SOURCE.citius, redFlag: !!notice,
       value: !profile ? "No data in demo set" : notice ? PROCEDURES[notice.procedure] + ", published " + notice.published : "None found",
     },
-    { label: "Your own history with this client", source: SOURCE.invoices, value: own.text, redFlag: own.count > 0 && own.avgDaysLate > 15 },
+    { label: "Your own history with this client", source: SOURCE.invoices, value: own.text, redFlag: paysLate },
     ...(profile ? [{ label: "Average collection period, " + profile.sector, source: SOURCE.sector, value: profile.sectorCollectionDays + " days", redFlag: false }] : []),
   ];
 
@@ -75,7 +76,7 @@ export function riskCheck(nif, profile, history) {
   }
 
   const redFlags = facts.filter((f) => f.redFlag);
-  const action = notice ? "advance" : redFlags.length ? "deposit" : "standard";
+  const action = notice ? "advance" : paysLate ? "deposit" : "standard";
   return {
     kind, facts,
     recommended: {
