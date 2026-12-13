@@ -23,7 +23,7 @@ The problem has two sides: credit given blind before the deal, and the legal rem
 
 The euro figures are estimates, marked with an asterisk. If asked, go to the backup slide. Both {{late_interest_eur_m}} and {{late_cash_eur_bn}} include large companies, so read them as an upper bound for small businesses, not as our market (TAM).
 
-The product decisions behind the rest of the deck (the baseline, risk levels for sociedades only, outcome data as the moat, integrating with invoicing tools, the AI drafts and the customer sends) are proposed, pending group confirmation. Present them as our proposal, not as settled.
+The product decisions behind the rest of the deck (the baseline, recommended actions and, from 2029, risk levels for sociedades only, outcome data as the moat, integrating with invoicing tools, the AI drafts and the customer sends) are proposed, pending group confirmation. Present them as our proposal, not as settled.
 -->
 
 ---
@@ -98,7 +98,7 @@ Ana is both the user and the buyer: in a firm of six, the managing partner runs 
 
 Her frustrations come from the Problem slide's sources: {{never_charge_share}} of firms never charge late-payment interest, and two in three delay chasing to protect the relationship. The firm size, the payment terms, the invoicing tool and about 20 to 60 invoices a month are our assumptions.
 
-Ana's clients are companies, so the risk check gives them a risk level and a recommended action. A sole-trader client gets facts and sector benchmarks only, because of the GDPR.
+Ana's clients are companies, so the risk check flags warning signs and recommends terms. A sole-trader client gets facts and sector benchmarks only, because of the GDPR.
 
 Not our customer: a large company with a credit-control team, which already uses collection agencies or enterprise software.
 
@@ -121,7 +121,7 @@ footer: "Direct and indirect competition, key strengths, differentiators after M
 |---|---|
 | The whole chain, from her own invoices: risk check, reminders, legal interest and {{late_fee_eur}} fee per late invoice, prefilled court claim (*injunção*) | **Outcome data** (from 2029) that compounds: more customers, better recommended actions |
 | A recommended action (deposit, shorter terms, contract clause), not a bare risk report | **Distribution:** through the accountants Ana already uses (2027); inside the invoicing tools (to build, 2028) |
-| Built for Portuguese law and Portuguese invoicing tools | **Legal to sell as software:** the customer sends every message (no collection licence); risk levels for companies (*sociedades*) only (no personal credit scores) |
+| Built for Portuguese law and Portuguese invoicing tools | **Legal to sell as software:** the customer sends every message (no collection licence); recommended actions and, from 2029, risk levels for companies (*sociedades*) only (no personal credit scores) |
 
 <!--
 Start with the map. Each product covers one side of the problem: risk reports, such as eInforma and Iberinform, tell you before the deal who is risky; invoicing tools such as Moloni, InvoiceXpress and Sage 50, dunning software such as Chaser and Upflow, and collection agencies and law firms such as Intrum and Atradius act after the due date. The most common alternative is doing nothing, which is why {{never_charge_share}} of firms never charge the interest. None of the 13 products and services we checked on 5 December 2026, plus the free injunção templates, covers both sides for a small business. Two cells on the benchmark say not found or not checked, so we say "we checked", not "nobody".
@@ -522,12 +522,12 @@ footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15�
 | Collection agencies, law firms (Intrum, Atradius) | – | ✓ | ✓ | ✓, by a lawyer | – | success fee or a quote |
 | Blue Screen LMS, case software for lawyers | – | ✓ | – | ✓, for lawyers | – | per user, not found |
 | Free injunção templates | – | – | – | blank form | – | €0 |
-| **Us** | **risk level and recommended action** | **✓, the customer sends** | **✓** | **prefilled form** | **SAF-T, then APIs** | **{{price_eur}}/month** |
+| **Us** | **recommended action from red flags** | **✓, the customer sends** | **✓** | **prefilled form** | **SAF-T, then APIs** | **{{price_eur}}/month** |
 
 <!--
 Only for Q&A. Every product on the same criteria, as the lecture's benchmark asks. The prices exclude VAT and were checked on the vendors' pages on 5 December 2026; the sources are in the justification document.
 
-What it changes for us. Risk reports are cheap and self-service, 30 euros at eInforma, so what we sell with the risk level is the recommended action. The interest calculation exists in an Odoo module and injunção templates are free, but no product chains the pieces from the customer's own invoices. Invoicing tools start at 3 to 8.33 euros a month. Ana pays our {{price_euros}} on top of her invoicing tool, not instead of it: see the backup on whether {{price_euros}} pays for itself. No dunning product supports Portuguese invoicing tools or the injunção.
+What it changes for us. Risk reports are cheap and self-service, 30 euros at eInforma, so what we sell is the recommended action, not a risk level. The interest calculation exists in an Odoo module and injunção templates are free, but no product chains the pieces from the customer's own invoices. Invoicing tools start at 3 to 8.33 euros a month. Ana pays our {{price_euros}} on top of her invoicing tool, not instead of it: see the backup on whether {{price_euros}} pays for itself. No dunning product supports Portuguese invoicing tools or the injunção.
 
 Not found: TOConline's reminder and interest features, Blue Screen's prices, Intrum's fees. Sage 50's price is not on the slide because we could not read its price page. Moloni's price was rechecked on 10 December 2026: Base is 8.33 euros a month excl. VAT, and the old 3.50-euro plan is gone. Our price, {{price_euros}} a month, billed monthly ({{price_year}} a year).
 -->
@@ -608,7 +608,7 @@ footer: "Backup · Lei 10/2024, arts. 4.º, 9.º and 12.º · ADR-0001, ADR-0002
 - **The customer acts for itself:** it sends its own reminders and files its own court claim (*injunção*).
 - **We are software:** we never collect, negotiate or hold money.
 - **Collecting for others needs a lawyer, a *solicitador* or a *sociedade* whose sole business is collection** (art. 9.º). We are none of them.
-- **Risk levels are for companies (*sociedades*) only**, never for sole traders.
+- **Recommended actions and, from 2029, risk levels for companies (*sociedades*) only**, never for sole traders.
 - **No lawyer has reviewed this yet:** the Legal & Compliance team signs off in the Q1 sprint, and the retained legal specialist is budgeted.
 - **If the Ordem dos Advogados gets Lei 10/2024 reversed,** the reversal targets third-party collection. A creditor chasing its own invoices was legal before 2024 too.
 
@@ -617,7 +617,7 @@ footer: "Backup · Lei 10/2024, arts. 4.º, 9.º and 12.º · ADR-0001, ADR-0002
 <!--
 Only for Q&A, if asked whether the product is legal or why now.
 
-The law is Lei 10/2024. Negotiating to collect a debt counts as an act of lawyers and solicitadores only when it is done in the interest of third parties, as a profession (art. 4.º n.º 5). Our customer chases its own invoices, so it acts in its own interest, and we don't negotiate at all: we are the software it uses. Collecting for others is allowed only to lawyers, solicitadores, or a sociedade whose sole business is collection (art. 9.º). We are none of them, and the product never sends a message in our name, negotiates, or receives the money. Risk levels go only to sociedades, because a score on a sole trader is a score on a person under the GDPR (ADR-0002).
+The law is Lei 10/2024. Negotiating to collect a debt counts as an act of lawyers and solicitadores only when it is done in the interest of third parties, as a profession (art. 4.º n.º 5). Our customer chases its own invoices, so it acts in its own interest, and we don't negotiate at all: we are the software it uses. Collecting for others is allowed only to lawyers, solicitadores, or a sociedade whose sole business is collection (art. 9.º). We are none of them, and the product never sends a message in our name, negotiates, or receives the money. Recommended actions and, from 2029, risk levels go only to sociedades. A score on a sole trader is a score on a person under the GDPR (ADR-0002).
 
 Be honest that no lawyer has reviewed this yet. The Legal & Compliance team signs off in the Q1 sprint before the Porto launch, and the retained legal specialist on the Budget slide covers Lei 10/2024 and the injunção.
 

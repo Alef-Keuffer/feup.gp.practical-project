@@ -52,7 +52,7 @@ The idea as first pitched (reminders → interest → injunção) lacks an innov
 
 **Positioning.** Move from "recover late payments" to **"get paid on time, from the quote to the court"**.
 
-**Front end: risk check before the deal.** The customer enters the prospective client's NIF and gets a risk level **plus a recommended action**: a deposit or advance payment, shorter payment terms, or a contract clause. A bare score is easy to buy elsewhere; the recommendation tied to the terms and to the recovery flow is the product. Only *sociedades* get a risk level; sole traders get facts and sector benchmarks ([ADR-0002](adr/0002-risk-levels-for-sociedades-only.md)). At launch the risk check uses public data; outcome data replaces it over time.
+**Front end: risk check before the deal.** The customer enters the prospective client's NIF and gets sourced **red flags plus a recommended action**: a deposit or advance payment, shorter payment terms, or a contract clause. In Phase 1 (2027) it gives no risk level: the red flags are Citius insolvency, PER or PEVE notices and the customer's own payment history with the client ([ADR-0007](adr/0007-phase-1-recommended-action-not-risk-level.md)). A risk level comes in Phase 2 (2029), learned from outcome data. A bare score is easy to buy elsewhere; the recommendation tied to the terms and to the recovery flow is the product. Recommended actions and, from 2029, risk levels go to *sociedades* only; sole traders get facts and sector benchmarks ([ADR-0002](adr/0002-risk-levels-for-sociedades-only.md)).
 
 **Back end: recovery flow.** Reminder sequence → statutory interest calculation (10.40% + €40 per invoice) → injunção-ready paper form → tracking.
 
@@ -62,7 +62,7 @@ The idea as first pitched (reminders → interest → injunção) lacks an innov
 
 **Strategy (2027–2029).** Recovery first (2027, 300 customers), then distribution through partners (2028, 2,000), then prevention learned from outcome data (2029, 8,000). The overall metric is the average days late on customers' invoices, from 23 to 10 or fewer. The full text is in the grilling record.
 
-**MVP demo flow.** Enter a NIF → risk level and suggested terms → (later) the invoice is overdue → reminder → interest owed → prefilled injunção form.
+**MVP demo flow.** Enter a NIF → red flags and a recommended action → (later) the invoice is overdue → reminder → interest owed → prefilled injunção form.
 
 ## Constraints
 
