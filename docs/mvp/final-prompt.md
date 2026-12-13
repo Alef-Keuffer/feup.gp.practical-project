@@ -12,22 +12,22 @@ You are a senior front-end engineer. Build a small, demo-ready web app (an MVP) 
 
 **"Get paid on time, from the quote to the court."** A self-service tool for Portuguese freelancers and small companies that are paid late. It does two things:
 
-- **Before the deal:** the user enters a prospective client's NIF and gets a **risk level plus a recommended action** (a deposit, shorter payment terms, a contract clause). The recommendation tied to the terms is the product, not the bare score.
+- **Before the deal:** the user enters a prospective client's NIF and gets the **red flags** found, each with its source, and **one recommended action** (payment in advance, a deposit with shorter payment terms, or standard terms with the interest clause). There is no score and no risk level: the recommendation tied to the terms is the product.
 - **After the due date:** the user imports their invoices, sees which are overdue, sees what is owed in statutory interest, gets a reminder drafted that they approve and send themselves, and can print a prefilled sheet for the *injunção* (the Portuguese payment-order procedure).
 
 ### Vocabulary (use exactly these terms in the UI and code)
 
 - **Customer**: the small business using the product. In late-payment recovery it is the creditor. In the UI, address the customer as "you".
 - **Client**: a business the customer invoices. If it pays late it is the debtor. Do not call it "user", "payer" or "debtor" outside the injunção sheet.
-- **Sociedade**: a company with its own legal personality (NIF starts with 5). It may be given a risk level.
-- **Sole trader** (*empresário em nome individual*): a natural person trading in their own name (NIF starts with 1, 2, 3 or 8). It is never given a risk level.
-- **Risk check**, **recommended action**, **days late** (days between the due date and payment, or today if unpaid; never negative).
+- **Sociedade**: a company with its own legal personality (NIF starts with 5). It may be given a recommended action.
+- **Sole trader** (*empresário em nome individual*): a natural person trading in their own name (NIF starts with 1, 2, 3 or 8). It is never given a recommended action.
+- **Risk check**, **red flag** (a sourced fact that changes the recommended action), **recommended action**, **days late** (days between the due date and payment, or today if unpaid; never negative).
 - Never use "credit score", "rating", "debt collection" or "cobrança" in any copy.
 
 ### Legal rules the product must obey (these are product requirements, not suggestions)
 
 1. **Self-service only.** The customer decides, edits, approves, sends and signs every message and the injunção. The product never sends anything, never contacts a client, never negotiates, and no copy may say or imply "we collect your debts" (third-party collection is reserved to lawyers, *solicitadores* and special companies in Portugal). There is no success fee: do not show any percentage of recovered money.
-2. **No risk level for sole traders.** A score on a natural person is an automated decision under the GDPR. For a sole trader, show only facts (insolvency notice, the customer's own history with that client) and a sector benchmark, and show the reason on screen.
+2. **No recommended action for sole traders.** An automated recommendation on a natural person is an automated decision under the GDPR. For a sole trader, show only facts (a Citius notice, the customer's own history with that client) and a sector benchmark, and show the reason on screen. A Citius notice on a sole trader is a fact, never a red flag.
 3. **The customer files the injunção on paper.** Electronic filing is not open to them. The app only prepares a data sheet; it is not the official form and must say so.
 
 ## 2. Stack and constraints
@@ -39,7 +39,7 @@ You are a senior front-end engineer. Build a small, demo-ready web app (an MVP) 
 - Put the app in a folder named `mvp/`. Add a short `README.md` there (how to run, what each file is, the known gaps in section 9).
 - **Keep business rules out of React.** All rules live in one pure module, `src/logic.js` (no DOM, no React), covered by tests. Components only render and call it. This split is a requirement.
 - State: one `usePersistentState(key, initial)` hook (a `useState` that saves to `localStorage` and merges saved JSON over the defaults) so a refresh keeps a half-run demo. The app state is `{ tab, imported, selected, log, nif }`.
-- Visual style: clean and plain, light grey page, white rounded cards, one blue accent, system font, max width about 920 px, readable at projector distance. Risk levels are colour-coded pills (Low green, Medium amber, High red). A yellow banner at the top always says: "Demo with synthetic data. Every company, person and figure is invented." A footer always says: "You decide, approve and send every message. The product never contacts your client or negotiates for you, and takes no share of what you recover."
+- Visual style: clean and plain, light grey page, white rounded cards, one blue accent, system font, max width about 920 px, readable at projector distance. A yellow banner at the top always says: "Demo with synthetic data. Every company, person and figure is invented." A footer always says: "You decide, approve and send every message. The product never contacts your client or negotiates for you, and takes no share of what you recover."
 - Render user-visible text through React (no `dangerouslySetInnerHTML`).
 
 ### File layout
@@ -68,11 +68,11 @@ The header has the title "Get paid on time" with the smaller subtitle "from the 
 ### Step 1: Risk check
 
 - A card titled "Before you sign: check a prospective client", a one-line explanation, a text input (placeholder "NIF, 9 digits", max 9 characters, numeric keyboard) with a "Check" button; Enter also submits.
-- Under it a row "Try:" with five chip buttons that fill and run the input: "Established company" (501234560), "Construction, late filer" (502345675), "Young company" (513456783), "Insolvency notice" (504567896), "Sole trader" (223456780).
+- Under it a row "Try:" with five chip buttons that fill and run the input: "No red flag" (501234560), "Pays you late" (502345675), "PER notice" (513456783), "Insolvency notice" (504567896), "Sole trader" (223456780).
 - Invalid NIF (not 9 digits or wrong check digit): show in red "That is not a valid NIF: it needs 9 digits and a correct check digit."
 - Valid NIF with no record (or a type that is neither sociedade nor sole trader): a card with "No record for this NIF in the demo data. At launch the check uses public sources; here, try one of the examples above."
-- **Sociedade result card:** the company name; a coloured pill "Low risk" / "Medium risk" / "High risk" and "score N/100"; a highlighted block "Recommended action: <title>" with the terms and a muted line "Clause to add: <clause>"; a "Why" table listing every scoring factor with its label, a muted detail line and "+points" right-aligned, followed by a row for "Your own history with this client"; a muted closing line: "Demo model: transparent rules over synthetic public-register data. Every point above is explainable."
-- **Sole-trader result card:** the name, a tag "Sole trader: no risk level", the reason (muted), and a table of facts. No pill, no score, no recommended action.
+- **Sociedade result card:** the company name; a highlighted block "Recommended action: <title>" with the terms and a muted line "Clause to add: <clause>"; a "Why" heading with a bulleted list of the reasons; a facts table, one row per fact, with the label, a muted line "Source: <source>", and the value right-aligned, followed by a red "Red flag" tag when the fact is a red flag; a muted closing line: "Demo model: fixed rules over synthetic data. No score and no risk level: a red flag changes the action, the sector benchmark is context only." No score, no level pill.
+- **Sole-trader result card:** the name, a tag "Sole trader: no recommended action", the reason (muted), and the same facts table, with no red-flag tags. No recommended action.
 - The entered NIF is kept in persisted state, so returning to the tab shows the last result.
 
 ### Step 2: Invoices
@@ -115,14 +115,17 @@ Export named functions and constants; no default export, no DOM. Dates are compa
 - `daysLate(dueDate, today, paidDate?)`: whole calendar days from the due date to the paid date (or today), never below 0.
 - `statutoryInterest(principal, days)`: **simple** interest `principal * 0.104 * days / 365`, rounded to cents; compensation is 40 if `days > 0`, else 0; total is principal + interest + compensation, rounded to cents. Example: `(1000, 365)` gives interest 104, compensation 40, total 1144; `(1000, 0)` gives 0, 0, 1000.
 - `summariseHistory(invoices)`: over the customer's **paid** invoices to a client, `{ count, avgDaysLate (rounded), text }`; text is "No previous invoices to this client" or "N paid invoice(s), on average D days late".
-- `riskCheck(nif, profile, history, today)`:
-  - Sole trader: return `level: null`, `recommended: null`, a `reasonNoLevel` ("A sole trader is a natural person, so the GDPR applies and an automated score would be an automated decision about them (ADR-0002). We show facts and sector benchmarks instead."), and `facts`: "Public insolvency notice" (Yes / None found / No data in demo set), "Your own history with this client", and, if there is a profile, "Sector benchmark: average days late (<sector>)" with "<n> days".
-  - Not a sociedade, or no profile: return `{ noData: true }`.
-  - Sociedade: start with a baseline factor of **20** points ("Every new client starts here"), then add: insolvency notice published **+60** (detail "Citius notice, <text>"); incorporated under 24 months ago **+20**, otherwise under 60 months **+8** (detail shows the age); sector average days late over 30 **+15**, otherwise over 20 **+8**; annual accounts not filed on time **+10**; the customer's own history with this client with at least one paid invoice and an average above 15 days late **+10**. Score is the sum, capped at 100. **Level: under 35 Low, under 60 Medium, otherwise High.** Return `level`, `score`, `factors`, `facts` (own history) and `recommended`.
-- `recommendedAction(level)`:
-  - High: title "Ask for payment in advance"; terms "100% up front, or at least 50% deposit with the balance before delivery. Do not extend credit terms."; clause "Work starts on receipt of the deposit."
-  - Medium: title "Ask for a deposit and shorten the terms"; terms "30% deposit, balance due in 15 days instead of 30 or 60."; clause "Late payment accrues statutory commercial interest plus the fixed compensation (DL 62/2013)."
-  - Low: title "Standard terms"; terms "30-day payment terms are reasonable."; clause "Add the statutory-interest clause to the quote so late payment has a stated consequence."
+- `riskCheck(nif, profile, history)` (ADR-0007): no score and no level. Every result has `facts`, each `{ label, value, source, redFlag }`, in this order:
+  - "Citius notice", source "Citius insolvency notice": "No data in demo set" without a profile, "None found" without a notice, otherwise the procedure's name and ", published <date>". Procedure names: `insolvency` gives "Insolvency proceedings", `PER` gives "PER (special revitalisation process)", `PEVE` gives "PEVE (extraordinary company viability process)". A red flag when there is a notice.
+  - "Your own history with this client", source "Your invoices (SAF-T)": the `summariseHistory` text. A red flag when there is at least one paid invoice and the average is **more than 15** days late.
+  - If there is a profile, "Average collection period, <sector>", source "Sector benchmark: Banco de Portugal, Quadros do Setor (demo figure)", value "<n> days". Never a red flag: it is context and changes no action.
+  - Sole trader: `recommended: null`, a `reasonNoAction` ("A sole trader is a natural person, so the GDPR applies and an automated recommendation would be an automated decision about them (ADR-0002). We show facts and sector benchmarks instead."), and the facts with `redFlag` false on every one, a Citius notice included.
+  - Neither sociedade nor sole trader, or a sociedade with no profile: return `{ noData: true }`.
+  - Sociedade: `recommended` is one action, chosen by fixed rules in this order: a Citius notice gives **advance**; otherwise a late own history gives **deposit**; otherwise **standard**. `recommended.reasons` lists each red flag as "<label>: <value>", or, with none, the single line "No red flag: no Citius notice, and no late-payment history with you."
+  - The actions:
+    - advance: title "Ask for payment in advance"; terms "100% up front, or at least 50% deposit with the balance before delivery. Do not extend credit terms."; clause "Work starts on receipt of the deposit."
+    - deposit: title "Ask for a deposit and shorten the terms"; terms "30% deposit, balance due in 15 days instead of 30 or 60."; clause "Late payment accrues statutory commercial interest plus the fixed compensation (DL 62/2013)."
+    - standard: title "Standard terms"; terms "30-day payment terms are reasonable."; clause "Add the statutory-interest clause to the quote so late payment has a stated consequence."
 - `reminderStage(days)`: null if `days <= 0`; 1 if up to 14; 2 if up to 45; otherwise 3.
 - `reminderDraft(stage, { customer, client, invoice, days })` returns `{ pt, en }`. Every Portuguese draft starts "Assunto: Fatura <no> em atraso", then "Exmos. Srs. <client name>,", and ends "Com os melhores cumprimentos," plus the customer's name. Bodies:
   - Stage 1 (friendly): the invoice, its amount and due date; it may be an oversight; ask to settle this week.
@@ -139,15 +142,15 @@ Every name is fictional and ends in "(demo)". The NIFs below have valid check di
 
 **Customer:** "Estúdio Lume (demo)", NIF 212345672, "Rua das Flores 10, 4050-262 Porto", contas@estudiolume.example.
 
-**Registry** (keyed by NIF): fields `name, sector, sectorDaysLate, incorporated, insolvencyNotice, accountsFiled, address, email`.
+**Registry** (keyed by NIF): fields `name, sector, sectorCollectionDays, citiusNotice, address, email`. `citiusNotice` is null or `{ procedure, published }`, with `procedure` one of `insolvency`, `PER`, `PEVE`.
 
-| NIF | Name | Sector (days late) | Incorporated | Insolvency notice | Accounts filed |
-|---|---|---|---|---|---|
-| 501234560 | Atlântida Logística, Lda. (demo) | Transport and logistics (18) | 2009-03-12 | none | yes |
-| 502345675 | Norte Construções, S.A. (demo) | Construction (34) | 2016-06-01 | none | **no** |
-| 513456783 | Brisa Digital Unipessoal, Lda. (demo) | IT services (15) | **300 days ago** | none | yes |
-| 504567896 | Vértice Obras, Lda. (demo) | Construction (34) | 2018-09-20 | "published 2026-10-02" | **no** |
-| 223456780 | Maria Sousa (demo, sole trader) | Retail (22) | n/a | none | n/a |
+| NIF | Name | Sector (collection days) | Citius notice |
+|---|---|---|---|
+| 501234560 | Atlântida Logística, Lda. (demo) | Transport and logistics (64) | none |
+| 502345675 | Norte Construções, S.A. (demo) | Construction (108) | none |
+| 513456783 | Brisa Digital Unipessoal, Lda. (demo) | IT services (72) | PER, published 2026-11-18 |
+| 504567896 | Vértice Obras, Lda. (demo) | Construction (108) | insolvency, published 2026-10-02 |
+| 223456780 | Maria Sousa (demo, sole trader) | Retail (31) | none |
 
 Give each an invented Porto-area address and an `@…example` email.
 
@@ -163,23 +166,23 @@ Give each an invented Porto-area address and an `@…example` email.
 | FT 2026/077 | 223456780 | 260 days ago | 230 days ago | 640 | 208 days ago |
 | FT 2026/081 | 223456780 | 180 days ago | 150 days ago | 720 | 134 days ago |
 
-Expected risk results: 501234560 is Low (score 20); 502345675 is Medium (55: 20 + 15 sector + 10 accounts + 10 own history of 30 days late); 513456783 is Medium (40: 20 + 20 young company); 504567896 is High (score capped at 100). 223456780 is a sole trader and gets no level.
+Expected risk results: 501234560 gets "Standard terms" (no red flag); 502345675 gets "Ask for a deposit and shorten the terms" (own history: one paid invoice, 30 days late); 513456783 (PER) and 504567896 (insolvency) get "Ask for payment in advance". 223456780 is a sole trader and gets no recommended action.
 
 ## 6. Tests (`src/logic.test.js`)
 
-Using `node:test` and `node:assert`, import `logic.js` and `data.js`. Cover at least: NIF validation (a valid NIF passes, a wrong check digit and a short string fail, and every NIF in `data.js` including the customer's is valid); `nifKind`; `statutoryInterest` for the two examples above; `daysLate` (zero before the due date, and counting to the paid date when paid); the four risk levels above; a sole trader gets `level === null` and `recommended === null` and at least two facts; `reminderStage` boundaries (0, 10, 30, 80 give null, 1, 2, 3) and that the stage 3 draft mentions "injunção"; that **no reminder draft in any stage, Portuguese or English, matches `/cobrança|debt collection|we collect/i`**; `courtFee` bands (2494.71 gives 51, 5000 gives 51, 5000.01 gives 102, 15000.01 gives 153); that `factsDraft` names the invoice and "62/2013"; and that `injuncaoClaim({ amount: 2400, dueDate: "2026-09-24" }, 80)` gives capital 2400, interest 54.71 from 2026-09-25, fee 51, other 40 and total 2545.71.
+Using `node:test` and `node:assert`, import `logic.js` and `data.js`. Cover at least: NIF validation (a valid NIF passes, a wrong check digit and a short string fail, and every NIF in `data.js` including the customer's is valid); `nifKind`; `statutoryInterest` for the two examples above; `daysLate` (zero before the due date, and counting to the paid date when paid); each rule above with a demo sociedade, and that a notice names its procedure; a Citius notice outranks a late history and both reasons are listed; an average of exactly 15 days late is not a red flag; the sector benchmark is a sourced fact and changes no action even at 365 days; every fact has a source; no result has a score or a level; a sole trader gets `recommended === null` and at least two facts, and a Citius notice on a sole trader shows as a fact with no red flag and no action; `reminderStage` boundaries (0, 10, 30, 80 give null, 1, 2, 3) and that the stage 3 draft mentions "injunção"; that **no reminder draft in any stage, Portuguese or English, matches `/cobrança|debt collection|we collect/i`**; `courtFee` bands (2494.71 gives 51, 5000 gives 51, 5000.01 gives 102, 15000.01 gives 153); that `factsDraft` names the invoice and "62/2013"; and that `injuncaoClaim({ amount: 2400, dueDate: "2026-09-24" }, 80)` gives capital 2400, interest 54.71 from 2026-09-25, fee 51, other 40 and total 2545.71.
 
 ## 7. How to work
 
 1. Create the project, install pinned dependencies, write `logic.js` and `data.js` first with their tests, and get `npm test` green.
 2. Build the components and styles. Run `npm run build`.
-3. Check the app in a browser (headless is fine): run the whole flow once (risk check for a High company, the sole trader and an invalid NIF; import; open a case; "I sent it"; the injunção sheet) and confirm there are no console errors. Fix what you find.
+3. Check the app in a browser (headless is fine): run the whole flow once (risk check for the insolvency notice, the sole trader and an invalid NIF; import; open a case; "I sent it"; the injunção sheet) and confirm there are no console errors. Fix what you find.
 4. Do not add features that are not described here. If something is ambiguous, pick the simplest option that obeys the legal rules in section 1 and list your choices at the end.
 
 ## 8. Acceptance checks (all must hold)
 
 - `npm test` passes and `npm run build` succeeds.
-- NIF `504567896` shows a red "High risk" pill and the action "Ask for payment in advance". NIF `223456780` shows no pill and no score. NIF `123456780` shows the invalid-NIF message.
+- NIF `504567896` shows the action "Ask for payment in advance" with the insolvency notice as a red flag; `513456783` shows the same action for its PER notice; `502345675` shows "Ask for a deposit and shorten the terms"; `501234560` shows "Standard terms". No result shows a score or a level. NIF `223456780` shows facts only, with no recommended action. NIF `123456780` shows the invalid-NIF message.
 - After the import, four invoices are listed; the open case for FT 2026/101 shows 80 days late and **"Owed today" 2494,71 €** (2400 + 54,71 interest + 40).
 - The reminder for FT 2026/101 is stage 3 and mentions the injunção; for FT 2026/115 (10 days late) it is stage 1. "I sent it" adds a line to the timeline and survives a page refresh.
 - "Prepare injunção sheet" is disabled for FT 2026/115 (10 days late) and enabled for FT 2026/101. The printed sheet has the nine sections, a taxa de justiça of 51,00 € for FT 2026/101, and blank fields where the app cannot know the value.
@@ -187,6 +190,6 @@ Using `node:test` and `node:assert`, import `logic.js` and `data.js`. Cover at l
 
 ## 9. Known gaps (state these in the README, do not "fix" them)
 
-No real data sources (the registry is synthetic); no language model (the risk model is a transparent rule set and the reminders are templates, so the demo cannot fail on a network or a key); the SAF-T PT import is a built-in sample, not a parser; the injunção sheet follows the official form (Portaria 21/2020) field by field but is not the form itself.
+No real data sources (the registry is synthetic); no language model (the risk check is a fixed rule set and the reminders are templates, so the demo cannot fail on a network or a key); the SAF-T PT import is a built-in sample, not a parser; the injunção sheet follows the official form (Portaria 21/2020) field by field but is not the form itself.
 
 When you finish, reply with: the commands to run it, the test count, anything you chose on your own, and anything you could not verify.

@@ -24,67 +24,66 @@ export function nifKind(nif) {
   return "other";
 }
 
-function monthsSince(isoDate, today) {
-  const a = new Date(isoDate), b = today;
-  return (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
-}
+const SOURCE = {
+  citius: "Citius insolvency notice",
+  invoices: "Your invoices (SAF-T)",
+  sector: "Sector benchmark: Banco de Portugal, Quadros do Setor (demo figure)",
+};
+const PROCEDURES = {
+  insolvency: "Insolvency proceedings",
+  PER: "PER (special revitalisation process)",
+  PEVE: "PEVE (extraordinary company viability process)",
+};
+const ACTIONS = {
+  advance: { title: "Ask for payment in advance", terms: "100% up front, or at least 50% deposit with the balance before delivery. Do not extend credit terms.", clause: "Work starts on receipt of the deposit." },
+  deposit: { title: "Ask for a deposit and shorten the terms", terms: "30% deposit, balance due in 15 days instead of 30 or 60.", clause: "Late payment accrues statutory commercial interest plus the fixed compensation (DL 62/2013)." },
+  standard: { title: "Standard terms", terms: "30-day payment terms are reasonable.", clause: "Add the statutory-interest clause to the quote so late payment has a stated consequence." },
+};
 
 /**
- * Risk check for a prospective client.
- * - sociedade: a risk level and a recommended action, from a transparent rule set.
- * - sole trader: facts and sector benchmarks only, never a level (ADR-0002).
- * `profile` is the synthetic registry record; `history` is the customer's own
+ * Risk check for a prospective client (ADR-0007): sourced facts, and for a
+ * sociedade one recommended action chosen by fixed rules. No score, no level.
+ * - A Citius insolvency, PER or PEVE notice: ask for payment in advance.
+ * - Own history (at least one paid invoice, over 15 days late on average):
+ *   ask for a deposit and shorten the terms.
+ * - No red flag: standard terms plus the statutory-interest clause.
+ * The sector benchmark is context only. A sole trader gets facts only (ADR-0002).
+ * `profile` is the synthetic public record; `history` is the customer's own
  * invoices to this client.
  */
-export function riskCheck(nif, profile, history, today) {
-  today = today || new Date();
+export function riskCheck(nif, profile, history) {
   const kind = nifKind(nif);
-  const ownHistory = summariseHistory(history || []);
+  if (kind === "other" || (kind === "sociedade" && !profile)) return { kind, recommended: null, noData: true, facts: [] };
+
+  const own = summariseHistory(history || []);
+  const paysLate = own.count > 0 && own.avgDaysLate > 15;
+  const notice = profile && profile.citiusNotice;
+  const facts = [
+    {
+      label: "Citius notice", source: SOURCE.citius, redFlag: !!notice,
+      value: !profile ? "No data in demo set" : notice ? PROCEDURES[notice.procedure] + ", published " + notice.published : "None found",
+    },
+    { label: "Your own history with this client", source: SOURCE.invoices, value: own.text, redFlag: paysLate },
+    ...(profile ? [{ label: "Average collection period, " + profile.sector, source: SOURCE.sector, value: profile.sectorCollectionDays + " days", redFlag: false }] : []),
+  ];
 
   if (kind === "sole-trader") {
     return {
-      kind, level: null, recommended: null,
-      reasonNoLevel: "A sole trader is a natural person, so the GDPR applies and an automated score would be an automated decision about them (ADR-0002). We show facts and sector benchmarks instead.",
-      facts: [
-        { label: "Public insolvency notice", value: profile ? (profile.insolvencyNotice ? "Yes" : "None found") : "No data in demo set" },
-        { label: "Your own history with this client", value: ownHistory.text },
-        ...(profile ? [{ label: "Sector benchmark: average days late (" + profile.sector + ")", value: profile.sectorDaysLate + " days" }] : []),
-      ],
-      factors: [],
+      kind, recommended: null,
+      reasonNoAction: "A sole trader is a natural person, so the GDPR applies and an automated recommendation would be an automated decision about them (ADR-0002). We show facts and sector benchmarks instead.",
+      facts: facts.map((f) => ({ ...f, redFlag: false })),
     };
   }
 
-  if (kind !== "sociedade" || !profile) {
-    return { kind, level: null, recommended: null, noData: true, facts: [], factors: [] };
-  }
-
-  const factors = [{ label: "Baseline", points: 20, detail: "Every new client starts here" }];
-  if (profile.insolvencyNotice)
-    factors.push({ label: "Insolvency notice published", points: 60, detail: "Citius notice, " + profile.insolvencyNotice });
-  const months = monthsSince(profile.incorporated, today);
-  if (months < 24) factors.push({ label: "Incorporated under 2 years ago", points: 20, detail: months + " months old" });
-  else if (months < 60) factors.push({ label: "Incorporated under 5 years ago", points: 8, detail: Math.floor(months / 12) + " years old" });
-  if (profile.sectorDaysLate > 30) factors.push({ label: "Sector pays very late", points: 15, detail: profile.sector + ": " + profile.sectorDaysLate + " days late on average" });
-  else if (profile.sectorDaysLate > 20) factors.push({ label: "Sector pays late", points: 8, detail: profile.sector + ": " + profile.sectorDaysLate + " days late on average" });
-  if (!profile.accountsFiled) factors.push({ label: "Annual accounts not filed on time", points: 10, detail: "IES filing overdue" });
-  if (ownHistory.count > 0 && ownHistory.avgDaysLate > 15)
-    factors.push({ label: "Your own history: pays late", points: 10, detail: ownHistory.text });
-
-  const score = Math.min(100, factors.reduce((s, f) => s + f.points, 0));
-  const level = score < 35 ? "Low" : score < 60 ? "Medium" : "High";
+  const redFlags = facts.filter((f) => f.redFlag);
+  const action = notice ? "advance" : paysLate ? "deposit" : "standard";
   return {
-    kind, level, score, factors,
-    facts: [{ label: "Your own history with this client", value: ownHistory.text }],
-    recommended: recommendedAction(level),
+    kind, facts,
+    recommended: {
+      ...ACTIONS[action],
+      reasons: redFlags.length ? redFlags.map((f) => f.label + ": " + f.value) : ["No red flag: no Citius notice, and no late-payment history with you."],
+    },
   };
-}
-
-export function recommendedAction(level) {
-  if (level === "High")
-    return { title: "Ask for payment in advance", terms: "100% up front, or at least 50% deposit with the balance before delivery. Do not extend credit terms.", clause: "Work starts on receipt of the deposit." };
-  if (level === "Medium")
-    return { title: "Ask for a deposit and shorten the terms", terms: "30% deposit, balance due in 15 days instead of 30 or 60.", clause: "Late payment accrues statutory commercial interest plus the fixed compensation (DL 62/2013)." };
-  return { title: "Standard terms", terms: "30-day payment terms are reasonable.", clause: "Add the statutory-interest clause to the quote so late payment has a stated consequence." };
 }
 
 export function daysLate(dueDate, today, paidDate) {

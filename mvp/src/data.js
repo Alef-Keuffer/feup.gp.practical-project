@@ -1,7 +1,8 @@
 /* SYNTHETIC demo data. Every company, person and figure here is invented; the
  NIFs only have valid check digits so the validator accepts them. At launch the
- registry record comes from public sources (ADR-0002) and, over time, from
- outcome data. */
+ Citius notice comes from the public Citius insolvency notices and the sector
+ figure from Banco de Portugal's Quadros do Setor (ADR-0007). Citius has no reuse
+ licence: permission is a launch dependency. */
 const daysAgo = (n) => {
   const d = new Date();
   d.setDate(d.getDate() - n);
@@ -17,28 +18,28 @@ const customer = {
 
 const registry = {
   "501234560": {
-    name: "Atlântida Logística, Lda. (demo)", sector: "Transport and logistics", sectorDaysLate: 18,
-    incorporated: "2009-03-12", insolvencyNotice: null, accountsFiled: true,
+    name: "Atlântida Logística, Lda. (demo)", sector: "Transport and logistics", sectorCollectionDays: 64,
+    citiusNotice: null,
     address: "Zona Industrial de Leça, 4455-000 Matosinhos", email: "financeiro@atlantida.example",
   },
   "502345675": {
-    name: "Norte Construções, S.A. (demo)", sector: "Construction", sectorDaysLate: 34,
-    incorporated: "2016-06-01", insolvencyNotice: null, accountsFiled: false,
+    name: "Norte Construções, S.A. (demo)", sector: "Construction", sectorCollectionDays: 108,
+    citiusNotice: null,
     address: "Av. da Boavista 1200, 4100-112 Porto", email: "contabilidade@norteconstrucoes.example",
   },
   "513456783": {
-    name: "Brisa Digital Unipessoal, Lda. (demo)", sector: "IT services", sectorDaysLate: 15,
-    incorporated: daysAgoISO(300), insolvencyNotice: null, accountsFiled: true,
+    name: "Brisa Digital Unipessoal, Lda. (demo)", sector: "IT services", sectorCollectionDays: 72,
+    citiusNotice: { procedure: "PER", published: "2026-11-18" },
     address: "Rua do Almada 50, 4050-032 Porto", email: "ola@brisadigital.example",
   },
   "504567896": {
-    name: "Vértice Obras, Lda. (demo)", sector: "Construction", sectorDaysLate: 34,
-    incorporated: "2018-09-20", insolvencyNotice: "published 2026-10-02", accountsFiled: false,
+    name: "Vértice Obras, Lda. (demo)", sector: "Construction", sectorCollectionDays: 108,
+    citiusNotice: { procedure: "insolvency", published: "2026-10-02" },
     address: "Rua de Santa Catarina 300, 4000-442 Porto", email: "geral@verticeobras.example",
   },
   "223456780": {
-    name: "Maria Sousa (demo, sole trader)", sector: "Retail", sectorDaysLate: 22,
-    insolvencyNotice: null,
+    name: "Maria Sousa (demo, sole trader)", sector: "Retail", sectorCollectionDays: 31,
+    citiusNotice: null,
     address: "Rua da Alegria 77, 4000-045 Porto", email: "maria@sousa.example",
   },
 };
@@ -55,7 +56,5 @@ const invoices = [
   { no: "FT 2026/077", clientNif: "223456780", issueDate: daysAgo(260), dueDate: daysAgo(230), amount: 640, paidDate: daysAgo(208) },
   { no: "FT 2026/081", clientNif: "223456780", issueDate: daysAgo(180), dueDate: daysAgo(150), amount: 720, paidDate: daysAgo(134) },
 ];
-
-function daysAgoISO(n) { return daysAgo(n); }
 
 export { customer, registry, invoices };
