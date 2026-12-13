@@ -23,7 +23,7 @@ The problem has two sides: credit given blind before the deal, and the legal rem
 
 The euro figures are estimates, marked with an asterisk. If asked, go to the backup slide. Both {{late_interest_eur_m}} and {{late_cash_eur_bn}} include large companies, so read them as an upper bound for small businesses, not as our market (TAM).
 
-The product decisions behind the rest of the deck (the baseline, recommended actions and, from 2029, risk levels for sociedades only, outcome data as the moat, integrating with invoicing tools, the AI drafts and the customer sends) are proposed, pending group confirmation. Present them as our proposal, not as settled.
+The product decisions behind the rest of the deck (the baseline, recommended actions and, from 2029, risk levels for sociedades only, outcome data as the moat, integrating with invoicing tools, the AI drafts and the customer sends) are our agreed decisions.
 -->
 
 ---
@@ -50,8 +50,6 @@ Before the deal and after the due date match the two sides of the problem on the
 The last line is an ambition, not a target: it has no number and no date. If asked why, go to the backup slide.
 
 If asked why now: no regulatory fix is coming. In November 2026 the European Commission listed its proposed Late Payment Regulation, which would have capped payment terms, for withdrawal (Commission Work Programme 2027, Annex III). So small firms must protect themselves. And AI makes tailored reminders and court-claim preparation nearly free. Lei 10/2024 is not a reason why now: it opened third-party collection rather than restricting it. If asked whether the product is legal, go to the backup "Backup: is this legal?".
-
-The product decisions behind these bullets are proposed, pending group confirmation.
 -->
 
 ---
@@ -102,7 +100,7 @@ Ana's clients are companies, so the risk check flags warning signs and recommend
 
 Not our customer: a large company with a credit-control team, which already uses collection agencies or enterprise software.
 
-It is a proto-persona: nobody has been interviewed yet. The interviews are the first experiment on the roadmap. The decisions behind this slide are proposed, pending group confirmation.
+It is a proto-persona: nobody has been interviewed yet. The interviews are the first experiment on the roadmap.
 -->
 
 ---
@@ -133,8 +131,6 @@ The differentiators are why Ana picks us: the whole chain in one place, a recomm
 The key strengths are why it lasts. Be honest if asked, and give the stages from the Strategy slide. 2027 ships recovery plus a basic risk check on public data, so the differentiator is visible from the start; we read each customer's invoice history from a SAF-T import and sell directly and through accountants. Distribution inside the invoicing tools is the 2028 stage: there is no partnership signed yet, and the SAF-T import needs none. The recommended action that learns from outcome data is the 2029 stage: invoices where it was followed are at least 40% less likely to go more than 30 days late. Outcome data is thin at launch. The legal design can be copied by anyone; it is a strength only because it is already built in. The statutes behind it: Lei 10/2024 (debt collection) and the GDPR (ADR-0001 and ADR-0002).
 
 If asked about a product we don't show, go to the benchmark backup slide: it also lists an Odoo module that calculates the interest and free injunção templates. Each covers one piece of the chain. If asked whether Moloni will copy us, or why not just buy a 30-euro risk report, go to those backup slides.
-
-The decisions behind this slide are proposed, pending group confirmation.
 -->
 
 ---
@@ -206,8 +202,6 @@ Recovery comes before prevention. A risk model is only as good as its outcome da
 If asked how we know the 40% comes from the recommended action and not from anything else: a staggered rollout. When the outcome-trained recommended action launches (the risk check's Phase 2), it reaches customer cohorts one after another over a few months. The cohorts not yet switched are the control, and every customer gets it in the end. We don't hold it back from a group of customers for good: withholding advice from paying customers would be hard to defend.
 
 In every stage the customer decides, approves and sends each message. If asked where the targets come from, go to the backup slide. If asked about a unicorn or an exit, go to the backup slides "No unicorn in 3 years" and "Why an acquirer would want us".
-
-The product decisions behind this strategy are proposed, pending group confirmation.
 -->
 
 ---
@@ -569,7 +563,7 @@ Don't rest the case on the {{late_fee_euros}} alone: {{never_charge_share}} of f
 
 ---
 class: backup
-footer: "Backup · ADR-0003, integrate with invoicing tools, proposed, pending group confirmation."
+footer: "Backup · ADR-0003, integrate with invoicing tools."
 ---
 
 # Backup: why won't Moloni copy us?
@@ -591,7 +585,7 @@ Be honest: the interest calculation and the injunção form are easy to copy. An
 
 If asked how much outcome data there is: by the end of 2027, {{target_y1}} customers with about {{late_invoices_per_month}} late invoice a month each, as on Ana's backup, give about {{outcomes_y1}} outcomes a year ({{target_y1}} customers × 12 months). We start recording outcomes only in the last quarter, so 2027 itself records a fraction of that. That is thin in 2027; the 2027 defence is speed and the integration; the data moat starts in 2028, when {{target_y2}} customers give about {{outcomes_y2}} a year.
 
-That is why we integrate with them, first by importing the SAF-T export and later through their APIs, and sell through them and through accountants. A tool that adds us gives its customers a reason to stay, and a tool that buys us gets the outcome data. This decision is ADR-0003, proposed, pending group confirmation.
+That is why we integrate with them, first by importing the SAF-T export and later through their APIs, and sell through them and through accountants. A tool that adds us gives its customers a reason to stay, and a tool that buys us gets the outcome data. This decision is ADR-0003.
 -->
 
 ---
@@ -704,7 +698,7 @@ The {{revenue_multiple_word}}-times multiple is a rule of thumb, our assumption 
 
 ---
 class: backup
-footer: "Backup · Exit thesis, proposed, pending group confirmation."
+footer: "Backup · Exit thesis."
 ---
 
 # Backup: why an acquirer would want us
@@ -726,7 +720,7 @@ An acquirer would want two things. First, outcome data: which reminder worked, w
 
 Buyers such as invoicing platforms, which could build getting paid into the product they already sell, or credit bureaus, which could add outcome data to the public data they already hold.
 
-In every case the customer decides, approves and sends each message; we never collect on anyone's behalf. The product decisions behind this, outcome data as the moat and integrating with invoicing tools, are proposed, pending group confirmation.
+In every case the customer decides, approves and sends each message; we never collect on anyone's behalf.
 -->
 
 ---

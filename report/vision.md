@@ -1,6 +1,6 @@
 # Vision slide
 
-The Vision slide and its national-ambition backup slide, in `slides/deck.md`. The agreed text is decision 15 of the grilling record (`docs/grilling/2026-11-30-problem-vision-strategy.md`), and the backup slide is decision 16; the product decisions behind the deck are proposed, pending group confirmation.
+The Vision slide and its national-ambition backup slide, in `slides/deck.md`. The agreed text is decision 15 of the grilling record (`docs/grilling/2026-11-30-problem-vision-strategy.md`), and the backup slide is decision 16.
 
 ## Book references
 

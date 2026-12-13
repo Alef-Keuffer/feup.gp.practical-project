@@ -1,6 +1,6 @@
 # Strategy slide
 
-The Strategy slide and its backup slide on where the targets come from, in `slides/deck.md`; its two backup slides on ambition and exit are in the last section. The agreed text is decision 20 of the grilling record (`docs/grilling/2026-11-30-problem-vision-strategy.md`), its structure is decision 18, and the backup slide is decision 21; the product decisions behind the deck are proposed, pending group confirmation.
+The Strategy slide and its backup slide on where the targets come from, in `slides/deck.md`; its two backup slides on ambition and exit are in the last section. The agreed text is decision 20 of the grilling record (`docs/grilling/2026-11-30-problem-vision-strategy.md`), its structure is decision 18, and the backup slide is decision 21.
 
 ## Book references
 
@@ -58,7 +58,7 @@ The slide shows the three stages as a table, one column a year from 2027 to 2029
 
 ## Backup slides: no unicorn, and the exit story
 
-The two Q&A backup slides on ambition and exit, in `slides/deck.md`: no unicorn in 3 years (grilling record, decision 22) and why an acquirer would want us (decision 23), from `docs/grilling/2026-11-30-problem-vision-strategy.md`. The exit story stays off the Strategy slide and every other main slide. The product decisions behind it, outcome data as the moat and integrating with invoicing tools, are proposed, pending group confirmation.
+The two Q&A backup slides on ambition and exit, in `slides/deck.md`: no unicorn in 3 years (grilling record, decision 22) and why an acquirer would want us (decision 23), from `docs/grilling/2026-11-30-problem-vision-strategy.md`. The exit story stays off the Strategy slide and every other main slide.
 
 ### Book references
 
