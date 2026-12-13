@@ -120,3 +120,9 @@
 .slidev-layout.strategy .stage p.stage-c { font-size: 14px; font-style: italic; color: #5b6970; margin: 0 0 6px; min-height: 3.2em; }
 .slidev-layout.strategy .stage ul { padding-left: 1.1em; }
 .slidev-layout.strategy .stage li { margin: 0.3em 0; line-height: 1.35; }
+/* The graded item above each slide's title, drawn by slides/slide-top.vue: small, in the accent colour, so the title still leads. */
+.eyebrow { font-size: 14px; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slidev-theme-primary); opacity: 0.6; }
+/* Index backup: the two parts of the grading criteria side by side. */
+.graded-index { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; font-size: 16px; }
+.graded-index th, .graded-index td { padding: 4px 8px; line-height: 1.3; }
+.graded-index td:last-child, .graded-index th:last-child { white-space: nowrap; }

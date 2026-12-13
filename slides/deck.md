@@ -4,6 +4,8 @@ layout: default
 canvasWidth: 1280
 fonts:
   provider: none
+graded: ["Problem / Opportunity"]
+course: ["Personas, segments and benchmark"]
 footer: "* Estimates: the calculation is on a backup slide. · Problem statement after Kittlaus & Fricker 2022, pp. 55–56 (Fig. 3.2)."
 ---
 
@@ -15,6 +17,8 @@ footer: "* Estimates: the calculation is on a backup slide. · Problem statement
 - **a successful solution would:** show before the deal who is likely to pay late and which terms protect against it, and when a client is late, let the business recover the money plus interest itself, quickly, without losing the client.
 
 <!--
+Course content: Personas, segments and benchmark.
+
 Read the headline, then walk the four rows top to bottom. This is Kittlaus & Fricker's problem statement: it describes the problem without the solution, so the slide shows no product.
 
 Who: small businesses, sole traders and small sociedades, that sell to other businesses on payment terms. The persona is not on this slide on purpose: the Positioning slide narrows this group to the persona, so the Problem slide stays one level broader and the two don't contradict each other. Accountants are a channel, not the ones who suffer the problem.
@@ -27,6 +31,8 @@ The product decisions behind the rest of the deck (the baseline, recommended act
 -->
 
 ---
+graded: ["Product Vision"]
+course: ["Vision, strategy and roadmap logic"]
 footer: "Vision box after Pichler 2010, p. 39 · Horizon within Cagan 2017, p. 123 (2–5 years) · 20%: Informa D&B 2026."
 ---
 
@@ -41,6 +47,8 @@ By 2029:
 *Long term: Portugal pays on time like the rest of Europe.*
 
 <!--
+Course content: Vision, strategy and roadmap logic.
+
 Read the headline: it is the customer's outcome, not a feature. Then the three bullets on what is true by 2029.
 
 The format is Pichler's vision box: a name and three bullets that would sell the product. 2029 is about three years out, inside Cagan's two to five years for a product vision.
@@ -54,6 +62,8 @@ If asked why now: no regulatory fix is coming. In November 2026 the European Com
 
 ---
 class: positioning persona
+graded: ["Product Positioning"]
+course: ["Personas, segments and benchmark"]
 footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 and 11 · One persona at a time: Cagan 2017, p. 133 · Frustrations: Iberinform 2026."
 ---
 
@@ -90,6 +100,8 @@ footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 a
 <p class="persona-note"><em>Proto-persona: a hypothesis, to validate in 5–10 interviews in Porto.</em></p>
 
 <!--
+Course content: Personas, segments and benchmark.
+
 This slide narrows the Problem slide's group, small businesses that sell to other businesses on payment terms, to one persona. Ana is the 2027 beachhead, not the whole market. In 2027 we sell to small B2B service sociedades of about 2 to 10 people in Porto: IT, design, engineering and marketing consultancies, directly and through accountants. Ana is one instance. In 2028 and 2029 it is the same kind of firm, nationally, on the way to the Vision's every small business in Portugal.
 
 Ana is both the user and the buyer: in a firm of six, the managing partner runs the invoicing and pays for the tools. The accountant is the channel and an influencer: they recommend us to many firms at once, but they don't pay and don't suffer the late invoices themselves. Why they recommend us: a client whose invoices get paid on time has the cash to pay the accountant's own fees on time. There is no referral fee, so the {{price}}-euro economics don't change. Accountants are part of the channel from 2027; in 2028 they become the growth engine.
@@ -105,6 +117,8 @@ It is a proto-persona: nobody has been interviewed yet. The interviews are the f
 
 ---
 class: positioning
+graded: ["Product Positioning"]
+course: ["Personas, segments and benchmark"]
 footer: "Direct and indirect competition, key strengths, differentiators after Melegati & Neves 2026, Lecture 6, slides 14, 19 and 20 · Products and prices on the backup slide."
 ---
 
@@ -122,6 +136,8 @@ footer: "Direct and indirect competition, key strengths, differentiators after M
 | Built for Portuguese law and Portuguese invoicing tools | **Legal to sell as software:** the customer sends every message (no collection licence); recommended actions and, from 2029, risk levels for companies (*sociedades*) only (no personal credit scores) |
 
 <!--
+Course content: Personas, segments and benchmark.
+
 Start with the map. Each product covers one side of the problem: risk reports, such as eInforma and Iberinform, tell you before the deal who is risky; invoicing tools such as Moloni, InvoiceXpress and Sage 50, dunning software such as Chaser and Upflow, and collection agencies and law firms such as Intrum and Atradius act after the due date. The most common alternative is doing nothing, which is why {{never_charge_share}} of firms never charge the interest. None of the 13 products and services we checked on 5 December 2026, plus the free injunção templates, covers both sides for a small business. Two cells on the benchmark say not found or not checked, so we say "we checked", not "nobody".
 
 Invoicing tools are both the biggest threat and our channel: we read their invoices and sell through them.
@@ -135,6 +151,8 @@ If asked about a product we don't show, go to the benchmark backup slide: it als
 
 ---
 class: strategy
+graded: ["Product Investment Case · Market Opportunity"]
+course: ["Personas, segments and benchmark"]
 footer: "INE, Empresas em Portugal 2024, p. 3 · {{late_fee_eur}} per late invoice: DL 62/2013, art. 7.º · Competitor prices: benchmark backup (Positioning)."
 ---
 
@@ -152,6 +170,8 @@ footer: "INE, Empresas em Portugal 2024, p. 3 · {{late_fee_eur}} per late invoi
 - **Why Ana pays it:** it comes on top of her invoicing tool, not instead of it. Reminders alone cost €29/month at InvoiceXpress, and {{fees_per_year}} {{late_fee_eur}} fees the law grants per late invoice cover a year.
 
 <!--
+Course content: Personas, segments and benchmark.
+
 Walk top to bottom: size of the prize first, then how we monetize it.
 
 TAM and SAM are upper bounds, not the market we expect to win. TAM is all {{enterprises_million}} Portuguese non-financial enterprises from INE 2024 at {{price_year_eur}} a year. SAM is all {{sociedades_thousand}} sociedades, nationally, because from 2028 we sell to that kind of firm across Portugal; sole traders can still be customers, so they are upside. Both include firms that sell only to consumers: the share that sells to other businesses on payment terms is unknown, and the Porto interviews are the first step to measure it. Don't confuse these with the {{late_interest_eur_m}} on the Problem slide: that is the cost of late payment, not our market. SOM matches our 2029 Strategy target: {{target_y3}} paying customers, about {{target_y3_share}} of sociedades, or {{arr_y3_eur_m}} ARR.
@@ -165,6 +185,8 @@ If asked whether {{price_euros}} pays for itself for Ana, go to the backup "Back
 
 ---
 class: strategy
+graded: ["Product Strategy (2-3 years)"]
+course: ["Vision, strategy and roadmap logic", "Metrics and KPIs", "MVP and product-market fit thinking"]
 footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, p. 117 · Value and growth hypotheses: Ries 2011, p. 76 · {{days_late}}: Informa D&B 2026 · {{ever_charge_share}}: Iberinform 2026."
 ---
 
@@ -191,6 +213,8 @@ footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qu
 </div>
 
 <!--
+Course content: Vision, strategy and roadmap logic; Metrics and KPIs; MVP and product-market fit thinking.
+
 Start with the overall metric: average days late on our customers' invoices, from the national {{days_late}} days to 10 or fewer by 2029. It is our own choice of one number that runs across the three stages, not a metric from the readings.
 
 Then the three stages, one a year, in the order we plan to deliver them. Each has one qualitative objective and key results that measure outcomes, not features shipped. Each key result has a baseline and a target, and the baselines come from each customer's own invoice history, which they import when they sign up.
@@ -206,6 +230,8 @@ In every stage the customer decides, approves and sends each message. If asked w
 
 ---
 class: strategy
+graded: ["Capacity plan"]
+course: []
 footer: "Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_eur_k}} at ~{{eur_per_usd}} EUR/USD) · Non-headcount costs: team estimates · Retained legal specialist: Cagan 2017, ch. 10, p. 46; Kittlaus & Fricker 2022, sec. 3.13.1, p. 117."
 ---
 
@@ -226,6 +252,8 @@ The capacity split follows Part D's Now–Next–Later roadmap.
 -->
 
 ---
+graded: ["Stakeholders needed · Internal stakeholders needed"]
+course: ["Stakeholder management"]
 footer: "Internal stakeholders from outside the technical team, as the course assignment asks · The five roles are the team's choice."
 ---
 
@@ -239,6 +267,8 @@ footer: "Internal stakeholders from outside the technical team, as the course as
 - **Finance & Executive Leadership:** Tracks unit economics (CAC payback < 12 mo, churn < 3%), manages the {{peak_cash_eur_k}} peak cash envelope, and governs the Year 1 gate.
 
 <!--
+Course content: Stakeholder management.
+
 These are shared resources outside our 7-person product and engineering team.
 
 The Legal & Compliance team is the company's shared internal legal team. In Year 1 it gives us about 2 days a month, plus a sign-off sprint in Q1 before the Porto launch; that is a team estimate. It approves the product before launch, reviews the GDPR side of the risk check, which gives recommended actions, and from 2029 risk levels, to sociedades only (ADR-0002), and signs the partner-lawyer agreements. The Lei 10/2024 and injunção detail comes from the retained legal specialist on the Budget slide.
@@ -249,6 +279,8 @@ The statutes behind the Legal & Compliance team: Lei 10/2024 art. 12.º (adverti
 -->
 
 ---
+graded: ["MVP (demo)", "MVP prompt / AI process"]
+course: ["MVP and product-market fit thinking", "Use of AI for the MVP"]
 footer: "MVP: synthetic data, rules only, no language model · Sheet checked against the official form, Portaria 21/2020 · Court fee unit €102: Lei 73-A/2025, art. 242.º."
 ---
 
@@ -268,6 +300,8 @@ footer: "MVP: synthetic data, rules only, no language model · Sheet checked aga
 </div>
 
 <!--
+Course content: MVP and product-market fit thinking; Use of AI for the MVP.
+
 This is the working MVP. It walks the demo flow end to end: a risk check by NIF before the deal, the customer's invoices, and an overdue case with statutory interest, a reminder and the injunção sheet. All the data is synthetic.
 
 Where's the AI? We built the MVP with AI: the prompt that rebuilds it from scratch is in docs/mvp/final-prompt.md, and the prompts we used to get there are in docs/mvp/prompt-log.md. The product itself runs on rules, on purpose: the risk check is a transparent rule set and the reminders are templates, so the demo is deterministic and cannot fail on a key or a connection.
@@ -279,6 +313,8 @@ We checked the injunção sheet against the official form in Portaria 21/2020: i
 
 ---
 class: strategy
+graded: ["Product Investment Case · Go / No-go recommendation"]
+course: []
 footer: "Business case, scenarios and explicit assumptions after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110."
 ---
 
@@ -309,6 +345,8 @@ If asked why {{price_euros}} (ADR-0005), go to the rejected-price row of the sce
 
 ---
 class: roadmap
+graded: ["Annual roadmap (Now-Next-Later) · Continuous roadmap"]
+course: ["Vision, strategy and roadmap logic"]
 footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27 · Capacity split: Budget slide · Phased initiatives: course assignment."
 ---
 
@@ -352,6 +390,8 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
 <div class="legend"><span class="tag g1">G1 Value</span><span class="tag g2">G2 Adoption</span><span class="tag g3">G3 Prevention groundwork (2029)</span><span class="legend-note">Dashed: experiment · ⟶ phased initiatives</span></div>
 
 <!--
+Course content: Vision, strategy and roadmap logic.
+
 This is our first year on one page. It turns the 2027 stage of the Strategy into product initiatives, and it fits the capacity split on the Budget slide: about 35% on Now, 45% on Next, 20% on Later.
 
 In the first quarter we launch the core product in Porto: reminders, the statutory interest and a simple court claim. Now tests only the value hypothesis: do customers charge interest and get paid sooner? At the same time we interview 5 to 10 business owners to test our riskiest assumption: that small firms are afraid to chase their clients. The same interviews validate Ana, who is still a proto-persona.
@@ -369,6 +409,8 @@ We review the roadmap every quarter, and the year ends with the Go/Kill gate fro
 
 ---
 class: roadmap
+graded: ["Success metrics per key initiative · Measuring success"]
+course: ["Metrics and KPIs"]
 footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slide 29 · Leading and lagging metrics: Lecture 7, slide 17 · Goals: 2027 key results, Strategy slide · {{ever_charge_share}}: Iberinform 2026 · Insolvency notices: Citius portal, CIRE art. 37.º."
 ---
 
@@ -399,6 +441,8 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
 <div class="legend"><span class="tag g1">G1 Value: ≥ 50% charge interest, paid ≥ 30% sooner</span><span class="tag g2">G2 Adoption: {{target_y1}} paying, ≥ 70% retained</span><span class="tag g3">G3 Prevention groundwork (2029)</span></div>
 
 <!--
+Course content: Metrics and KPIs.
+
 Here is the same year as a Now-Next-Later board. Each card is a product initiative, written as a problem to solve, not a feature promise, and tagged with the 2027 goal it serves. The goals are the 2027 key results on the Strategy slide.
 
 Each card has two metrics: a leading one we see within weeks, and a lagging one that proves the outcome. For example, if at least 60% of new customers send their first reminder within a week, we expect at least half of all customers to charge interest, against {{ever_charge_share}} of Portuguese firms today. Where we have no baseline yet, like the court claim, we set the target after the first quarter instead of guessing.
@@ -412,6 +456,8 @@ If asked: we also ask whether owners would request a deposit from a high-risk cl
 
 ---
 class: roadmap
+graded: ["Annual roadmap (Now-Next-Later)"]
+course: ["Vision, strategy and roadmap logic", "Requirements and product scope"]
 footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE scores: team estimates (backup) · Goals and overall metric: Strategy slide · Gate: Go/No-go slide · {{days_late}}: Informa D&B 2026."
 ---
 
@@ -442,6 +488,8 @@ footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE s
 </div>
 
 <!--
+Course content: Vision, strategy and roadmap logic; Requirements and product scope.
+
 Why this order? We scored each initiative with ICE: impact, confidence and ease. The class slides call it the quicker method for early-stage ideas, which suits a product with no usage data yet. The ranking matches the capacity split on the Budget slide.
 
 The one exception is our riskiest assumption, which we always test first. That is why the interviews start on day one.
@@ -455,6 +503,25 @@ If asked how we scored, go to the backup slide "How we scored the initiatives".
 
 ---
 class: backup
+graded: []
+course: []
+footer: "Backup · Graded items: the professors' assessment list, verbatim · Slide numbers read from each slide's tags."
+---
+
+# Backup: where each graded item is
+
+<GradedIndex />
+
+<!--
+For the graders: every graded item, and the slides that deliver it. The tag above each slide's title names the same item. The numbers are read from the slides themselves, so they stay right if a slide moves.
+
+Q&A handling is the backup section, this slide onwards. Executive presentation quality is the whole deck.
+-->
+
+---
+class: backup
+graded: ["Problem / Opportunity"]
+course: []
 footer: "Backup · Sources and pages in the justification document."
 ---
 
@@ -482,6 +549,8 @@ The Intrum figures come through the DN/Lusa report of the study; we did not chec
 
 ---
 class: backup
+graded: ["Product Vision"]
+course: ["Vision, strategy and roadmap logic"]
 footer: "Backup · Informa D&B, Jun 2026, pp. 11 and 13 · Sources and pages in the justification document."
 ---
 
@@ -501,6 +570,8 @@ footer: "Backup · Informa D&B, Jun 2026, pp. 11 and 13 · Sources and pages in 
 - Policy work
 
 <!--
+Course content: Vision, strategy and roadmap logic.
+
 Only for Q&A. A first draft promised that Portugal would leave the bottom five by 2029. We dropped it, for four reasons.
 
 The share of Portuguese companies paying on time stayed between 14% and 25% from 2007 to 2025, and it did not rise after the EU late-payment directive was transposed in 2013. To leave the bottom five, Portugal would have to pass Israel's 30%.
@@ -512,6 +583,8 @@ What could move it at scale: being built into an invoicing platform by default, 
 
 ---
 class: backup benchmark
+graded: ["Product Positioning"]
+course: ["Personas, segments and benchmark"]
 footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15–16 · Prices excl. VAT, checked 5 Dec 2026 (Moloni 10 Dec) · Sources in the justification."
 ---
 
@@ -534,6 +607,8 @@ footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15�
 | **Us** | **recommended action from red flags** | **✓, the customer sends** | **✓** | **prefilled form** | **SAF-T, then APIs** | **{{price_eur}}/month** |
 
 <!--
+Course content: Personas, segments and benchmark.
+
 Only for Q&A. Every product on the same criteria, as the lecture's benchmark asks. The prices exclude VAT and were checked on the vendors' pages on 5 December 2026; the sources are in the justification document.
 
 What it changes for us. Risk reports are cheap and self-service, 30 euros at eInforma, so what we sell is the recommended action, not a risk level. The interest calculation exists in an Odoo module and injunção templates are free, but no product chains the pieces from the customer's own invoices. Invoicing tools start at 3 to 8.33 euros a month. Ana pays our {{price_euros}} on top of her invoicing tool, not instead of it: see the backup on whether {{price_euros}} pays for itself. No dunning product supports Portuguese invoicing tools or the injunção.
@@ -543,6 +618,8 @@ Not found: TOConline's reminder and interest features, Blue Screen's prices, Int
 
 ---
 class: backup
+graded: ["Product Investment Case · Market Opportunity"]
+course: ["MVP and product-market fit thinking"]
 footer: "Backup · Excl. VAT; Moloni checked 10 Dec, InvoiceXpress 5 Dec 2026 · {{late_fee_eur}}: DL 62/2013, art. 7.º · {{statutory_rate}}: 2H 2026 · Iberinform 2026."
 ---
 
@@ -554,6 +631,8 @@ footer: "Backup · Excl. VAT; Moloni checked 10 Dec, InvoiceXpress 5 Dec 2026 ·
 - **And if she won't charge it:** {{never_charge_share}} never do, to protect the relationship. The other half of the value is cash: our 2027 target is late invoices paid at least 30% sooner than in her own history.
 
 <!--
+Course content: MVP and product-market fit thinking.
+
 Only for Q&A. The first question an executive asks when they see {{price_euros}} next to Moloni's 8.33.
 
 Ana keeps Moloni: we are a layer on top of it. The nearest Portuguese price for reminders alone is InvoiceXpress's 29-euro plan, which has no interest, no {{late_fee_euros}} and no court claim. She has two or three clients who always pay late, so one {{late_fee}}-euro fee a month is realistic.
@@ -563,6 +642,8 @@ Don't rest the case on the {{late_fee_euros}} alone: {{never_charge_share}} of f
 
 ---
 class: backup
+graded: ["Product Positioning"]
+course: ["Personas, segments and benchmark"]
 footer: "Backup · ADR-0003, integrate with invoicing tools."
 ---
 
@@ -579,6 +660,8 @@ footer: "Backup · ADR-0003, integrate with invoicing tools."
 **Why it matters less:** we integrate with them and sell through them, which makes them our channel and a possible acquirer.
 
 <!--
+Course content: Personas, segments and benchmark.
+
 Only for Q&A. Invoicing tools are the biggest threat: they own the customer and the invoice data, and two of them already send reminders. They could copy that layer quickly.
 
 Be honest: the interest calculation and the injunção form are easy to copy. An Odoo module already does the interest and the {{late_fee_euros}}, and the forms are free. What we sell is all the pieces in one chain, which is differentiator 1. The defence is focus and, from 2029, the outcome data: they know when an invoice was paid, not what made it paid. In 2027, before that data exists, the defence is speed and the integration with their tools.
@@ -590,6 +673,8 @@ That is why we integrate with them, first by importing the SAF-T export and late
 
 ---
 class: backup
+graded: ["Product Positioning"]
+course: ["Personas, segments and benchmark"]
 footer: "Backup · eInforma price list, checked on 5 Dec 2026 · Sources in the justification document."
 ---
 
@@ -602,6 +687,8 @@ footer: "Backup · eInforma price list, checked on 5 Dec 2026 · Sources in the 
 *A risk level alone is cheap: eInforma sells a report for €30 and gives 5 free on sign-up.*
 
 <!--
+Course content: Personas, segments and benchmark.
+
 Only for Q&A. eInforma, from Informa D&B, sells a company risk report for 30 euros, with plans from 11 euros a month and five free reports on sign-up.
 
 If asked "how do you get a risk level from one signal?": "We don't. In 2027 the check gives no risk level. It shows red flags with their source: a Citius insolvency or restructuring notice, and your own payment history with that client. The rules turn them into a recommended action: ask for payment in advance, ask for a deposit with shorter terms, or use standard terms with the interest clause. A level built from one public signal would claim more than it knows. The risk level comes in 2029, learned from outcome data: what actually happened after invoices went late. A €30 report gives you a level. We give you the terms to put in the quote, and the recovery flow if the client pays late anyway."
@@ -613,6 +700,8 @@ We give recommended actions, and from 2029 risk levels, to sociedades only. A so
 
 ---
 class: backup
+graded: ["Product Positioning"]
+course: ["Requirements and product scope"]
 footer: "Backup · Lei 10/2024, arts. 4.º, 9.º and 12.º · ADR-0001, ADR-0002 · Late Payment Regulation: Commission Work Programme 2027, COM(2026) 710, Annex III, item 8."
 ---
 
@@ -628,6 +717,8 @@ footer: "Backup · Lei 10/2024, arts. 4.º, 9.º and 12.º · ADR-0001, ADR-0002
 *Why now: no regulatory fix is coming. The EU is withdrawing its Late Payment Regulation, so small firms must protect themselves, and AI makes it nearly free.*
 
 <!--
+Course content: Requirements and product scope.
+
 Only for Q&A, if asked whether the product is legal or why now.
 
 The law is Lei 10/2024. Negotiating to collect a debt counts as an act of lawyers and solicitadores only when it is done in the interest of third parties, as a profession (art. 4.º n.º 5). Our customer chases its own invoices, so it acts in its own interest, and we don't negotiate at all: we are the software it uses. Collecting for others is allowed only to lawyers, solicitadores, or a sociedade whose sole business is collection (art. 9.º). We are none of them, and the product never sends a message in our name, negotiates, or receives the money. Recommended actions and, from 2029, risk levels go only to sociedades. A score on a sole trader is a score on a person under the GDPR (ADR-0002).
@@ -643,6 +734,8 @@ Why now: no regulatory fix is coming. The European Commission proposed a Late Pa
 
 ---
 class: backup
+graded: ["Product Strategy (2-3 years)"]
+course: ["Metrics and KPIs"]
 footer: "Backup · INE 2024, p. 3 · Informa D&B 2026, pp. 5–6 · Iberinform 2026 · Sources and pages in the justification document."
 ---
 
@@ -661,6 +754,8 @@ footer: "Backup · INE 2024, p. 3 · Informa D&B 2026, pp. 5–6 · Iberinform 2
 *At {{price_eur}}/month ({{price_year_eur}}/year). If the price changes, all the customer targets rescale.*
 
 <!--
+Course content: Metrics and KPIs.
+
 Only for Q&A. The customer targets come from the price and the team's cost.
 
 At {{price_euros}} a month, a customer pays {{price_year_eur}} a year. About {{team_break_even}} paying customers cover the year-1 team's {{team_eur_k}}. That is not the business break-even: with operations, marketing and the growing costs of years 2 and 3, the monthly break-even is about {{monthly_break_even}} customers, around {{break_even_month}} 2029, as on the Go/No-go slide. The {{target_y3}} customers in 2029 are about {{target_y3_share}} of Portugal's {{sociedades}} sociedades.
@@ -672,6 +767,8 @@ The price is the one on the Market Opportunity slide. If it changes, every custo
 
 ---
 class: backup
+graded: ["Product Investment Case · Go / No-go recommendation"]
+course: []
 footer: "Backup · INE 2024, p. 3 · Sources and pages in the justification document."
 ---
 
@@ -698,6 +795,8 @@ The {{revenue_multiple_word}}-times multiple is a rule of thumb, our assumption 
 
 ---
 class: backup
+graded: ["Product Investment Case · Go / No-go recommendation"]
+course: []
 footer: "Backup · Exit thesis."
 ---
 
@@ -725,6 +824,8 @@ In every case the customer decides, approves and sends each message; we never co
 
 ---
 class: backup
+graded: ["Product Investment Case · Market Opportunity"]
+course: []
 footer: "Backup · DL 269/98 · Court fees: RCP Tabela II (OCC Guia Prático 2024)."
 ---
 
@@ -749,6 +850,8 @@ Second, the injunção pack in the price works because Ana needs no lawyer to fi
 
 ---
 class: backup benchmark
+graded: ["Product Investment Case · Go / No-go recommendation"]
+course: []
 footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110 · Drivers: team assumptions (Budget, unit economics backup)."
 ---
 
@@ -788,6 +891,8 @@ The biggest risk is behavioral—that small firms refuse to charge interest for 
 
 ---
 class: backup strategy
+graded: ["Annual roadmap (Now-Next-Later) · Continuous roadmap"]
+course: ["Requirements and product scope"]
 footer: "Backup · ICE: Melegati & Neves 2026, Lecture 7, slide 24 · Scores 1–10: team estimates."
 ---
 
@@ -804,11 +909,15 @@ footer: "Backup · ICE: Melegati & Neves 2026, Lecture 7, slide 24 · Scores 1�
 | Phase 2 + outcome data | 6 | 3 | 3 | **54** | Later: partners and data pipeline, least certain |
 
 <!--
+Course content: Requirements and product scope.
+
 Impact: how much the initiative moves its 2027 goal. Confidence: how much evidence we have today. Ease: the inverse of the effort for our 7-person team; the less work, the higher the score. The interviews are not scored: the riskiest assumption is always tested first.
 -->
 
 ---
 class: backup strategy
+graded: ["Annual roadmap (Now-Next-Later) · Continuous roadmap"]
+course: ["Requirements and product scope"]
 footer: "Backup · Initiative brief after Melegati & Neves 2026, Lecture 4, slide 32 · Contested claims and who pays: Market Opportunity slide and report (Part C) · Citius: research · Data sheet vs Portaria 21/2020: MVP README."
 ---
 
@@ -823,11 +932,15 @@ footer: "Backup · Initiative brief after Melegati & Neves 2026, Lecture 4, slid
 | **Risk** | The data sheet follows the official form (Portaria 21/2020) but is not the form: the customer copies it onto the form by hand | No partner-lawyer agreement signed yet |
 
 <!--
+Course content: Requirements and product scope.
+
 The assignment asks for at least one initiative with a phased approach. The court claim is one: Phase 1 is what a customer can do alone, on paper; Phase 2 starts where the law needs a lawyer or solicitador. The customer escalates the case to a partner, who files electronically for customers who don't want the paper route, and represents the customer if the client contests. The customer pays the partner directly, so we never do third-party collection. The contested case is the same hand-off as on the Market Opportunity slide and in C's caveats. Its metric is the share of escalated cases that end paid; it has no target until we have a baseline.
 -->
 
 ---
 class: backup strategy
+graded: ["Stakeholders needed · Internal stakeholders needed"]
+course: ["Stakeholder management"]
 footer: "Backup · Influence × interest map after Melegati & Neves 2026, Lecture 8, slides 10 and 17 · Roles as on the stakeholders slide · Quadrants: team's choice."
 ---
 
@@ -844,5 +957,7 @@ footer: "Backup · Influence × interest map after Melegati & Neves 2026, Lectur
 - In brackets, the product risk each one helps cover. The retained legal specialist is an outside paid specialist, not an internal stakeholder, so is not on the map.
 
 <!--
+Course content: Stakeholder management.
+
 Use only if asked about stakeholders. The five roles and what each does are the ones on the Stakeholders slide. The map's axes come from the Lecture 8 slides; the quadrant for each role and the risk in brackets are the team's choice.
 -->
