@@ -1,23 +1,32 @@
 name: Pages deploy
 
-# Called by "Deck" and "Deck preview publish" once they have updated deck-previews. Never runs on its own.
 on:
   workflow_call:
-
-permissions:
-  contents: read
+    inputs:
+      action:
+        type: string
+        required: true
+      pr:
+        type: string
+      sha:
+        type: string
+      plan:
+        type: string
+      artifact:
+        type: string
 
 jobs:
-  # Only the deploy holds the `pages` lock: the publish script retries a rejected push, so updates to deck-previews need none.
-  # GitHub keeps one pending job per group and cancels the older one. Each deploy checks out deck-previews
-  # when it starts, so the deploy that replaces a cancelled one carries that run's changes.
+  # Each job stages one update from the last successful deployment. Keep all
+  # pending updates, including closures, until they can take the same lock.
   deploy:
     runs-on: ubuntu-latest
     concurrency:
       group: pages
-      cancel-in-progress: false
+      queue: max
     permissions:
-      contents: read
+      actions: read
+      contents: write
+      pull-requests: write
       pages: write
       id-token: write
     environment:
@@ -26,15 +35,90 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: deck-previews
-          path: site
           persist-credentials: false
-      # Previews are untrusted files: drop links. A tree with no index.html would replace the live site.
-      - run: |
-          find site -type l -delete
-          test -f site/index.html
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/checkout@v7
         with:
-          path: site
+          ref: deck-previews
+          path: deck-previews-branch
+          persist-credentials: false
+      - run: find deck-previews-branch -type l -delete
+      - if: inputs.action == 'production'
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: _site
+      - if: inputs.action == 'preview'
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ inputs.artifact }}
+          merge-multiple: true
+          path: _site
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN: ${{ inputs.plan }}
+          EVENT: ${{ github.event.workflow_run.event }}
+          ACTION: ${{ inputs.action }}
+          PR: ${{ inputs.pr }}
+          SITE: ${{ github.workspace }}/_site
+          EXPECTED_SHA: ${{ inputs.sha }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          if [[ "$ACTION" != "backfill" ]]; then
+            MODE="$ACTION" bash .github/scripts/publish-deck-preview.sh
+            exit 0
+          fi
+          any=false
+          failed=""
+          while IFS= read -r line; do
+            [[ "$line" =~ ^pr=([0-9]+)\ sha=([0-9a-f]{40})(\ named)?$ ]] || continue
+            pr="${BASH_REMATCH[1]}"
+            sha="${BASH_REMATCH[2]}"
+            # Only the pre-build plan can opt a named PR into a Dependabot preview.
+            named_pr=""
+            if [[ "$EVENT" == workflow_dispatch && -n "${BASH_REMATCH[3]:-}" ]]; then
+              named_pr="$pr"
+            fi
+            dir="${RUNNER_TEMP}/preview-${pr}"
+            rm -rf "$dir"
+            if ! gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "preview-${pr}" --dir "$dir"; then
+              echo "No preview artifact for #${pr}."
+              continue
+            fi
+            out_file=$(mktemp)
+            set +e
+            GITHUB_OUTPUT="$out_file" NAMED_PR="$named_pr" MODE=preview PR="$pr" EXPECTED_SHA="$sha" SITE="$dir" bash .github/scripts/publish-deck-preview.sh
+            code=$?
+            set -e
+            # Go on to the next pull request: the ones already staged must still be deployed.
+            # The last step fails the run afterwards.
+            if [[ "$code" != 0 ]]; then
+              echo "Publish failed for #${pr}." >&2
+              failed+="#${pr} "
+            fi
+            if grep -qx 'deploy=true' "$out_file"; then
+              any=true
+            fi
+          done <<< "$(jq -r . <<< "$PLAN")"
+          printf 'deploy=%s\n' "$any" >> "$GITHUB_OUTPUT"
+          printf 'failed=%s\n' "${failed% }" >> "$GITHUB_OUTPUT"
+      - if: steps.publish.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: deck-previews-branch
       - id: deployment
+        if: steps.publish.outputs.deploy == 'true'
         uses: actions/deploy-pages@v5
+      - if: steps.deployment.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/record-deck-deployment.sh
+      - if: steps.publish.outputs.failed != ''
+        env:
+          FAILED: ${{ steps.publish.outputs.failed }}
+        run: |
+          echo "Publish failed for $FAILED." >&2
+          exit 1

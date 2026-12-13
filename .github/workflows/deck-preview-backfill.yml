@@ -1,6 +1,6 @@
 name: Deck preview backfill
 
-# "Deck preview" runs only when a pull request is opened, reopened, or pushed to.
+# "Deck check" runs only when a pull request is opened, reopened, or pushed to.
 # A pull request that already changed the deck gets no run. This workflow, on main,
 # builds that pull request without pushing to its branch.
 # The build stays in this run. A run started with the Actions token does not trigger
@@ -79,7 +79,7 @@ jobs:
                 echo "Skipping #${pr}: name this Dependabot PR explicitly to preview it."
                 continue
               fi
-              # Keep this list in step with deck-preview.yml and deck-check.yml.
+              # Keep this list in step with deck-check.yml.
               files=$(gh pr diff "$pr" --repo "$GITHUB_REPOSITORY" --name-only)
               if ! grep -qE '^(slides/|model/|mvp/|package\.json$|package-lock\.json$|\.github/workflows/|\.github/scripts/)' <<< "$files"; then
                 echo "Skipping #${pr}: it does not change the deck."
