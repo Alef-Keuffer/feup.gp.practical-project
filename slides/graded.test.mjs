@@ -48,3 +48,9 @@ test('Q&A handling reads the backup range, presentation quality the whole deck',
   assert.equal(where('Q&A handling'), '5–7')
   assert.equal(where('Executive presentation quality'), 'the whole deck')
 })
+
+test('moving a backup keeps only actual backup slides in the Q&A row', () => {
+  const moved = [deck[4], ...deck.slice(0, 4), ...deck.slice(5)]
+    .map((slide, i) => ({ ...slide, no: i + 1 }))
+  assert.equal(gradedIndex(moved).find(row => row.item === 'Q&A handling').slides, '1, 6–7')
+})

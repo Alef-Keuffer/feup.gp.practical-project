@@ -503,12 +503,12 @@ If asked how we scored, go to the backup slide "How we scored the initiatives".
 
 ---
 class: backup
-graded: []
+graded: ["Q&A handling"]
 course: []
 footer: "Backup · Graded items: the professors' assessment list, verbatim · Slide numbers read from each slide's tags."
 ---
 
-# Backup: where each graded item is
+# Where each graded item is
 
 <GradedIndex />
 

@@ -11,10 +11,12 @@ export function eyebrow(fm) {
 }
 
 // The professors' assessment list, verbatim and in order (docs/assignment.md, "Assessment").
-const items = [
+const deliverables = [
   'Problem / Opportunity', 'Product Vision', 'Product Positioning', 'Product Investment Case',
   'Product Strategy (2-3 years)', 'Annual roadmap (Now-Next-Later)', 'Success metrics per key initiative',
   'Stakeholders needed', 'MVP (demo)', 'MVP prompt / AI process', 'Executive presentation quality', 'Q&A handling',
+]
+const courseContent = [
   'Product role and lifecycle', 'Personas, segments and benchmark', 'MVP and product-market fit thinking',
   'Vision, strategy and roadmap logic', 'Metrics and KPIs', 'Stakeholder management',
   'Requirements and product scope', 'Use of AI for the MVP',
@@ -37,12 +39,20 @@ function ranges(nos) {
 export function gradedIndex(slides) {
   const names = fm => [...(fm.graded ?? []), ...(fm.course ?? [])]
   const backups = slides.filter(s => isBackup(s.frontmatter)).map(s => s.no)
-  return items.map(item => {
+  return [...deliverables, ...courseContent].map(item => {
     if (item === 'Executive presentation quality') return { item, slides: 'the whole deck' }
-    if (item === 'Q&A handling') return { item, slides: `${backups[0]}–${backups.at(-1)}` }
+    if (item === 'Q&A handling') return { item, slides: ranges(backups) }
     const nos = slides
       .filter(s => names(s.frontmatter).some(n => n === item || n.startsWith(`${item} · `)))
       .map(s => s.no)
     return { item, slides: ranges(nos) }
   })
+}
+
+export function gradedParts(slides) {
+  const rows = gradedIndex(slides)
+  return [
+    ['Deliverables · 75%', rows.slice(0, deliverables.length)],
+    ['Application of course content · 25%', rows.slice(deliverables.length)],
+  ]
 }
