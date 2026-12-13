@@ -16,7 +16,7 @@ The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and
 |---|---|---|
 | 1,576,606 non-financial enterprises (532,174 *sociedades*; 1,044,432 sole traders), 2024 | Market slide | [INE, *Empresas em Portugal 2024*](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
 | Invoicing tools €3–€8.33/mo (Moloni Base €8.33, checked 10 Dec 2026); InvoiceXpress alerts €29/mo; Odoo "PT Juros de Mora" €89.44 once (checked 5 Dec 2026) | Market slide, notes | `report/positioning.md` (benchmark backup) and `docs/research/late-payment-recovery.md` §5 |
-| €15/month (€180/year) subscription price, court claim pack included | Market, Go/No-go, backups | Group decision (10 Dec 2026), not a source |
+| {{price_eur}}/month (€180/year) subscription price, court claim pack included | Market, Go/No-go, backups | Group decision (10 Dec 2026), not a source |
 | $300k Year 1 team (1 PM $45k, 4 Eng $40k, 1 Arch $60k, 1 QA $35k) ≈ €280k | Budget slide, Go/No-go | Course assignment (`docs/assignment.md`); EUR conversion aligned with `report/strategy.md` |
 | No lawyer needed to file an *injunção* up to €15,000; court fee €51 (0.5 UC) up to €5,000, €102 above | Unit economics backup | DL 269/98, art. 1.º; OCC, *Guia Prático: Procedimento de Injunção* (Sep 2024), pp. 16, 20, 28, 47; RCP Tabela II (DL 34/2008); `docs/research/late-payment-recovery.md` §3 |
 | 10.40% statutory commercial interest (2H 2026) + €40 minimum compensation | Market notes (€40 only); Budget slide; "where the euro figures come from" backup (10.40% only); "pays for itself" backup (`report/positioning.md`) | Aviso n.º 16623/2026/2 (DR 03-07-2026); DL 62/2013 art. 7.º |

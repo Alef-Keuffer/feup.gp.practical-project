@@ -12,8 +12,9 @@ Our group's practical project for Product Management (Gestão de Produto): a pro
 ## Deck and justification
 
 - `slides/deck.md`: the deck, in [Slidev](https://sli.dev) Markdown with the `seriph` theme. Speaker notes are the HTML comment at the end of each slide; backup slides for Q&A come last. Each slide's citation footer is its `footer` frontmatter, drawn by `slides/slide-bottom.vue`. `slides/style.css` holds the font sizes and imports the bundled fonts, so the deck needs no network.
-- <https://alef-keuffer.github.io/feup.gp.practical-project/>: the deck as HTML, with its presenter view (`#/presenter/1`, or press `p`) and speaker notes, and beside it `deck.pdf` (slides only) and `deck-notes.pdf` (the speaker notes). The site is published on push to `main` that touches `slides/`, `package*.json`, `.github/workflows/deck.yml` or `.github/scripts/`, and by hand from the Actions tab (`workflow_dispatch`). On a pull request that touches `slides/`, `package*.json`, `.github/workflows/` or `.github/scripts/`, the `build-deck` check builds the site and both PDFs and attaches them to the run as the `deck` artifact; `main` requires that check to pass. The same pull request, when it is opened from this repository, is also published at `https://alef-keuffer.github.io/feup.gp.practical-project/pr-preview/pr-<number>/`, and the workflow comments that link. A pull request that already changed those paths is published without a new push to its branch: from the Actions tab run `Deck preview backfill` and leave the pull request field empty. Pushing that workflow to `main` does this for every such open pull request. The preview is the same HTML and both PDFs, and it is removed when the pull request closes. A fork is not published. The `deck-previews` branch holds the tree Actions deploys, so a preview is added beside the deck from `main`; that branch is not the Pages source. Dependabot opens weekly bumps for the npm packages (Slidev, its theme, Playwright and the fonts) and the workflow actions; patch and minor bumps merge themselves once `build-deck` passes, and major bumps wait for a person.
+- <https://alef-keuffer.github.io/feup.gp.practical-project/>: the deck as HTML, with its presenter view (`#/presenter/1`, or press `p`) and speaker notes, and beside it `deck.pdf` (slides only) and `deck-notes.pdf` (the speaker notes). The site is published on push to `main` that touches `slides/`, `model/`, `package*.json`, `.github/workflows/deck.yml` or `.github/scripts/`, and by hand from the Actions tab (`workflow_dispatch`). On a pull request that touches `slides/`, `model/`, `package*.json`, `.github/workflows/` or `.github/scripts/`, the `build-deck` check runs the figure model's tests, builds the site and both PDFs and attaches them to the run as the `deck` artifact; `main` requires that check to pass. The same pull request, when it is opened from this repository, is also published at `https://alef-keuffer.github.io/feup.gp.practical-project/pr-preview/pr-<number>/`, and the workflow comments that link. A pull request that already changed those paths is published without a new push to its branch: from the Actions tab run `Deck preview backfill` and leave the pull request field empty. Pushing that workflow to `main` does this for every such open pull request. The preview is the same HTML and both PDFs, and it is removed when the pull request closes. A fork is not published. The `deck-previews` branch holds the tree Actions deploys, so a preview is added beside the deck from `main`; that branch is not the Pages source. Dependabot opens weekly bumps for the npm packages (Slidev, its theme, Playwright and the fonts) and the workflow actions; patch and minor bumps merge themselves once `build-deck` passes, and major bumps wait for a person.
 - `report/`: the optional justification PDF, in pandoc Markdown. One file per deck section, listed in `report/pandoc.yaml`; `report/references.bib` holds the books.
+- `model/`: the figure model ([ADR-0006](docs/adr/0006-figures-computed-from-one-model.md)). See "Figures" below.
 
 Preview the deck with live reload (Node.js):
 
@@ -34,6 +35,17 @@ pandoc -d report/pandoc.yaml -o report/justification.pdf
 ```
 
 `npm ci` installs the versions pinned in `package.json`. The exports drive Chromium, which `npx playwright install chromium` downloads once. `build --out` is relative to the deck's folder, and the exports' `--output` to the working directory. Hash routing is set on `build`, not in the deck, because `slidev export-notes` ignores the deck's setting and prints the wrong page.
+
+### Figures
+
+Every figure that is an input to a calculation, or the result of one, comes from `model/` and is written `{{name}}` in the deck and the report; figures that feed no calculation stay as text.
+
+- `model/inputs.mjs`: the inputs, each with a comment naming its source.
+- `model/figures.mjs`: the derived figures, the named formatters (`eur` gives `€15`, `euros` gives `15 euros` for the speaker notes), and `figures`, the map from each placeholder name to its text.
+- `slides/setup/preparser.ts`: a Slidev preparser that fills the deck's slides, notes and frontmatter such as `footer`, in `slidev`, `build`, `export` and `export-notes`.
+- `report/figures.lua`: a pandoc filter that runs `node model/print.mjs` and fills the report from the JSON it prints. Building the report needs Node.js.
+
+An unknown placeholder fails the deck build and the report build with an error naming it. The raw `deck.md` shows `{{price_eur}}`, not €15: read the value in `model/inputs.mjs` or the rendered preview. In dev, restart `slidev` to see an edit to `model/`. Run the model's tests with `npm test`.
 
 ### Checking citations
 

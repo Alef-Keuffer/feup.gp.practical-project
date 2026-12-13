@@ -77,7 +77,7 @@ jobs:
             if [[ -z "$PR_INPUT" ]]; then
               # Keep this list in step with deck-preview.yml and deck-check.yml.
               files=$(gh pr diff "$pr" --repo "$GITHUB_REPOSITORY" --name-only)
-              if ! grep -qE '^(slides/|package\.json$|package-lock\.json$|\.github/workflows/|\.github/scripts/)' <<< "$files"; then
+              if ! grep -qE '^(slides/|model/|package\.json$|package-lock\.json$|\.github/workflows/|\.github/scripts/)' <<< "$files"; then
                 echo "Skipping #${pr}: it does not change the deck."
                 continue
               fi

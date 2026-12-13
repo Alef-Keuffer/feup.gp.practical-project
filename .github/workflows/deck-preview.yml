@@ -10,6 +10,7 @@ on:
     # Keep this list in step with the grep in deck-check.yml and deck-preview-backfill.yml.
     paths:
       - "slides/**"
+      - "model/**"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/**"
