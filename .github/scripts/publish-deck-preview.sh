@@ -167,19 +167,14 @@ if [[ "$ok" != 1 ]]; then
   exit 1
 fi
 
+# The deploy job checks out deck-previews itself, so it uploads the branch as it is then.
 deploy=false
-site_out=""
 if [[ "$committed" == 1 && -f "$dir/index.html" ]]; then
-  site_out="${workspace}/deck-previews-site"
-  rm -rf "$site_out"
-  mkdir -p "$site_out"
-  find "$dir" -mindepth 1 -maxdepth 1 ! -name .git -exec cp -a {} "$site_out/" \;
   deploy=true
 fi
 
 if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
   printf 'deploy=%s\n' "$deploy" >> "$GITHUB_OUTPUT"
-  printf 'site=%s\n' "$site_out" >> "$GITHUB_OUTPUT"
 fi
 echo "deploy=${deploy}"
 
