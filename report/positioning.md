@@ -28,7 +28,7 @@ Every number on the six slides and in their speaker notes, with its source. Pric
 
 | Number | Where | Source |
 |---|---|---|
-| 72% of firms never charge late-payment interest; two in three delay chasing to protect the relationship | Persona notes, competition notes, benchmark (28% ever charge it), {{price_eur}} backup | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
+| {{never_charge_share}} of firms never charge late-payment interest; two in three delay chasing to protect the relationship | Persona notes, competition notes, benchmark ({{ever_charge_share}} ever charge it), {{price_eur}} backup | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
 | {{late_fee_eur}} compensation per late invoice | Competition slide, benchmark, {{price_eur}} backup | DL 62/2013, art. 7.º (research §3) |
 | InvoiceXpress from €3/month (X3, yearly); collection alerts only from the X500 plan, €29/month | Benchmark, Moloni backup, {{price_eur}} backup | [InvoiceXpress plans](https://www.invoicexpress.com/planos-precos), [Alertas de cobrança](https://invoicexpress.com/alertas-cobranca) |
 | Moloni from €8.33/month (Base, €99.96 a year), Flex €13.49, Pro €19.99, excl. VAT, checked 10 Dec 2026; debt tracking on every plan, no reminders or late interest listed | Benchmark, {{price_eur}} backup | [Moloni plans](https://www.moloni.pt/planos/) |
@@ -53,7 +53,7 @@ Every number on the six slides and in their speaker notes, with its source. Pric
 
 - **Risk reports are cheap and self-service.** eInforma sells one for €30 and gives five free on sign-up, so a risk level alone is no differentiator. The recommended action carries differentiator 2.
 - **Each piece of the chain exists alone.** The Odoo module calculates the interest and the {{late_fee_eur}} for Odoo users, and injunção forms are free to download. No product checked chains the risk check, the reminders, the interest and the injunção form from the customer's own invoices, so the chain is differentiator 1.
-- **Invoicing tools are cheap.** They start at €3–8.33 a month, and InvoiceXpress charges €29 a month for its collection alerts. Ana pays our {{price_eur}} on top of her invoicing tool, not instead of it; the backup "Does {{price_eur}} a month pay for itself for Ana?" gives the answer. One {{late_fee_eur}} fee per late invoice (DL 62/2013, art. 7.º) covers the price more than twice.
+- **Invoicing tools are cheap.** They start at €3–8.33 a month, and InvoiceXpress charges €29 a month for its collection alerts. Ana pays our {{price_eur}} on top of her invoicing tool, not instead of it; the backup "Does {{price_eur}} a month pay for itself for Ana?" gives the answer. One {{late_fee_eur}} fee per late invoice (DL 62/2013, art. 7.º) covers the price more than {{late_fee_covers_price}}.
 - **Foreign dunning software doesn't fit.** None of Chaser, Paidnice or Upflow supports Portuguese invoicing tools or the injunção, which is differentiator 3.
 
 ## Caveats

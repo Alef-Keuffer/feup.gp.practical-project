@@ -8,8 +8,16 @@ export const inputs = {
   // Average paying customers during each year, as customers ramp. Team estimates (report, market and business case).
   averageCustomers: [120, 1150, 5000],
 
-  // Year-1 cost lines, €. Team of 7: course assignment, $300k ≈ €280k at ~0.93 EUR/USD. The rest: team estimates.
-  year1: { team: 280000, cloud: 15000, legalSpecialist: 15000, pilot: 15000 },
+  // Year-1 team: people and average cost a year, $. Course assignment (docs/assignment.md, "Annual budget").
+  team: {
+    productManager: { count: 1, usd: 45000 },
+    engineer: { count: 4, usd: 40000 },
+    architect: { count: 1, usd: 60000 },
+    qa: { count: 1, usd: 35000 },
+  },
+  eurPerUsd: 0.93, // ~0.93 EUR/USD, the team's rate in the deck's Budget footer; no dated source
+  // Year-1 cost lines besides the team, €. Team estimates.
+  year1: { cloud: 15000, legalSpecialist: 15000, pilot: 15000 },
   // Total cost in 2028 and 2029, €. Top-down team estimates; a later ticket rebuilds them from drivers.
   costY2: 420000,
   costY3: 600000,
@@ -34,6 +42,7 @@ export const inputs = {
   statutoryRate: 0.104,
   lateRevenueShare: 0.1027, // of revenue received late: Intrum 2026, via DN/Lusa
   averageDaysLate: 23, // Informa D&B 2026
+  neverChargeShare: 0.72, // of firms never charge late-payment interest: Iberinform, Jun 2026
 
   // Unicorn backup. A $1 B valuation at about 10× revenue: a rule of thumb, no source; $1 ≈ €1.
   unicornValuation: 1e9,

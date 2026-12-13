@@ -111,7 +111,8 @@ test('the report calculations', pinned({
   avg_customers_y1: '120',
   avg_customers_y2: '1,150',
   avg_customers_y3: '5,000',
-  net_y2_abs_eur_k: '€213k',
+  net_y2_term_eur_k: '− €213k',
+  cash_y2_eur_k: '−€516k',
   cost_y2_month_eur_k: '€35k',
   cost_y3_month_eur_k: '€50k',
   team_break_even_exact: '1,556',
@@ -135,4 +136,24 @@ test('the report calculations', pinned({
   unicorn_customers: '550,000',
   unicorn_check_arr_eur_m: '€99 M',
   unicorn_share_1dp: '34.9%',
+}))
+
+test('the team cost comes from the assignment salaries', pinned({
+  team_usd_k: '$300k',
+  pm_usd_k: '$45k',
+  engineer_usd_k: '$40k',
+  engineers_usd_k: '$160k',
+  architect_usd_k: '$60k',
+  qa_usd_k: '$35k',
+  engineers: '4',
+  team_size: '7',
+  eur_per_usd: '0.93',
+  team_eur_k: '€280k',
+  team_break_even_exact: '1,556',
+}))
+
+test('the share of firms that charge interest, and how often the fee covers the price', pinned({
+  never_charge_share: '72%',
+  ever_charge_share: '28%',
+  late_fee_covers_price: 'twice',
 }))

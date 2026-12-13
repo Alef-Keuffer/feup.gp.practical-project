@@ -4,7 +4,7 @@ The Strategy slide and its backup slide on where the targets come from, in `slid
 
 ## Book references
 
-The slide's footer reads "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, p. 117 · Value and growth hypotheses: Ries 2011, p. 76 · {{days_late}}: Informa D&B 2026 · 28%: Iberinform 2026.".
+The slide's footer reads "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, p. 117 · Value and growth hypotheses: Ries 2011, p. 76 · {{days_late}}: Informa D&B 2026 · {{ever_charge_share}}: Iberinform 2026.".
 
 The strategy is a sequence of three stages, one a year from 2027 to 2029, each a step towards the vision [@cagan2017, ch. 24]^["The product strategy is our sequence of products or releases we plan to deliver on the path to realizing the product vision." (p. 124)].
 
@@ -25,7 +25,7 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 | Number | Where | Source |
 |---|---|---|
 | {{days_late}} days late on average, national | Slide, backup | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 5–6 |
-| 28% of firms ever charge late-payment interest (100% − 72%) | Slide, backup | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
+| {{ever_charge_share}} of firms ever charge late-payment interest (100% − {{never_charge_share}}) | Slide, backup | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
 | {{sociedades}} non-financial *sociedades*, 2024 | Backup, notes | [INE, *Empresas em Portugal 2024*](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
 | {{price_eur}} a month per customer | Backup, notes | The group's price, agreed on 10 Dec 2026 with the Market Opportunity slide, not a source |
 | {{team_eur_k}}, the year-1 team's cost | Backup, notes | The team's capacity plan (grilling record, decision 21), not a source |
@@ -37,7 +37,7 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 
 - **Break-even:** {{team_eur_k}} ÷ ({{price_eur}} × 12) = {{team_eur_k}} ÷ {{price_year_eur}} ≈ {{team_break_even_exact}}, so **about {{team_break_even}} customers**. This covers the year-1 team only; the full-cost monthly break-even is about {{break_even_y3}} customers, early in 2029 (`report/market-and-business-case.md`).
 - **Share of *sociedades*:** {{target_y3}} ÷ {{sociedades}} ≈ {{target_y3_share_2dp}}, so **about {{target_y3_share}}**.
-- **Firms that ever charge interest:** 100% − 72% = **28%**.
+- **Firms that ever charge interest:** 100% − {{never_charge_share}} = **{{ever_charge_share}}**.
 
 All customer targets depend on the {{price_eur}} price. If the price changes, they rescale.
 

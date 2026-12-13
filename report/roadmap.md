@@ -36,7 +36,7 @@ Every number on the six slides and in their speaker notes, with its source.
 | ~35% Now, ~45% Next, ~20% Later | 1-year slide, notes | Budget slide ("Year 1 capacity") |
 | {{statutory_rate}} interest + {{late_fee_eur}} per late invoice | 1-year slide, board | Market Opportunity and {{price_eur}} backup slides (DL 62/2013, art. 7.º; {{statutory_rate}}: 2H 2026) |
 | ≥ 50% charge interest; paid ≥ 30% sooner than in their own history; {{target_y1}} paying customers; ≥ 70% retention at 6 months | Board, third slide, legend | Strategy slide, 2027 key results |
-| 28% of firms ever charge late-payment interest | Board, notes, ICE backup | Strategy slide (Iberinform 2026) |
+| {{ever_charge_share}} of firms ever charge late-payment interest | Board, notes, ICE backup | Strategy slide (Iberinform 2026) |
 | Average days late, {{days_late}} → ≤ 10 by 2029 | Third slide | Strategy slide ({{days_late}}: Informa D&B 2026) |
 | < 150 paying customers or < 30% charging interest by Q4 2027 | Third slide, notes | Go/No-go slide |
 | First 20 Porto accounting firms | 1-year slide, board, stakeholder backup | Stakeholders slide |

@@ -22,6 +22,10 @@ export const plain = (n) => number.format(n)
 export const eurK = (n) => `€${plain(Math.round(n / 1e3))}k`
 /** −€303k or +€300k, with a minus sign, not a hyphen */
 export const signedEurK = (n) => `${n < 0 ? '−' : '+'}${eurK(Math.abs(n))}`
+/** − €213k or + €213k: a term after another in a sum, its sign as the operator */
+export const termEurK = (n) => `${n < 0 ? '−' : '+'} ${eurK(Math.abs(n))}`
+/** $300k */
+export const usdK = (n) => `$${plain(Math.round(n / 1e3))}k`
 /** €1.44 M, with `digits` decimals */
 export const eurM = (n, digits = 2) => `€${fixed(scaled(n, 1e6, digits), digits)} M`
 /** €57 bn */
@@ -43,13 +47,22 @@ export const word = (n) => {
   if (!Object.hasOwn(WORDS, n)) throw new Error(`No word for ${n}: add it to WORDS in model/figures.mjs`)
   return WORDS[n]
 }
+/** twice: the largest whole number of times strictly below `x`, for "more than twice" */
+export const timesBelow = (x) => {
+  const n = Math.ceil(x) - 1
+  return { 1: 'once', 2: 'twice' }[n] ?? `${word(n)} times`
+}
 
 const priceYear = inputs.price * 12
 const enterprises = inputs.sociedades + inputs.soleTraders
 const tam = enterprises * priceYear
 const sam = inputs.sociedades * priceYear
 const bestPriceYear = inputs.bestPrice * 12
-const year1Cost = sum(Object.values(inputs.year1))
+const roles = Object.values(inputs.team)
+const teamUsd = sum(roles.map((role) => role.count * role.usd))
+// The plan rounds to €10k: $300k × 0.93 = €279k, taken as €280k.
+const teamEur = roundTo(teamUsd * inputs.eurPerUsd, 1e4)
+const year1Cost = teamEur + sum(Object.values(inputs.year1))
 const costs = [year1Cost, inputs.costY2, inputs.costY3]
 
 /** The 3-year plan at a price, with every customer count scaled by `scale`. */
@@ -97,6 +110,9 @@ export const figures = {
   late_fee: plain(inputs.lateFee),
   late_fee_euros: euros(inputs.lateFee),
   fees_per_year: word(Math.ceil(priceYear / inputs.lateFee)),
+  late_fee_covers_price: timesBelow(inputs.lateFee / inputs.price),
+  never_charge_share: pct(inputs.neverChargeShare),
+  ever_charge_share: pct(1 - inputs.neverChargeShare),
 
   // The cost of late payment
   turnover_eur_bn: eurBn(inputs.sociedadesTurnover, 1),
@@ -107,11 +123,20 @@ export const figures = {
   late_interest_eur_m: eurM(roundTo(lateInterest, 1e7), 0),
 
   // Budget
-  team_eur_k: eurK(inputs.year1.team),
+  team_eur_k: eurK(teamEur),
+  team_usd_k: usdK(teamUsd),
+  pm_usd_k: usdK(inputs.team.productManager.usd),
+  engineer_usd_k: usdK(inputs.team.engineer.usd),
+  engineers_usd_k: usdK(inputs.team.engineer.count * inputs.team.engineer.usd),
+  architect_usd_k: usdK(inputs.team.architect.usd),
+  qa_usd_k: usdK(inputs.team.qa.usd),
+  engineers: plain(inputs.team.engineer.count),
+  team_size: plain(sum(roles.map((role) => role.count))),
+  eur_per_usd: plain(inputs.eurPerUsd),
   cloud_eur_k: eurK(inputs.year1.cloud),
   legal_specialist_eur_k: eurK(inputs.year1.legalSpecialist),
   pilot_eur_k: eurK(inputs.year1.pilot),
-  year1_other_eur_k: eurK(year1Cost - inputs.year1.team),
+  year1_other_eur_k: eurK(year1Cost - teamEur),
 
   // The yearly table, base case
   target_y1: plain(base.targets[0]),
@@ -141,7 +166,7 @@ export const figures = {
   cost_y3_thousand: thousand(costs[2]),
   cost_y2_month_thousand: thousand(costs[1] / 12),
   cost_y3_month_thousand: thousand(costs[2] / 12),
-  team_break_even: plain(floorTo(inputs.year1.team / priceYear, 10)),
+  team_break_even: plain(floorTo(teamEur / priceYear, 10)),
 
   // Unit economics
   cac_eur: eur(inputs.cac),
@@ -183,10 +208,11 @@ export const figures = {
   avg_customers_y1: plain(inputs.averageCustomers[0]),
   avg_customers_y2: plain(inputs.averageCustomers[1]),
   avg_customers_y3: plain(inputs.averageCustomers[2]),
-  net_y2_abs_eur_k: eurK(Math.abs(base.net[1])),
+  net_y2_term_eur_k: termEurK(base.net[1]),
+  cash_y2_eur_k: signedEurK(base.net[0] + base.net[1]),
   cost_y2_month_eur_k: eurK(costs[1] / 12),
   cost_y3_month_eur_k: eurK(costs[2] / 12),
-  team_break_even_exact: plain(Math.round(inputs.year1.team / priceYear)),
+  team_break_even_exact: plain(Math.round(teamEur / priceYear)),
   best_price_year_eur: eur(bestPriceYear),
   best_avg_customers_y1: plain(Math.round(best.average[0])),
   best_avg_customers_y2: plain(Math.round(best.average[1])),
