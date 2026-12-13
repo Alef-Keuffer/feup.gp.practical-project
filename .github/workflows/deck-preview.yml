@@ -44,6 +44,8 @@ jobs:
         run: npx slidev build slides/deck.md --base "/feup.gp.practical-project/pr-preview/pr-${PR}/" --router-mode hash --out ../_site
       - run: npx slidev export slides/deck.md --output _site/deck.pdf
       - run: npx slidev export-notes slides/deck.md --output _site/deck-notes.pdf
+      # Each slide with its notes. It fails if it holds a different number of slides than deck.pdf.
+      - run: node slides/export-handout.mjs _site/deck.pdf _site/deck-handout.pdf
       # The MVP demo, served at mvp/ beside the deck. It has its own package.json, and its base "./" works under any path.
       - run: npm ci --prefix mvp && npm run build --prefix mvp && cp -r mvp/dist _site/mvp
       - uses: actions/upload-artifact@v7
