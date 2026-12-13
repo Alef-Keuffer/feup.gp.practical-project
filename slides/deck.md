@@ -317,7 +317,7 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
   <div class="tl-lane" style="grid-row: 2 / 5">Product</div>
   <div class="bar g1" style="grid-column: 2; grid-row: 2"><span>Core MVP: reminders + {{statutory_rate}} + {{late_fee_eur}}</span></div>
   <div class="bar g1 phase" style="grid-column: 2; grid-row: 3"><span>Court claim (<i>injunção</i>) · Phase 1: paper form ⟶</span></div>
-  <div class="bar g3 phase" style="grid-column: 3 / 5; grid-row: 4"><span>Risk check · Phase 1: public data, <i>sociedades</i> only ⟶</span></div>
+  <div class="bar g3 phase" style="grid-column: 3 / 5; grid-row: 4"><span>Risk check · Phase 1: Citius insolvency notices, <i>sociedades</i> only ⟶</span></div>
   <div class="bar g1g2" style="grid-column: 3 / 5; grid-row: 2"><span>SAF-T PT import: invoice history in</span></div>
   <div class="bar g1" style="grid-column: 3 / 5; grid-row: 3"><span>AI-adapted reminders, customer approves</span></div>
   <div class="bar g1 phase" style="grid-column: 5; grid-row: 3"><span>⟶ Court claim · Phase 2: escalation to a partner lawyer or <i>solicitador</i> (e-filing, contested claims)</span></div>
@@ -353,14 +353,14 @@ In the middle of the year we make it easy to bring invoices in from SAF-T, we re
 
 In the last quarter we start recording what happens to every late invoice. That is the groundwork for preventing late payments in 2029.
 
-Two initiatives are phased. The court claim: in Phase 1 the customer files a prefilled paper form; Phase 2 starts where the law needs a lawyer or solicitador: the customer escalates the case to a partner, who files electronically for customers who don't want the paper route, and represents the customer if the client contests. The customer pays the partner directly; we never collect for anyone. The risk check: Phase 1 uses public data; Phase 2 learns from the outcome data we record.
+Two initiatives are phased. The court claim: in Phase 1 the customer files a prefilled paper form; Phase 2 starts where the law needs a lawyer or solicitador: the customer escalates the case to a partner, who files electronically for customers who don't want the paper route, and represents the customer if the client contests. The customer pays the partner directly; we never collect for anyone. The risk check: Phase 1 uses public data; Phase 2 learns from the outcome data we record. The public data is the insolvency notices on the Citius portal, where the law publishes them (CIRE, art. 37.º). Anyone can search them free, with no login, by NIF and date, and the results come back as structured pages a program can read. There is no API, so we read those pages, and we keep only sociedades. We checked the other public sources on company data: they are paid per company or not open to programs, so Phase 1 uses only Citius.
 
 We review the roadmap every quarter, and the year ends with the Go/Kill gate from the Go/No-go slide.
 -->
 
 ---
 class: roadmap
-footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slide 29 · Leading and lagging metrics: Lecture 7, slide 17 · Goals: 2027 key results, Strategy slide · {{ever_charge_share}}: Iberinform 2026."
+footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slide 29 · Leading and lagging metrics: Lecture 7, slide 17 · Goals: 2027 key results, Strategy slide · {{ever_charge_share}}: Iberinform 2026 · Insolvency notices: Citius portal, CIRE art. 37.º."
 ---
 
 # Every initiative solves a problem and carries a metric tied to a 2027 goal.
@@ -375,7 +375,7 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
   <div class="col">
     <div class="col-h next">NEXT <span>≈ Q2–Q3 · broader, needs discovery</span></div>
     <div class="next-grid">
-    <div class="card"><div class="tags"><span class="tag g3">G3</span></div><b>Firms can't see a client's risk before the deal.</b><i>Risk check · Phase 1: public data, <i>sociedades</i> only.</i><div class="metric">≥ 30% of new <i>sociedade</i> clients risk-checked before the first invoice: half of the 2029 key result</div></div>
+    <div class="card"><div class="tags"><span class="tag g3">G3</span></div><b>Firms can't see a client's risk before the deal.</b><i>Risk check · Phase 1: public insolvency notices (Citius), <i>sociedades</i> only.</i><div class="metric">≥ 30% of new <i>sociedade</i> clients risk-checked before the first invoice: half of the 2029 key result</div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span><span class="tag g2">G2</span></div><b>Bringing invoice history in is a chore.</b><i>SAF-T PT import.</i><div class="metric">≥ 70% import their history → <b>paid ≥ 30% sooner</b> · <b>≥ 70% retained at 6 months</b></div></div>
     <div class="card"><div class="tags"><span class="tag g2">G2</span></div><b>Owners like Ana are hard to reach one by one.</b><i>Accountant partner portal, first 20 Porto firms.</i><div class="metric">20 firms active → <b>{{target_y1}} paying customers</b></div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Generic reminders may not get clients to pay.</b><i>AI adapts the tone; the customer approves every message.</i><div class="metric">A/B test: % of invoices paid within 14 days, AI vs template</div></div>
