@@ -230,7 +230,7 @@ footer: "Internal stakeholders from outside the technical team, as the course as
 # Five shared internal stakeholders are critical to ship legally and scale through accountants.
 
 - **Legal & Compliance team:** approves launch; keeps us a software tool that never does third-party collection; keeps recommended actions and, from 2029, risk levels for *sociedades* only; signs partner-lawyer agreements.
-  - Q1 sign-off includes permission to reuse Citius insolvency notices: a launch dependency.
+  - Its Q1 sign-off includes permission to reuse Citius insolvency notices: a launch dependency.
 - **Sales, Marketing & GTM:** Recruits the first 20 Porto accounting firms, manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
 - **Operations & Customer Support:** Guides customers through paper *injunção* filing (DUC payment + local court secretariat) and handles client disputes or data-correction requests.
 - **DevOps / Security:** Runs encrypted SAF-T PT ingestion, audit trails for sent notices, and public-register data pipelines.
@@ -239,7 +239,7 @@ footer: "Internal stakeholders from outside the technical team, as the course as
 <!--
 These are shared resources outside our 7-person product and engineering team.
 
-The Legal & Compliance team is the company's shared internal legal team. In Year 1 it gives us about 2 days a month, plus a sign-off sprint in Q1 before the Porto launch; that is a team estimate. It approves the product before launch, reviews the GDPR side of the risk check, recommended actions and, from 2029, risk levels for sociedades only (ADR-0002), and signs the partner-lawyer agreements. The Lei 10/2024 and injunção detail comes from the retained legal specialist on the Budget slide.
+The Legal & Compliance team is the company's shared internal legal team. In Year 1 it gives us about 2 days a month, plus a sign-off sprint in Q1 before the Porto launch; that is a team estimate. It approves the product before launch, reviews the GDPR side of the risk check, which gives recommended actions and, from 2029, risk levels for sociedades only (ADR-0002), and signs the partner-lawyer agreements. The Lei 10/2024 and injunção detail comes from the retained legal specialist on the Budget slide.
 
 The Q1 sign-off also covers permission to reuse the Citius insolvency notices: Citius has no API and no reuse licence, so this is a launch dependency. The fallback: each check is one lookup per NIF on demand, not bulk reuse; if permission is refused, the check links the customer to the Citius search pre-filled with the NIF.
 
