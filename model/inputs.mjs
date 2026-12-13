@@ -36,6 +36,10 @@ export const inputs = {
   guaranteeMonths: 3,
   claimRate: 0.5,
 
+  // Year-1 Go/Kill gate thresholds (Q4 2027). Go/No-go slide; grilling record docs/grilling/2026-12-13-issue-63.md, decision 7.
+  gateCustomers: 150,
+  gateChargingShare: 0.3,
+
   // Firms in Portugal. INE, Empresas em Portugal 2024, p. 3.
   sociedades: 532174,
   soleTraders: 1044432,

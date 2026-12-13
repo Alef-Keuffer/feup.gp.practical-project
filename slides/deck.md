@@ -299,7 +299,7 @@ footer: "Business case, scenarios and explicit assumptions after Kittlaus & Fric
 
 **Why Conditional GO (not unconditional)**
 - **Strong upside:** monthly break-even at **≈ {{monthly_break_even}} customers** (around {{break_even_month}} 2029), cash-positive in 2029 ({{net_y3_eur_k}}), and acquisition value in outcome data + distribution to small businesses.
-- **Downside capped via Stage-Gate:** Commit **{{cost_y1_eur_k}} for Year 1 only**. Kill or pivot if the Porto pilot fails our value hypothesis (< 150 paying customers or < 30% charging statutory interest by Q4 2027).
+- **Downside capped via Stage-Gate:** Commit **{{cost_y1_eur_k}} for Year 1 only**. Kill or pivot if the Porto pilot fails our value hypothesis (< {{gate_customers}} paying customers or < {{gate_charging_share}} charging statutory interest by Q4 2027).
 
 <!--
 Following Kittlaus & Fricker, a credible business case compares costs against benefits with explicit assumptions and scenarios.
@@ -308,7 +308,7 @@ In our base case—matching the Strategy targets of {{target_y1}}, {{target_y2}}
 
 Our recommendation is a Conditional GO: approve Year 1 ({{cost_y1_eur_k}}) to validate our riskiest assumption—that Portuguese small businesses will actually chase clients and charge interest when friction is removed. If we miss the Year 1 gate, we stop before committing Year 2–3 scale spend. The gate is a floor, not the target: the Strategy target is 50% or more charging interest.
 
-The outcome guarantee runs only in the 2027 Porto pilot. Refunded customers don't count toward the 150 paying customers at the gate; customers still inside their {{guarantee_months}}-month window do. At the Q4 2027 gate the guarantee continues into 2028 only if the pilot shows it lowers CAC by more than the refunds cost. At a {{claim_rate}} claim rate the refunds cost {{guarantee_cost_per_customer_eur}} per new customer, so CAC must fall from {{cac_eur}} to about {{guarantee_cac_eur}}. In the pilot that is about {{pilot_refunds_eur_k}} of refunds, paid from the {{pilot_eur_k}} Porto pilot and accountant GTM line. The claim rate is a signal for keeping the guarantee, not a kill condition. The base case carries no guarantee after 2027.
+The outcome guarantee runs only in the 2027 Porto pilot. Refunded customers don't count toward the {{gate_customers}} paying customers at the gate; customers still inside their {{guarantee_months}}-month window do. At the Q4 2027 gate the guarantee continues into 2028 only if the pilot shows it lowers CAC by more than the refunds cost. At a {{claim_rate}} claim rate the refunds cost {{guarantee_cost_per_customer_eur}} per new customer, so CAC must fall from {{cac_eur}} to about {{guarantee_cac_eur}}. In the pilot that is about {{pilot_refunds_eur_k}} of refunds, paid from the {{pilot_eur_k}} Porto pilot and accountant GTM line. The claim rate is a signal for keeping the guarantee, not a kill condition. The base case carries no guarantee after 2027.
 
 If asked why {{price_euros}} (ADR-0005), go to the rejected-price row of the scenarios backup. If asked about Best/Worst cases or sensitivity, go to the "3-year scenarios and sensitivity" backup slide.
 -->
@@ -411,7 +411,7 @@ Each card has two metrics: a leading one we see within weeks, and a lagging one 
 
 Now is specific and tests only the value hypothesis: charging interest and getting paid sooner. Next is broader: SAF-T import, accountants to reach customers like Ana, the basic risk check, and AI. The risk check has no 2027 key result, so it comes after the value test, still within 2027. The demo shows the Now column, plus a first look at the risk check. AI comes once we have a baseline from the templates, so we can prove it really helps. Later is deliberately open, so it has a metric but no target yet.
 
-The interviews have a clear pass line: at least 40% of owners would charge interest on one of their own overdue invoices. We ask about a real invoice, not a hypothetical one, because "would you?" gets polite yeses. 40% sits between the 30% gate on the Go/No-go slide and the 50% target on the Strategy slide, so the numbers line up. The interviews measure intent; the gate measures behaviour. If it fails, we don't keep pushing: the risk check moves from Next to Now, and we lead with prevention. That is what a continuous roadmap is for. The interviews also validate Ana, who is still a proto-persona.
+The interviews have a clear pass line: at least 40% of owners would charge interest on one of their own overdue invoices. We ask about a real invoice, not a hypothetical one, because "would you?" gets polite yeses. 40% sits between the {{gate_charging_share}} gate on the Go/No-go slide and the 50% target on the Strategy slide, so the numbers line up. The interviews measure intent; the gate measures behaviour. If it fails, we don't keep pushing: the risk check moves from Next to Now, and we lead with prevention. That is what a continuous roadmap is for. The interviews also validate Ana, who is still a proto-persona.
 
 If asked: we also ask whether owners would request a deposit from a high-risk client. It has no threshold; it tells us whether the prevention fallback holds.
 -->
@@ -443,7 +443,7 @@ footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE s
     <div class="ice-row"><span>AI reminders</span><div class="ice-bar next" style="width: 29%">144</div></div>
     <div class="ice-row"><span>Ph. 2 + outcomes</span><div class="ice-bar later" style="width: 11%">54</div></div>
     <div class="ice-note">The riskiest assumption is tested first, whatever its score.</div>
-    <div class="gate-box"><b>Go/Kill · Q4 2027</b><br>&lt; 150 paying customers or &lt; 30% charging interest → kill or pivot</div>
+    <div class="gate-box"><b>Go/Kill · Q4 2027</b><br>&lt; {{gate_customers}} paying customers or &lt; {{gate_charging_share}} charging interest → kill or pivot</div>
   </div>
 </div>
 
@@ -764,7 +764,7 @@ footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022,
 |---|---|---|---|---|
 | **Best** | Faster partner attach: +{{best_uplift}} customers ({{best_target_y1}}, {{best_target_y2}}, {{best_target_y3}}) at {{price_eur}}/mo | {{best_net_y3_eur_k}} | {{best_peak_cash_eur_k}} | {{best_arr_y3_eur_m}} |
 | **Base** | {{price_eur}}/mo, accountant + 2 invoicing partners | {{net_y3_eur_k}} | {{peak_cash_eur_k}} | {{arr_y3_eur_m}} |
-| **Worst** | Firms fear losing clients; < 150 customers by Q4 2027: killed at the Year-1 gate | — | {{cost_y1_eur_k}} (Y1 cap) | — |
+| **Worst** | Firms fear losing clients; < {{gate_customers}} customers by Q4 2027: killed at the Year-1 gate | — | {{cost_y1_eur_k}} (Y1 cap) | — |
 | CAC {{high_cac_eur}} | Channel CAC above the {{cac_eur}} target | {{high_cac_net_y3_eur_k}} | {{high_cac_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
 | Churn {{high_churn}} | The LTV's {{lifetime_months}}-month lifetime, not {{churn}} | {{high_churn_net_y3_eur_k}} | {{high_churn_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
 | Price {{rejected_price_eur}} (rejected) | The price first proposed | {{rejected_price_net_y3_eur_k}} | {{rejected_price_peak_cash_eur_k}} | {{rejected_price_arr_y3_eur_m}} |

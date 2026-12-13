@@ -198,3 +198,9 @@ test('the outcome guarantee: pilot refunds and the CAC it must reach', pinned({
   guarantee_cac_eur: '€31',
   pilot_refunds_eur_k: '€8.6k',
 }))
+
+// Grilling record 2026-12-13-issue-63, decision 7: the Year-1 Go/Kill gate thresholds.
+test('the Year-1 Go/Kill gate thresholds', pinned({
+  gate_customers: '150',
+  gate_charging_share: '30%',
+}))
