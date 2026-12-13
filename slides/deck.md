@@ -117,7 +117,7 @@ footer: "Direct and indirect competition, key strengths, differentiators after M
 
 | **Differentiators:** why Ana picks us | **Key strengths:** why it lasts |
 |---|---|
-| The whole chain, from her own invoices: risk check, reminders, legal interest and €40 fee per late invoice, prefilled court claim (*injunção*) | **Outcome data** (from 2029) that compounds: more customers, better recommended actions |
+| The whole chain, from her own invoices: risk check, reminders, legal interest and {{late_fee_eur}} fee per late invoice, prefilled court claim (*injunção*) | **Outcome data** (from 2029) that compounds: more customers, better recommended actions |
 | A recommended action (deposit, shorter terms, contract clause), not a bare risk report | **Distribution:** through the accountants Ana already uses (2027); inside the invoicing tools (to build, 2028) |
 | Built for Portuguese law and Portuguese invoicing tools | **Legal to sell as software:** the customer sends every message (no collection licence); risk levels for *sociedades* only (no personal credit scores) |
 
@@ -137,7 +137,7 @@ The decisions behind this slide are proposed, pending group confirmation.
 
 ---
 class: strategy
-footer: "INE, Empresas em Portugal 2024, p. 3 · €40 per late invoice: DL 62/2013, art. 7.º · Competitor prices: benchmark backup (Positioning)."
+footer: "INE, Empresas em Portugal 2024, p. 3 · {{late_fee_eur}} per late invoice: DL 62/2013, art. 7.º · Competitor prices: benchmark backup (Positioning)."
 ---
 
 # A {{sam_eur_m}} serviceable market in Portugal; at {{price_eur}}/month, {{fees_per_year}} {{late_fee_eur}} late-payment fees pay for a year.
@@ -164,10 +164,10 @@ If asked whether {{price_euros}} pays for itself for Ana, go to the backup "Back
 
 ---
 class: strategy
-footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, p. 117 · Value and growth hypotheses: Ries 2011, p. 76 · 23: Informa D&B 2026 · 28%: Iberinform 2026."
+footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, p. 117 · Value and growth hypotheses: Ries 2011, p. 76 · {{days_late}}: Informa D&B 2026 · 28%: Iberinform 2026."
 ---
 
-# **Overall metric:** average days late on our customers' invoices, from 23 (national) to 10 or fewer by 2029.
+# **Overall metric:** average days late on our customers' invoices, from {{days_late}} (national) to 10 or fewer by 2029.
 
 **2027 · Recovery: small businesses chase late invoices and charge interest** (value hypothesis; small B2B service firms in Porto, directly and through accountants; basic risk check on public data)
 - {{target_y1}} paying customers
@@ -187,7 +187,7 @@ footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qu
 - Average days late ≤ 10
 
 <!--
-Start with the overall metric: average days late on our customers' invoices, from the national 23 days to 10 or fewer by 2029. It is our own choice of one number that runs across the three stages, not a metric from the readings.
+Start with the overall metric: average days late on our customers' invoices, from the national {{days_late}} days to 10 or fewer by 2029. It is our own choice of one number that runs across the three stages, not a metric from the readings.
 
 Then the three stages, one a year, in the order we plan to deliver them. Each has one qualitative objective and key results that measure outcomes, not features shipped. Each key result has a baseline and a target, and the baselines come from each customer's own invoice history, which they import when they sign up.
 
@@ -284,7 +284,7 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
   <div class="tl-q later">Q4 · Later</div>
 
   <div class="tl-lane" style="grid-row: 2 / 5">Product</div>
-  <div class="bar g1" style="grid-column: 2; grid-row: 2"><span>Core MVP: reminders + 10.40% + €40</span></div>
+  <div class="bar g1" style="grid-column: 2; grid-row: 2"><span>Core MVP: reminders + {{statutory_rate}} + {{late_fee_eur}}</span></div>
   <div class="bar g1 phase" style="grid-column: 2; grid-row: 3"><span>Court claim (<i>injunção</i>) · Phase 1: paper form ⟶</span></div>
   <div class="bar g3 phase" style="grid-column: 3 / 5; grid-row: 4"><span>Risk check · Phase 1: public data, <i>sociedades</i> only ⟶</span></div>
   <div class="bar g1g2" style="grid-column: 3 / 5; grid-row: 2"><span>SAF-T PT import: invoice history in</span></div>
@@ -337,8 +337,8 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
 <div class="nnl">
   <div class="col">
     <div class="col-h now">NOW <span>≈ Q1 · specific, our MVP</span></div>
-    <div class="exp-badge"><b>Experiment:</b> 5–10 interviews in Porto, about one of the owner's own overdue invoices. <b>Pass:</b> ≥ 40% would send a reminder charging interest + €40, now. <b>Fail:</b> lead with the risk check (prevention) before building more. <i>Also validates Ana.</i></div>
-    <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Small firms don't chase late invoices.</b><i>Reminders from templates + automatic 10.40% interest + €40.</i><div class="metric">≥ 60% send a 1st reminder within 7 days → <b>≥ 50% charge interest</b> (vs 28%)</div></div>
+    <div class="exp-badge"><b>Experiment:</b> 5–10 interviews in Porto, about one of the owner's own overdue invoices. <b>Pass:</b> ≥ 40% would send a reminder charging interest + {{late_fee_eur}}, now. <b>Fail:</b> lead with the risk check (prevention) before building more. <i>Also validates Ana.</i></div>
+    <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Small firms don't chase late invoices.</b><i>Reminders from templates + automatic {{statutory_rate}} interest + {{late_fee_eur}}.</i><div class="metric">≥ 60% send a 1st reminder within 7 days → <b>≥ 50% charge interest</b> (vs 28%)</div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>The court claim is too hard to prepare.</b><i>Prefilled paper <i>injunção</i> · Phase 1.</i><div class="metric">Court claim packs a month → % paid within 30 days (target set from Q1 baseline)</div></div>
   </div>
   <div class="col">
@@ -372,14 +372,14 @@ If asked: we also ask whether owners would request a deposit from a high-risk cl
 
 ---
 class: roadmap
-footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE scores: team estimates (backup) · Goals and overall metric: Strategy slide · Gate: Go/No-go slide · 23: Informa D&B 2026."
+footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE scores: team estimates (backup) · Goals and overall metric: Strategy slide · Gate: Go/No-go slide · {{days_late}}: Informa D&B 2026."
 ---
 
 # ICE sets the order; the 2027 goals and the Q4 gate tell us whether to go on.
 
 <div class="measure">
   <div class="tree">
-    <div class="ns"><b>Overall metric:</b> average days late, 23 → ≤ 10 by 2029</div>
+    <div class="ns"><b>Overall metric:</b> average days late, {{days_late}} → ≤ 10 by 2029</div>
     <div class="branches">
       <div class="goal g1"><div class="goal-h">G1 Value</div>≥ 50% charge interest<br>paid ≥ 30% sooner<div class="chips"><span>Reminders</span><span>Court claim Ph. 1</span><span>SAF-T</span><span>AI reminders</span></div></div>
       <div class="goal g2"><div class="goal-h">G2 Adoption</div>{{target_y1}} paying customers<br>≥ 70% retained at 6 months<div class="chips"><span>SAF-T</span><span>Accountants</span></div></div>
@@ -406,7 +406,7 @@ Why this order? We scored each initiative with ICE: impact, confidence and ease.
 
 The one exception is our riskiest assumption, which we always test first. That is why the interviews start on day one.
 
-The goal tags on each card are the 2027 key results on the Strategy slide, so every initiative traces back to a target. Those targets feed our overall metric: cutting the average days late from 23 to 10 by 2029. We measure "paid sooner" against each customer's own invoice history, so the baseline is real, not a guess.
+The goal tags on each card are the 2027 key results on the Strategy slide, so every initiative traces back to a target. Those targets feed our overall metric: cutting the average days late from {{days_late}} to 10 by 2029. We measure "paid sooner" against each customer's own invoice history, so the baseline is real, not a guess.
 
 And if we miss the gate at the end of 2027, we stop before spending on Year 2. Now the MVP demo shows the Now column live, plus a first look at the risk check.
 
@@ -477,7 +477,7 @@ footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15�
 
 # Backup: the competitive benchmark
 
-| Product | Risk check before the deal | Reminders | Interest and €40 | Injunção | Portuguese invoicing | Entry price |
+| Product | Risk check before the deal | Reminders | Interest and {{late_fee_eur}} | Injunção | Portuguese invoicing | Entry price |
 |---|---|---|---|---|---|---|
 | A spreadsheet and email | – | by hand | 28% ever charge it | on paper, by hand | – | €0 |
 | InvoiceXpress | – | from the €29/month plan | – | – | ✓ | €3/month |
@@ -503,22 +503,22 @@ Not found: TOConline's reminder and interest features, Blue Screen's prices, Int
 
 ---
 class: backup
-footer: "Backup · Excl. VAT; Moloni checked 10 Dec, InvoiceXpress 5 Dec 2026 · €40: DL 62/2013, art. 7.º · 10.40%: 2H 2026 · Iberinform 2026."
+footer: "Backup · Excl. VAT; Moloni checked 10 Dec, InvoiceXpress 5 Dec 2026 · {{late_fee_eur}}: DL 62/2013, art. 7.º · {{statutory_rate}}: 2H 2026 · Iberinform 2026."
 ---
 
 # Backup: does {{price_eur}} a month pay for itself for Ana?
 
 - **On top of Moloni, not instead of it:** we read her Moloni invoices. Moloni tracks debts, but sends no reminders and charges no interest.
-- **Reminders alone cost more elsewhere:** InvoiceXpress charges €29/month for collection alerts, with no interest, no €40 and no court claim.
+- **Reminders alone cost more elsewhere:** InvoiceXpress charges €29/month for collection alerts, with no interest, no {{late_fee_eur}} and no court claim.
 - **One late invoice pays for it:** the law grants {{late_fee_eur}} per late invoice, plus {{statutory_rate}} a year in interest. One {{late_fee_eur}} fee a month covers {{price_eur}} more than twice.
 - **And if she won't charge it:** 72% never do, to protect the relationship. The other half of the value is cash: our 2027 target is late invoices paid at least 30% sooner than in her own history.
 
 <!--
 Only for Q&A. The first question an executive asks when they see {{price_euros}} next to Moloni's 8.33.
 
-Ana keeps Moloni: we are a layer on top of it. The nearest Portuguese price for reminders alone is InvoiceXpress's 29-euro plan, which has no interest, no 40 euros and no court claim. She has two or three clients who always pay late, so one 40-euro fee a month is realistic.
+Ana keeps Moloni: we are a layer on top of it. The nearest Portuguese price for reminders alone is InvoiceXpress's 29-euro plan, which has no interest, no {{late_fee_euros}} and no court claim. She has two or three clients who always pay late, so one {{late_fee}}-euro fee a month is realistic.
 
-Don't rest the case on the 40 euros alone: 72% of firms never charge it. The cash-flow benefit, invoices paid sooner, is the 2027 key result on the Strategy slide.
+Don't rest the case on the {{late_fee_euros}} alone: 72% of firms never charge it. The cash-flow benefit, invoices paid sooner, is the 2027 key result on the Strategy slide.
 -->
 
 ---
@@ -541,7 +541,7 @@ footer: "Backup · ADR-0003, integrate with invoicing tools, proposed, pending g
 <!--
 Only for Q&A. Invoicing tools are the biggest threat: they own the customer and the invoice data, and two of them already send reminders. They could copy that layer quickly.
 
-Be honest: the interest calculation and the injunção form are easy to copy. An Odoo module already does the interest and the 40 euros, and the forms are free. What we sell is all the pieces in one chain, which is differentiator 1. The defence is focus and, from 2029, the outcome data: they know when an invoice was paid, not what made it paid. In 2027, before that data exists, the defence is speed and the integration with their tools.
+Be honest: the interest calculation and the injunção form are easy to copy. An Odoo module already does the interest and the {{late_fee_euros}}, and the forms are free. What we sell is all the pieces in one chain, which is differentiator 1. The defence is focus and, from 2029, the outcome data: they know when an invoice was paid, not what made it paid. In 2027, before that data exists, the defence is speed and the integration with their tools.
 
 That is why we integrate with them, first by importing the SAF-T export and later through their APIs, and sell through them and through accountants. A tool that adds us gives its customers a reason to stay, and a tool that buys us gets the outcome data. This decision is ADR-0003, proposed, pending group confirmation.
 -->
@@ -580,7 +580,7 @@ footer: "Backup · INE 2024, p. 3 · Informa D&B 2026, pp. 5–6 · Iberinform 2
 
 **Retention, churn and CAC payback:** common SaaS benchmarks. Team assumptions, no source.
 
-**Overall metric:** 23 days late is the national average (Informa D&B 2026); 10 or fewer is our target.
+**Overall metric:** {{days_late}} days late is the national average (Informa D&B 2026); 10 or fewer is our target.
 
 **Charging interest:** nationally, 28% ever charge it, because 72% never do (Iberinform 2026).
 

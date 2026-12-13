@@ -91,6 +91,7 @@ export const figures = {
   target_y3_share: pct(inputs.targets[2] / inputs.sociedades, 1),
   late_fee_eur: eur(inputs.lateFee),
   late_fee: plain(inputs.lateFee),
+  late_fee_euros: euros(inputs.lateFee),
   fees_per_year: word(Math.ceil(priceYear / inputs.lateFee)),
 
   // The cost of late payment
