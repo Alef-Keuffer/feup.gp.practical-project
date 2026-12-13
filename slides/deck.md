@@ -49,7 +49,7 @@ Before the deal and after the due date match the two sides of the problem on the
 
 The last line is an ambition, not a target: it has no number and no date. If asked why, go to the backup slide.
 
-If asked why now: no regulatory fix is coming. In November 2026 the European Commission listed its Late Payment Regulation, which would have capped payment terms, for withdrawal (Commission Work Programme 2027, Annex III). So small firms must protect themselves. And AI makes tailored reminders and court-claim preparation nearly free. Lei 10/2024 is not a reason why now: it opened debt collection rather than restricting it. If asked whether the product is legal, go to the backup "Is this legal?".
+If asked why now: no regulatory fix is coming. In November 2026 the European Commission listed its proposed Late Payment Regulation, which would have capped payment terms, for withdrawal (Commission Work Programme 2027, Annex III). So small firms must protect themselves. And AI makes tailored reminders and court-claim preparation nearly free. Lei 10/2024 is not a reason why now: it opened third-party collection rather than restricting it. If asked whether the product is legal, go to the backup "Backup: is this legal?".
 
 The product decisions behind these bullets are proposed, pending group confirmation.
 -->
@@ -600,14 +600,14 @@ Risk levels are given only to sociedades. A sole-trader client gets facts and se
 
 ---
 class: backup
-footer: "Backup · Lei 10/2024, arts. 4.º n.º 5 and 9.º · ADR-0001, ADR-0002 · Late Payment Regulation: Commission Work Programme 2027, COM(2026) 710, Annex III, item 8."
+footer: "Backup · Lei 10/2024, arts. 4.º, 9.º and 12.º · ADR-0001, ADR-0002 · Late Payment Regulation: Commission Work Programme 2027, COM(2026) 710, Annex III, item 8."
 ---
 
 # Backup: is this legal?
 
 - **The customer acts for itself:** it sends its own reminders and files its own court claim (*injunção*).
 - **We are software:** we never collect, negotiate or hold money.
-- **Collecting for others needs a licensed company** (an *art. 9.º sociedade*). We are not one.
+- **Collecting for others needs a lawyer, a *solicitador* or a *sociedade* whose sole business is collection** (art. 9.º). We are none of them.
 - **Risk levels are for companies (*sociedades*) only**, never for sole traders.
 - **No lawyer has reviewed this yet:** the Legal & Compliance team signs off in the Q1 sprint, and the retained legal specialist is budgeted.
 - **If the Ordem dos Advogados gets Lei 10/2024 reversed,** the reversal targets third-party collection. A creditor chasing its own invoices was legal before 2024 too.
@@ -617,15 +617,15 @@ footer: "Backup · Lei 10/2024, arts. 4.º n.º 5 and 9.º · ADR-0001, ADR-0002
 <!--
 Only for Q&A, if asked whether the product is legal or why now.
 
-The law is Lei 10/2024. Negotiating to collect a debt is an act reserved to lawyers and solicitadores only when it is done in the interest of third parties, as a profession (art. 4.º n.º 5). Our customer chases its own invoices, so it acts in its own interest, and we don't negotiate at all: we are the software it uses. Collecting for others is allowed only to a company whose sole business is collection, supervised by a lawyer or solicitador (art. 9.º). We are not one, and the product never sends a message in our name, negotiates, or receives the money. Risk levels go only to sociedades, because a score on a sole trader is a score on a person under the GDPR (ADR-0002).
+The law is Lei 10/2024. Negotiating to collect a debt counts as an act of lawyers and solicitadores only when it is done in the interest of third parties, as a profession (art. 4.º n.º 5). Our customer chases its own invoices, so it acts in its own interest, and we don't negotiate at all: we are the software it uses. Collecting for others is allowed only to lawyers, solicitadores, or a sociedade whose sole business is collection (art. 9.º). We are none of them, and the product never sends a message in our name, negotiates, or receives the money. Risk levels go only to sociedades, because a score on a sole trader is a score on a person under the GDPR (ADR-0002).
 
 Be honest that no lawyer has reviewed this yet. The Legal & Compliance team signs off in the Q1 sprint before the Porto launch, and the retained legal specialist on the Budget slide covers Lei 10/2024 and the injunção.
 
 The Ordem dos Advogados is lobbying to reverse the 2024 opening; the law is unchanged today. A reversal would close third-party collection again. Before 2024 a creditor could already chase its own invoices and file its own injunção, so our product was legal under the old law too.
 
-The outcome guarantee is a deliberate grey-area risk under art. 4.º n.º 5 (ADR-0001). The test is who negotiates, and the guarantee doesn't change that: the customer still sends every message, and we never touch the money or take a share of it. The advertising says "you recover", never "we recover", because advertising those acts is reserved to lawyers (art. 12.º). The retained legal specialist gives an opinion before launch. If it is negative, the fallback is an unconditional {{guarantee_months}}-month money-back guarantee.
+The outcome guarantee is a deliberate grey-area risk under art. 4.º n.º 5 (ADR-0001). The test is who negotiates, and the guarantee doesn't change that: the customer still sends every message, and we never touch the money or take a share of it. The advertising says "you recover", never "we recover", because only those allowed to perform those acts may advertise them (art. 12.º). The retained legal specialist gives an opinion before launch. If it is negative, the fallback is an unconditional {{guarantee_months}}-month money-back guarantee.
 
-Why now: no regulatory fix is coming. The European Commission proposed a Late Payment Regulation in 2023 that would have capped payment terms. In November 2026 it listed the proposal for withdrawal in its 2027 work programme, because a sizeable number of member states oppose it. So small firms must protect themselves. And AI makes tailored reminders and claim preparation nearly free. Lei 10/2024 is not a reason why now: it opened debt collection, it did not restrict it.
+Why now: no regulatory fix is coming. The European Commission proposed a Late Payment Regulation in 2023 that would have capped payment terms. In November 2026 it listed the proposal for withdrawal in its 2027 work programme, because a sizeable number of member states oppose it. So small firms must protect themselves. And AI makes tailored reminders and claim preparation nearly free. Lei 10/2024 is not a reason why now: it opened third-party collection, it did not restrict it.
 -->
 
 ---
