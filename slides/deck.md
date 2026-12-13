@@ -242,6 +242,35 @@ The statutes behind the Legal & Compliance team: Lei 10/2024 art. 12.º (adverti
 -->
 
 ---
+footer: "MVP: synthetic data, rules only, no language model · Sheet checked against the official form, Portaria 21/2020 · Court fee unit €102: Lei 73-A/2025, art. 242.º."
+---
+
+# The MVP runs the whole flow today: risk check, overdue invoice, reminder and court-claim sheet.
+
+<div class="grid grid-cols-[3fr_2fr] gap-8 items-center mt-4">
+
+<img src="./mvp-case.png" alt="The MVP's case screen: an invoice 80 days late, the interest owed and a reminder draft" class="rounded shadow border border-gray-200" />
+
+<div class="text-[21px]">
+
+- **Try it live:** [alef-keuffer.github.io/<wbr>feup.gp.practical-project/mvp/](https://alef-keuffer.github.io/feup.gp.practical-project/mvp/)
+- Check a client before the deal, then chase an overdue invoice: interest owed, a reminder Ana approves and sends herself, and a sheet for the paper *injunção* (court claim).
+- **Built with AI:** the prompt that rebuilds it is in `docs/mvp/final-prompt.md`.
+
+</div>
+</div>
+
+<!--
+This is the working MVP. It walks the demo flow end to end: a risk check by NIF before the deal, the customer's invoices, and an overdue case with statutory interest, a reminder and the injunção sheet. All the data is synthetic.
+
+Where's the AI? We built the MVP with AI: the prompt that rebuilds it from scratch is in docs/mvp/final-prompt.md, and the prompts we used to get there are in docs/mvp/prompt-log.md. The product itself runs on rules, on purpose: the risk check is a transparent rule set and the reminders are templates, so the demo is deterministic and cannot fail on a key or a connection.
+
+AI-adapted reminders are in Next on the roadmap, with an A/B test against these templates. The templates give us the baseline; the test tells us whether AI reminders get invoices paid sooner before we pay for them.
+
+We checked the injunção sheet against the official form in Portaria 21/2020: it follows the form field by field, but it is not the form itself, so the customer copies it onto the official form and files on paper. The court fee uses a unit of 102 euros, which the 2026 State Budget law, article 242, keeps at its 2025 value.
+-->
+
+---
 class: strategy
 footer: "Business case, scenarios and explicit assumptions after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110."
 ---
@@ -746,7 +775,7 @@ footer: "Backup · Initiative brief after Melegati & Neves 2026, Lecture 4, slid
 | **Idea** | Prefilled paper *injunção* + guide to paying the court fee (DUC) | Escalation to a partner lawyer or *solicitador*, paid by the customer directly: files electronically if the customer doesn't want the paper route; represents the customer if the client contests |
 | **Metric** | Court claim packs a month → % paid within 30 days (target from Q1 baseline) | Share of escalated cases that end paid (no target: no baseline yet) |
 | **Out of scope** | Electronic filing (Citius is open only to lawyers and *solicitadores*: Phase 2); filing for the customer | Third-party collection (ADR-0001) |
-| **Risk** | The data sheet follows the annex field list and is not yet compared with the official form (Portaria 21/2020) | No partner-lawyer agreement signed yet |
+| **Risk** | The data sheet follows the official form (Portaria 21/2020) but is not the form: the customer copies it onto the form by hand | No partner-lawyer agreement signed yet |
 
 <!--
 The assignment asks for at least one initiative with a phased approach. The court claim is one: Phase 1 is what a customer can do alone, on paper; Phase 2 starts where the law needs a lawyer or solicitador. The customer escalates the case to a partner, who files electronically for customers who don't want the paper route, and represents the customer if the client contests. The customer pays the partner directly, so we never do third-party collection. The contested case is the same hand-off as on the Market Opportunity slide and in C's caveats. Its metric is the share of escalated cases that end paid; it has no target until we have a baseline.

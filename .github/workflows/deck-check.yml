@@ -22,7 +22,7 @@ jobs:
         run: |
           # If the file list cannot be read, build anyway, so the required check is never passed unchecked.
           # Keep this list in step with the paths filter in deck-preview.yml and the grep in deck-preview-backfill.yml.
-          if ! files=$(gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only) || grep -qE '^(slides/|model/|package\.json$|package-lock\.json$|\.github/workflows/|\.github/scripts/)' <<< "$files"; then
+          if ! files=$(gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only) || grep -qE '^(slides/|model/|mvp/|package\.json$|package-lock\.json$|\.github/workflows/|\.github/scripts/)' <<< "$files"; then
             echo deck=true >> "$GITHUB_OUTPUT"
           fi
 
@@ -45,6 +45,8 @@ jobs:
       - run: npx slidev build slides/deck.md --base /feup.gp.practical-project/ --router-mode hash --out ../_site
       - run: npx slidev export slides/deck.md --output _site/deck.pdf
       - run: npx slidev export-notes slides/deck.md --output _site/deck-notes.pdf
+      # The MVP demo, served at mvp/ beside the deck. It has its own package.json, and its base "./" works under any path.
+      - run: npm ci --prefix mvp && npm test --prefix mvp && npm run build --prefix mvp && cp -r mvp/dist _site/mvp
       - uses: actions/upload-artifact@v7
         with:
           name: deck
