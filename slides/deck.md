@@ -12,7 +12,7 @@ footer: "* Estimates: the calculation is on a backup slide. · Problem statement
 - **The problem of:** giving credit to clients blind, then not using the remedies the law grants when the client pays late.
 - **affects:** small businesses that sell to other businesses on payment terms. Only 20.2% of Portuguese companies pay within terms, second-to-last of 37 countries (Informa D&B / CRIBIS 2026).
 - **the impact of which is:** ≈ {{late_interest_eur_m}}\* a year of statutory interest is owed, and {{never_charge_share}} of firms never charge it. ≈ {{late_cash_eur_bn}}\* of cash arrives late, so 60% of firms then pay their own suppliers late. Two in three firms delay chasing to protect the relationship.
-- **a successful solution would:** show before the deal who is likely to pay late and which terms protect against it, and when a client is late, recover the money plus interest quickly without losing the client.
+- **a successful solution would:** show before the deal who is likely to pay late and which terms protect against it, and when a client is late, let the business recover the money plus interest itself, quickly, without losing the client.
 
 <!--
 Read the headline, then walk the four rows top to bottom. This is Kittlaus & Fricker's problem statement: it describes the problem without the solution, so the slide shows no product.
@@ -21,7 +21,7 @@ Who: small businesses, sole traders and small sociedades, that sell to other bus
 
 The problem has two sides: credit given blind before the deal, and the legal remedies left unused after the due date. That is why the product has a part before the deal and a part after the due date.
 
-The euro figures are estimates, marked with an asterisk. If asked, go to the backup slide: {{late_interest_eur_m}} is an upper bound.
+The euro figures are estimates, marked with an asterisk. If asked, go to the backup slide. Both {{late_interest_eur_m}} and {{late_cash_eur_bn}} include large companies, so read them as an upper bound for small businesses, not as our market (TAM).
 
 The product decisions behind the rest of the deck (the baseline, risk levels for sociedades only, outcome data as the moat, integrating with invoicing tools, the AI drafts and the customer sends) are proposed, pending group confirmation. Present them as our proposal, not as settled.
 -->
@@ -35,7 +35,7 @@ footer: "Vision box after Pichler 2010, p. 39 · Horizon within Cagan 2017, p. 1
 By 2029:
 
 - **Before the deal:** they know how likely a client is to pay late, and which terms protect them.
-- **After the due date:** chasing, charging the interest the law grants, and going to court take minutes, not weeks, and don't cost the client relationship.
+- **After the due date:** chasing, charging the interest the law grants, and preparing the court claim take minutes, not weeks, and don't cost the client relationship.
 - **Across our customers:** paying late stops being free, and their clients pay on time far more often than the national 20%.
 
 *Long term: Portugal pays on time like the rest of Europe.*
@@ -68,7 +68,7 @@ footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 a
 <div class="monogram" aria-hidden="true">A</div>
 <div>
 <p class="persona-name">Ana, 38</p>
-<p class="persona-role"><em>Sócia-gerente</em> of a 6-person design and IT consultancy in Porto</p>
+<p class="persona-role">Managing partner (<em>sócia-gerente</em>) of a 6-person design and IT consultancy in Porto</p>
 </div>
 </div>
 <p class="persona-fact">Sells to companies on 30–60 day terms</p>
@@ -121,7 +121,7 @@ footer: "Direct and indirect competition, key strengths, differentiators after M
 |---|---|
 | The whole chain, from her own invoices: risk check, reminders, legal interest and {{late_fee_eur}} fee per late invoice, prefilled court claim (*injunção*) | **Outcome data** (from 2029) that compounds: more customers, better recommended actions |
 | A recommended action (deposit, shorter terms, contract clause), not a bare risk report | **Distribution:** through the accountants Ana already uses (2027); inside the invoicing tools (to build, 2028) |
-| Built for Portuguese law and Portuguese invoicing tools | **Legal to sell as software:** the customer sends every message (no collection licence); risk levels for *sociedades* only (no personal credit scores) |
+| Built for Portuguese law and Portuguese invoicing tools | **Legal to sell as software:** the customer sends every message (no collection licence); risk levels for companies (*sociedades*) only (no personal credit scores) |
 
 <!--
 Start with the map. Each product covers one side of the problem: risk reports, such as eInforma and Iberinform, tell you before the deal who is risky; invoicing tools such as Moloni, InvoiceXpress and Sage 50, dunning software such as Chaser and Upflow, and collection agencies and law firms such as Intrum and Atradius act after the due date. The most common alternative is doing nothing, which is why {{never_charge_share}} of firms never charge the interest. None of the 13 products and services we checked on 5 December 2026, plus the free injunção templates, covers both sides for a small business. Two cells on the benchmark say not found or not checked, so we say "we checked", not "nobody".
@@ -151,7 +151,7 @@ footer: "INE, Empresas em Portugal 2024, p. 3 · {{late_fee_eur}} per late invoi
 
 **Monetization (self-service only, no success fee — ADR-0001)**
 - **One subscription:** **{{price_eur}}/month ({{price_year_eur}}/year)**: risk checks (capped per month), reminders, legal interest and {{late_fee_eur}} fee, and the prefilled court claim (*injunção*) pack, all included.
-- **Contested claims (Phase 2):** handed to a partner lawyer or *solicitador*; the customer pays them directly.
+- **Contested claims (Phase 2):** handed to a partner lawyer or court agent (*solicitador*); the customer pays them directly.
 - **Why Ana pays it:** it comes on top of her invoicing tool, not instead of it. Reminders alone cost €29/month at InvoiceXpress, and {{fees_per_year}} {{late_fee_eur}} fees the law grants per late invoice cover a year.
 
 <!--
