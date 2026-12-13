@@ -11,7 +11,7 @@ footer: "* Estimates: the calculation is on a backup slide. · Problem statement
 
 - **The problem of:** giving credit to clients blind, then not using the remedies the law grants when the client pays late.
 - **affects:** small businesses that sell to other businesses on payment terms. Only 20.2% of Portuguese companies pay within terms, second-to-last of 37 countries (Informa D&B / CRIBIS 2026).
-- **the impact of which is:** ≈ €370 M\* a year of statutory interest is owed, and 72% of firms never charge it. ≈ €57 bn\* of cash arrives late, so 60% of firms then pay their own suppliers late. Two in three firms delay chasing to protect the relationship.
+- **the impact of which is:** ≈ {{late_interest_eur_m}}\* a year of statutory interest is owed, and {{never_charge_share}} of firms never charge it. ≈ {{late_cash_eur_bn}}\* of cash arrives late, so 60% of firms then pay their own suppliers late. Two in three firms delay chasing to protect the relationship.
 - **a successful solution would:** show before the deal who is likely to pay late and which terms protect against it, and when a client is late, recover the money plus interest quickly without losing the client.
 
 <!--
@@ -21,7 +21,7 @@ Who: small businesses, sole traders and small sociedades, that sell to other bus
 
 The problem has two sides: credit given blind before the deal, and the legal remedies left unused after the due date. That is why the product has a part before the deal and a part after the due date.
 
-The euro figures are estimates, marked with an asterisk. If asked, go to the backup slide: €370 M is an upper bound.
+The euro figures are estimates, marked with an asterisk. If asked, go to the backup slide: {{late_interest_eur_m}} is an upper bound.
 
 The product decisions behind the rest of the deck (the baseline, risk levels for sociedades only, outcome data as the moat, integrating with invoicing tools, the AI drafts and the customer sends) are proposed, pending group confirmation. Present them as our proposal, not as settled.
 -->
@@ -92,9 +92,9 @@ footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 a
 <!--
 This slide narrows the Problem slide's group, small businesses that sell to other businesses on payment terms, to one persona. Ana is the 2027 beachhead, not the whole market. In 2027 we sell to small B2B service sociedades of about 2 to 10 people in Porto: IT, design, engineering and marketing consultancies, directly and through accountants. Ana is one instance. In 2028 and 2029 it is the same kind of firm, nationally, on the way to the Vision's every small business in Portugal.
 
-Ana is both the user and the buyer: in a firm of six, the managing partner runs the invoicing and pays for the tools. The accountant is the channel and an influencer: they recommend us to many firms at once, but they don't pay and don't suffer the late invoices themselves. Why they recommend us: a client whose invoices get paid on time has the cash to pay the accountant's own fees on time. There is no referral fee, so the 15-euro economics don't change. Accountants are part of the channel from 2027; in 2028 they become the growth engine.
+Ana is both the user and the buyer: in a firm of six, the managing partner runs the invoicing and pays for the tools. The accountant is the channel and an influencer: they recommend us to many firms at once, but they don't pay and don't suffer the late invoices themselves. Why they recommend us: a client whose invoices get paid on time has the cash to pay the accountant's own fees on time. There is no referral fee, so the {{price}}-euro economics don't change. Accountants are part of the channel from 2027; in 2028 they become the growth engine.
 
-Her frustrations come from the Problem slide's sources: 72% of firms never charge late-payment interest, and two in three delay chasing to protect the relationship. The firm size, the payment terms, the invoicing tool and about 20 to 60 invoices a month are our assumptions.
+Her frustrations come from the Problem slide's sources: {{never_charge_share}} of firms never charge late-payment interest, and two in three delay chasing to protect the relationship. The firm size, the payment terms, the invoicing tool and about 20 to 60 invoices a month are our assumptions.
 
 Ana's clients are companies, so the risk check gives them a risk level and a recommended action. A sole-trader client gets facts and sector benchmarks only, because of the GDPR.
 
@@ -117,12 +117,12 @@ footer: "Direct and indirect competition, key strengths, differentiators after M
 
 | **Differentiators:** why Ana picks us | **Key strengths:** why it lasts |
 |---|---|
-| The whole chain, from her own invoices: risk check, reminders, legal interest and €40 fee per late invoice, prefilled court claim (*injunção*) | **Outcome data** (from 2029) that compounds: more customers, better recommended actions |
+| The whole chain, from her own invoices: risk check, reminders, legal interest and {{late_fee_eur}} fee per late invoice, prefilled court claim (*injunção*) | **Outcome data** (from 2029) that compounds: more customers, better recommended actions |
 | A recommended action (deposit, shorter terms, contract clause), not a bare risk report | **Distribution:** through the accountants Ana already uses (2027); inside the invoicing tools (to build, 2028) |
 | Built for Portuguese law and Portuguese invoicing tools | **Legal to sell as software:** the customer sends every message (no collection licence); risk levels for *sociedades* only (no personal credit scores) |
 
 <!--
-Start with the map. Each product covers one side of the problem: risk reports, such as eInforma and Iberinform, tell you before the deal who is risky; invoicing tools such as Moloni, InvoiceXpress and Sage 50, dunning software such as Chaser and Upflow, and collection agencies and law firms such as Intrum and Atradius act after the due date. The most common alternative is doing nothing, which is why 72% of firms never charge the interest. None of the 13 products and services we checked on 5 December 2026, plus the free injunção templates, covers both sides for a small business. Two cells on the benchmark say not found or not checked, so we say "we checked", not "nobody".
+Start with the map. Each product covers one side of the problem: risk reports, such as eInforma and Iberinform, tell you before the deal who is risky; invoicing tools such as Moloni, InvoiceXpress and Sage 50, dunning software such as Chaser and Upflow, and collection agencies and law firms such as Intrum and Atradius act after the due date. The most common alternative is doing nothing, which is why {{never_charge_share}} of firms never charge the interest. None of the 13 products and services we checked on 5 December 2026, plus the free injunção templates, covers both sides for a small business. Two cells on the benchmark say not found or not checked, so we say "we checked", not "nobody".
 
 Invoicing tools are both the biggest threat and our channel: we read their invoices and sell through them.
 
@@ -137,57 +137,57 @@ The decisions behind this slide are proposed, pending group confirmation.
 
 ---
 class: strategy
-footer: "INE, Empresas em Portugal 2024, p. 3 · €40 per late invoice: DL 62/2013, art. 7.º · Competitor prices: benchmark backup (Positioning)."
+footer: "INE, Empresas em Portugal 2024, p. 3 · {{late_fee_eur}} per late invoice: DL 62/2013, art. 7.º · Competitor prices: benchmark backup (Positioning)."
 ---
 
-# A €96 M serviceable market in Portugal; at €15/month, five €40 late-payment fees pay for a year.
+# A {{sam_eur_m}} serviceable market in Portugal; at {{price_eur}}/month, {{fees_per_year}} {{late_fee_eur}} late-payment fees pay for a year.
 
-**Market sizing (at €15/month = €180/year)**
-- **TAM — €284 M/year (upper bound):** all 1,576,606 non-financial enterprises in Portugal (532,174 *sociedades* + 1,044,432 sole traders, INE 2024).
-- **SAM — €96 M/year (upper bound):** all 532,174 *sociedades*, nationally: the kind of firm we serve from 2028. The share that sells to businesses on credit is not yet measured.
-- **SOM (2029) — €1.44 M ARR:** 8,000 paying customers (≈ 1.5% of *sociedades*), starting from 300 small B2B service firms in Porto in 2027 (the beachhead).
+**Market sizing (at {{price_eur}}/month = {{price_year_eur}}/year)**
+- **TAM — {{tam_eur_m}}/year (upper bound):** all {{enterprises}} non-financial enterprises in Portugal ({{sociedades}} *sociedades* + {{sole_traders}} sole traders, INE 2024).
+- **SAM — {{sam_eur_m}}/year (upper bound):** all {{sociedades}} *sociedades*, nationally: the kind of firm we serve from 2028. The share that sells to businesses on credit is not yet measured.
+- **SOM (2029) — {{arr_y3_eur_m}} ARR:** {{target_y3}} paying customers (≈ {{target_y3_share}} of *sociedades*), starting from {{target_y1}} small B2B service firms in Porto in 2027 (the beachhead).
 
 **Monetization (self-service only, no success fee — ADR-0001)**
-- **One subscription:** **€15/month (€180/year)**: risk checks (capped per month), reminders, legal interest and €40 fee, and the prefilled court claim (*injunção*) pack, all included.
+- **One subscription:** **{{price_eur}}/month ({{price_year_eur}}/year)**: risk checks (capped per month), reminders, legal interest and {{late_fee_eur}} fee, and the prefilled court claim (*injunção*) pack, all included.
 - **Contested claims (Phase 2):** handed to a partner lawyer or *solicitador*; the customer pays them directly.
-- **Why Ana pays it:** it comes on top of her invoicing tool, not instead of it. Reminders alone cost €29/month at InvoiceXpress, and five €40 fees the law grants per late invoice cover a year.
+- **Why Ana pays it:** it comes on top of her invoicing tool, not instead of it. Reminders alone cost €29/month at InvoiceXpress, and {{fees_per_year}} {{late_fee_eur}} fees the law grants per late invoice cover a year.
 
 <!--
 Walk top to bottom: size of the prize first, then how we monetize it.
 
-TAM and SAM are upper bounds, not the market we expect to win. TAM is all 1.58 million Portuguese non-financial enterprises from INE 2024 at €180 a year. SAM is all 532 thousand sociedades, nationally, because from 2028 we sell to that kind of firm across Portugal; sole traders can still be customers, so they are upside. Both include firms that sell only to consumers: the share that sells to other businesses on payment terms is unknown, and the Porto interviews are the first step to measure it. Don't confuse these with the €370 M on the Problem slide: that is the cost of late payment, not our market. SOM matches our 2029 Strategy target: 8,000 paying customers, about 1.5% of sociedades, or €1.44 M ARR.
+TAM and SAM are upper bounds, not the market we expect to win. TAM is all {{enterprises_million}} Portuguese non-financial enterprises from INE 2024 at {{price_year_eur}} a year. SAM is all {{sociedades_thousand}} sociedades, nationally, because from 2028 we sell to that kind of firm across Portugal; sole traders can still be customers, so they are upside. Both include firms that sell only to consumers: the share that sells to other businesses on payment terms is unknown, and the Porto interviews are the first step to measure it. Don't confuse these with the {{late_interest_eur_m}} on the Problem slide: that is the cost of late payment, not our market. SOM matches our 2029 Strategy target: {{target_y3}} paying customers, about {{target_y3_share}} of sociedades, or {{arr_y3_eur_m}} ARR.
 
-On monetization: we never take a share of the money recovered, because that would be third-party collection under Lei 10/2024 (ADR-0001). One price, 15 euros a month or 180 a year, with the court claim pack included. We are not the cheapest: invoicing tools cost 3 to 8.33 euros a month and an Odoo module does the interest for about 89 euros once. Price is not our differentiator. Ana pays us on top of her invoicing tool. InvoiceXpress charges 29 euros a month for reminders alone, and five 40-euro fees on late invoices cover the year. 72% of firms never charge that fee, so the other half of the value is cash: late invoices paid sooner.
+On monetization: we never take a share of the money recovered, because that would be third-party collection under Lei 10/2024 (ADR-0001). One price, {{price_euros}} a month, billed monthly ({{price_year}} a year), with the court claim pack included. We are not the cheapest: invoicing tools cost 3 to 8.33 euros a month and an Odoo module does the interest for about 89 euros once. Price is not our differentiator. Ana pays us on top of her invoicing tool. InvoiceXpress charges 29 euros a month for reminders alone, and {{fees_per_year}} {{late_fee}}-euro fees on late invoices cover the year. {{never_charge_share}} of firms never charge that fee, so the other half of the value is cash: late invoices paid sooner.
 
-If asked whether 15 euros pays for itself for Ana, go to the backup "Backup: does €15 a month pay for itself for Ana?". If asked about unit economics or what filing the injunção costs, go to the "Backup: unit economics, and filing an injunção without a lawyer" slide.
+If asked whether {{price_euros}} pays for itself for Ana, go to the backup "Backup: does {{price_eur}} a month pay for itself for Ana?". If asked about unit economics or what filing the injunção costs, go to the "Backup: unit economics, and filing an injunção without a lawyer" slide.
 -->
 
 ---
 class: strategy
-footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, p. 117 · Value and growth hypotheses: Ries 2011, p. 76 · 23: Informa D&B 2026 · 28%: Iberinform 2026."
+footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, p. 117 · Value and growth hypotheses: Ries 2011, p. 76 · {{days_late}}: Informa D&B 2026 · {{ever_charge_share}}: Iberinform 2026."
 ---
 
-# **Overall metric:** average days late on our customers' invoices, from 23 (national) to 10 or fewer by 2029.
+# **Overall metric:** average days late on our customers' invoices, from {{days_late}} (national) to 10 or fewer by 2029.
 
 **2027 · Recovery: small businesses chase late invoices and charge interest** (value hypothesis; small B2B service firms in Porto, directly and through accountants; basic risk check on public data)
-- 300 paying customers
-- ≥ 50% of customers charge statutory interest on at least one late invoice (nationally only 28% ever do)
+- {{target_y1}} paying customers
+- ≥ 50% of customers charge statutory interest on at least one late invoice (nationally only {{ever_charge_share}} ever do)
 - Customers' late invoices paid ≥ 30% sooner than in their own history
 - 6-month retention ≥ 70%
 
 **2028 · Distribution: getting paid is built into the tools small businesses already use** (growth hypothesis; integrations with 2 or more invoicing tools, an accountant channel, national reach)
-- 2,000 paying customers
+- {{target_y2}} paying customers
 - ≥ 50% of new customers come through partners or accountants
 - CAC payback < 12 months, monthly churn < 3%
 
 **2029 · Prevention: safer terms before the deal, learned from outcome data**
-- 8,000 paying customers
+- {{target_y3}} paying customers
 - ≥ 60% of new *sociedade* clients risk-checked before the first invoice
 - Invoices where the recommended action was followed are ≥ 40% less likely to go more than 30 days late
 - Average days late ≤ 10
 
 <!--
-Start with the overall metric: average days late on our customers' invoices, from the national 23 days to 10 or fewer by 2029. It is our own choice of one number that runs across the three stages, not a metric from the readings.
+Start with the overall metric: average days late on our customers' invoices, from the national {{days_late}} days to 10 or fewer by 2029. It is our own choice of one number that runs across the three stages, not a metric from the readings.
 
 Then the three stages, one a year, in the order we plan to deliver them. Each has one qualitative objective and key results that measure outcomes, not features shipped. Each key result has a baseline and a target, and the baselines come from each customer's own invoice history, which they import when they sign up.
 
@@ -202,21 +202,21 @@ The product decisions behind this strategy are proposed, pending group confirmat
 
 ---
 class: strategy
-footer: "Team roles and salaries: course assignment ($300k ≈ €280k at ~0.93 EUR/USD) · Non-headcount costs: team estimates · Retained legal specialist: Cagan 2017, ch. 10, p. 46; Kittlaus & Fricker 2022, sec. 3.13.1, p. 117."
+footer: "Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_eur_k}} at ~{{eur_per_usd}} EUR/USD) · Non-headcount costs: team estimates · Retained legal specialist: Cagan 2017, ch. 10, p. 46; Kittlaus & Fricker 2022, sec. 3.13.1, p. 117."
 ---
 
-# Year 1 requires €325k total budget, with 7 FTEs focused on MVP, Porto pilot, and first integrations.
+# Year 1 requires {{cost_y1_eur_k}} total budget, with 7 FTEs focused on MVP, Porto pilot, and first integrations.
 
 | Cost category | Year 1 detail | Annual cost |
 |---|---|---|
-| **Core product team (7 FTEs)** | 1 PM ($45k), 4 Engineers ($160k), 1 Architect ($60k), 1 QA ($35k) | **$300k (≈ €280k)** |
-| **Non-headcount operating costs** | Cloud & data APIs (€15k), retained legal specialist (€15k), Porto pilot & accountant GTM (€15k) | **≈ €45k** |
-| **Total Year 1 budget** | | **≈ €325k** |
+| **Core product team ({{team_size}} FTEs)** | 1 PM ({{pm_usd_k}}), {{engineers}} Engineers ({{engineers_usd_k}}), 1 Architect ({{architect_usd_k}}), 1 QA ({{qa_usd_k}}) | **{{team_usd_k}} (≈ {{team_eur_k}})** |
+| **Non-headcount operating costs** | Cloud & data APIs ({{cloud_eur_k}}), retained legal specialist ({{legal_specialist_eur_k}}), Porto pilot & accountant GTM ({{pilot_eur_k}}) | **≈ {{year1_other_eur_k}}** |
+| **Total Year 1 budget** | | **≈ {{cost_y1_eur_k}}** |
 
 **Year 1 capacity: ~35% Now · ~45% Next · ~20% Later (roadmap in part D)**
 
 <!--
-The assignment fixes the Year 1 technical team at 7 people costing $300k (≈ €280k). None of the 7 is a lawyer, and we add no legal person to the team. Instead we budget €15k for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). This sits alongside €15k for cloud/APIs and €15k for the Porto pilot—bringing total Year 1 spend to €325k. For the PM hire we prefer someone with a background in Portuguese commercial law. Years 2 and 3 (€420k and €600k) keep the same 7-person team and add support, marketing and infrastructure as customers grow; these are team estimates, not hires we have planned in detail.
+The assignment fixes the Year 1 technical team at {{team_size}} people costing {{team_usd_k}} (≈ {{team_eur_k}}). None of the {{team_size}} is a lawyer, and we add no legal person to the team. Instead we budget {{legal_specialist_eur_k}} for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). This sits alongside {{cloud_eur_k}} for cloud/APIs and {{pilot_eur_k}} for the Porto pilot—bringing total Year 1 spend to {{cost_y1_eur_k}}. For the PM hire we prefer someone with a background in Portuguese commercial law. Years 2 and 3 ({{cost_y2_eur_k}} and {{cost_y3_eur_m}}) keep the same {{team_size}}-person team and the legal specialist and base cloud ({{fixed_other_eur_k}}); the rest grows with customers: {{variable_cost_share}} of revenue for hosting, APIs and support, and {{cac_euros}} to acquire each new customer. The driver table is on the scenarios backup.
 
 The capacity split follows Part D's Now–Next–Later roadmap.
 -->
@@ -231,14 +231,14 @@ footer: "Internal stakeholders from outside the technical team, as the course as
 - **Sales, Marketing & GTM:** Recruits the first 20 Porto accounting firms, manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
 - **Operations & Customer Support:** Guides customers through paper *injunção* filing (DUC payment + local court secretariat) and handles client disputes or data-correction requests.
 - **DevOps / Security:** Runs encrypted SAF-T PT ingestion, audit trails for sent notices, and public-register data pipelines.
-- **Finance & Executive Leadership:** Tracks unit economics (CAC payback < 12 mo, churn < 3%), manages the €516k peak cash envelope, and governs the Year 1 gate.
+- **Finance & Executive Leadership:** Tracks unit economics (CAC payback < 12 mo, churn < 3%), manages the {{peak_cash_eur_k}} peak cash envelope, and governs the Year 1 gate.
 
 <!--
 These are shared resources outside our 7-person product and engineering team.
 
 The Legal & Compliance team is the company's shared internal legal team. In Year 1 it gives us about 2 days a month, plus a sign-off sprint in Q1 before the Porto launch; that is a team estimate. It approves the product before launch, reviews the GDPR side of risk levels, which we give to sociedades only (ADR-0002), and signs the partner-lawyer agreements. The Lei 10/2024 and injunção detail comes from the retained legal specialist on the Budget slide.
 
-The statutes behind the Legal & Compliance team: Lei 10/2024 art. 12.º (advertising acts reserved to lawyers) and the GDPR as read in the CJEU SCHUFA case (ADR-0001, ADR-0002). Two are existential for this specific product: Legal & Compliance, because crossing the line into third-party collection under Lei 10/2024 or scoring a sole trader under GDPR is a company-ending risk; and GTM, because at €15/month we cannot afford paid-ad CAC—accountants and invoicing partners are the only viable channel.
+The statutes behind the Legal & Compliance team: Lei 10/2024 art. 12.º (advertising acts reserved to lawyers) and the GDPR as read in the CJEU SCHUFA case (ADR-0001, ADR-0002). Two are existential for this specific product: Legal & Compliance, because crossing the line into third-party collection under Lei 10/2024 or scoring a sole trader under GDPR is a company-ending risk; and GTM, because at {{price_eur}}/month paid-ad CAC ({{paid_cac_low_eur}}–{{paid_cac_high_eur}}) takes {{paid_payback_low}} to {{paid_payback_high}} months to pay back, and 2029 turns negative once CAC passes about {{break_even_cac_eur}}—accountants and invoicing partners are the only viable channel.
 -->
 
 ---
@@ -275,27 +275,27 @@ class: strategy
 footer: "Business case, scenarios and explicit assumptions after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110."
 ---
 
-# Recommendation: **Conditional GO** — €516k peak cash need, break-even during 2029, €1.44 M ARR by 2029.
+# Recommendation: **Conditional GO** — {{peak_cash_eur_k}} peak cash need, monthly break-even by {{break_even_month}} 2029, {{arr_y3_eur_m}} ARR by 2029.
 
-| Metric (Base Case, €15/mo) | 2027 (Y1) | 2028 (Y2) | 2029 (Y3) | 3-Year Total |
+| Metric (Base Case, {{price_eur}}/mo) | 2027 (Y1) | 2028 (Y2) | 2029 (Y3) | 3-Year Total |
 |---|---|---|---|---|
-| Ending paying customers | 300 | 2,000 | 8,000 | — |
-| Ending ARR / Cash revenue | €54k / €22k | €360k / €207k | €1.44 M / €900k | €1.13 M cash |
-| Total cost (team + ops/GTM) | €325k | €420k | €600k | €1.35 M |
-| **Net cash flow** | **−€303k** | **−€213k** | **+€300k** | **−€216k** |
+| Ending paying customers | {{target_y1}} | {{target_y2}} | {{target_y3}} | — |
+| Ending ARR / Cash revenue | {{arr_y1_eur_k}} / {{revenue_y1_eur_k}} | {{arr_y2_eur_k}} / {{revenue_y2_eur_k}} | {{arr_y3_eur_m}} / {{revenue_y3_eur_m}} | {{revenue_total_eur_m}} cash |
+| Total cost (team + ops/GTM) | {{cost_y1_eur_k}} | {{cost_y2_eur_k}} | {{cost_y3_eur_m}} | {{cost_total_eur_m}} |
+| **Net cash flow** | **{{net_y1_eur_k}}** | **{{net_y2_eur_k}}** | **{{net_y3_eur_k}}** | **{{net_total_eur_k}}** |
 
 **Why Conditional GO (not unconditional)**
-- **Strong upside:** monthly break-even at **≈ 3,330 customers** (Year 3 costs, early 2029), cash-positive in 2029, and acquisition value in outcome data + distribution to small businesses.
-- **Downside capped via Stage-Gate:** Commit **€325k for Year 1 only**. Kill or pivot if the Porto pilot fails our value hypothesis (< 150 paying customers or < 30% charging statutory interest by Q4 2027).
+- **Strong upside:** monthly break-even at **≈ {{monthly_break_even}} customers** (around {{break_even_month}} 2029), cash-positive in 2029 ({{net_y3_eur_k}}), and acquisition value in outcome data + distribution to small businesses.
+- **Downside capped via Stage-Gate:** Commit **{{cost_y1_eur_k}} for Year 1 only**. Kill or pivot if the Porto pilot fails our value hypothesis (< 150 paying customers or < 30% charging statutory interest by Q4 2027).
 
 <!--
 Following Kittlaus & Fricker, a credible business case compares costs against benefits with explicit assumptions and scenarios.
 
-In our base case—matching the Strategy targets of 300, 2,000, and 8,000 customers at €15/month—cash revenue lags ending ARR as customers ramp during each year. Cumulative peak cash need is €516k across Years 1 and 2. Break-even uses the full all-in cost (which already includes variable hosting, API, and support costs—consistent with an 80% software gross margin), not only the team: Year 2 costs 420 thousand euros, 35 thousand a month, so it needs about 2,330 customers at 15 euros, more than the 2,000 we plan for the end of 2028. Year 3 costs 600 thousand, 50 thousand a month, so about 3,330 customers, which we pass early in 2029. We turn cash-flow positive in 2029 (+€300k) and exit at €1.44 M ARR. The 1,550 on the Strategy backup covers only the year-1 team's cost, not the whole business.
+In our base case—matching the Strategy targets of {{target_y1}}, {{target_y2}}, and {{target_y3}} customers at {{price_eur}}/month—cash revenue lags ending ARR as customers ramp during each year. Year 1 is the {{cost_y1_eur_k}} budget. Years 2 and 3 are built from drivers, not estimated top-down: the same {{team_size}}-person team ({{team_eur_k}}), {{fixed_other_eur_k}} for the legal specialist and base cloud, {{variable_cost_share}} of revenue for hosting, APIs and support (the {{gross_margin}} gross margin), and {{cac_euros}} for each new customer, including those replacing a {{churn}} monthly churn. So 2028 costs {{cost_y2_eur_k}} and 2029 {{cost_y3_eur_m}}; the driver table is on the scenarios backup. Cumulative peak cash need is {{peak_cash_eur_k}}, at the end of 2028. In 2029, adding {{net_new_per_month}} customers a month, revenue covers the month's costs from about {{monthly_break_even}} customers, around {{break_even_month}}. We turn cash-flow positive in 2029 ({{net_y3_eur_k}}) and exit at {{arr_y3_eur_m}} ARR. The {{team_break_even}} on the Strategy backup covers only the year-1 team's cost, not the whole business.
 
-Our recommendation is a Conditional GO: approve Year 1 (€325k) to validate our riskiest assumption—that Portuguese small businesses will actually chase clients and charge interest when friction is removed. If we miss the Year 1 gate, we stop before committing Year 2–3 scale spend. The gate is a floor, not the target: the Strategy target is 50% or more charging interest.
+Our recommendation is a Conditional GO: approve Year 1 ({{cost_y1_eur_k}}) to validate our riskiest assumption—that Portuguese small businesses will actually chase clients and charge interest when friction is removed. If we miss the Year 1 gate, we stop before committing Year 2–3 scale spend. The gate is a floor, not the target: the Strategy target is 50% or more charging interest.
 
-If asked about Best/Worst cases or sensitivity, go to the "3-year scenarios and sensitivity" backup slide.
+If asked why {{price_euros}} (ADR-0005), go to the rejected-price row of the scenarios backup. If asked about Best/Worst cases or sensitivity, go to the "3-year scenarios and sensitivity" backup slide.
 -->
 
 ---
@@ -313,7 +313,7 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
   <div class="tl-q later">Q4 · Later</div>
 
   <div class="tl-lane" style="grid-row: 2 / 5">Product</div>
-  <div class="bar g1" style="grid-column: 2; grid-row: 2"><span>Core MVP: reminders + 10.40% + €40</span></div>
+  <div class="bar g1" style="grid-column: 2; grid-row: 2"><span>Core MVP: reminders + {{statutory_rate}} + {{late_fee_eur}}</span></div>
   <div class="bar g1 phase" style="grid-column: 2; grid-row: 3"><span>Court claim (<i>injunção</i>) · Phase 1: paper form ⟶</span></div>
   <div class="bar g3 phase" style="grid-column: 3 / 5; grid-row: 4"><span>Risk check · Phase 1: public data, <i>sociedades</i> only ⟶</span></div>
   <div class="bar g1g2" style="grid-column: 3 / 5; grid-row: 2"><span>SAF-T PT import: invoice history in</span></div>
@@ -358,7 +358,7 @@ We review the roadmap every quarter, and the year ends with the Go/Kill gate fro
 
 ---
 class: roadmap
-footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slide 29 · Leading and lagging metrics: Lecture 7, slide 17 · Goals: 2027 key results, Strategy slide · 28%: Iberinform 2026."
+footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slide 29 · Leading and lagging metrics: Lecture 7, slide 17 · Goals: 2027 key results, Strategy slide · {{ever_charge_share}}: Iberinform 2026."
 ---
 
 # Every initiative solves a problem and carries a metric tied to a 2027 goal.
@@ -366,8 +366,8 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
 <div class="nnl">
   <div class="col">
     <div class="col-h now">NOW <span>≈ Q1 · specific, our MVP</span></div>
-    <div class="exp-badge"><b>Experiment:</b> 5–10 interviews in Porto, about one of the owner's own overdue invoices. <b>Pass:</b> ≥ 40% would send a reminder charging interest + €40, now. <b>Fail:</b> lead with the risk check (prevention) before building more. <i>Also validates Ana.</i></div>
-    <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Small firms don't chase late invoices.</b><i>Reminders from templates + automatic 10.40% interest + €40.</i><div class="metric">≥ 60% send a 1st reminder within 7 days → <b>≥ 50% charge interest</b> (vs 28%)</div></div>
+    <div class="exp-badge"><b>Experiment:</b> 5–10 interviews in Porto, about one of the owner's own overdue invoices. <b>Pass:</b> ≥ 40% would send a reminder charging interest + {{late_fee_eur}}, now. <b>Fail:</b> lead with the risk check (prevention) before building more. <i>Also validates Ana.</i></div>
+    <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Small firms don't chase late invoices.</b><i>Reminders from templates + automatic {{statutory_rate}} interest + {{late_fee_eur}}.</i><div class="metric">≥ 60% send a 1st reminder within 7 days → <b>≥ 50% charge interest</b> (vs {{ever_charge_share}})</div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>The court claim is too hard to prepare.</b><i>Prefilled paper <i>injunção</i> · Phase 1.</i><div class="metric">Court claim packs a month → % paid within 30 days (target set from Q1 baseline)</div></div>
   </div>
   <div class="col">
@@ -375,7 +375,7 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
     <div class="next-grid">
     <div class="card"><div class="tags"><span class="tag g3">G3</span></div><b>Firms can't see a client's risk before the deal.</b><i>Risk check · Phase 1: public data, <i>sociedades</i> only.</i><div class="metric">≥ 30% of new <i>sociedade</i> clients risk-checked before the first invoice: half of the 2029 key result</div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span><span class="tag g2">G2</span></div><b>Bringing invoice history in is a chore.</b><i>SAF-T PT import.</i><div class="metric">≥ 70% import their history → <b>paid ≥ 30% sooner</b> · <b>≥ 70% retained at 6 months</b></div></div>
-    <div class="card"><div class="tags"><span class="tag g2">G2</span></div><b>Owners like Ana are hard to reach one by one.</b><i>Accountant partner portal, first 20 Porto firms.</i><div class="metric">20 firms active → <b>300 paying customers</b></div></div>
+    <div class="card"><div class="tags"><span class="tag g2">G2</span></div><b>Owners like Ana are hard to reach one by one.</b><i>Accountant partner portal, first 20 Porto firms.</i><div class="metric">20 firms active → <b>{{target_y1}} paying customers</b></div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Generic reminders may not get clients to pay.</b><i>AI adapts the tone; the customer approves every message.</i><div class="metric">A/B test: % of invoices paid within 14 days, AI vs template</div></div>
     </div>
   </div>
@@ -385,12 +385,12 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
   </div>
 </div>
 
-<div class="legend"><span class="tag g1">G1 Value: ≥ 50% charge interest, paid ≥ 30% sooner</span><span class="tag g2">G2 Adoption: 300 paying, ≥ 70% retained</span><span class="tag g3">G3 Prevention groundwork (2029)</span></div>
+<div class="legend"><span class="tag g1">G1 Value: ≥ 50% charge interest, paid ≥ 30% sooner</span><span class="tag g2">G2 Adoption: {{target_y1}} paying, ≥ 70% retained</span><span class="tag g3">G3 Prevention groundwork (2029)</span></div>
 
 <!--
 Here is the same year as a Now-Next-Later board. Each card is a product initiative, written as a problem to solve, not a feature promise, and tagged with the 2027 goal it serves. The goals are the 2027 key results on the Strategy slide.
 
-Each card has two metrics: a leading one we see within weeks, and a lagging one that proves the outcome. For example, if at least 60% of new customers send their first reminder within a week, we expect at least half of all customers to charge interest, against 28% of Portuguese firms today. Where we have no baseline yet, like the court claim, we set the target after the first quarter instead of guessing.
+Each card has two metrics: a leading one we see within weeks, and a lagging one that proves the outcome. For example, if at least 60% of new customers send their first reminder within a week, we expect at least half of all customers to charge interest, against {{ever_charge_share}} of Portuguese firms today. Where we have no baseline yet, like the court claim, we set the target after the first quarter instead of guessing.
 
 Now is specific and tests only the value hypothesis: charging interest and getting paid sooner. Next is broader: SAF-T import, accountants to reach customers like Ana, the basic risk check, and AI. The risk check has no 2027 key result, so it comes after the value test, still within 2027. The demo shows the Now column, plus a first look at the risk check. AI comes once we have a baseline from the templates, so we can prove it really helps. Later is deliberately open, so it has a metric but no target yet.
 
@@ -401,17 +401,17 @@ If asked: we also ask whether owners would request a deposit from a high-risk cl
 
 ---
 class: roadmap
-footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE scores: team estimates (backup) · Goals and overall metric: Strategy slide · Gate: Go/No-go slide · 23: Informa D&B 2026."
+footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE scores: team estimates (backup) · Goals and overall metric: Strategy slide · Gate: Go/No-go slide · {{days_late}}: Informa D&B 2026."
 ---
 
 # ICE sets the order; the 2027 goals and the Q4 gate tell us whether to go on.
 
 <div class="measure">
   <div class="tree">
-    <div class="ns"><b>Overall metric:</b> average days late, 23 → ≤ 10 by 2029</div>
+    <div class="ns"><b>Overall metric:</b> average days late, {{days_late}} → ≤ 10 by 2029</div>
     <div class="branches">
       <div class="goal g1"><div class="goal-h">G1 Value</div>≥ 50% charge interest<br>paid ≥ 30% sooner<div class="chips"><span>Reminders</span><span>Court claim Ph. 1</span><span>SAF-T</span><span>AI reminders</span></div></div>
-      <div class="goal g2"><div class="goal-h">G2 Adoption</div>300 paying customers<br>≥ 70% retained at 6 months<div class="chips"><span>SAF-T</span><span>Accountants</span></div></div>
+      <div class="goal g2"><div class="goal-h">G2 Adoption</div>{{target_y1}} paying customers<br>≥ 70% retained at 6 months<div class="chips"><span>SAF-T</span><span>Accountants</span></div></div>
       <div class="goal g3 dashed"><div class="goal-h">G3 Prevention groundwork</div>for 2029: risk checks run and outcomes recorded<div class="chips"><span>Risk check</span><span>Outcome data</span></div></div>
     </div>
     <div class="tree-note">Each goal is a 2027 key result on the Strategy slide. "Paid sooner" is measured against each customer's own invoice history, so the baseline is real.</div>
@@ -435,7 +435,7 @@ Why this order? We scored each initiative with ICE: impact, confidence and ease.
 
 The one exception is our riskiest assumption, which we always test first. That is why the interviews start on day one.
 
-The goal tags on each card are the 2027 key results on the Strategy slide, so every initiative traces back to a target. Those targets feed our overall metric: cutting the average days late from 23 to 10 by 2029. We measure "paid sooner" against each customer's own invoice history, so the baseline is real, not a guess.
+The goal tags on each card are the 2027 key results on the Strategy slide, so every initiative traces back to a target. Those targets feed our overall metric: cutting the average days late from {{days_late}} to 10 by 2029. We measure "paid sooner" against each customer's own invoice history, so the baseline is real, not a guess.
 
 And if we miss the gate at the end of 2027, we stop before spending on Year 2. Now the MVP demo shows the Now column live, plus a first look at the risk check.
 
@@ -449,22 +449,22 @@ footer: "Backup · Sources and pages in the justification document."
 
 # Backup: where the euro figures come from
 
-**Cash received late, ≈ €57 bn a year (estimate)**\
-€551.8 bn turnover of *sociedades* (INE 2024) × 10.27% of revenue received late (Intrum 2026) ≈ €57 bn
+**Cash received late, ≈ {{late_cash_eur_bn}} a year (estimate)**\
+{{turnover_eur_bn}} turnover of *sociedades* (INE 2024) × {{late_revenue_share}} of revenue received late (Intrum 2026) ≈ {{late_cash_eur_bn}}
 
-**Statutory interest owed, ≈ €370 M a year (estimate, upper bound)**\
-€57 bn × 10.40% statutory rate (Diário da República, 2H 2026) × 23/365 average days late (Informa D&B 2026) ≈ €370 M
+**Statutory interest owed, ≈ {{late_interest_eur_m}} a year (estimate, upper bound)**\
+{{late_cash_eur_bn}} × {{statutory_rate}} statutory rate (Diário da República, 2H 2026) × {{days_late}}/365 average days late (Informa D&B 2026) ≈ {{late_interest_eur_m}}
 
 It is an upper bound: it mixes sources, and it applies the commercial rate to all late revenue.
 
-**Firms that ever charge it:** 100% − 72% who never do = 28%
+**Firms that ever charge it:** 100% − {{never_charge_share}} who never do = {{ever_charge_share}}
 
 <!--
 Only for Q&A. Both euro figures are estimates, built from checked numbers; each source and page is in the justification document.
 
-€57 bn: the turnover of sociedades from INE 2024, times the share of revenue received late from Intrum's 2026 European Payment Report.
+{{late_cash_eur_bn}}: the turnover of sociedades from INE 2024, times the share of revenue received late from Intrum's 2026 European Payment Report.
 
-€370 M: that late cash, times the statutory rate for commercial transactions in the second half of 2026, for the average 23 days late from Informa D&B. Call it an upper bound: the inputs come from different sources, and not all late revenue is owed by businesses under the commercial rate.
+{{late_interest_eur_m}}: that late cash, times the statutory rate for commercial transactions in the second half of 2026, for the average {{days_late}} days late from Informa D&B. Call it an upper bound: the inputs come from different sources, and not all late revenue is owed by businesses under the commercial rate.
 
 The Intrum figures come through the DN/Lusa report of the study; we did not check the original report.
 -->
@@ -506,9 +506,9 @@ footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15�
 
 # Backup: the competitive benchmark
 
-| Product | Risk check before the deal | Reminders | Interest and €40 | Injunção | Portuguese invoicing | Entry price |
+| Product | Risk check before the deal | Reminders | Interest and {{late_fee_eur}} | Injunção | Portuguese invoicing | Entry price |
 |---|---|---|---|---|---|---|
-| A spreadsheet and email | – | by hand | 28% ever charge it | on paper, by hand | – | €0 |
+| A spreadsheet and email | – | by hand | {{ever_charge_share}} ever charge it | on paper, by hand | – | €0 |
 | InvoiceXpress | – | from the €29/month plan | – | – | ✓ | €3/month |
 | Moloni | – | – | – | – | ✓ | €8.33/month |
 | Sage 50 PT | – | ✓ | – | – | ✓ | not checked |
@@ -520,34 +520,34 @@ footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15�
 | Collection agencies, law firms (Intrum, Atradius) | – | ✓ | ✓ | ✓, by a lawyer | – | success fee or a quote |
 | Blue Screen LMS, case software for lawyers | – | ✓ | – | ✓, for lawyers | – | per user, not found |
 | Free injunção templates | – | – | – | blank form | – | €0 |
-| **Us** | **risk level and recommended action** | **✓, the customer sends** | **✓** | **prefilled form** | **SAF-T, then APIs** | **€15/month** |
+| **Us** | **risk level and recommended action** | **✓, the customer sends** | **✓** | **prefilled form** | **SAF-T, then APIs** | **{{price_eur}}/month** |
 
 <!--
 Only for Q&A. Every product on the same criteria, as the lecture's benchmark asks. The prices exclude VAT and were checked on the vendors' pages on 5 December 2026; the sources are in the justification document.
 
-What it changes for us. Risk reports are cheap and self-service, 30 euros at eInforma, so what we sell with the risk level is the recommended action. The interest calculation exists in an Odoo module and injunção templates are free, but no product chains the pieces from the customer's own invoices. Invoicing tools start at 3 to 8.33 euros a month. Ana pays our 15 euros on top of her invoicing tool, not instead of it: see the backup on whether 15 euros pays for itself. No dunning product supports Portuguese invoicing tools or the injunção.
+What it changes for us. Risk reports are cheap and self-service, 30 euros at eInforma, so what we sell with the risk level is the recommended action. The interest calculation exists in an Odoo module and injunção templates are free, but no product chains the pieces from the customer's own invoices. Invoicing tools start at 3 to 8.33 euros a month. Ana pays our {{price_euros}} on top of her invoicing tool, not instead of it: see the backup on whether {{price_euros}} pays for itself. No dunning product supports Portuguese invoicing tools or the injunção.
 
-Not found: TOConline's reminder and interest features, Blue Screen's prices, Intrum's fees. Sage 50's price is not on the slide because we could not read its price page. Moloni's price was rechecked on 10 December 2026: Base is 8.33 euros a month excl. VAT, and the old 3.50-euro plan is gone. Our price, 15 euros a month or 180 a year.
+Not found: TOConline's reminder and interest features, Blue Screen's prices, Intrum's fees. Sage 50's price is not on the slide because we could not read its price page. Moloni's price was rechecked on 10 December 2026: Base is 8.33 euros a month excl. VAT, and the old 3.50-euro plan is gone. Our price, {{price_euros}} a month, billed monthly ({{price_year}} a year).
 -->
 
 ---
 class: backup
-footer: "Backup · Excl. VAT; Moloni checked 10 Dec, InvoiceXpress 5 Dec 2026 · €40: DL 62/2013, art. 7.º · 10.40%: 2H 2026 · Iberinform 2026."
+footer: "Backup · Excl. VAT; Moloni checked 10 Dec, InvoiceXpress 5 Dec 2026 · {{late_fee_eur}}: DL 62/2013, art. 7.º · {{statutory_rate}}: 2H 2026 · Iberinform 2026."
 ---
 
-# Backup: does €15 a month pay for itself for Ana?
+# Backup: does {{price_eur}} a month pay for itself for Ana?
 
 - **On top of Moloni, not instead of it:** we read her Moloni invoices. Moloni tracks debts, but sends no reminders and charges no interest.
-- **Reminders alone cost more elsewhere:** InvoiceXpress charges €29/month for collection alerts, with no interest, no €40 and no court claim.
-- **One late invoice pays for it:** the law grants €40 per late invoice, plus 10.40% a year in interest. One €40 fee a month covers €15 more than twice.
-- **And if she won't charge it:** 72% never do, to protect the relationship. The other half of the value is cash: our 2027 target is late invoices paid at least 30% sooner than in her own history.
+- **Reminders alone cost more elsewhere:** InvoiceXpress charges €29/month for collection alerts, with no interest, no {{late_fee_eur}} and no court claim.
+- **One late invoice pays for it:** the law grants {{late_fee_eur}} per late invoice, plus {{statutory_rate}} a year in interest. One {{late_fee_eur}} fee a month covers {{price_eur}} more than {{late_fee_covers_price}}.
+- **And if she won't charge it:** {{never_charge_share}} never do, to protect the relationship. The other half of the value is cash: our 2027 target is late invoices paid at least 30% sooner than in her own history.
 
 <!--
-Only for Q&A. The first question an executive asks when they see 15 euros next to Moloni's 8.33.
+Only for Q&A. The first question an executive asks when they see {{price_euros}} next to Moloni's 8.33.
 
-Ana keeps Moloni: we are a layer on top of it. The nearest Portuguese price for reminders alone is InvoiceXpress's 29-euro plan, which has no interest, no 40 euros and no court claim. She has two or three clients who always pay late, so one 40-euro fee a month is realistic.
+Ana keeps Moloni: we are a layer on top of it. The nearest Portuguese price for reminders alone is InvoiceXpress's 29-euro plan, which has no interest, no {{late_fee_euros}} and no court claim. She has two or three clients who always pay late, so one {{late_fee}}-euro fee a month is realistic.
 
-Don't rest the case on the 40 euros alone: 72% of firms never charge it. The cash-flow benefit, invoices paid sooner, is the 2027 key result on the Strategy slide.
+Don't rest the case on the {{late_fee_euros}} alone: {{never_charge_share}} of firms never charge it. The cash-flow benefit, invoices paid sooner, is the 2027 key result on the Strategy slide.
 -->
 
 ---
@@ -570,7 +570,7 @@ footer: "Backup · ADR-0003, integrate with invoicing tools, proposed, pending g
 <!--
 Only for Q&A. Invoicing tools are the biggest threat: they own the customer and the invoice data, and two of them already send reminders. They could copy that layer quickly.
 
-Be honest: the interest calculation and the injunção form are easy to copy. An Odoo module already does the interest and the 40 euros, and the forms are free. What we sell is all the pieces in one chain, which is differentiator 1. The defence is focus and, from 2029, the outcome data: they know when an invoice was paid, not what made it paid. In 2027, before that data exists, the defence is speed and the integration with their tools.
+Be honest: the interest calculation and the injunção form are easy to copy. An Odoo module already does the interest and the {{late_fee_euros}}, and the forms are free. What we sell is all the pieces in one chain, which is differentiator 1. The defence is focus and, from 2029, the outcome data: they know when an invoice was paid, not what made it paid. In 2027, before that data exists, the defence is speed and the integration with their tools.
 
 That is why we integrate with them, first by importing the SAF-T export and later through their APIs, and sell through them and through accountants. A tool that adds us gives its customers a reason to stay, and a tool that buys us gets the outcome data. This decision is ADR-0003, proposed, pending group confirmation.
 -->
@@ -604,21 +604,21 @@ footer: "Backup · INE 2024, p. 3 · Informa D&B 2026, pp. 5–6 · Iberinform 2
 # Backup: where the targets come from
 
 **Customers**
-- Year-1 team covered: €280k ÷ (€15/month × 12) ≈ 1,550 customers. Full-cost break-even: ≈ 3,330, early 2029 (Go/No-go)
-- 8,000 customers ≈ 1.5% of the 532,174 *sociedades* (INE 2024)
+- Year-1 team covered: {{team_eur_k}} ÷ ({{price_eur}}/month × 12) ≈ {{team_break_even}} customers. Full-cost monthly break-even: ≈ {{monthly_break_even}}, around {{break_even_month}} 2029 (Go/No-go)
+- {{target_y3}} customers ≈ {{target_y3_share}} of the {{sociedades}} *sociedades* (INE 2024)
 
 **Retention, churn and CAC payback:** common SaaS benchmarks. Team assumptions, no source.
 
-**Overall metric:** 23 days late is the national average (Informa D&B 2026); 10 or fewer is our target.
+**Overall metric:** {{days_late}} days late is the national average (Informa D&B 2026); 10 or fewer is our target.
 
-**Charging interest:** nationally, 28% ever charge it, because 72% never do (Iberinform 2026).
+**Charging interest:** nationally, {{ever_charge_share}} ever charge it, because {{never_charge_share}} never do (Iberinform 2026).
 
-*At €15/month (€180/year). If the price changes, all the customer targets rescale.*
+*At {{price_eur}}/month ({{price_year_eur}}/year). If the price changes, all the customer targets rescale.*
 
 <!--
 Only for Q&A. The customer targets come from the price and the team's cost.
 
-At 15 euros a month, a customer pays €180 a year. About 1,550 paying customers cover the year-1 team's €280k. That is not the business break-even: with operations, marketing and the growing costs of years 2 and 3, the monthly break-even is about 3,330 customers, early in 2029, as on the Go/No-go slide. The 8,000 customers in 2029 are about 1.5% of Portugal's 532,174 sociedades.
+At {{price_euros}} a month, a customer pays {{price_year_eur}} a year. About {{team_break_even}} paying customers cover the year-1 team's {{team_eur_k}}. That is not the business break-even: with operations, marketing and the growing costs of years 2 and 3, the monthly break-even is about {{monthly_break_even}} customers, around {{break_even_month}} 2029, as on the Go/No-go slide. The {{target_y3}} customers in 2029 are about {{target_y3_share}} of Portugal's {{sociedades}} sociedades.
 
 Retention, churn and CAC payback are common SaaS benchmarks. They are our assumptions, and we have no source for them.
 
@@ -632,23 +632,23 @@ footer: "Backup · INE 2024, p. 3 · Sources and pages in the justification docu
 
 # Backup: no unicorn in 3 years
 
-A $1 B valuation at about 10× revenue needs about €100 M ARR, which is about 550k customers at €15/month, or 35% of Portuguese firms.
+A {{unicorn_valuation_usd_b}} valuation at about {{revenue_multiple}}× revenue needs about {{unicorn_arr_eur_m}} ARR, which is about {{unicorn_customers_k}} customers at {{price_eur}}/month, or {{unicorn_share}} of Portuguese firms.
 
-- 550k customers × €15/month × 12 ≈ €100 M a year
-- 550k ÷ 1,576,606 non-financial firms (INE 2024) ≈ 35%
+- {{unicorn_customers_k}} customers × {{price_eur}}/month × 12 ≈ {{unicorn_arr_eur_m}} a year
+- {{unicorn_customers_k}} ÷ {{enterprises}} non-financial firms (INE 2024) ≈ {{unicorn_share}}
 
 Giant growth would need EU expansion and a higher price per customer, a story beyond 2029.
 
-*At €15/month (€180/year). If the price changes, these figures rescale.*
+*At {{price_eur}}/month ({{price_year_eur}}/year). If the price changes, these figures rescale.*
 
 <!--
 Only for Q&A, if someone asks whether this can be a unicorn in three years. It can't, and we say so.
 
-A one-billion-dollar valuation at about ten times revenue needs about a hundred million euros of recurring revenue a year. At 15 euros a month, a customer pays €180 a year, so that is about 550 thousand customers: about 35% of all of Portugal's non-financial firms, sole traders included. Our 2029 target is 8,000.
+A {{unicorn_valuation_words}} valuation at about {{revenue_multiple_word}} times revenue needs about {{unicorn_arr_words}} euros of recurring revenue a year. At {{price_euros}} a month, a customer pays {{price_year_eur}} a year, so that is about {{unicorn_customers_thousand}} customers: about {{unicorn_share}} of all of Portugal's non-financial firms, sole traders included. Our 2029 target is {{target_y3}}.
 
 Getting that big would need EU expansion and a higher price per customer. That is a story for after 2029, not part of this strategy.
 
-The ten-times multiple is a rule of thumb, our assumption with no source, and we take a dollar as roughly a euro. The price is the one on the Market Opportunity slide; if it changes, these figures rescale.
+The {{revenue_multiple_word}}-times multiple is a rule of thumb, our assumption with no source, and we take a dollar as roughly a euro. The price is the one on the Market Opportunity slide; if it changes, these figures rescale.
 -->
 
 ---
@@ -686,44 +686,59 @@ footer: "Backup · DL 269/98 · Court fees: RCP Tabela II (OCC Guia Prático 202
 # Backup: unit economics, and filing an *injunção* without a lawyer
 
 **Unit economics (why the accountant channel is required)**
-- Paid ads CAC (€150–€300) breaks a €15/mo product (10–20 mo payback).
-- Accountant / invoicing-partner channel target CAC: **≈ €60** → **~5-month payback** at 80% gross margin.
-- At a conservative 24-month average lifetime (≈ 4.2% monthly churn): **LTV ≈ €288**, **LTV:CAC ≈ 4.8×**.
+- Paid ads CAC ({{paid_cac_low_eur}}–{{paid_cac_high_eur}}) pays back only in {{paid_payback_low}}–{{paid_payback_high}} months on a {{price_eur}}/mo product; 2029 turns negative above a ≈ {{break_even_cac_eur}} CAC.
+- Accountant / invoicing-partner channel target CAC: **≈ {{cac_eur}}** → **~{{cac_payback_months}}-month payback** at {{gross_margin}} gross margin.
+- At a conservative {{lifetime_months}}-month average lifetime (≈ {{lifetime_churn}} monthly churn): **LTV ≈ {{ltv_eur}}**, **LTV:CAC ≈ {{ltv_cac}}**.
 
 **Filing the court claim (*injunção*)**
 - **No lawyer needed to file** for unpaid invoices up to **€15,000** (DL 269/98).
 - **Court fee:** **€51** for claims up to €5,000, **€102** above, recoverable from the client.
 
 <!--
-Only for Q&A, if challenged on how a €15/month product can make money, or on what the court claim pack costs Ana. Whether 15 euros pays for itself for her is the other backup, "Backup: does €15 a month pay for itself for Ana?".
+Only for Q&A, if challenged on how a {{price_eur}}/month product can make money, or on what the court claim pack costs Ana. Whether {{price_euros}} pays for itself for her is the other backup, "Backup: does {{price_eur}} a month pay for itself for Ana?".
 
-First, unit economics explain why ADR-0003 and the accountant channel are financially mandatory: €15/month cannot support paid-ad CAC, so distribution through accountants and invoicing tools keeps LTV:CAC above 3× and payback under 12 months. 24 months is a conservative lifetime: our churn target is under 3% a month, which would give a longer one.
+First, unit economics explain why ADR-0003 and the accountant channel are financially mandatory: {{price_eur}}/month cannot support paid-ad CAC at scale, so distribution through accountants and invoicing tools keeps LTV:CAC above 3× and payback under 12 months. {{lifetime_months}} months is a conservative lifetime on purpose: the base case assumes {{churn}} monthly churn, which would give a longer one. The scenarios backup shows {{high_churn}} churn.
 
 Second, the injunção pack in the price works because Ana needs no lawyer to file an injunção up to 15,000 euros (DL 269/98). The court fee is 51 euros up to 5,000 and 102 above; it is recoverable if the client pays or is ordered to. A lawyer only becomes necessary if the client contests and the case goes to court. Non-lawyers file on paper at the local court secretariat, which is why our MVP generates a ready-to-print filing pack plus DUC guide.
 -->
 
 ---
-class: backup strategy
-footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110."
+class: backup benchmark
+footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110 · Drivers: team assumptions (Budget, unit economics backup)."
 ---
 
 # Backup: 3-year scenarios and sensitivity
 
-| Scenario | Key assumption | Y3 Customers | Y3 ARR | Peak Cash Need | Outcome |
-|---|---|---|---|---|---|
-| **Worst** | Firms fear losing clients; < 150 customers by Q4 2027 | — (killed) | — | €325k (Y1 cap) | **Kill / pivot at end of Y1** |
-| **Base** | €15/mo, accountant + 2 invoicing partners | 8,000 | €1.44 M | €516k | Cash-positive Y3; acquisition-ready |
-| **Best** | €20/mo **and** faster partner attach (+25% customers) | 10,000 | €2.40 M | ≈ €365k | Cumulative profit inside Y3 |
+| Case | Key assumption | 2029 net | Peak cash need | 2029 ARR |
+|---|---|---|---|---|
+| **Best** | Faster partner attach: +{{best_uplift}} customers ({{best_target_y1}}, {{best_target_y2}}, {{best_target_y3}}) at {{price_eur}}/mo | {{best_net_y3_eur_k}} | {{best_peak_cash_eur_k}} | {{best_arr_y3_eur_m}} |
+| **Base** | {{price_eur}}/mo, accountant + 2 invoicing partners | {{net_y3_eur_k}} | {{peak_cash_eur_k}} | {{arr_y3_eur_m}} |
+| **Worst** | Firms fear losing clients; < 150 customers by Q4 2027: killed at the Year-1 gate | — | {{cost_y1_eur_k}} (Y1 cap) | — |
+| CAC {{high_cac_eur}} | Channel CAC above the {{cac_eur}} target | {{high_cac_net_y3_eur_k}} | {{high_cac_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
+| Churn {{high_churn}} | The LTV's {{lifetime_months}}-month lifetime, not {{churn}} | {{high_churn_net_y3_eur_k}} | {{high_churn_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
+| Price {{rejected_price_eur}} (rejected) | The price first proposed | {{rejected_price_net_y3_eur_k}} | {{rejected_price_peak_cash_eur_k}} | {{rejected_price_arr_y3_eur_m}} |
+| Outcome guarantee | Every new customer from 2028, {{claim_rate}} claim {{guarantee_refund_eur}} back | {{guarantee_net_y3_eur_k}} | {{guarantee_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
+
+**How Years 2 and 3 are costed (base case)**
+
+| Cost driver | 2028 | 2029 |
+|---|---|---|
+| Team ({{team_size}} people) + other fixed (legal specialist, base cloud) | {{team_eur_k}} + {{fixed_other_eur_k}} | {{team_eur_k}} + {{fixed_other_eur_k}} |
+| {{variable_cost_share}} of cash revenue (the {{gross_margin}} gross margin) | {{variable_y2_eur_k}} | {{variable_y3_eur_k}} |
+| {{cac_eur}} CAC × new customers (net new + {{churn}} monthly churn) | {{acquisition_y2_eur_k}} ({{new_customers_y2}}) | {{acquisition_y3_eur_k}} ({{new_customers_y3}}) |
+| **Total cost** | **{{cost_y2_eur_k}}** | **{{cost_y3_eur_m}}** |
 
 **Highest-sensitivity variables & contingencies**
-- **Price (€15 vs. €20/mo):** at Year 3 costs, break-even falls from ~3,330 to ~2,500 customers.
-- **Episodic churn:** mitigated by annual billing (€180/yr) and pre-deal risk checks creating a monthly habit.
+- **Channel CAC:** 2029 turns negative once CAC passes ≈ {{break_even_cac_eur}}. Above ≈ {{cac_slowdown_eur}}, slow paid growth and lean on accountants.
+- **Episodic churn:** mitigated by pre-deal risk checks creating a monthly habit.
 - **Partner integration delay (ADR-0003):** Mitigated in Year 1 by SAF-T PT file import (no partner API required).
 
 <!--
-Only for Q&A. Shows the best, base, and worst scenarios required by Kittlaus & Fricker sec. 3.11.6.
+Only for Q&A. Shows the best, base, and worst scenarios required by Kittlaus & Fricker sec. 3.11.6, and how sensitive 2029 is to each driver.
 
-The biggest risk is behavioral—that small firms refuse to charge interest for fear of losing clients. That is why we cap Year 1 spend at €325k and test willingness to charge interest directly in Porto before funding Year 2 scale.
+Years 2 and 3 are built from the deck's own drivers, so anyone can check them: multiply the {{cac_euros}} CAC by the new customers and add the team, the fixed costs and {{variable_cost_share}} of revenue. CAC is the most sensitive: at {{high_cac_euros}} 2029 ends at {{high_cac_net_y3_eur_k}}. At {{rejected_price_euros}}, the price first proposed, 2029 ends at {{rejected_price_net_y3_eur_k}}, which is why the price is {{price_euros}}. The outcome guarantee for every customer at a {{claim_rate}} claim rate would also make 2029 negative.
+
+The biggest risk is behavioral—that small firms refuse to charge interest for fear of losing clients. That is why we cap Year 1 spend at {{cost_y1_eur_k}} and test willingness to charge interest directly in Porto before funding Year 2 scale.
 -->
 
 ---
@@ -735,7 +750,7 @@ footer: "Backup · ICE: Melegati & Neves 2026, Lecture 7, slide 24 · Scores 1�
 
 | Initiative | Impact | Confidence | Ease | ICE | Why |
 |---|---|---|---|---|---|
-| Reminders + interest | 9 | 7 | 8 | **504** | Core of G1; 28% charge interest today; the MVP already does it |
+| Reminders + interest | 9 | 7 | 8 | **504** | Core of G1; {{ever_charge_share}} charge interest today; the MVP already does it |
 | Court claim Phase 1 | 7 | 7 | 7 | **343** | Closes the recovery chain; the MVP prints the data sheet |
 | Basic risk check | 6 | 6 | 7 | **252** | Groundwork for 2029, no 2027 key result, so Next; the MVP shows a first version |
 | SAF-T PT import | 7 | 6 | 5 | **210** | Gives the baseline for "paid sooner"; the MVP uses a sample |

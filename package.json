@@ -1,5 +1,8 @@
 {
   "private": true,
+  "scripts": {
+    "test": "node --test model/"
+  },
   "devDependencies": {
     "@fontsource/pt-mono": "5.3.0",
     "@fontsource/pt-serif": "5.3.0",

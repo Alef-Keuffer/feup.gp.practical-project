@@ -6,6 +6,7 @@ The group's chosen product concept and its current state. The status of each par
 
 - **Chosen:** late-payment recovery for Portuguese freelancers and small companies. The professor agreed it is a suitable scope and advised the group to put the effort into it.
 - **Constraints from research, not yet stress-tested:** self-service only, no success fee, paper injunção form, *sociedades*-only scoring. See [Constraints](#constraints).
+- **Price, decided for the 3-year plan (2026-12-13):** €19/month, one subscription billed monthly ([ADR-0005](adr/0005-price-19-euros-a-month.md)). The 2027 Porto pilot adds the **Outcome guarantee**. See [Constraints](#constraints).
 - **Grilled by Alef, pending group confirmation (2026-11-30):** the repositioning, the risk check before the deal, integration with invoicing tools, the startup framing, and the Problem, Vision and Strategy slides. See [Proposed product](#proposed-product), the proposed ADRs in [`adr/`](adr/), and the record [`grilling/2026-11-30-problem-vision-strategy.md`](grilling/2026-11-30-problem-vision-strategy.md).
 
 ## Dates
@@ -68,7 +69,7 @@ The idea as first pitched (reminders → interest → injunção) lacks an innov
 These follow from the legal research. They are not yet stress-tested with the group.
 
 - **Self-service tool only.** Under Lei 10/2024, negotiating debt collection is reserved to lawyers and *solicitadores* only when done "no interesse de terceiros" (art. 4.º n.º 5). A creditor using software to chase its own invoices acts in its own interest, so the product is legal. The creditor stays the sender and signatory of every message, and the vendor runs no negotiation. **Third-party collection** requires a separate company whose sole object is collection, with a supervising lawyer (art. 9.º). Advertising "we collect your debts" without that status is an offence (art. 12.º). Marketing copy must never say it.
-- **No success fee.** A cut of recovered amounts looks like third-party collection. Pricing is a subscription plus a flat fee per filing.
+- **No success fee.** A cut of recovered amounts looks like third-party collection, so no fee grows with the amounts recovered. Pricing is one subscription, €19/month, with risk checks (capped per month), reminders, the statutory interest and €40 fee, and the court claim pack included ([ADR-0005](adr/0005-price-19-euros-a-month.md)). The 2027 Porto pilot offers the **Outcome guarantee** (see [`GLOSSARY.md`](../GLOSSARY.md)): it refunds the first 3 months when the customer's own recovery doesn't cover them, and never takes a share of what is recovered. [ADR-0001](adr/0001-self-service-only.md) takes it as a deliberate grey-area risk.
 - **Paper injunção form.** Electronic filing on Citius is open only to lawyers and *solicitadores*, and there is no public API. The MVP generates the official paper form, which the creditor files. A lawyer is not required to file an injunção. Phase 2 is escalation to a partner lawyer or *solicitador*, where the law needs one: the partner files electronically for customers who don't want the paper route, and represents the customer if the client contests (*oposição*). The customer pays the partner directly.
 - **Score *sociedades* only.** Sole traders are natural persons, so an automated credit score on them falls under the GDPR and the SCHUFA ruling (CJEU C-634/21). Sole traders appear only in aggregated benchmarks.
 
@@ -99,13 +100,11 @@ Check before they reach a slide:
 - Whether every certified invoicing tool's SAF-T PT export carries what the product needs (invoice dates, due dates, payment status).
 - The court-fee unit for 2026, the typical injunção duration, and competitor feature details.
 - TAM/SAM/SOM numbers. The method (INE company counts) is set; no numbers have been pulled.
-- Pricing. €15/month is a placeholder; at that price about 1,550 paying customers (about 0.1% of Portuguese companies) cover the year-1 team. The strategy targets depend on it.
 - Which public or legal data can feed a risk model for *sociedades* (company accounts filed through IES are not fully public).
 
 ## Open decisions
 
 - Persona: a freelancer, a small company, or an accountant as the channel?
-- Pricing and packaging: is the risk check part of the subscription or paid per check?
 - Whether to adopt any of the tougher selection criteria.
 - **AI negotiation with the client** (option to investigate, outside the 3-year strategy; the AI drafts and the customer sends, per [ADR-0001](adr/0001-self-service-only.md)): should an AI agent negotiate, and with how much autonomy? Messages the AI drafts and the creditor approves and sends are self-service. An agent negotiating on its own in the creditor's name is a grey zone: art. 4.º n.º 6 treats a creditor's own agents as acting in its interest, unless collection is their main activity, and a collection-software vendor may fail that test (untested interpretation). Negotiating in our own name is third-party collection.
 - **Sole-trader clients** (options to explore): a risk level after a DPIA and prior consultation with the CNPD, or an opt-in "good payer" profile that a sole trader shows prospective suppliers.

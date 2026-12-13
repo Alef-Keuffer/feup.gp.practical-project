@@ -15,3 +15,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 ### Deck, justification and citations
 
 How to render the deck, build the justification PDF and run `citation-check` is in `README.md`, under "Deck and justification".
+
+### Figures
+
+Never type a figure that is an input to a calculation or the result of one into `slides/deck.md` or `report/`. Add the input to `model/inputs.mjs` with a comment naming its source, derive the figure and its format in `model/figures.mjs`, and write `{{name}}` where it appears (ADR-0006). Figures that feed no calculation stay as text. See `README.md`, under "Figures".

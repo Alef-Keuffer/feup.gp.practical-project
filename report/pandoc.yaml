@@ -6,7 +6,10 @@ input-files:
   - ${.}/market-and-business-case.md
   - ${.}/roadmap.md
 bibliography: ${.}/references.bib
-citeproc: true
+# Figures first, so citeproc sees the filled text.
+filters:
+  - ${.}/figures.lua
+  - citeproc
 pdf-engine: lualatex
 variables:
   mainfont: TeX Gyre Pagella  # Latin Modern has no ≈
