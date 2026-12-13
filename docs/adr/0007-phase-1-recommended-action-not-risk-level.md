@@ -15,4 +15,4 @@ Only one public source passes as risk-check data: the Citius insolvency notices,
 ## Consequences
 
 - The MVP drops the company-age and accounts-filed factors and tags each fact with its source.
-- Citius has no reuse licence. Reuse permission is a launch dependency in the Legal & Compliance team's Q1 sign-off. The fallback: a lookup per NIF on demand, or a link to the Citius search pre-filled with the NIF.
+- Citius has no reuse licence. Reuse permission is a launch dependency in the Legal & Compliance team's Q1 sign-off. Each check is one lookup per NIF on demand, not bulk reuse. If permission is refused, the check links the customer to the Citius search pre-filled with the NIF.
