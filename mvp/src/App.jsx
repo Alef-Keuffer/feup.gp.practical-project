@@ -28,7 +28,7 @@ export default function App() {
         </nav>
       </header>
       <main>
-        {state.tab === "risk" && <RiskCheck nif={state.nif} onNif={(nif) => patch({ nif })} today={today} />}
+        {state.tab === "risk" && <RiskCheck nif={state.nif} onNif={(nif) => patch({ nif })} />}
         {state.tab === "invoices" && (
           <Invoices
             imported={state.imported} today={today}

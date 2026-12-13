@@ -30,19 +30,66 @@ test("days late is zero before the due date and counts to the payment date when 
   assert.equal(L.daysLate("2026-01-10", new Date(2026, 5, 1), "2026-01-25"), 15);
 });
 
-test("risk levels for the demo sociedades", () => {
-  const lvl = (nif) => L.riskCheck(nif, D.registry[nif], D.invoices.filter((i) => i.clientNif === nif && i.paidDate), today).level;
-  assert.equal(lvl("501234560"), "Low");
-  assert.equal(lvl("502345675"), "Medium");
-  assert.equal(lvl("513456783"), "Medium");
-  assert.equal(lvl("504567896"), "High");
+const check = (nif) => L.riskCheck(nif, D.registry[nif], D.invoices.filter((i) => i.clientNif === nif && i.paidDate));
+
+test("a Citius notice on a sociedade gives payment in advance, and the fact names the procedure", () => {
+  const r = check("504567896");
+  assert.equal(r.recommended.title, "Ask for payment in advance");
+  const notice = r.facts.find((f) => f.source === "Citius insolvency notice");
+  assert.ok(notice.redFlag);
+  assert.match(notice.value, /insolvency/i);
+  assert.match(check("513456783").facts.find((f) => f.source === "Citius insolvency notice").value, /PER/);
+  assert.equal(check("513456783").recommended.title, "Ask for payment in advance");
 });
 
-test("a sole trader never gets a risk level (ADR-0002)", () => {
-  const r = L.riskCheck("223456780", D.registry["223456780"], [], today);
-  assert.equal(r.level, null);
+test("the customer's own late history with a sociedade gives a deposit and shorter terms", () => {
+  const r = check("502345675");
+  assert.equal(r.recommended.title, "Ask for a deposit and shorten the terms");
+  assert.deepEqual(r.facts.filter((f) => f.redFlag).map((f) => f.source), ["Your invoices (SAF-T)"]);
+  assert.match(r.recommended.reasons[0], /30 days late/);
+  // 15 days late on average is not a red flag; it must be more than 15
+  const onTime = L.riskCheck("502345675", D.registry["502345675"], [{ dueDate: "2026-01-10", paidDate: "2026-01-25" }]);
+  assert.equal(onTime.recommended.title, "Standard terms");
+});
+
+test("a Citius notice outranks late history: payment in advance, both reasons listed", () => {
+  const profile = { ...D.registry["502345675"], citiusNotice: { procedure: "PEVE", published: "2026-11-01" } };
+  const r = L.riskCheck("502345675", profile, [{ dueDate: "2026-01-10", paidDate: "2026-03-10" }]);
+  assert.equal(r.recommended.title, "Ask for payment in advance");
+  assert.equal(r.recommended.reasons.length, 2);
+  assert.match(r.recommended.reasons[0], /PEVE/);
+});
+
+test("with no red flag a sociedade gets standard terms plus the interest clause, and no score or level", () => {
+  const r = check("501234560");
+  assert.equal(r.recommended.title, "Standard terms");
+  assert.match(r.recommended.clause, /statutory-interest/);
+  assert.equal(r.recommended.reasons.length, 1);
+  assert.ok(!("level" in r) && !("score" in r));
+});
+
+test("the sector benchmark is a sourced fact and changes no action", () => {
+  const profile = { ...D.registry["501234560"], sectorCollectionDays: 365 };
+  const r = L.riskCheck("501234560", profile, []);
+  assert.equal(r.recommended.title, "Standard terms");
+  const bench = r.facts.find((f) => f.source === "Sector benchmark: Banco de Portugal, Quadros do Setor (demo figure)");
+  assert.equal(bench.value, "365 days");
+  assert.equal(bench.redFlag, false);
+});
+
+test("every fact is tagged with its source", () => {
+  for (const nif of Object.keys(D.registry)) for (const f of check(nif).facts) assert.ok(f.source, nif + " " + f.label);
+});
+
+test("a sole trader gets facts only, never an action (ADR-0002), even with a Citius notice", () => {
+  const r = check("223456780");
   assert.equal(r.recommended, null);
   assert.ok(r.facts.length >= 2);
+  const profile = { ...D.registry["223456780"], citiusNotice: { procedure: "insolvency", published: "2026-09-01" } };
+  const n = L.riskCheck("223456780", profile, []);
+  assert.equal(n.recommended, null);
+  assert.match(n.facts.find((f) => f.source === "Citius insolvency notice").value, /Insolvency/);
+  assert.ok(n.facts.every((f) => !f.redFlag));
 });
 
 test("reminders: stage by days late; stage 3 states the total owed", () => {
