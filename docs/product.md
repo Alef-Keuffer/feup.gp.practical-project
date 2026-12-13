@@ -7,7 +7,7 @@ The group's chosen product concept and its current state. The status of each par
 - **Chosen:** late-payment recovery for Portuguese freelancers and small companies. The professor agreed it is a suitable scope and advised the group to put the effort into it.
 - **Constraints from research, not yet stress-tested:** self-service only, no success fee, paper injunção form, *sociedades*-only scoring. See [Constraints](#constraints).
 - **Price, decided for the 3-year plan (2026-12-13):** €19/month, one subscription billed monthly ([ADR-0005](adr/0005-price-19-euros-a-month.md)). The 2027 Porto pilot adds the **Outcome guarantee**. See [Constraints](#constraints).
-- **Grilled by Alef, pending group confirmation (2026-11-30):** the repositioning, the risk check before the deal, integration with invoicing tools, the startup framing, and the Problem, Vision and Strategy slides. See [Proposed product](#proposed-product), the proposed ADRs in [`adr/`](adr/), and the record [`grilling/2026-11-30-problem-vision-strategy.md`](grilling/2026-11-30-problem-vision-strategy.md).
+- **Confirmed (2026-11-30 grilling):** the repositioning, the risk check before the deal, integration with invoicing tools, the startup framing, and the Problem, Vision and Strategy slides. See [Proposed product](#proposed-product), the accepted ADRs in [`adr/`](adr/), and the record [`grilling/2026-11-30-problem-vision-strategy.md`](grilling/2026-11-30-problem-vision-strategy.md).
 
 ## Dates
 
@@ -48,7 +48,7 @@ The idea as first pitched (reminders → interest → injunção) lacks an innov
 
 ## Proposed product
 
-*Grilled by Alef on 2026-11-30, pending group confirmation. The group is framed as a standalone startup with an acquisition exit thesis.*
+*The group is framed as a standalone startup with an acquisition exit thesis.*
 
 **Positioning.** Move from "recover late payments" to **"get paid on time, from the quote to the court"**.
 
@@ -109,7 +109,7 @@ Check before they reach a slide:
 - **AI negotiation with the client** (option to investigate, outside the 3-year strategy; the AI drafts and the customer sends, per [ADR-0001](adr/0001-self-service-only.md)): should an AI agent negotiate, and with how much autonomy? Messages the AI drafts and the creditor approves and sends are self-service. An agent negotiating on its own in the creditor's name is a grey zone: art. 4.º n.º 6 treats a creditor's own agents as acting in its interest, unless collection is their main activity, and a collection-software vendor may fail that test (untested interpretation). Negotiating in our own name is third-party collection.
 - **Sole-trader clients** (options to explore): a risk level after a DPIA and prior consultation with the CNPD, or an opt-in "good payer" profile that a sole trader shows prospective suppliers.
 - **The national figure** (long-term ambition, not a target): being built into an invoicing platform by default, publishing aggregated sector benchmarks on how *sociedades* pay, or policy work could move Portugal's on-time share. None is proven.
-- Roadmap shape (Now–Next–Later), proposed in [the Roadmap grilling record](grilling/2026-12-12-roadmap.md), pending group confirmation: Now = reminders with interest and the court claim (Phase 1), plus the interview experiment; Next = the risk check on public data, a SAF-T import, the accountant partner portal and AI-adapted reminders. Integrations with invoicing tools are 2028, outside the year-1 roadmap. Later = outcome data and escalation to a partner *solicitador* (e-filing, or a contested claim). A possible Later option, not a commitment: an *art. 9.º sociedade* subsidiary, the only legal route to third-party collection and a success fee.
+- Roadmap shape (Now–Next–Later), from [the Roadmap grilling record](grilling/2026-12-12-roadmap.md): Now = reminders with interest and the court claim (Phase 1), plus the interview experiment; Next = the risk check on public data, a SAF-T import, the accountant partner portal and AI-adapted reminders. Integrations with invoicing tools are 2028, outside the year-1 roadmap. Later = outcome data and escalation to a partner *solicitador* (e-filing, or a contested claim). A possible Later option, not a commitment: an *art. 9.º sociedade* subsidiary, the only legal route to third-party collection and a success fee.
 - The kill criterion for the first experiment, proposed in [the interview pass/fail record](grilling/2026-12-12-interview-success-metric.md): pass if ≥ 40% of owners would send a reminder charging interest + €40 on one of their own overdue invoices; if not, lead with the risk check before building more.
 
 ## Next steps

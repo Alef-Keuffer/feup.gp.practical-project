@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # Phase 1 risk check gives a recommended action, not a risk level

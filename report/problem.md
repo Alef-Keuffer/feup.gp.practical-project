@@ -1,6 +1,6 @@
 # Problem slide
 
-The Problem slide and its estimates backup slide, in `slides/deck.md`. The agreed text is decision 12 of the grilling record (`docs/grilling/2026-11-30-problem-vision-strategy.md`); the product decisions behind the deck are proposed, pending group confirmation.
+The Problem slide and its estimates backup slide, in `slides/deck.md`. The agreed text is decision 12 of the grilling record (`docs/grilling/2026-11-30-problem-vision-strategy.md`).
 
 ## Book references
 

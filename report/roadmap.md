@@ -1,6 +1,6 @@
 # Roadmap slides
 
-The three Roadmap slides (the 1-year roadmap, the Now–Next–Later board and how we prioritise and measure success) and their three backup slides (how we scored the initiatives, the court claim in two phases, and how we work with the five internal stakeholders), in `slides/deck.md`. The decisions are in the grilling record (`docs/grilling/2026-12-12-roadmap.md`), with the goals in `docs/grilling/2026-12-12-roadmap-goals.md` and the overlap with Part C in `docs/grilling/2026-12-12-capacity-roadmap-overlap.md`. They are proposed, pending group confirmation.
+The three Roadmap slides (the 1-year roadmap, the Now–Next–Later board and how we prioritise and measure success) and their three backup slides (how we scored the initiatives, the court claim in two phases, and how we work with the five internal stakeholders), in `slides/deck.md`. The decisions are in the grilling record (`docs/grilling/2026-12-12-roadmap.md`), with the goals in `docs/grilling/2026-12-12-roadmap-goals.md` and the overlap with Part C in `docs/grilling/2026-12-12-capacity-roadmap-overlap.md`.
 
 ## Course references
 
@@ -66,6 +66,6 @@ Every number on the six slides and in their speaker notes, with its source.
 ## Caveats
 
 - Lecture 8, slide 10 is a picture; its quadrant names are used, but which role sits in which quadrant, and the risk in brackets, are the team's choice.
-- The ICE scores and the leading targets are Part D's choices, pending group confirmation.
+- The ICE scores and the leading targets are Part D's choices.
 - The MVP facts come from PR #25, which is not merged yet.
 - The justification was built to PDF with pandoc and LuaLaTeX on 2026-12-12; `citation-check` was not run.

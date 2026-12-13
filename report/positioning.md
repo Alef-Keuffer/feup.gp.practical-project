@@ -1,6 +1,6 @@
 # Positioning slides
 
-The two Positioning slides, the persona and the competition, and their four backup slides (the benchmark, "does {{price_eur}} a month pay for itself for Ana?", "why won't Moloni copy us?" and "why not just buy a €30 risk report?"), in `slides/deck.md`. The decisions are in the grilling record (`docs/grilling/2026-12-05-positioning.md`); they are proposed, pending group confirmation.
+The two Positioning slides, the persona and the competition, and their four backup slides (the benchmark, "does {{price_eur}} a month pay for itself for Ana?", "why won't Moloni copy us?" and "why not just buy a €30 risk report?"), in `slides/deck.md`. The decisions are in the grilling record (`docs/grilling/2026-12-05-positioning.md`).
 
 ## Course references
 

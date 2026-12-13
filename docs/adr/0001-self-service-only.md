@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # Self-service only: the customer always sends, the AI never negotiates on its own, and there is no success fee

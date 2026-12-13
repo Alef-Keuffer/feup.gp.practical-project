@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # Integrate with invoicing tools, don't compete with them
