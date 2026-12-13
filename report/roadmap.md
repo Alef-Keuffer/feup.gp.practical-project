@@ -34,14 +34,14 @@ Every number on the six slides and in their speaker notes, with its source.
 |---|---|---|
 | Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+ | 1-year slide, board | Lecture 4, slide 27 |
 | ~35% Now, ~45% Next, ~20% Later | 1-year slide, notes | Budget slide ("Year 1 capacity") |
-| 10.40% interest + €40 per late invoice | 1-year slide, board | Market Opportunity and €15 backup slides (DL 62/2013, art. 7.º; 10.40%: 2H 2026) |
-| ≥ 50% charge interest; paid ≥ 30% sooner than in their own history; 300 paying customers; ≥ 70% retention at 6 months | Board, third slide, legend | Strategy slide, 2027 key results |
+| {{statutory_rate}} interest + {{late_fee_eur}} per late invoice | 1-year slide, board | Market Opportunity and {{price_eur}} backup slides (DL 62/2013, art. 7.º; {{statutory_rate}}: 2H 2026) |
+| ≥ 50% charge interest; paid ≥ 30% sooner than in their own history; {{target_y1}} paying customers; ≥ 70% retention at 6 months | Board, third slide, legend | Strategy slide, 2027 key results |
 | 28% of firms ever charge late-payment interest | Board, notes, ICE backup | Strategy slide (Iberinform 2026) |
-| Average days late, 23 → ≤ 10 by 2029 | Third slide | Strategy slide (23: Informa D&B 2026) |
+| Average days late, {{days_late}} → ≤ 10 by 2029 | Third slide | Strategy slide ({{days_late}}: Informa D&B 2026) |
 | < 150 paying customers or < 30% charging interest by Q4 2027 | Third slide, notes | Go/No-go slide |
 | First 20 Porto accounting firms | 1-year slide, board, stakeholder backup | Stakeholders slide |
 | 5–10 interviews in Porto | 1-year slide, board | `docs/product.md`, next step 3 |
-| Pass: ≥ 40% would send a reminder charging interest + €40 on one of their own overdue invoices | Board, notes | `docs/grilling/2026-12-12-interview-success-metric.md`: between the 30% gate and the 50% target |
+| Pass: ≥ 40% would send a reminder charging interest + {{late_fee_eur}} on one of their own overdue invoices | Board, notes | `docs/grilling/2026-12-12-interview-success-metric.md`: between the 30% gate and the 50% target |
 | ≥ 60% send a first reminder within 7 days | Board | Part D's choice: above the 50% key result, because only a customer who sends a reminder can charge interest (grilling record, decision 5) |
 | ≥ 30% of new *sociedade* clients risk-checked before the first invoice | Board | Part D's choice: half of the 2029 key result (≥ 60% of new *sociedade* clients risk-checked before the first invoice, Strategy slide) |
 | ≥ 70% import their invoice history | Board | Part D's choice: "paid sooner" is measured against imported history, so it should cover most customers; set at the retention key result |

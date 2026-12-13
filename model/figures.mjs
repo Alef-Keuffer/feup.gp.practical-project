@@ -64,6 +64,7 @@ const breakEven = (cost, price) => floorTo(cost / 12 / price, 10)
 
 const base = plan(inputs.price)
 const best = plan(inputs.bestPrice, 1 + inputs.bestCustomerUplift)
+const bestAverage = inputs.averageCustomers.map((c) => c * (1 + inputs.bestCustomerUplift))
 
 const lateCash = inputs.sociedadesTurnover * inputs.lateRevenueShare
 const lateInterest = (lateCash * inputs.statutoryRate * inputs.averageDaysLate) / 365
@@ -171,6 +172,38 @@ export const figures = {
   best_arr_y3_eur_m: eurM(best.arr[2]),
   best_peak_cash_eur_k: eurK(roundTo(best.peakCash, 5e3)),
   best_break_even_y3: plain(breakEven(costs[2], inputs.bestPrice)),
+
+  // The report's worked calculations: unrounded steps and the best case year by year
+  tam_eur: eur(enterprises * priceYear),
+  sam_eur: eur(inputs.sociedades * priceYear),
+  target_y3_share_2dp: pct(inputs.targets[2] / inputs.sociedades, 2),
+  avg_customers_y1: plain(inputs.averageCustomers[0]),
+  avg_customers_y2: plain(inputs.averageCustomers[1]),
+  avg_customers_y3: plain(inputs.averageCustomers[2]),
+  net_y2_abs_eur_k: eurK(Math.abs(base.net[1])),
+  cost_y2_month_eur_k: eurK(costs[1] / 12),
+  cost_y3_month_eur_k: eurK(costs[2] / 12),
+  team_break_even_exact: plain(Math.round(inputs.year1.team / priceYear)),
+  best_price_year_eur: eur(inputs.bestPrice * 12),
+  best_avg_y1: plain(Math.round(bestAverage[0])),
+  best_avg_y2: plain(Math.round(bestAverage[1])),
+  best_avg_y3: plain(Math.round(bestAverage[2])),
+  best_revenue_y1_eur_k: eurK(best.revenue[0]),
+  best_revenue_y2_eur_k: eurK(best.revenue[1]),
+  best_revenue_y3_eur_m_1dp: eurM(best.revenue[2], 1),
+  best_net_y1_eur_k: signedEurK(best.net[0]),
+  best_net_y2_eur_k: signedEurK(best.net[1]),
+  best_net_y3_eur_k: signedEurK(best.net[2]),
+  best_cash_y2_eur_k: signedEurK(best.net[0] + best.net[1]),
+  best_cash_y3_eur_k: signedEurK(sum(best.net)),
+  best_arr_y3_eur_m_1dp: eurM(best.arr[2], 1),
+  best_price_only_arr_y3_eur_m: eurM(plan(inputs.bestPrice).arr[2]),
+  best_growth_only_arr_y3_eur_m_1dp: eurM(plan(inputs.price, 1 + inputs.bestCustomerUplift).arr[2], 1),
+  unicorn_arr_usd_m: `$${plain(unicornArr / 1e6)} M`,
+  unicorn_customers_exact: plain(roundTo(unicornArr / priceYear, 100)),
+  unicorn_customers: plain(unicornCustomers),
+  unicorn_check_arr_eur_m: eurM(unicornCustomers * priceYear, 0),
+  unicorn_share_1dp: pct(unicornCustomers / enterprises, 1),
 }
 
 // No spaces inside the braces, so a Vue mustache such as `{{ $page }}` is left alone.
