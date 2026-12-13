@@ -49,15 +49,28 @@ Each section is a table, one row per criterion, one line per level cell:
 
 ## Vision
 
-_Rows to be drafted in ticket 1b._
+| Criterion | Tier (source) | Missing | Meets | Strong |
+| --- | --- | --- | --- | --- |
+| Vision statement | Assignment (Product Vision); Course (L4 s14; Kittlaus 3.1) | No vision, or a feature list or delivery plan. | One sentence on the future the product helps create: who it serves and how their situation is better. | It names the same people as the Problem section and the end state in which their problem is gone. |
+| Vision, not solution | Course (L4 s14; Cagan Ch 25) | The vision names features, technology or the product's mechanics. | The vision describes an outcome for its users, with no feature in it. | It would stay true if the first solution failed and the team changed course, because it is anchored on the problem. |
+| Long-term direction | Course (L4 s16; Cagan Ch 25; Perri Ch 14) | The vision is a goal the team could reach in months. | The vision reaches beyond the strategy's 2–3 years. | The strategy is presented as the first stage of the vision, and each strategic pillar names the part of the vision it advances (see Strategy). |
+| Why it will succeed | Course (Kittlaus 3.1; Cagan Ch 25) | No reason the vision is reachable. | Names the trend or change that makes the vision reachable. | The trend is sourced and dated, and it agrees with the Problem section's "why now". |
+| Short and shared | Course (Pichler Ch 2, elevator test); Inferred ("executives with less time … straightforward slides") | The slide title is a topic label, such as "Vision", or the vision is a paragraph. | The slide title states the vision in one sentence that passes the elevator test. | A reader of that slide alone can say who benefits, what changes for them and which problem it ends. |
+| Vision guides requirements | Course (L4 s16; L8 s12) | Strategy, roadmap and MVP never refer back to the vision. | The strategy and the roadmap are framed as steps toward the vision. | Every roadmap initiative traces to the vision through a strategic pillar, with no orphan (see the trace matrix in Story & consistency). |
 
 ## Positioning
 
 | Criterion | Tier (source) | Missing | Meets | Strong |
 | --- | --- | --- | --- | --- |
+| Persona | Assignment (Persona(s)); Course (L6 s11) | No persona, or only a demographic segment. | A named persona with goals, needs, behaviours and frustrations, who would find the product most useful. | The persona is grounded in research: interviews, a survey or a cited data source, not guesswork. |
+| User and buyer | Assignment (Persona(s): "differentiate the ideal user from the ideal buyer"); Course (L6 s8; Kittlaus 3.3) | User and buyer are never distinguished. | States whether the user and the buyer are the same person, and names both if not. | Also says why the buyer pays, and agrees with the monetization in Market Opportunity. |
+| Target segment | Course (L6 s5–10; Kittlaus 3.7) | The audience is "everyone" or left unnamed. | Names the customer segments, with the roles and kinds of organisation that use the product. | Names the first segment to win and its size, matching the serviceable market in Market Opportunity. |
+| Competition benchmark | Assignment (Market/competition benchmark); Course (L6 s14–16) | No competitors, or a claim that there is no competition. | Compares direct competitors and at least one substitute, including what customers do today, on the same criteria. | The criteria are ones the persona cares about, the evidence for each cell is sourced, and the gap the product fills is named. |
+| Key strengths | Assignment (Key strengths); Course (L6 s19) | No strengths, or only generic ones such as "a great team". | Names the product's unfair advantages. | Each strength says how it brings market gains, with evidence that it holds. |
+| Differentiator customers value | Assignment (Key differentiators: "competition by price is normally not a good differentiator"); Course (L6 s20; Kittlaus 3.7) | No differentiator, or price alone. | Names a differentiator other than price that customers care about. | It relieves the persona's main pain from the Problem section, with evidence that customers value it. |
 | Defensible differentiator | Professor (feedback on the group's idea, made generic); Assignment (Key differentiators) | No differentiator, or one the incumbent platform could ship next quarter. | Names a differentiator and says why the incumbent platform would not copy it quickly. | The defence is concrete (data, distribution, regulation or switching cost) and sourced or quantified. |
-
-_Further rows to be drafted in ticket 1b._
+| Survives general-purpose AI | Guess (a product manager in 2026 asks why a free AI assistant would not do this) | The question is not addressed. | Says why a general-purpose AI tool does not replace the product. | The answer rests on something such a tool lacks, such as proprietary data, workflow ownership or legal accountability, and is evidenced. |
+| Executive read | Course (Kittlaus 3.7: "a clear, distinctive, and desirable place … in the minds of target customers"); Inferred ("executives with less time … straightforward slides") | The slide title is a topic label, such as "Positioning". | The slide title states, in one sentence, for whom the product is and how it differs. | A reader of that slide alone can name the target customer, the main alternative and why they would choose this product. |
 
 ## Market Opportunity
 
