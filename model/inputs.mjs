@@ -18,8 +18,7 @@ export const inputs = {
   eurPerUsd: 0.93, // ~0.93 EUR/USD, the team's rate in the deck's Budget footer; no dated source
   // Year-1 cost lines besides the team, €. Team estimates.
   year1: { cloud: 15000, legalSpecialist: 15000, pilot: 15000 },
-  // 2028 and 2029 cost: the same team, the cloud and legal-specialist lines above, (1 − grossMargin) of revenue, and
-  // `cac` for each new customer, net new plus those replacing `churn`. Grilling record 2026-12-13, decision 4.
+  // 2028 and 2029 cost are built from these drivers in `plan()`, model/figures.mjs (grilling record 2026-12-13, decision 4).
 
   // Unit economics. Common SaaS benchmarks: team assumptions, no source.
   grossMargin: 0.8,

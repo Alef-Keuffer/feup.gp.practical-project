@@ -104,10 +104,12 @@ const netNewPerMonth = base.netNew[2] / 12
 const breakEven =
   ((teamEur + fixedOther) / 12 + inputs.cac * netNewPerMonth) /
   (inputs.price * inputs.grossMargin - inputs.cac * inputs.churn)
-const breakEvenMonth = new Date(Date.UTC(2029, Math.ceil((breakEven - base.targets[1]) / netNewPerMonth) - 1))
-  .toLocaleString('en-US', { month: 'long', timeZone: 'UTC' })
-// The channel CAC at which 2029 nets zero, and the round threshold below it at which paid growth slows.
-const breakEvenCac = (base.revenue[2] - teamEur - fixedOther - base.variable[2]) / base.newCustomers[2]
+const breakEvenMonthIndex = Math.ceil((breakEven - base.targets[1]) / netNewPerMonth) - 1
+// The deck says "{{break_even_month}} 2029", so a break-even outside 2029 must not print a month.
+if (breakEvenMonthIndex < 0 || breakEvenMonthIndex > 11) throw new Error('The monthly break-even is no longer in 2029: reword the deck and the report')
+const breakEvenMonth = new Date(Date.UTC(2029, breakEvenMonthIndex)).toLocaleString('en-US', { month: 'long', timeZone: 'UTC' })
+// The channel CAC at which 2029 nets zero, and that CAC rounded down to €5, where paid growth slows.
+const breakEvenCac = inputs.cac + base.net[2] / base.newCustomers[2]
 const cacSlowdown = Math.floor(breakEvenCac / 5) * 5
 
 const lateCash = inputs.sociedadesTurnover * inputs.lateRevenueShare
