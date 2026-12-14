@@ -444,6 +444,290 @@ export function buildFunnel(basePlan) {
 
 const base = plan()
 const funnel = buildFunnel(base)
+
+/**
+ * Evaluates the Q4 2028 expansion gate (issue #141: D19, D38, D39).
+ * Year-end: paying customers >= 1,500 and live invoicing integrations >= 1.
+ * Trailing 3 months (Oct–Dec 2028): incremental CAC <= €75, arithmetic mean monthly churn <= 3%
+ * (exact 3% passes the gate while missing the stricter < 3% strategy target), partner/accountant share >= 50%.
+ * All 5 pass -> 'release-expansion'; any miss with credible plan -> 'suspend-and-review';
+ * any miss without credible plan -> 'wind-down' (D30).
+ */
+export function evaluateQ42028Gate({
+  yearEndCustomers,
+  liveIntegrations,
+  trailingCac,
+  trailingMonthlyChurnRates,
+  trailingPartnerShare,
+  hasCrediblePlan = true,
+}) {
+  const meanTrailingChurn = sum(trailingMonthlyChurnRates) / trailingMonthlyChurnRates.length
+  const checks = {
+    customers: yearEndCustomers >= inputs.gate2028Customers,
+    integrations: liveIntegrations >= inputs.gate2028MinIntegrations,
+    cac: trailingCac <= inputs.gate2028MaxCac,
+    churn: meanTrailingChurn <= inputs.gate2028MaxChurn,
+    partnerShare: trailingPartnerShare >= inputs.gate2028PartnerShare,
+  }
+  const failedCriteria = Object.entries(checks)
+    .filter(([, ok]) => !ok)
+    .map(([name]) => name)
+  const allPass = failedCriteria.length === 0
+  const decision = allPass ? 'release-expansion' : hasCrediblePlan ? 'suspend-and-review' : 'wind-down'
+  return {
+    allPass,
+    checks,
+    failedCriteria,
+    decision,
+    meanTrailingChurn,
+    meetsStrictChurnTarget: meanTrailingChurn < inputs.gate2028MaxChurn,
+  }
+}
+
+/**
+ * Delayed-failure scenario (issue #141: D10, D13, D19, D20, D25, D30, D34, D38, D39).
+ * Uses the shared #137 36-month monthly cash-flow model, #140 supportCapacity(), and #132 buildFunnel() capacities:
+ * - Year 1 (2027): narrow pass at 150 paying customers and 30% of eligible charging statutory interest (D13, D20).
+ * - Year 2 (2028): funnel-derived gross additions with 6-month delay on each integration (3 live months in Q4 2028;
+ *   12 unavailable months removed without compression or channel redirection), 50% accountant productivity applied once,
+ *   €90 incremental CAC, and 4.2% monthly churn. Lost customers are counted once (refund cohort separated from churn, D22).
+ * - Q4 2028 review: evaluates trailing 3-month & year-end gate metrics alongside full-year 2028 results (D38).
+ * - Wind-down (D30, D39): without a credible corrective plan, stops discretionary acquisition at Q4 2028 (€0 spend)
+ *   and runs 3 months of managed wind-down (Jan–Mar 2029) with committed fixed + continuing service costs, then closes.
+ */
+export function delayedFailurePlan(
+  basePlan = base,
+  funnelData = funnel,
+  {
+    year1ClosingCustomers = inputs.delayedFailure.year1ClosingCustomers,
+    cac2028 = inputs.delayedFailure.cac2028,
+    churn2028 = inputs.delayedFailure.churn2028,
+    accountantFactor = inputs.funnel.downsideAccountantFactor,
+    windDownMonths = inputs.delayedFailure.windDownMonths,
+    hasCrediblePlan = false,
+  } = {},
+) {
+  const y1Scale = year1ClosingCustomers / inputs.targets[0]
+  const y1Target = year1ClosingCustomers
+  const y1Avg = inputs.averageCustomers[0] * y1Scale
+  const sumCloseY1 = y1Avg * 12 + y1Target / 2
+  const dY1 = (y1Target / 5 - (2 * sumCloseY1) / 55) / 3
+  const aY1 = (y1Target / 5 - 9 * dY1) / 2
+
+  const liveDelayed28 = inputs.funnel.invoicingDelayedByQuarter2028.flatMap((n) => [n, n, n])
+  const invPerLiveMo28 = funnelData.years[1].invoicingPaidPerLiveMonth
+  const accPerFirmMo28 = funnelData.years[1].accountantPaidPerFirmMonth
+  const directPerMo28 = funnelData.years[1].directGross / 12
+  const [firmsStart28, firmsEnd28] = inputs.funnel.accountantYearEnd
+
+  const grossByMonth = []
+  const months = []
+  let cash = 0
+  let prevClose = 0
+
+  // Months 1–24 (2027 narrow pass + 2028 funnel-driven shortfall)
+  for (let i = 0; i < 24; i++) {
+    const year = Math.floor(i / 12)
+    const open = prevClose
+    const refundCohort = i - inputs.guaranteeMonths
+    const refunds = refundCohort >= 0 && refundCohort < 12 ? grossByMonth[refundCohort] * inputs.claimRate : 0
+    let pendingRefund = 0
+    for (let k = 1; k <= inputs.guaranteeMonths; k++) {
+      const idx = i - k
+      if (idx >= 0 && idx < 12) pendingRefund += grossByMonth[idx] * inputs.claimRate
+    }
+    const churnEligible = Math.max(0, open - pendingRefund)
+
+    let close = 0
+    let gross = 0
+    let churned = 0
+    let direct = 0
+    let accountant = 0
+    let invoicing = 0
+    let cac = inputs.cac
+    let churnRate = inputs.churn
+    let fixed = 0
+
+    if (year === 0) {
+      close = i < 2 ? 0 : open + aY1 + dY1 * (i - 2)
+      churnRate = inputs.churn
+      cac = inputs.cac
+      churned = churnEligible * churnRate
+      gross = close - open + churned + refunds
+      fixed = (teamEur + fixedOther + pilotAdmin) / 12
+    } else {
+      const k = i - 12
+      const firmsMid = firmsStart28 + (k + 0.5) * ((firmsEnd28 - firmsStart28) / 12)
+      churnRate = churn2028
+      cac = cac2028
+      direct = directPerMo28
+      accountant = firmsMid * accPerFirmMo28 * accountantFactor
+      invoicing = liveDelayed28[k] * invPerLiveMo28
+      gross = direct + accountant + invoicing
+      churned = churnEligible * churnRate
+      close = Math.max(0, open + gross - churned - refunds)
+      fixed = (teamEur + fixedOther) / 12
+    }
+
+    grossByMonth.push(gross)
+    const active = (open + close) / 2
+    const revenue = active * inputs.price
+    const variable = revenue * variableShare
+    const sup = supportCapacity(active, revenue)
+    const acquisition = gross * cac
+    const refundCash = refunds * inputs.guaranteeMonths * inputs.price
+    const cost = fixed + variable + sup.supportExcess + acquisition + refundCash
+    const net = revenue - cost
+    cash += net
+    prevClose = close
+
+    months.push({
+      month: i + 1,
+      year: 2027 + year,
+      open,
+      close,
+      active,
+      direct,
+      accountant,
+      invoicing,
+      gross,
+      churnRate,
+      churned,
+      refunds,
+      pendingRefund,
+      cac,
+      revenue,
+      fixed,
+      variable,
+      supportFundedFte: sup.fundedFte,
+      supportCost: sup.supportCost,
+      supportAllowance: sup.supportAllowance,
+      supportExcess: sup.supportExcess,
+      acquisition,
+      refundCash,
+      cost,
+      net,
+      cumulativeCash: cash,
+    })
+  }
+
+  // Evaluate Q4 2028 gate on D38 windows (year-end + trailing 3 months) alongside full-year 2028
+  const y2Months = months.slice(12, 24)
+  const q4Months = months.slice(21, 24)
+  const liveIntegrationsEnd2028 = liveDelayed28[11]
+  const fullYear2028Gross = sum(y2Months.map((m) => m.gross))
+  const fullYear2028Partner = sum(y2Months.map((m) => m.accountant + m.invoicing))
+  const fullYear2028PartnerShare = fullYear2028Gross > 0 ? fullYear2028Partner / fullYear2028Gross : 0
+  const trailingGross = sum(q4Months.map((m) => m.gross))
+  const trailingPartner = sum(q4Months.map((m) => m.accountant + m.invoicing))
+  const trailingPartnerShare = trailingGross > 0 ? trailingPartner / trailingGross : 0
+  const trailingCac = trailingGross > 0 ? sum(q4Months.map((m) => m.acquisition)) / trailingGross : 0
+  const trailingMonthlyChurnRates = q4Months.map((m) => m.churnRate)
+
+  const gate2028 = evaluateQ42028Gate({
+    yearEndCustomers: months[23].close,
+    liveIntegrations: liveIntegrationsEnd2028,
+    trailingCac,
+    trailingMonthlyChurnRates,
+    trailingPartnerShare,
+    hasCrediblePlan,
+  })
+
+  // Months 25–36: managed wind-down (D30) if no credible plan, then closed (€0 spend/revenue)
+  const activeThroughIndex = gate2028.decision === 'wind-down' ? 24 + windDownMonths : 24
+  for (let i = 24; i < 36; i++) {
+    const open = prevClose
+    const refundCohort = i - inputs.guaranteeMonths
+    const refunds = refundCohort >= 0 && refundCohort < 12 ? grossByMonth[refundCohort] * inputs.claimRate : 0
+    const isWindDown = i < activeThroughIndex
+    const churnRate = isWindDown ? churn2028 : 0
+    const churned = isWindDown ? open * churnRate : 0
+    const close = isWindDown ? Math.max(0, open - churned - refunds) : 0
+    const active = isWindDown ? (open + close) / 2 : 0
+    const revenue = active * inputs.price
+    const fixed = isWindDown ? (teamEur + fixedOther) / 12 : 0
+    const variable = revenue * variableShare
+    const sup = isWindDown ? supportCapacity(active, revenue) : { fundedFte: 0, supportCost: 0, supportAllowance: 0, supportExcess: 0 }
+    const acquisition = 0 // No unapproved acquisition spend after Q4 2028 gate (D30)
+    const refundCash = refunds * inputs.guaranteeMonths * inputs.price
+    const cost = fixed + variable + sup.supportExcess + acquisition + refundCash
+    const net = revenue - cost
+    cash += net
+    prevClose = close
+    grossByMonth.push(0)
+
+    months.push({
+      month: i + 1,
+      year: 2029,
+      open,
+      close,
+      active,
+      direct: 0,
+      accountant: 0,
+      invoicing: 0,
+      gross: 0,
+      churnRate,
+      churned,
+      refunds,
+      pendingRefund: 0,
+      cac: 0,
+      revenue,
+      fixed,
+      variable,
+      supportFundedFte: sup.fundedFte,
+      supportCost: sup.supportCost,
+      supportAllowance: sup.supportAllowance,
+      supportExcess: sup.supportExcess,
+      acquisition,
+      refundCash,
+      cost,
+      net,
+      cumulativeCash: cash,
+    })
+  }
+
+  const byYear = (field) => [0, 1, 2].map((y) => sum(months.slice(y * 12, (y + 1) * 12).map((m) => m[field])))
+  const { peakCash, peakMonthIndex } = peakDeficit(months.map((m) => m.net))
+  const windDownSlice = months.slice(24, 24 + windDownMonths)
+  const windDownRevenue = sum(windDownSlice.map((m) => m.revenue))
+  const windDownFixed = sum(windDownSlice.map((m) => m.fixed))
+  const windDownCost = sum(windDownSlice.map((m) => m.cost))
+  const windDownNet = sum(windDownSlice.map((m) => m.net))
+  const gateCash = months[23].cumulativeCash
+  const cumulativeLoss = -months[35].cumulativeCash
+  const spendAvoided = basePlan.costs[2] - windDownCost
+
+  return {
+    targets: [months[11].close, months[23].close, months[35].close],
+    revenue: byYear('revenue'),
+    costs: byYear('cost'),
+    net: byYear('net'),
+    newCustomers: byYear('gross'),
+    direct2028: sum(y2Months.map((m) => m.direct)),
+    accountant2028: sum(y2Months.map((m) => m.accountant)),
+    invoicing2028: sum(y2Months.map((m) => m.invoicing)),
+    liveIntMonths2028: sum(liveDelayed28),
+    liveIntegrationsEnd2028,
+    fullYear2028PartnerShare,
+    trailingPartnerShare,
+    trailingCac,
+    gate2028,
+    gateCash,
+    windDownRevenue,
+    windDownFixed,
+    windDownCost,
+    windDownNet,
+    peakCash,
+    peakCashMonthIndex: peakMonthIndex === null ? -1 : peakMonthIndex,
+    peakCashMonth: peakMonthIndex !== null ? monthLabel(peakMonthIndex) : 'none',
+    peakCashMonthShort: peakMonthIndex !== null ? monthLabel(peakMonthIndex, 'short') : 'none',
+    cumulativeLoss,
+    spendAvoided,
+    months,
+  }
+}
+
+const delayedFailure = delayedFailurePlan(base, funnel)
 const best = plan({ scale: 1 + inputs.bestCustomerUplift })
 const highChurn = Math.round(1000 / inputs.lifetimeMonths) / 1000 // the LTV's churn, as shown: 4.2%
 const sensitivity = {
@@ -1114,6 +1398,39 @@ export const figures = {
   unicorn_customers: plain(unicornCustomers),
   unicorn_check_arr_eur_m: eurM(unicornCustomers * priceYear, 0),
   unicorn_share_1dp: pct(unicornCustomers / enterprises, 1),
+
+  // Delayed-failure scenario (issue #141: D10, D13, D19, D20, D25, D30, D34, D38, D39)
+  df_y1_customers: plain(Math.round(delayedFailure.targets[0])),
+  df_y1_revenue_eur_k: eurK(delayedFailure.revenue[0]),
+  df_y1_cost_eur_k: eurK(delayedFailure.costs[0]),
+  df_y1_net_eur_k: signedEurK(delayedFailure.net[0]),
+  df_y1_cash_diff_eur: eur(Math.round(Math.abs(delayedFailure.net[0] - base.net[0]))),
+  df_y2_customers: plain(Math.round(delayedFailure.targets[1])),
+  df_y2_gross_add: plain(Math.round(delayedFailure.newCustomers[1])),
+  df_y2_direct: plain(Math.round(delayedFailure.direct2028)),
+  df_y2_accountants: plain(Math.round(delayedFailure.accountant2028)),
+  df_y2_integrations: plain(Math.round(delayedFailure.invoicing2028)),
+  df_y2_live_integrations: plain(delayedFailure.liveIntegrationsEnd2028),
+  df_y2_live_int_months: plain(delayedFailure.liveIntMonths2028),
+  df_y2_partner_share_full: pct(delayedFailure.fullYear2028PartnerShare, 1),
+  df_y2_partner_share_q4: pct(delayedFailure.trailingPartnerShare, 1),
+  df_y2_revenue_eur_k: eurK(delayedFailure.revenue[1]),
+  df_y2_cost_eur_k: eurK(delayedFailure.costs[1]),
+  df_y2_net_eur_k: signedEurK(delayedFailure.net[1]),
+  df_gate_cash_eur_k: eurK(-delayedFailure.gateCash),
+  df_gate_cum_net_eur_k: signedEurK(delayedFailure.gateCash),
+  df_wind_down_months: plain(inputs.delayedFailure.windDownMonths),
+  df_wind_down_rev_eur_k: eurK(delayedFailure.windDownRevenue),
+  df_wind_down_fixed_eur_k: eurK(delayedFailure.windDownFixed),
+  df_wind_down_cost_eur_k: eurK(delayedFailure.windDownCost),
+  df_wind_down_net_eur_k: signedEurK(delayedFailure.windDownNet),
+  df_peak_cash_eur_k: eurK(delayedFailure.peakCash),
+  df_cum_loss_eur_k: signedEurK(-delayedFailure.cumulativeLoss),
+  df_peak_date: delayedFailure.peakCashMonth,
+  df_peak_short_date: delayedFailure.peakCashMonthShort,
+  df_spend_avoided_eur_k: eurK(delayedFailure.spendAvoided),
+  df_int_delay_months: plain(inputs.delayedFailure.integrationDelayMonths),
+  df_acct_productivity: pct(inputs.funnel.downsideAccountantFactor),
 }
 
 // No spaces inside the braces, so a Vue mustache such as `{{ $page }}` is left alone.

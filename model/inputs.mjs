@@ -129,6 +129,16 @@ export const inputs = {
   gate2028MaxChurn: 0.03,
   gate2028MinIntegrations: 1,
 
+  // Delayed-failure scenario assumptions (issue #141: D10, D20, D25, D30, D34, D38, D39; planning assumptions).
+  delayedFailure: {
+    year1ClosingCustomers: 150, // exact narrow pass of D13 customer floor
+    year1ChargingShare: 0.3, // exact narrow pass of D13 interest route
+    cac2028: 90, // € incremental CAC in 2028 (D20)
+    churn2028: 0.042, // monthly churn in 2028 and wind-down (D20)
+    integrationDelayMonths: 6, // 6-month delay on each invoicing integration (D20, D25)
+    windDownMonths: 3, // Jan–Mar 2029 managed wind-down after failed Q4 2028 review with no credible plan (D30, D39)
+  },
+
   // Accountant referral channel & throughput assumptions (Issue #134; 14 Dec 2026 decisions D4–D6, D14, D23, D33).
   // Reuses D12/D15/D16/D21/D24 pilot rules above. Planning assumptions only — not observed results; no signed partnerships.
   channelMix: {
