@@ -205,3 +205,9 @@ test('the Year-1 Go/Kill gate thresholds', pinned({
   gate_customers: '150',
   gate_charging_share: '30%',
 }))
+
+test('discovery sits inside the annual allocation and leaves the assigned team intact', () => {
+  assert.equal(fill('{{discovery_weeks_word}} weeks, PM and {{discovery_engineers_word}} engineer'), 'two weeks, PM and one engineer')
+  assert.equal(fill('{{capacity_now}} / {{capacity_next}} / {{capacity_later}}'), '35% / 45% / 20%')
+  assert.equal(figures.team_size, '7')
+})

@@ -2,6 +2,14 @@
 
 The three Roadmap slides (the 1-year roadmap, the Now–Next–Later board and how we prioritise and measure success) and their three backup slides (how we scored the initiatives, the court claim in two phases, and how we work with the five internal stakeholders), in `slides/deck.md`. The decisions are in the grilling record (`docs/grilling/2026-12-12-roadmap.md`), with the goals in `docs/grilling/2026-12-12-roadmap-goals.md` and the overlap with Part C in `docs/grilling/2026-12-12-capacity-roadmap-overlap.md`.
 
+## How discovery uses the assigned team
+
+The shares describe annual effort across initiatives. Now (~{{capacity_now}}) includes the first {{discovery_weeks_word}} weeks of discovery. The PM and {{discovery_engineers_word}} engineer observe owners deciding whether to send a real reminder. The other engineers test feasibility with disposable prototypes, the architect checks data access and QA identifies compliance dependencies with Legal. Substantial production work waits for the readout.
+
+If owners use interest, engineers build the recovery workflow and QA tests interest calculations. Frequent sends without much interest narrow the scope to relationship-friendly reminders. Next (~{{capacity_next}}), the architect maps SAF-T records to invoices, engineers build the importer and QA tests duplicate handling. Later (~{{capacity_later}}), engineers record outcomes and QA reconciles them against payments.
+
+If sends are scarce, reassign the team to test prevention before building it. If the sample remains short after the extra recruitment week, investigate recruitment first. In either case hold the build and revisit the remaining allocation before resuming.
+
 ## Course references
 
 The 1-year roadmap slide's footer reads "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27". The board's footer reads "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slide 29 · Leading and lagging metrics: Lecture 7, slide 17 · Goals: 2027 key results, Strategy slide · {{ever_charge_share}}: Iberinform 2026 · Insolvency notices: Citius portal, CIRE art. 37.º". The third slide's footer reads "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24".
@@ -33,7 +41,7 @@ Every number on the six slides and in their speaker notes, with its source.
 | Number | Where | Source |
 |---|---|---|
 | Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+ | 1-year slide, board | Lecture 4, slide 27 |
-| ~35% Now, ~45% Next, ~20% Later | 1-year slide, notes | Budget slide ("Year 1 capacity") |
+| ~{{capacity_now}} Now, ~{{capacity_next}} Next, ~{{capacity_later}} Later | 1-year slide, notes | Budget slide ("Year 1 capacity") |
 | {{statutory_rate}} interest + {{late_fee_eur}} per late invoice | 1-year slide, board | Market Opportunity and {{price_eur}} backup slides (DL 62/2013, art. 7.º; {{statutory_rate}}: 2H 2026) |
 | ≥ 50% charge interest; paid ≥ 30% sooner than in their own history; {{target_y1}} paying customers; ≥ 70% retention at 6 months | Board, third slide, legend | Strategy slide, 2027 key results |
 | {{ever_charge_share}} of firms ever charge late-payment interest | Board, notes, ICE backup | Strategy slide (Iberinform 2026) |

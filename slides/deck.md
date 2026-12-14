@@ -241,20 +241,25 @@ course: []
 footer: "Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_eur_k}} at ~{{eur_per_usd}} EUR/USD) · Non-headcount costs: team estimates · Retained legal specialist: Cagan 2017, ch. 10, p. 46; Kittlaus & Fricker 2022, sec. 3.13.1, p. 117."
 ---
 
-# Year 1 requires {{cost_y1_eur_k}} total budget, with 7 FTEs focused on MVP, Porto pilot, and first integrations.
+# Year 1 approval ≈ {{cost_y1_eur_k}} · The course assigns {{team_size}} FTEs for the year
 
-| Cost category | Year 1 detail | Annual cost |
+| Annual budget | What it covers | Cost |
 |---|---|---|
-| **Core product team ({{team_size}} FTEs)** | 1 PM ({{pm_usd_k}}), {{engineers}} Engineers ({{engineers_usd_k}}), 1 Architect ({{architect_usd_k}}), 1 QA ({{qa_usd_k}}) | **{{team_usd_k}} (≈ {{team_eur_k}})** |
-| **Non-headcount operating costs** | Cloud & data APIs ({{cloud_eur_k}}), retained legal specialist ({{legal_specialist_eur_k}}), Porto pilot & accountant GTM ({{pilot_eur_k}}) | **≈ {{year1_other_eur_k}}** |
-| **Total Year 1 budget** | | **≈ {{cost_y1_eur_k}}** |
+| Assigned team | PM ({{pm_usd_k}}), {{engineers}} engineers ({{engineers_usd_k}}), architect ({{architect_usd_k}}), QA ({{qa_usd_k}}) | ≈ {{team_eur_k}} |
+| Operating costs | Cloud & APIs ({{cloud_eur_k}}), legal specialist ({{legal_specialist_eur_k}}), Porto pilot ({{pilot_eur_k}}) | {{year1_other_eur_k}} |
 
-**Year 1 capacity: ~35% Now · ~45% Next · ~20% Later (roadmap in part D)**
+**Now (~{{capacity_now}}).** For the first {{discovery_weeks_word}} weeks, the PM and {{discovery_engineers_word}} engineer observe owners’ reminder decisions. Other engineers prototype, the architect checks data access and QA checks compliance requirements.
+
+**Only after a pass** do engineers build the MVP. **Next (~{{capacity_next}})** the architect designs SAF-T imports and engineers implement them. **Later (~{{capacity_later}})** QA verifies payment outcomes against invoice records.
+
+**If owners rarely send**, pause the build and redirect the team to prevention research. Defer uncommitted acquisition spend. Salaries remain committed.
 
 <!--
 The assignment fixes the Year 1 technical team at {{team_size}} people costing {{team_usd_k}} (≈ {{team_eur_k}}). None of the {{team_size}} is a lawyer, and we add no legal person to the team. Instead we budget {{legal_specialist_eur_k}} for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). This sits alongside {{cloud_eur_k}} for cloud/APIs and {{pilot_eur_k}} for the Porto pilot—bringing total Year 1 spend to {{cost_y1_eur_k}}. For the PM hire we prefer someone with a background in Portuguese commercial law. Years 2 and 3 ({{cost_y2_eur_k}} and {{cost_y3_eur_m}}) keep the same {{team_size}}-person team and the legal specialist and base cloud ({{fixed_other_eur_k}}); the rest grows with customers: {{variable_cost_share}} of revenue for hosting, APIs and support, and {{cac_euros}} to acquire each new customer. The driver table is on the scenarios backup.
 
-The capacity split follows Part D's Now–Next–Later roadmap.
+The shares allocate annual team effort. Discovery comes out of Now. The PM and {{discovery_engineers_word}} engineer can run the test themselves. The others check feasibility with disposable prototypes, review data permissions and identify compliance dependencies with Legal. We hold substantial development until the readout.
+
+If owners send with interest often enough, build recovery. If sends are common but interest is rare, narrow the MVP to relationship-friendly reminders. If sends are scarce, test prevention before committing to a new build. If the sample is short, use the extra recruitment week, then investigate recruitment if still short. Keep production on hold in either case and revisit Next and Later. Only uncommitted expenditure can be avoided.
 -->
 
 ---
@@ -390,9 +395,9 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
   <div class="ms gate" style="grid-column: 5; grid-row: 7">◆ Go/Kill gate</div>
 
   <div class="tl-lane" style="grid-row: 8">Capacity</div>
-  <div class="cap" style="grid-column: 2; grid-row: 8">~35%</div>
-  <div class="cap" style="grid-column: 3 / 5; grid-row: 8">~45%</div>
-  <div class="cap" style="grid-column: 5; grid-row: 8">~20%</div>
+  <div class="cap" style="grid-column: 2; grid-row: 8">~{{capacity_now}}</div>
+  <div class="cap" style="grid-column: 3 / 5; grid-row: 8">~{{capacity_next}}</div>
+  <div class="cap" style="grid-column: 5; grid-row: 8">~{{capacity_later}}</div>
 </div>
 
 <div class="legend"><span class="tag g1">G1 Value</span><span class="tag g2">G2 Adoption</span><span class="tag g3">G3 Prevention groundwork (2029)</span><span class="legend-note">Dashed: experiment · ⟶ phased initiatives</span></div>
@@ -400,9 +405,9 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
 <!--
 Course content: Vision, strategy and roadmap logic.
 
-This is our first year on one page. It turns the 2027 stage of the Strategy into product initiatives, and it fits the capacity split on the Budget slide: about 35% on Now, 45% on Next, 20% on Later.
+This is our first year on one page. It turns the 2027 stage of the Strategy into product initiatives, and it fits the capacity split on the Budget slide: about {{capacity_now}} on Now, {{capacity_next}} on Next, {{capacity_later}} on Later.
 
-In the first quarter we launch the core product in Porto: reminders, the statutory interest and a simple court claim. Now tests only the value hypothesis: do customers charge interest and get paid sooner? At the same time we interview 5 to 10 business owners to test our riskiest assumption: that small firms are afraid to chase their clients. The same interviews validate Ana, who is still a proto-persona.
+If discovery supports recovery, in the first quarter we launch the core product in Porto: reminders, the statutory interest and a simple court claim. Now tests only the value hypothesis: do customers charge interest and get paid sooner? At the same time we interview 5 to 10 business owners to test our riskiest assumption: that small firms are afraid to chase their clients. The same interviews validate Ana, who is still a proto-persona.
 
 In the middle of the year we make it easy to bring invoices in from SAF-T, we reach customers directly and through accountants, we add a basic risk check on public data, and we test whether AI-adapted reminders get paid faster than our templates.
 
