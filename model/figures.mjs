@@ -840,6 +840,80 @@ export function delayedFailurePlan(
 }
 
 const delayedFailure = delayedFailurePlan(base, funnel)
+
+/**
+ * Full commercial rejection (#159; #155 decisions 18, 21, 22, 24): every invoicing platform declines, so the base plan's
+ * platform first payments are removed through December 2029 with no replacement. Direct and accountant first payments,
+ * churn, refunds and costs follow the base plan; SAF-T import and any independent integration bring no acquisitions.
+ * The lost cohorts are carried forward: customers are built from gross additions, so each lost cohort's survivors stay
+ * missing. No platform means no commission.
+ */
+export function rejectionPlan(basePlan = base) {
+  const months = []
+  let close = 0
+  let cash = 0
+  for (const b of basePlan.months) {
+    const open = close
+    const gross = b.gross - b.platformGross
+    const churned = Math.max(0, open - b.pendingRefund) * inputs.churn
+    close = open + gross - churned - b.refunds
+    const active = (open + close) / 2
+    const revenue = active * inputs.price
+    const variable = revenue * variableShare
+    const sup = supportCapacity(active, revenue)
+    const acquisition = gross * inputs.cac
+    const cost = b.fixed + variable + sup.supportExcess + acquisition + b.refundCash
+    const net = revenue - cost
+    cash += net
+    months.push({ ...b, open, close, active, gross, platformGross: 0, churned, revenue, variable, supportExcess: sup.supportExcess, acquisition, commission: 0, commissionCommitted: 0, cost, net, cumulativeCash: cash })
+  }
+  const byYear = (field) => [0, 1, 2].map((y) => sum(months.slice(y * 12, (y + 1) * 12).map((m) => m[field])))
+  const net = byYear('net')
+  const { peakCash, peakMonthIndex } = peakDeficit(months.map((m) => m.net))
+  return {
+    targets: [months[11].close, months[23].close, months[35].close],
+    lostAcquisitions: [0, 1, 2].map((y) => sum(basePlan.months.slice(y * 12, (y + 1) * 12).map((m) => m.platformGross))),
+    newCustomers: byYear('gross'),
+    revenue: byYear('revenue'),
+    costs: byYear('cost'),
+    net,
+    cumulativeNet: sum(net),
+    peakCash,
+    peakCashMonthShort: peakMonthIndex === null ? 'none' : monthLabel(peakMonthIndex, 'short'),
+    arr: months[35].close * 12 * inputs.price,
+    months,
+  }
+}
+
+/**
+ * What accountant-led recovery would need to replace the rejected platform first payments in the year they were lost
+ * (#155 decisions 22, 24, 27). Extra firms refer at the plan's first payments per active firm-month times
+ * `productivityFactor`; each extra first payment costs the base CAC, and each extra firm its recruitment cost. Firms
+ * recruited for 2028 stay active in 2029, so recruitment is paid for the larger year's extra firms. The capacity is a
+ * requirement, not a forecast: it is unproven.
+ */
+export function recoveryRequirements(rejection = rejectionPlan(), funnelData = funnel, opts = inputs.recovery) {
+  const years = [1, 2].map((y) => {
+    const acquisitions = rejection.lostAcquisitions[y]
+    const firmMonths = acquisitions / (funnelData.years[y].accountantPaidPerFirmMonth * opts.productivityFactor)
+    return {
+      acquisitions,
+      introductions: acquisitions / funnelData.introToPaidRate,
+      firmMonths,
+      averageFirms: firmMonths / 12,
+      plannedAverageFirms: funnelData.years[y].firmMonths / 12,
+    }
+  })
+  const firmsRecruited = Math.ceil(Math.max(...years.map((y) => y.averageFirms)))
+  const acquisitions = sum(years.map((y) => y.acquisitions))
+  const acquisitionSpend = acquisitions * inputs.cac
+  const recruitmentSpend = firmsRecruited * opts.recruitmentCostPerFirm
+  const spend = acquisitionSpend + recruitmentSpend
+  return { years, firmsRecruited, acquisitions, acquisitionSpend, recruitmentSpend, spend, costPerAcquisition: spend / acquisitions }
+}
+
+const rejection = rejectionPlan(base)
+const recovery = recoveryRequirements(rejection, funnel)
 const best = plan({ scale: 1 + inputs.bestCustomerUplift })
 const highChurn = Math.round(1000 / inputs.lifetimeMonths) / 1000 // the LTV's churn, as shown: 4.2%
 const sensitivity = {
@@ -1640,6 +1714,31 @@ export const figures = {
   df_spend_avoided_eur_k: eurK(delayedFailure.spendAvoided),
   df_int_delay_months: plain(inputs.delayedFailure.integrationDelayMonths),
   df_acct_productivity: pct(inputs.funnel.downsideAccountantFactor),
+
+  // Full commercial rejection and accountant-led recovery requirements (#159; #155 decisions 18, 21, 22, 24)
+  rej_lost_y2: plain(Math.round(rejection.lostAcquisitions[1])),
+  rej_lost_y3: plain(Math.round(rejection.lostAcquisitions[2])),
+  rej_customers_y2: plain(Math.round(rejection.targets[1])),
+  rej_customers_y3: plain(Math.round(rejection.targets[2])),
+  rej_customer_gap_y3: plain(Math.round(base.targets[2] - rejection.targets[2])),
+  rej_net_y3_eur_k: signedEurK(rejection.net[2]),
+  rej_net_total_eur_k: signedEurK(rejection.cumulativeNet),
+  rej_peak_cash_eur_k: eurK(rejection.peakCash),
+  rej_peak_cash_month: rejection.peakCashMonthShort,
+  rej_arr_y3_eur_m: eurM(rejection.arr),
+  rec_productivity: pct(inputs.recovery.productivityFactor),
+  rec_recruit_cost_eur: eur(inputs.recovery.recruitmentCostPerFirm),
+  rec_intros_y2: plain(Math.round(recovery.years[0].introductions)),
+  rec_intros_y3: plain(Math.round(recovery.years[1].introductions)),
+  rec_firms_y2: plain(Math.round(recovery.years[0].averageFirms)),
+  rec_firms_y3: plain(Math.round(recovery.years[1].averageFirms)),
+  rec_planned_firms_y2: plain(Math.round(recovery.years[0].plannedAverageFirms)),
+  rec_planned_firms_y3: plain(Math.round(recovery.years[1].plannedAverageFirms)),
+  rec_firms_recruited: plain(recovery.firmsRecruited),
+  rec_acquisition_spend_eur_k: eurK(recovery.acquisitionSpend),
+  rec_recruitment_spend_eur_k: eurK(recovery.recruitmentSpend),
+  rec_spend_eur_k: eurK(recovery.spend),
+  rec_cost_per_acquisition_eur: eur(Math.round(recovery.costPerAcquisition)),
 }
 
 // No spaces inside the braces, so a Vue mustache such as `{{ $page }}` is left alone.
