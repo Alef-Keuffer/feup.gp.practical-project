@@ -33,8 +33,8 @@ The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and
   - 2027 (0 → {{target_y1}}, avg ~{{avg_customers_y1}}): {{avg_customers_y1}} × {{price_year_eur}} ≈ **{{revenue_y1_eur_k}}** (Ending ARR: {{arr_y1_eur_k}}).
   - 2028 ({{target_y1}} → {{target_y2}}, avg ~{{avg_customers_y2}}): {{avg_customers_y2}} × {{price_year_eur}} = **{{revenue_y2_eur_k}}** (Ending ARR: {{arr_y2_eur_k}}).
   - 2029 ({{target_y2}} → {{target_y3}}, avg ~{{avg_customers_y3}}): {{avg_customers_y3}} × {{price_year_eur}} = **{{revenue_y3_eur_m}}** (Ending ARR: {{arr_y3_eur_m}}).
-- **Year 1 cost:** the {{cost_y1_eur_k}} budget (Budget slide).
-- **Year 2 and Year 3 cost, from drivers:** the same team, the other fixed costs, {{variable_cost_share}} of cash revenue (the {{gross_margin}} gross margin), and {{cac_eur}} CAC for each new customer: the net new customers plus those replacing a {{churn}} monthly churn ({{churn}} × 12 × average customers).
+- **Year 1 cost:** {{cost_y1_eur_k}} total, built from the same drivers as Years 2 and 3: {{team_eur_k}} team + {{fixed_other_eur_k}} (cloud + retained legal specialist) + {{pilot_admin_eur_k}} pilot administration + {{variable_y1_eur_k}} variable ops ({{variable_cost_share}} of cash revenue) + {{acquisition_y1_eur_k}} acquisition ({{cac_eur}} × {{new_customers_y1}} unique gross additions) + {{pilot_refunds_y1_eur_k}} in-year pilot refunds (replacing the old combined pilot allowance).
+- **Year 2 and Year 3 cost, from drivers:** the same team, the other fixed costs, {{variable_cost_share}} of cash revenue (the {{gross_margin}} gross margin), {{cac_eur}} incremental CAC for each unique gross addition (net new + {{churn}} monthly churn applied to opening customers not exiting via refund + pilot refund replacements), plus {{pilot_refunds_cross_year_eur_k}} of Oct–Dec 2027 cohort refunds maturing in Q1 2028.
 
   | Driver | 2028 | 2029 |
   |---|---|---|
@@ -43,26 +43,27 @@ The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and
   | Team ({{team_size}} people) | {{team_eur_k}} | {{team_eur_k}} |
   | Other fixed costs (retained legal specialist, base cloud) | {{fixed_other_eur_k}} | {{fixed_other_eur_k}} |
   | {{variable_cost_share}} of cash revenue | {{variable_y2_eur_k}} | {{variable_y3_eur_k}} |
-  | New customers: net new + replacing churn | {{net_new_y2}} + {{churned_y2}} = {{new_customers_y2}} | {{net_new_y3}} + {{churned_y3}} = {{new_customers_y3}} |
-  | Acquisition ({{cac_eur}} × new customers) | {{acquisition_y2_eur_k}} | {{acquisition_y3_eur_k}} |
+  | Unique gross additions: net new + churn + pilot refunds | {{net_new_y2}} + {{churned_y2}} + {{refunded_y2}} = {{new_customers_y2}} | {{net_new_y3}} + {{churned_y3}} + {{refunded_y3}} = {{new_customers_y3}} |
+  | Acquisition ({{cac_eur}} × unique gross additions) | {{acquisition_y2_eur_k}} | {{acquisition_y3_eur_k}} |
+  | Cross-year 2027 pilot refunds (Q1 2028) | {{pilot_refunds_cross_year_eur_k}} | €0 |
   | **Total cost** | **{{cost_y2_eur_k}}** | **{{cost_y3_eur_m}}** |
 
 - **Net cash flow:** {{net_y1_eur_k}}, {{net_y2_eur_k}}, {{net_y3_eur_k}}; over 3 years {{revenue_total_eur_m}} − {{cost_total_eur_m}} = **{{net_total_eur_k}}**.
-- **Peak cumulative cash need (Base):** {{net_y1_eur_k}} (Y1) {{net_y2_term_eur_k}} (Y2) = **{{cash_y2_eur_k}}**, at the end of 2028.
+- **Peak cumulative monthly cash need (Base):** **{{peak_cash_eur_k}}**, reached in **{{peak_cash_month}}** (cumulative end-2028 is {{net_y1_eur_k}} {{net_y2_term_eur_k}} = {{cash_y2_eur_k}}, and early 2029 still consumes cash before monthly break-even).
 - **Monthly break-even in 2029**, adding {{net_new_per_month}} customers a month ({{net_new_y3}} ÷ 12): with N customers, {{price_eur}} × N covers ({{team_eur_k}} + {{fixed_other_eur_k}}) ÷ 12, {{variable_cost_share}} of the revenue, and {{cac_eur}} × ({{net_new_per_month}} + {{churn}} × N). So N = ((team + fixed) ÷ 12 + {{cac_eur}} × {{net_new_per_month}}) ÷ ({{price_eur}} × {{gross_margin}} − {{cac_eur}} × {{churn}}) ≈ **{{monthly_break_even}} customers**, reached around **{{break_even_month}} 2029**. The ≈ {{team_break_even}} in `report/strategy.md` covers only the {{team_eur_k}} year-1 team.
 - **Best case** ({{best_uplift}} more customers each year at {{price_eur}}/month: average {{best_avg_customers_y1}}, {{best_avg_customers_y2}}, {{best_avg_customers_y3}}; ending {{best_target_y1}}, {{best_target_y2}}, {{best_target_y3}}):
-  - Y1: {{best_avg_customers_y1}} × {{price_year_eur}} = {{best_revenue_y1_eur_k}} − {{cost_y1_eur_k}} = {{best_net_y1_eur_k}}.
-  - Y2: {{best_avg_customers_y2}} × {{price_year_eur}} ≈ {{best_revenue_y2_eur_k}} − {{best_cost_y2_eur_k}} ({{best_new_customers_y2}} new customers) = {{best_net_y2_eur_k}} (cumulative {{best_cash_y2_eur_k}}, the **peak ≈ {{best_peak_cash_eur_k}}**).
-  - Y3: {{best_avg_customers_y3}} × {{price_year_eur}} = {{best_revenue_y3_eur_m}} − {{best_cost_y3_eur_m}} ({{best_new_customers_y3}} new customers) = **{{best_net_y3_eur_k}}**.
+  - Y1: {{best_avg_customers_y1}} × {{price_year_eur}} = {{best_revenue_y1_eur_k}} − {{best_cost_y1_eur_k}} = {{best_net_y1_eur_k}}.
+  - Y2: {{best_avg_customers_y2}} × {{price_year_eur}} ≈ {{best_revenue_y2_eur_k}} − {{best_cost_y2_eur_k}} ({{best_new_customers_y2}} gross additions) = {{best_net_y2_eur_k}} (cumulative {{best_cash_y2_eur_k}}; monthly **peak ≈ {{best_peak_cash_eur_k}}** in {{best_peak_cash_month}}).
+  - Y3: {{best_avg_customers_y3}} × {{price_year_eur}} = {{best_revenue_y3_eur_m}} − {{best_cost_y3_eur_m}} ({{best_new_customers_y3}} gross additions) = **{{best_net_y3_eur_k}}**.
   - Ending: {{best_target_y3}} × {{price_year_eur}} = **{{best_arr_y3_eur_m}} ARR**.
-- **Sensitivity** (the base case with one driver changed; 2029 net, peak cash need):
+- **Sensitivity** (the base case with one driver changed; 2029 net, peak monthly cash need):
   - CAC {{high_cac_eur}} instead of {{cac_eur}}: **{{high_cac_net_y3_eur_k}}**, {{high_cac_peak_cash_eur_k}}.
   - Churn {{high_churn}} (the LTV's {{lifetime_months}}-month lifetime) instead of {{churn}}: **{{high_churn_net_y3_eur_k}}**, {{high_churn_peak_cash_eur_k}}.
   - Price {{rejected_price_eur}}, the price first proposed: **{{rejected_price_net_y3_eur_k}}**, {{rejected_price_peak_cash_eur_k}}, {{rejected_price_arr_y3_eur_m}} ARR. This is why the price is {{price_eur}}.
-  - The satisfaction guarantee for every new customer from 2028, with {{claim_rate}} claiming {{guarantee_months}} months ({{guarantee_refund_eur}}) back: **{{guarantee_net_y3_eur_k}}**, {{guarantee_peak_cash_eur_k}}.
-- **Satisfaction guarantee (2027 Porto pilot).** After {{guarantee_months}} months, a dissatisfied customer may request a one-time refund of {{guarantee_months}} × {{price_eur}} = {{guarantee_refund_eur}}, regardless of collections. Prompt payment can eliminate late fees. To test whether ongoing client checks and invoice follow-up justify a subscription, measure repeat use and paid retention after the refund window.
-  - Pilot cost at a {{claim_rate}} claim rate: {{target_y1}} × {{claim_rate}} × {{guarantee_refund_eur}} ≈ **{{pilot_refunds_eur_k}}**, paid from the {{pilot_eur_k}} "Porto pilot & accountant GTM" line of the {{cost_y1_eur_k}} Year 1 budget.
-  - The 2028 rule: at the Q4 2027 gate the guarantee continues into 2028 only if the pilot shows it lowers CAC by more than the refunds cost. At a {{claim_rate}} claim rate the refunds cost {{claim_rate}} × {{guarantee_refund_eur}} = {{guarantee_cost_per_customer_eur}} per new customer, so CAC must fall from {{cac_eur}} to about **{{guarantee_cac_eur}}**. The base case carries no guarantee after 2027.
+  - The satisfaction guarantee extended to every new customer from 2028: at {{claim_rate}} base refunds **{{guarantee_net_y3_eur_k}}**, {{guarantee_peak_cash_eur_k}}; at {{refund_stress}} stress **{{guarantee_stress_net_y3_eur_k}}**, {{guarantee_stress_peak_cash_eur_k}}.
+- **Satisfaction guarantee (2027 Porto pilot).** After {{guarantee_months}} months, a dissatisfied customer may request a one-time refund of {{guarantee_months}} × {{price_eur}} = {{guarantee_refund_eur}}, regardless of collections. A full refund ends the subscription (separated from ordinary churn so no customer exits twice); returning firms may resubscribe at {{price_eur}}/month without another guarantee and without counting a second gross acquisition. Planning refund rates: {{refund_best}} best, {{claim_rate}} base, {{refund_adverse}} adverse, {{refund_stress}} stress.
+  - Pilot refund cost at {{claim_rate}} base across {{new_customers_y1}} Year 1 gross additions: **{{pilot_refunds_eur_k}}** total ({{pilot_refunds_y1_eur_k}} in 2027 + {{pilot_refunds_cross_year_eur_k}} maturing in Q1 2028), modeled as its own cash line rather than inside a combined pilot allowance.
+  - The 2028 rule: at the Q4 2027 gate the guarantee continues into 2028 only if the pilot shows it lowers CAC by more than the refunds cost. At a {{claim_rate}} claim rate the direct refund cash is {{claim_rate}} × {{guarantee_refund_eur}} = {{guarantee_cost_per_customer_eur}} per covered gross addition, so CAC must fall from {{cac_eur}} to about **{{guarantee_cac_eur}}** just to offset refund cash. The base case carries no guarantee after 2027.
   - The gate: refunded customers don't count toward the {{gate_customers}} paying customers; customers still inside their {{guarantee_months}}-month window do. The claim rate is a signal for keeping the guarantee, not a kill condition.
   - The retained legal specialist reviews the offer before launch. The customer sends every message and the product takes no share of collections (ADR-0001).
 - **CAC contingency:** 2029 nets zero at a CAC of ({{revenue_y3_eur_m}} − {{team_eur_k}} − {{fixed_other_eur_k}} − {{variable_y3_eur_k}}) ÷ {{new_customers_y3}} ≈ **{{break_even_cac_eur}}**. Above about {{cac_slowdown_eur}}, slow paid growth and lean on accountants.
