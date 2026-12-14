@@ -76,46 +76,330 @@ const roles = Object.values(inputs.team)
 const teamUsd = sum(roles.map((role) => role.count * role.usd))
 // The plan rounds to €10k: $300k × 0.93 = €279k, taken as €280k.
 const teamEur = roundTo(teamUsd * inputs.eurPerUsd, 1e4)
-const year1Cost = teamEur + sum(Object.values(inputs.year1))
 // Years 2 and 3 keep the retained legal specialist and the base cloud.
 const fixedOther = inputs.year1.cloud + inputs.year1.legalSpecialist
+const pilotAdmin = inputs.year1.pilotAdmin
 const variableShare = 1 - inputs.grossMargin
 
-// The satisfaction guarantee's expected refunds per new customer: the claim rate of the first months' price (D21).
+const monthLabel = (monthIndex, style = 'long') =>
+  `${new Date(Date.UTC(2027 + Math.floor(monthIndex / 12), monthIndex % 12)).toLocaleString('en-US', { month: style, timeZone: 'UTC' })} ${2027 + Math.floor(monthIndex / 12)}`
+
+// The satisfaction guarantee's expected refund cash per covered gross addition (D21).
 const guaranteeCost = (price, claimRate = inputs.claimRate) => claimRate * inputs.guaranteeMonths * price
 
 /**
- * The 3-year plan. Year 1 costs its budget; Years 2 and 3 cost the team, the other fixed costs, the variable share of
- * revenue, and the CAC of each new customer (grilling record 2026-12-13, decision 4). `guarantee` adds the satisfaction
- * guarantee's refunds to each new customer from 2028; the 2027 pilot pays its own from the Year 1 budget (D21).
+ * Evaluates the D12 Porto pilot offer-to-payment gate.
+ * Requires at least `pilotMinOffers` (40) completed offers before deciding:
+ * >= 25% continue validation; >= 10% and < 25% investigate; < 10% reconsider.
  */
-function plan({
+export function evaluatePilotOfferGate(paidCount, offerCount = inputs.funnel.pilotMinOffers) {
+  if (offerCount < inputs.funnel.pilotMinOffers) return { status: 'wait', rate: offerCount > 0 ? paidCount / offerCount : 0 }
+  const rate = paidCount / offerCount
+  if (rate >= inputs.funnel.pilotContinueRate) return { status: 'continue', rate }
+  if (rate >= inputs.funnel.pilotInvestigateRate) return { status: 'investigate', rate }
+  return { status: 'reconsider', rate }
+}
+
+/**
+ * Tracks a single customer's subscription, one-time refund eligibility, and gross-acquisition count (D16, D22).
+ * A full refund ends the subscription; resubscription is allowed at standard price with no second guarantee
+ * and no second gross acquisition counted.
+ */
+export function customerAccount() {
+  let grossAcquisitions = 0
+  let active = false
+  let guaranteeUsed = false
+  let refunded = false
+  return {
+    firstPayment({ guaranteeEligible = true } = {}) {
+      if (grossAcquisitions === 0) grossAcquisitions = 1
+      active = true
+      refunded = false
+      return { grossAcquisitions, active, guaranteeEligible: guaranteeEligible && !guaranteeUsed }
+    },
+    claimFullRefund() {
+      if (!active || guaranteeUsed) return { granted: false, active, guaranteeUsed }
+      active = false
+      guaranteeUsed = true
+      refunded = true
+      return { granted: true, active, guaranteeUsed }
+    },
+    resubscribe() {
+      active = true
+      refunded = false
+      return { grossAcquisitions, active, guaranteeEligible: false }
+    },
+    state() {
+      return { grossAcquisitions, active, guaranteeUsed, refunded }
+    },
+  }
+}
+
+/**
+ * The 36-month customer cohort and cash-flow plan (D8, D17, D21, D22, D31, D32).
+ * - Months 1–2 of 2027 have zero paying customers; months 3–12 ramp linearly in monthly net additions, calibrated to
+ *   preserve the Year 1 closing target (300) and mid-month average (120). Years 2 and 3 grow linearly to 2,000 and 8,000.
+ * - Ordinary monthly churn applies to opening customers not already slated to exit via a full guarantee refund (D22),
+ *   so no customer exits twice. Refunds are recognized 3 months after acquisition, including Oct–Dec 2027 cohorts
+ *   maturing in Jan–Mar 2028 (D17).
+ * - Incremental CAC (€60/gross addition) applies from 2027 onward; €5k pilot admin replaces the old €15k allowance (D31, D32).
+ */
+export function plan({
   price = inputs.price,
   scale = 1,
   cac = inputs.cac,
   churn = inputs.churn,
-  guarantee = false,
   claimRate = inputs.claimRate,
+  guarantee = false,
 } = {}) {
   const targets = inputs.targets.map((t) => t * scale)
   const average = inputs.averageCustomers.map((c) => c * scale)
-  const revenue = average.map((c) => c * 12 * price)
-  const netNew = targets.map((t, i) => t - (targets[i - 1] ?? 0))
-  const churned = average.map((c) => c * churn * 12)
-  const newCustomers = netNew.map((n, i) => n + churned[i])
-  const perNewCustomer = cac + (guarantee ? guaranteeCost(price, claimRate) : 0)
-  const variable = revenue.map((r) => r * variableShare)
-  const acquisition = newCustomers.map((n) => n * perNewCustomer)
-  const costs = revenue.map((_, i) => (i === 0 ? year1Cost : teamEur + fixedOther + variable[i] + acquisition[i]))
-  const net = revenue.map((r, i) => r - costs[i])
+
+  // Calibrate months 3–12 net additions: netNew_k = a + d*(k-1) for k=1..10
+  // Constraints: sum(netNew) = targets[0] and mid-month average over 12 months = average[0].
+  const sumCloseY1 = average[0] * 12 + targets[0] / 2
+  const dY1 = (targets[0] / 5 - (2 * sumCloseY1) / 55) / 3
+  const aY1 = (targets[0] / 5 - 9 * dY1) / 2
+
+  const closes = []
+  let current = 0
+  for (let m = 1; m <= 36; m++) {
+    if (m <= 2) current = 0
+    else if (m <= 12) current += aY1 + dY1 * (m - 3)
+    else if (m <= 24) current = targets[0] + (m - 12) * ((targets[1] - targets[0]) / 12)
+    else current = targets[1] + (m - 24) * ((targets[2] - targets[1]) / 12)
+    closes.push(current)
+  }
+
+  const isCovered = (cohortIdx) => cohortIdx >= 0 && (guarantee ? true : cohortIdx < 12)
+  const grossByMonth = []
+  const months = []
   let cash = 0
   let peakCash = 0
-  for (const n of net) peakCash = Math.max(peakCash, -(cash += n))
+  let peakCashMonthIndex = -1
+
+  for (let i = 0; i < 36; i++) {
+    const year = Math.floor(i / 12)
+    const open = i === 0 ? 0 : closes[i - 1]
+    const close = closes[i]
+    const active = (open + close) / 2
+    const refundCohort = i - inputs.guaranteeMonths
+    const refunds = isCovered(refundCohort) ? grossByMonth[refundCohort] * claimRate : 0
+
+    let pendingRefund = 0
+    for (let k = 1; k <= inputs.guaranteeMonths; k++) {
+      const idx = i - k
+      if (isCovered(idx)) pendingRefund += grossByMonth[idx] * claimRate
+    }
+    const churnEligible = Math.max(0, open - pendingRefund)
+    const churned = churnEligible * churn
+    const gross = close - open + churned + refunds
+    grossByMonth.push(gross)
+
+    const revenue = active * price
+    const fixed = (teamEur + fixedOther + (year === 0 ? pilotAdmin : 0)) / 12
+    const variable = revenue * variableShare
+    const acquisition = gross * cac
+    const refundCash = refunds * inputs.guaranteeMonths * price
+    const cost = fixed + variable + acquisition + refundCash
+    const net = revenue - cost
+    cash += net
+    if (-cash > peakCash) {
+      peakCash = -cash
+      peakCashMonthIndex = i
+    }
+
+    months.push({
+      month: i + 1,
+      year: 2027 + year,
+      open,
+      close,
+      active,
+      gross,
+      churned,
+      refunds,
+      pendingRefund,
+      revenue,
+      fixed,
+      variable,
+      acquisition,
+      refundCash,
+      cost,
+      net,
+      cumulativeCash: cash,
+    })
+  }
+
+  const byYear = (field) => [0, 1, 2].map((y) => sum(months.slice(y * 12, (y + 1) * 12).map((m) => m[field])))
+  const opening = [0, targets[0], targets[1]]
+  const netNew = targets.map((t, i) => t - opening[i])
+  const revenue = byYear('revenue')
+  const fixed = byYear('fixed')
+  const variable = byYear('variable')
+  const churned = byYear('churned')
+  const refunds = byYear('refunds')
+  const losses = churned.map((c, i) => c + refunds[i])
+  const newCustomers = byYear('gross')
+  const acquisition = byYear('acquisition')
+  const refundCash = byYear('refundCash')
+  const costs = byYear('cost')
+  const net = byYear('net')
   const arr = targets.map((t) => t * 12 * price)
-  return { targets, average, arr, revenue, netNew, churned, newCustomers, variable, acquisition, costs, net, peakCash }
+
+  return {
+    targets,
+    opening,
+    average,
+    arr,
+    revenue,
+    netNew,
+    churned,
+    refunds,
+    losses,
+    newCustomers,
+    fixed,
+    variable,
+    acquisition,
+    refundCash,
+    costs,
+    net,
+    peakCash,
+    peakCashMonthIndex,
+    peakCashMonth: peakCashMonthIndex >= 0 ? monthLabel(peakCashMonthIndex) : 'none',
+    months,
+  }
+}
+
+/**
+ * Derives channel volumes, active partner periods, required introductions, acquisition spend, and 2028 downside
+ * shortfalls (D4–D6, D14–D16, D23–D25, D33–D34).
+ */
+export function buildFunnel(basePlan) {
+  const { mix, introToOfferRate, offerToPaidRate, accountantQuarterly2027, accountantYearEnd, invoicingLiveByQuarter2028, invoicingDelayedByQuarter2028, invoicingCount2029, downsideAccountantFactor } = inputs.funnel
+  const introToPaidRate = introToOfferRate * offerToPaidRate
+  const introToRetainedRate = introToPaidRate * (1 - inputs.claimRate)
+
+  // Active accounting firm-months: 2027 uses D23 quarterly counts (0/10/20/20 = 150); 2028–2029 use linear
+  // monthly mid-month interpolation between year-end provisional counts (20->100 avg 60 = 720; 100->250 avg 175 = 2,100).
+  const firmMonths = [
+    sum(accountantQuarterly2027) * 3,
+    ((accountantYearEnd[0] + accountantYearEnd[1]) / 2) * 12,
+    ((accountantYearEnd[1] + accountantYearEnd[2]) / 2) * 12,
+  ]
+  const integrationMonths = [
+    0,
+    sum(invoicingLiveByQuarter2028) * 3,
+    invoicingCount2029 * 12,
+  ]
+
+  const years = [0, 1, 2].map((y) => {
+    const gross = basePlan.newCustomers[y]
+    const directGross = gross * mix[y].direct
+    const accountantGross = gross * mix[y].accountant
+    const invoicingGross = gross * mix[y].invoicing
+    const partnerShare = mix[y].accountant + mix[y].invoicing
+
+    // D24: divide gross requirements by intro->offer (75%) and offer->paid (25%) only; refunds are in the cohort model.
+    const offersTotal = gross / offerToPaidRate
+    const introsTotal = gross / introToPaidRate
+    const directLeads = directGross / introToPaidRate
+    const accountantIntros = accountantGross / introToPaidRate
+    const invoicingIntros = invoicingGross / introToPaidRate
+
+    const accountantIntrosPerFirmMonth = accountantIntros / firmMonths[y]
+    const accountantPaidPerFirmMonth = accountantGross / firmMonths[y]
+    const invoicingIntrosPerLiveMonth = integrationMonths[y] > 0 ? invoicingIntros / integrationMonths[y] : 0
+    const invoicingPaidPerLiveMonth = integrationMonths[y] > 0 ? invoicingGross / integrationMonths[y] : 0
+
+    // D16: report CAC per gross acquisition (€60) and per retained acquisition (excluding full refunds).
+    const retainedGross = y === 0 ? gross * (1 - inputs.claimRate) : gross
+    const effectiveRetainedCac = basePlan.acquisition[y] / retainedGross
+
+    return {
+      year: 2027 + y,
+      gross,
+      directGross,
+      accountantGross,
+      invoicingGross,
+      partnerShare,
+      offersTotal,
+      introsTotal,
+      directLeads,
+      accountantIntros,
+      invoicingIntros,
+      firmMonths: firmMonths[y],
+      accountantYearEnd: accountantYearEnd[y],
+      accountantIntrosPerFirmMonth,
+      accountantPaidPerFirmMonth,
+      integrationMonths: integrationMonths[y],
+      invoicingIntrosPerLiveMonth,
+      invoicingPaidPerLiveMonth,
+      acquisitionSpend: basePlan.acquisition[y],
+      effectiveRetainedCac,
+    }
+  })
+
+  // 2028 Downside cases (D25, D34): remove unavailable integration-months at planned productivity without compression
+  // or backfill to other channels; optionally apply the D20 50% accountant productivity shock once.
+  const expandQuarterly = (q) => q.flatMap((n) => [n, n, n])
+  const liveBase28 = expandQuarterly(invoicingLiveByQuarter2028)
+  const liveDelayed28 = expandQuarterly(invoicingDelayedByQuarter2028)
+  const invPerLiveMonth28 = years[1].invoicingPaidPerLiveMonth
+  const accPerFirmMonth28 = years[1].accountantPaidPerFirmMonth
+
+  const simulate2028Downside = ({ delayIntegrations = false, accountantFactor = 1 } = {}) => {
+    const live = delayIntegrations ? liveDelayed28 : liveBase28
+    let open = basePlan.targets[0]
+    let totalGross = 0
+    let lostInvoicing = 0
+    let lostAccountant = 0
+
+    for (let k = 0; k < 12; k++) {
+      const m = basePlan.months[12 + k]
+      const firmsMid = accountantYearEnd[0] + (k + 0.5) * ((accountantYearEnd[1] - accountantYearEnd[0]) / 12)
+      const invLoss = (liveBase28[k] - live[k]) * invPerLiveMonth28
+      const accLoss = (1 - accountantFactor) * firmsMid * accPerFirmMonth28
+      const gross = m.gross - invLoss - accLoss
+      const churned = Math.max(0, open - m.pendingRefund) * inputs.churn
+      open = open + gross - churned - m.refunds
+      totalGross += gross
+      lostInvoicing += invLoss
+      lostAccountant += accLoss
+    }
+
+    const actualInvoicing = years[1].invoicingGross - lostInvoicing
+    const actualAccountant = years[1].accountantGross - lostAccountant
+    const actualPartnerShare = (actualInvoicing + actualAccountant) / totalGross
+    return {
+      liveMonths: sum(live),
+      unavailableMonths: sum(liveBase28) - sum(live),
+      gross: totalGross,
+      grossShortfall: years[1].gross - totalGross,
+      invoicingGross: actualInvoicing,
+      invoicingShortfall: lostInvoicing,
+      accountantGross: actualAccountant,
+      accountantShortfall: lostAccountant,
+      closing: open,
+      closingShortfall: basePlan.targets[1] - open,
+      partnerShare: actualPartnerShare,
+    }
+  }
+
+  return {
+    introToOfferRate,
+    offerToPaidRate,
+    introToPaidRate,
+    introToRetainedRate,
+    years,
+    downside2028: {
+      integrationDelayOnly: simulate2028Downside({ delayIntegrations: true, accountantFactor: 1 }),
+      delayAndAccountantShock: simulate2028Downside({ delayIntegrations: true, accountantFactor: downsideAccountantFactor }),
+    },
+  }
 }
 
 const base = plan()
+const funnel = buildFunnel(base)
 const best = plan({ scale: 1 + inputs.bestCustomerUplift })
 const highChurn = Math.round(1000 / inputs.lifetimeMonths) / 1000 // the LTV's churn, as shown: 4.2%
 const sensitivity = {
@@ -134,7 +418,7 @@ const netNewPerMonth = base.netNew[2] / 12
 const breakEven =
   ((teamEur + fixedOther) / 12 + inputs.cac * netNewPerMonth) /
   (inputs.price * inputs.grossMargin - inputs.cac * inputs.churn)
-const breakEvenMonthIndex = Math.ceil((breakEven - base.targets[1]) / netNewPerMonth) - 1
+const breakEvenMonthIndex = base.months.findIndex((m, idx) => idx >= 24 && m.net >= 0) - 24
 // The deck says "{{break_even_month}} 2029", so a break-even outside 2029 must not print a month.
 if (breakEvenMonthIndex < 0 || breakEvenMonthIndex > 11) throw new Error('The monthly break-even is no longer in 2029: reword the deck and the report')
 const breakEvenMonth = new Date(Date.UTC(2029, breakEvenMonthIndex)).toLocaleString('en-US', { month: 'long', timeZone: 'UTC' })
@@ -148,21 +432,27 @@ const lateInterest = (lateCash * inputs.statutoryRate * inputs.averageDaysLate) 
 const margin = inputs.price * inputs.grossMargin
 const ltv = margin * inputs.lifetimeMonths
 
-// The satisfaction guarantee (D21): the refund, its expected cost per new customer, the CAC it must bring the channel
-// CAC below to pay for itself (rounded down, so "about" never overstates it), and its cost in the 2027 pilot.
+// The satisfaction guarantee (D21, D22): the refund, its expected cost per covered gross addition, the CAC it must
+// bring the channel CAC below to pay for itself, and its 2027 pilot cohort cost (in-year + Q1 2028 cross-year).
 const guaranteeRefund = inputs.guaranteeMonths * inputs.price
 const guaranteeMetrics = (claimRate) => {
+  const p = claimRate === inputs.claimRate ? base : plan({ claimRate })
   const costPerCustomer = guaranteeCost(inputs.price, claimRate)
   return {
     costPerCustomer,
     cacBreakEven: Math.floor(inputs.cac - costPerCustomer),
-    pilotRefunds: base.targets[0] * costPerCustomer,
+    pilotRefundsInYear: p.refundCash[0],
+    pilotRefundsCrossYear: p.refundCash[1],
+    pilotRefunds: p.refundCash[0] + p.refundCash[1],
   }
 }
 const guaranteeBest = guaranteeMetrics(inputs.claimRateBest)
 const guaranteeBase = guaranteeMetrics(inputs.claimRate)
 const guaranteeAdverse = guaranteeMetrics(inputs.claimRateAdverse)
 const guaranteeStress = guaranteeMetrics(inputs.claimRateStress)
+const pilotRefundsInYear = guaranteeBase.pilotRefundsInYear
+const pilotRefundsCrossYear = guaranteeBase.pilotRefundsCrossYear
+const pilotRefundsTotal = guaranteeBase.pilotRefunds
 
 // Porto pilot willingness-to-pay & funnel (D12, D16, D24).
 const nonRefundRate = 1 - inputs.claimRate
@@ -312,8 +602,9 @@ export const figures = {
   eur_per_usd: plain(inputs.eurPerUsd),
   cloud_eur_k: eurK(inputs.year1.cloud),
   legal_specialist_eur_k: eurK(inputs.year1.legalSpecialist),
-  pilot_eur_k: eurK(inputs.year1.pilot),
-  year1_other_eur_k: eurK(year1Cost - teamEur),
+  pilot_admin_eur_k: eurK(pilotAdmin),
+  year1_other_eur_k: eurK(base.costs[0] - teamEur),
+  variable_y1_eur_k: eurK(base.variable[0], 1),
 
   // The yearly table, base case
   target_y1: plain(base.targets[0]),
@@ -335,29 +626,123 @@ export const figures = {
   net_y3_eur_k: signedEurK(base.net[2]),
   net_total_eur_k: signedEurK(sum(base.net)),
 
-  // The Year 2 and Year 3 cost drivers
+  // Customer cohort reconciliation and cost drivers (2027–2029)
   fixed_other_eur_k: eurK(fixedOther),
   variable_cost_share: pct(variableShare),
   churn: pct(inputs.churn),
   variable_y2_eur_k: eurK(base.variable[1]),
   variable_y3_eur_k: eurK(base.variable[2]),
+  net_new_y1: plain(base.netNew[0]),
   net_new_y2: plain(base.netNew[1]),
   net_new_y3: plain(base.netNew[2]),
+  churned_y1: plain(Math.round(base.churned[0])),
   churned_y2: plain(Math.round(base.churned[1])),
   churned_y3: plain(Math.round(base.churned[2])),
+  refunded_y1: plain(Math.round(base.refunds[0])),
+  refunded_y2: plain(Math.round(base.refunds[1])),
+  refunded_y3: plain(Math.round(base.refunds[2])),
+  refunded_y1_cohort_total: plain(Math.round(base.refunds[0] + base.refunds[1])),
+  losses_y1: plain(Math.round(base.losses[0])),
+  losses_y2: plain(Math.round(base.losses[1])),
+  losses_y3: plain(Math.round(base.losses[2])),
+  new_customers_y1: plain(Math.round(base.newCustomers[0])),
   new_customers_y2: plain(Math.round(base.newCustomers[1])),
   new_customers_y3: plain(Math.round(base.newCustomers[2])),
+  acquisition_y1_eur_k: eurK(base.acquisition[0]),
   acquisition_y2_eur_k: eurK(base.acquisition[1]),
   acquisition_y3_eur_k: eurK(base.acquisition[2]),
 
   // Break-even and peak cash
   peak_cash_eur_k: eurK(base.peakCash),
+  peak_cash_month: base.peakCashMonth,
   net_new_per_month: plain(netNewPerMonth),
   monthly_break_even: plain(roundTo(breakEven, 10)),
   break_even_month: breakEvenMonth,
   team_break_even: plain(roundTo(teamEur / priceYear, 10)),
   break_even_cac_eur: eur(Math.round(breakEvenCac)),
   cac_slowdown_eur: eur(cacSlowdown),
+
+  // Acquisition funnel (issue #132: D4–D6, D12, D14–D16, D23–D25, D33–D34)
+  mix_direct_y1: pct(inputs.funnel.mix[0].direct),
+  mix_acc_y1: pct(inputs.funnel.mix[0].accountant),
+  mix_inv_y1: pct(inputs.funnel.mix[0].invoicing),
+  mix_direct_y2: pct(inputs.funnel.mix[1].direct),
+  mix_acc_y2: pct(inputs.funnel.mix[1].accountant),
+  mix_inv_y2: pct(inputs.funnel.mix[1].invoicing),
+  mix_partner_y2: pct(funnel.years[1].partnerShare),
+  mix_direct_y3: pct(inputs.funnel.mix[2].direct),
+  mix_acc_y3: pct(inputs.funnel.mix[2].accountant),
+  mix_inv_y3: pct(inputs.funnel.mix[2].invoicing),
+  mix_partner_y3: pct(funnel.years[2].partnerShare),
+
+  gross_direct_y1: plain(Math.round(funnel.years[0].directGross)),
+  gross_acc_y1: plain(Math.round(funnel.years[0].accountantGross)),
+  gross_inv_y1: plain(Math.round(funnel.years[0].invoicingGross)),
+  gross_direct_y2: plain(Math.round(funnel.years[1].directGross)),
+  gross_acc_y2: plain(Math.round(funnel.years[1].accountantGross)),
+  gross_inv_y2: plain(Math.round(funnel.years[1].invoicingGross)),
+  gross_direct_y3: plain(Math.round(funnel.years[2].directGross)),
+  gross_acc_y3: plain(Math.round(funnel.years[2].accountantGross)),
+  gross_inv_y3: plain(Math.round(funnel.years[2].invoicingGross)),
+
+  intro_to_offer_rate: pct(funnel.introToOfferRate),
+  offer_to_paid_rate: pct(funnel.offerToPaidRate),
+  intro_to_paid_rate: pct(funnel.introToPaidRate, 2),
+  intro_to_retained_rate: pct(funnel.introToRetainedRate, 2),
+  pilot_min_offers: plain(inputs.funnel.pilotMinOffers),
+  pilot_investigate_rate: pct(inputs.funnel.pilotInvestigateRate),
+
+  offers_y1: plain(Math.round(funnel.years[0].offersTotal)),
+  offers_y2: plain(Math.round(funnel.years[1].offersTotal)),
+  offers_y3: plain(Math.round(funnel.years[2].offersTotal)),
+  leads_total_y1: plain(Math.round(funnel.years[0].introsTotal)),
+  leads_total_y2: plain(Math.round(funnel.years[1].introsTotal)),
+  leads_total_y3: plain(Math.round(funnel.years[2].introsTotal)),
+  leads_direct_y1: plain(Math.round(funnel.years[0].directLeads)),
+  leads_direct_y2: plain(Math.round(funnel.years[1].directLeads)),
+  leads_direct_y3: plain(Math.round(funnel.years[2].directLeads)),
+  intros_acc_y1: plain(Math.round(funnel.years[0].accountantIntros)),
+  intros_acc_y2: plain(Math.round(funnel.years[1].accountantIntros)),
+  intros_acc_y3: plain(Math.round(funnel.years[2].accountantIntros)),
+  intros_inv_y2: plain(Math.round(funnel.years[1].invoicingIntros)),
+  intros_inv_y3: plain(Math.round(funnel.years[2].invoicingIntros)),
+
+  firms_y1: plain(inputs.funnel.accountantYearEnd[0]),
+  firms_y2: plain(inputs.funnel.accountantYearEnd[1]),
+  firms_y3: plain(inputs.funnel.accountantYearEnd[2]),
+  firm_months_y1: plain(funnel.years[0].firmMonths),
+  firm_months_y2: plain(funnel.years[1].firmMonths),
+  firm_months_y3: plain(funnel.years[2].firmMonths),
+  acc_intros_per_firm_mo_y1: fixed(funnel.years[0].accountantIntrosPerFirmMonth, 1),
+  acc_intros_per_firm_mo_y2: fixed(funnel.years[1].accountantIntrosPerFirmMonth, 1),
+  acc_intros_per_firm_mo_y3: fixed(funnel.years[2].accountantIntrosPerFirmMonth, 1),
+  acc_paid_per_firm_mo_y1: fixed(funnel.years[0].accountantPaidPerFirmMonth, 1),
+  acc_paid_per_firm_mo_y2: fixed(funnel.years[1].accountantPaidPerFirmMonth, 1),
+  acc_paid_per_firm_mo_y3: fixed(funnel.years[2].accountantPaidPerFirmMonth, 1),
+
+  inv_months_y2: plain(funnel.years[1].integrationMonths),
+  inv_months_y3: plain(funnel.years[2].integrationMonths),
+  inv_intros_per_mo_y2: plain(Math.round(funnel.years[1].invoicingIntrosPerLiveMonth)),
+  inv_intros_per_mo_y3: plain(Math.round(funnel.years[2].invoicingIntrosPerLiveMonth)),
+  inv_paid_per_mo_y2: plain(Math.round(funnel.years[1].invoicingPaidPerLiveMonth)),
+  inv_paid_per_mo_y3: plain(Math.round(funnel.years[2].invoicingPaidPerLiveMonth)),
+
+  cac_retained_y1_eur: `€${fixed(funnel.years[0].effectiveRetainedCac, 0)}`,
+
+  // 2028 downside (D25, D34: no compression, no backfill)
+  delay_inv_months_y2: plain(funnel.downside2028.integrationDelayOnly.liveMonths),
+  delay_inv_unavail_months_y2: plain(funnel.downside2028.integrationDelayOnly.unavailableMonths),
+  delay_inv_gross_y2: plain(Math.round(funnel.downside2028.integrationDelayOnly.invoicingGross)),
+  delay_gross_shortfall_y2: plain(Math.round(funnel.downside2028.integrationDelayOnly.grossShortfall)),
+  delay_close_y2: plain(Math.round(funnel.downside2028.integrationDelayOnly.closing)),
+  delay_close_shortfall_y2: plain(Math.round(funnel.downside2028.integrationDelayOnly.closingShortfall)),
+  delay_partner_share_y2: pct(funnel.downside2028.integrationDelayOnly.partnerShare, 1),
+
+  downside_gross_y2: plain(Math.round(funnel.downside2028.delayAndAccountantShock.gross)),
+  downside_gross_shortfall_y2: plain(Math.round(funnel.downside2028.delayAndAccountantShock.grossShortfall)),
+  downside_close_y2: plain(Math.round(funnel.downside2028.delayAndAccountantShock.closing)),
+  downside_close_shortfall_y2: plain(Math.round(funnel.downside2028.delayAndAccountantShock.closingShortfall)),
+  downside_partner_share_y2: pct(funnel.downside2028.delayAndAccountantShock.partnerShare, 1),
 
   // Outcome data a year: the customers at the end of the year, each with its late invoices (decision 14, issue #34)
   late_invoices_per_month: word(inputs.lateInvoicesPerMonth),
@@ -414,6 +799,9 @@ export const figures = {
   claim_rate: pct(inputs.claimRate),
   claim_rate_adverse: pct(inputs.claimRateAdverse),
   claim_rate_stress: pct(inputs.claimRateStress),
+  refund_best: pct(inputs.refundRates.best),
+  refund_adverse: pct(inputs.refundRates.adverse),
+  refund_stress: pct(inputs.refundRates.stress),
   guarantee_months: plain(inputs.guaranteeMonths),
   guarantee_refund_eur: eur(guaranteeRefund),
   guarantee_refund_euros: euros(guaranteeRefund),
@@ -426,7 +814,9 @@ export const figures = {
   guarantee_cac_adverse_eur: eur(guaranteeAdverse.cacBreakEven),
   guarantee_cac_stress_eur: eur(guaranteeStress.cacBreakEven),
   pilot_refunds_best_eur_k: eurK(guaranteeBest.pilotRefunds, 1),
-  pilot_refunds_eur_k: eurK(guaranteeBase.pilotRefunds, 1),
+  pilot_refunds_y1_eur_k: eurK(pilotRefundsInYear, 1),
+  pilot_refunds_cross_year_eur_k: eurK(pilotRefundsCrossYear, 1),
+  pilot_refunds_eur_k: eurK(pilotRefundsTotal, 1),
   pilot_refunds_adverse_eur_k: eurK(guaranteeAdverse.pilotRefunds, 1),
   pilot_refunds_stress_eur_k: eurK(guaranteeStress.pilotRefunds, 1),
   guarantee_best_net_y3_eur_k: signedEurK(sensitivity.guaranteeBest.net[2]),
@@ -441,16 +831,13 @@ export const figures = {
   // Porto pilot willingness-to-pay test & funnel (D3, D12, D15, D16, D24, D35)
   retention_target_6m: pct(inputs.retentionTarget6m),
   pilot_offer_window_days: plain(inputs.pilotOfferWindowDays),
-  pilot_min_offers: plain(inputs.pilotMinOffers),
   pilot_continue_conversion: pct(inputs.pilotContinueConversion),
   pilot_investigate_conversion: pct(inputs.pilotInvestigateConversion),
   pilot_continue_payments: plain(pilotContinuePayments),
   pilot_investigate_payments: plain(pilotInvestigatePayments),
   pilot_investigate_max_payments: plain(pilotContinuePayments - 1),
   qualification_overdue_days: plain(inputs.qualificationOverdueDays),
-  intro_to_offer_rate: pct(inputs.introToOfferRate),
   non_refund_rate: pct(nonRefundRate),
-  intro_to_paid_rate: pct(introToPaidRate, 2),
   combined_yield: pct(combinedYield, 4),
   combined_yield_2dp: pct(combinedYield, 2),
   retained_cac_eur: eur(Math.round(retainedCac)),
@@ -477,7 +864,7 @@ export const figures = {
   discovery_remaining_engineers: plain(inputs.team.engineer.count - inputs.discoveryEngineers),
   prospect_overdue_window_days: plain(inputs.prospectOverdueWindowDays),
 
-  // Year-1 Go/Kill gate (Q4 2027) and Q4 2028 stage-gate scenarios (D10, D13, D26, D27, D35, D36, D37)
+  // Year-1 Go/Kill gate (Q4 2027) and Q4 2028 stage-gate scenarios (D10, D13, D19, D26, D27, D35, D36, D37)
   gate_customers: plain(inputs.gateCustomers),
   gate_charging_share: pct(inputs.gateChargingShare),
   gate_speed_improvement: pct(inputs.gateSpeedImprovement),
@@ -489,13 +876,16 @@ export const figures = {
   gate_min_late_invoices: plain(inputs.gateMinLateInvoicesPerPeriod),
   gate_unpaid_days: plain(inputs.gateUnpaidSafeguardDays),
   strategy_charging_target: pct(inputs.strategyChargingTarget),
+  gate_y2_customers: plain(inputs.gate2028Customers),
+  gate_y2_partner_share: pct(inputs.gate2028PartnerShare),
+  gate_y2_max_cac_eur: eur(inputs.gate2028MaxCac),
+  gate_y2_max_churn: pct(inputs.gate2028MaxChurn),
+  gate_y2_min_integrations: plain(inputs.gate2028MinIntegrations),
   cost_y1_y2_eur_k: eurK(base.costs[0] + base.costs[1]),
   stop_y2_base_cash_eur_k: eurK(-(base.net[0] + base.net[1])),
   stop_y2_high_cac_cash_eur_k: eurK(-(sensitivity.highCac.net[0] + sensitivity.highCac.net[1])),
 
   // Accountant referral channel & funnel throughput (Issue #134)
-  new_customers_y1: plain(Math.round(base.newCustomers[0])),
-  churned_y1: plain(Math.round(base.churned[0])),
   direct_share_y1: pct(inputs.channelMix.direct[0]),
   direct_share_y2: pct(inputs.channelMix.direct[1]),
   direct_share_y3: pct(inputs.channelMix.direct[2]),
@@ -547,11 +937,13 @@ export const figures = {
   best_revenue_y1_eur_k: eurK(best.revenue[0]),
   best_revenue_y2_eur_k: eurK(best.revenue[1]),
   best_revenue_y3_eur_m: eurM(best.revenue[2]),
+  best_cost_y1_eur_k: eurK(best.costs[0]),
   best_cost_y2_eur_k: eurK(best.costs[1]),
   best_cost_y3_eur_m: eurM(best.costs[2]),
   best_net_y1_eur_k: signedEurK(best.net[0]),
   best_net_y2_eur_k: signedEurK(best.net[1]),
   best_cash_y2_eur_k: signedEurK(best.net[0] + best.net[1]),
+  best_peak_cash_month: best.peakCashMonth,
   best_new_customers_y2: plain(Math.round(best.newCustomers[1])),
   best_new_customers_y3: plain(Math.round(best.newCustomers[2])),
   unicorn_arr_usd_m: `$${plain(unicornArr / 1e6)} M`,

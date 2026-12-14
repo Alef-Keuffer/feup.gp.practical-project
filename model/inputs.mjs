@@ -16,29 +16,31 @@ export const inputs = {
     qa: { count: 1, usd: 35000 },
   },
   eurPerUsd: 0.93, // ~0.93 EUR/USD, the team's rate in the deck's Budget footer; no dated source
-  // Year-1 cost lines besides the team, €. Team estimates.
-  year1: { cloud: 15000, legalSpecialist: 15000, pilot: 15000 },
-  // 2028 and 2029 cost are built from these drivers in `plan()`, model/figures.mjs (grilling record 2026-12-13, decision 4).
+  // Year-1 fixed cost lines besides the team, €. Team estimates (D31, D32: €5k non-acquisition pilot admin replaces
+  // the old €15k combined pilot allowance; acquisition and refunds are modeled explicitly from 2027 onward).
+  year1: { cloud: 15000, legalSpecialist: 15000, pilotAdmin: 5000 },
+  // 2027–2029 costs and monthly cash flows are built from these drivers in `plan()`, model/figures.mjs (D8, D17, D31).
 
   // Unit economics. Common SaaS benchmarks: team assumptions, no source.
   grossMargin: 0.8,
-  cac: 60, // € per customer, accountant / invoicing-partner channel target
+  cac: 60, // € per gross acquisition (incremental CAC target, D16/D31)
   paidAdsCac: [150, 300], // € per customer, paid ads
   lifetimeMonths: 24, // conservative average lifetime
-  churn: 0.03, // monthly, the target on the Stakeholders slide (< 3%)
+  churn: 0.03, // monthly, applied to opening customers not exiting via refund (D17, D22)
 
   // The best case: faster partner attach, at the same price. Team assumption.
   bestCustomerUplift: 0.25,
   // Sensitivity rows on the scenarios backup. Grilling record 2026-12-13, decision 6. The churn row is the LTV's lifetime.
   highCac: 90, // € per customer
   rejectedPrice: 15, // €/month, the price first proposed (ADR-0005)
-  // The satisfaction guarantee: the first `guaranteeMonths` are refunded to `claimRate` of new customers.
-  // D21 (14 Dec 2026): 5% best, 15% base, 30% adverse, 50% stress (replaces the earlier 50% base assumption).
+  // Satisfaction guarantee (D21, D22): 2027 Porto pilot only in base case; one-time full refund of `guaranteeMonths`
+  // recognized after 3 months (including year-crossing cohorts). Planning assumptions: 5% best, 15% base, 30% adverse, 50% stress.
   guaranteeMonths: 3,
   claimRateBest: 0.05,
   claimRate: 0.15,
   claimRateAdverse: 0.3,
   claimRateStress: 0.5,
+  refundRates: { best: 0.05, base: 0.15, adverse: 0.3, stress: 0.5 },
 
   // Porto pilot willingness-to-pay test and funnel rules (14 Dec 2026: D3, D12, D15, D16, D24, D35, D37).
   // Planning decisions, not observed results.
@@ -56,6 +58,33 @@ export const inputs = {
   speedGateMinCustomers: 30, // D27/D37: minimum comparable customers for payment-speed route
   speedGateImprovement: 0.3, // D27/D37: >= 30% median customer-level improvement
 
+  // Acquisition funnel planning assumptions (issue #132: D4–D5, D12, D14, D23–D25, D33–D34; not observed results).
+  funnel: {
+    // Channel shares of unique gross additions for 2027, 2028, 2029 (direct / accounting firms / invoicing integrations).
+    mix: [
+      { direct: 0.4, accountant: 0.6, invoicing: 0 },
+      { direct: 0.3, accountant: 0.45, invoicing: 0.25 },
+      { direct: 0.2, accountant: 0.3, invoicing: 0.5 },
+    ],
+    // Conversion rates (D24): qualified intro -> eligible offer, eligible offer -> first payment (gross acquisition).
+    introToOfferRate: 0.75,
+    offerToPaidRate: 0.25,
+    // Pilot offer-to-payment gate (D12): minimum completed offers and pass/investigate thresholds.
+    pilotMinOffers: 40,
+    pilotContinueRate: 0.25,
+    pilotInvestigateRate: 0.1,
+    // Active accounting firms (D23, D33): 2027 quarterly (0/10/20/20 = 150 firm-months); year-end 20, 100, 250.
+    accountantQuarterly2027: [0, 10, 20, 20],
+    accountantYearEnd: [20, 100, 250],
+    // Invoicing integrations (D25): 0 in 2027; 1st live Q2 2028 (9 mo) + 2nd live Q3 2028 (6 mo) = 15 live months;
+    // both live all 2029 = 24 live months. Delayed-failure case shifts each by 6 months (3 live months in 2028).
+    invoicingLiveByQuarter2028: [0, 1, 2, 2],
+    invoicingDelayedByQuarter2028: [0, 0, 0, 1],
+    invoicingCount2029: 2,
+    // Downside accountant productivity multiplier (D20/D34, applied once without backfilling other channels).
+    downsideAccountantFactor: 0.5,
+  },
+
   // Q1 2027 pre-build discovery (issue #124, decisions D1, D2, D11, D15).
   discoveryOwners: 10, // eligible owners observed, one real overdue invoice decision each (D1)
   discoveryInterestSendsMin: 4, // actual sends with interest to advance recovery (D1)
@@ -65,8 +94,8 @@ export const inputs = {
   discoveryEngineers: 1, // engineer paired with the PM during discovery (D2)
   prospectOverdueWindowDays: 90, // overdue-invoice lookback for a qualified pilot prospect (D15)
 
-  // Year-1 Go/Kill gate thresholds (Q4 2027) and Strategy aspiration.
-  // Go/No-go slide; grilling record docs/grilling/2026-12-13-issue-63.md, decision 7; issue #124 (D13, D26, D27, D35, D36, D37).
+  // Year-1 Go/Kill gate thresholds (Q4 2027), Year-2 expansion gate (Q4 2028, D19), and Strategy aspiration.
+  // Go/No-go slide; grilling record docs/grilling/2026-12-13-issue-63.md, decision 7; issues #124 and #132.
   gateCustomers: 150,
   gateChargingShare: 0.3,
   gateSpeedImprovement: 0.3, // median customer-level reduction in days late (D13, D27)
@@ -78,6 +107,11 @@ export const inputs = {
   gateMinLateInvoicesPerPeriod: 5, // min comparable late invoices in each period (D26, D35)
   gateUnpaidSafeguardDays: 30, // overdue invoices still unpaid after N days safeguard (D37)
   strategyChargingTarget: 0.5, // 2027 Strategy aspiration, kept separate from the 30% gate floor (D13)
+  gate2028Customers: 1500,
+  gate2028PartnerShare: 0.5,
+  gate2028MaxCac: 75,
+  gate2028MaxChurn: 0.03,
+  gate2028MinIntegrations: 1,
 
   // Accountant referral channel & throughput assumptions (Issue #134; 14 Dec 2026 decisions D4–D6, D14, D23, D33).
   // Reuses D12/D15/D16/D21/D24 pilot rules above. Planning assumptions only — not observed results; no signed partnerships.
