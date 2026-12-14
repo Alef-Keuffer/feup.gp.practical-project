@@ -14,8 +14,11 @@ import {
   fill,
   figures,
   passesPaymentSpeedRoute,
+  peakDeficit,
   plan,
   requiredQualifiedIntroductions,
+  signedEurK,
+  supportCapacity,
   trackGuaranteeLifecycle,
 } from './figures.mjs'
 
@@ -77,16 +80,21 @@ test('the base-case yearly table', pinned({
   revenue_y2_eur_k: '€262k',
   revenue_y3_eur_m: '€1.14 M',
   revenue_total_eur_m: '€1.43 M',
-  cost_y1_eur_k: '€345k',
-  cost_y2_eur_k: '€490k',
+  cost_y1_eur_k: '€357k',
+  cost_y2_eur_k: '€491k',
   cost_y3_eur_m: '€1.00 M',
-  cost_total_eur_m: '€1.84 M',
-  net_y1_eur_k: '−€317k',
-  net_y2_eur_k: '−€228k',
+  cost_total_eur_m: '€1.85 M',
+  net_y1_eur_k: '−€329k',
+  net_y2_eur_k: '−€229k',
   net_y3_eur_k: '+€139k',
-  net_total_eur_k: '−€406k',
-  year1_other_eur_k: '€65k',
+  net_total_eur_k: '−€419k',
+  net_total_abs_eur_k: '€419k',
+  year1_other_eur_k: '€77k',
+  y1_net_cash_used_eur_k: '€329k',
   pilot_admin_eur_k: '€5k',
+  support_excess_y1_eur_k: '€11.8k',
+  support_excess_y2_eur_k: '€1.5k',
+  support_excess_y3_eur_k: '€0k',
 }))
 
 test('the 2027–2029 cohort and cost drivers', pinned({
@@ -118,10 +126,12 @@ test('the 2027–2029 cohort and cost drivers', pinned({
 }))
 
 test('peak cash and the monthly break-even', pinned({
-  peak_cash_eur_k: '€606k',
+  peak_cash_eur_k: '€619k',
   peak_cash_month: 'April 2029',
+  peak_cash_month_short: 'Apr 2029',
+  y3_early_burn_eur_k: '€61k',
   net_new_per_month: '500',
-  monthly_break_even: '4,170',
+  monthly_break_even: '4,130',
   break_even_month: 'May',
   team_break_even: '1,230',
 }))
@@ -149,21 +159,25 @@ test('the scenarios and sensitivity table', pinned({
   best_target_y2: '2,500',
   best_target_y3: '10,000',
   best_net_y3_eur_k: '+€252k',
-  best_peak_cash_eur_k: '€575k',
+  best_peak_cash_eur_k: '€587k',
   best_peak_cash_month: 'March 2029',
+  best_peak_cash_month_short: 'Mar 2029',
   best_arr_y3_eur_m: '€2.28 M',
   net_y3_eur_k: '+€139k',
-  peak_cash_eur_k: '€606k',
-  cost_y1_eur_k: '€345k',
+  peak_cash_eur_k: '€619k',
+  cost_y1_eur_k: '€357k',
   high_cac_eur: '€90',
   high_cac_net_y3_eur_k: '−€92k',
-  high_cac_peak_cash_eur_k: '€782k',
+  high_cac_peak_cash_eur_k: '€796k',
+  high_cac_peak_cash_month: 'Jul 2029',
   high_churn: '4.2%',
   high_churn_net_y3_eur_k: '+€98k',
-  high_churn_peak_cash_eur_k: '€626k',
+  high_churn_peak_cash_eur_k: '€639k',
+  high_churn_peak_cash_month: 'May 2029',
   rejected_price_eur: '€15',
   rejected_price_net_y3_eur_k: '−€53k',
-  rejected_price_peak_cash_eur_k: '€713k',
+  rejected_price_peak_cash_eur_k: '€728k',
+  rejected_price_peak_cash_month: 'Jul 2029',
   rejected_price_arr_y3_eur_m: '€1.44 M',
   claim_rate: '15%',
   claim_rate_best: '5%',
@@ -173,9 +187,13 @@ test('the scenarios and sensitivity table', pinned({
   refund_adverse: '30%',
   refund_stress: '50%',
   guarantee_net_y3_eur_k: '+€25k',
-  guarantee_peak_cash_eur_k: '€665k',
+  guarantee_peak_cash_eur_k: '€678k',
+  guarantee_peak_cash_month: 'Jun 2029',
+  guarantee_adverse_peak_cash_eur_k: '€784k',
+  guarantee_adverse_peak_cash_month: 'Aug 2029',
   guarantee_stress_net_y3_eur_k: '−€374k',
-  guarantee_stress_peak_cash_eur_k: '€1,059k',
+  guarantee_stress_peak_cash_eur_k: '€1,072k',
+  guarantee_stress_peak_cash_month: 'Dec 2029',
 }))
 
 test('the CAC contingency', pinned({
@@ -191,8 +209,8 @@ test('the report calculations', pinned({
   avg_customers_y1: '120',
   avg_customers_y2: '1,150',
   avg_customers_y3: '5,000',
-  net_y2_term_eur_k: '− €228k',
-  cash_y2_eur_k: '−€545k',
+  net_y2_term_eur_k: '− €229k',
+  cash_y2_eur_k: '−€558k',
   team_break_even_exact: '1,228',
   best_avg_customers_y1: '150',
   best_avg_customers_y2: '1,438',
@@ -200,12 +218,12 @@ test('the report calculations', pinned({
   best_revenue_y1_eur_k: '€34k',
   best_revenue_y2_eur_k: '€328k',
   best_revenue_y3_eur_m: '€1.43 M',
-  best_cost_y1_eur_k: '€352k',
-  best_cost_y2_eur_k: '€535k',
+  best_cost_y1_eur_k: '€363k',
+  best_cost_y2_eur_k: '€536k',
   best_cost_y3_eur_m: '€1.17 M',
-  best_net_y1_eur_k: '−€318k',
-  best_net_y2_eur_k: '−€207k',
-  best_cash_y2_eur_k: '−€525k',
+  best_net_y1_eur_k: '−€329k',
+  best_net_y2_eur_k: '−€208k',
+  best_cash_y2_eur_k: '−€537k',
   best_new_customers_y2: '2,634',
   best_new_customers_y3: '9,638',
   unicorn_arr_usd_m: '$100 M',
@@ -496,10 +514,51 @@ test('Q1 discovery and Q4 2027 gate figures', pinned({
   gate_min_late_invoices: '5',
   gate_unpaid_days: '30',
   strategy_charging_target: '50%',
-  cost_y1_y2_eur_k: '€835k',
-  stop_y2_base_cash_eur_k: '€545k',
-  stop_y2_high_cac_cash_eur_k: '€620k',
+  cost_y1_y2_eur_k: '€848k',
+  stop_y2_base_cash_eur_k: '€558k',
+  stop_y2_high_cac_cash_eur_k: '€633k',
 }))
+
+test('issue #137: peakDeficit handles intra-year trough followed by annual profit and no-deficit series', () => {
+  const troughSeries = [-25, -20, -15, -10, 20, 20, 20, 20, 20, 20, 20, 20]
+  assert.ok(troughSeries.reduce((a, b) => a + b, 0) > 0)
+  assert.deepEqual(peakDeficit(troughSeries), { peakCash: 70, peakMonthIndex: 3 })
+  assert.deepEqual(peakDeficit([100, -40, 20, -50, 10]), { peakCash: 0, peakMonthIndex: null })
+})
+
+test('issue #137 & #136: annual cash flows sum to cumulativeNet before rounding and old €15k pilot allowance is gone', () => {
+  assert.equal(Object.hasOwn(inputs.year1, 'pilot'), false)
+  assert.equal(Object.hasOwn(figures, 'pilot_eur_k'), false)
+  const base = plan()
+  const rawSum = base.net[0] + base.net[1] + base.net[2]
+  assert.ok(Math.abs(rawSum - base.cumulativeNet) < 1e-6)
+  assert.equal(signedEurK(base.cumulativeNet), figures.net_total_eur_k)
+  // Intra-year trough in April 2029 is deeper than end-2028 even though 2029 is annual cash-flow positive.
+  assert.ok(base.net[2] > 0)
+  assert.equal(base.peakCashMonthIndex, 27)
+  assert.equal(base.peakCashMonth, 'April 2029')
+  assert.ok(base.peakCash > -(base.net[0] + base.net[1]))
+})
+
+test('issue #137 (D28, D29): shared support rounds up in 0.5 FTE increments at boundary and just above, charging only excess above 10% allowance', () => {
+  const atBoundary = supportCapacity(1800, 1800 * inputs.price)
+  assert.equal(atBoundary.requiredFte, 0.5)
+  assert.equal(atBoundary.fundedFte, 0.5)
+  assert.equal(atBoundary.supportExcess, 0)
+
+  const aboveBoundary = supportCapacity(1801, 1801 * inputs.price)
+  assert.ok(aboveBoundary.requiredFte > 0.5)
+  assert.equal(aboveBoundary.fundedFte, 1.0)
+  assert.equal(aboveBoundary.supportExcess, 0)
+
+  const atY3End = supportCapacity(8000, 8000 * inputs.price)
+  assert.equal(atY3End.fundedFte, 2.5)
+  assert.equal(atY3End.supportExcess, 0)
+
+  const lowVolume = supportCapacity(100, 100 * inputs.price)
+  assert.equal(lowVolume.fundedFte, 0.5)
+  assert.ok(Math.abs(lowVolume.supportExcess - ((0.5 * 35000) / 12 - 100 * inputs.price * 0.1)) < 1e-6)
+})
 
 test('Q1 discovery decision rules (D1 and D11)', () => {
   // Fewer than 10 eligible owners is inconclusive

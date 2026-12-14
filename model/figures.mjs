@@ -84,6 +84,39 @@ const variableShare = 1 - inputs.grossMargin
 const monthLabel = (monthIndex, style = 'long') =>
   `${new Date(Date.UTC(2027 + Math.floor(monthIndex / 12), monthIndex % 12)).toLocaleString('en-US', { month: style, timeZone: 'UTC' })} ${2027 + Math.floor(monthIndex / 12)}`
 
+/**
+ * Computes peak cumulative cash deficit and its month index from a monthly net cash flow series,
+ * starting from an opening balance of zero (D8, #137). Returns `{ peakCash: 0, peakMonthIndex: null }`
+ * when cumulative cash never goes negative.
+ */
+export function peakDeficit(monthlyNets) {
+  let cash = 0
+  let peakCash = 0
+  let peakMonthIndex = null
+  for (let i = 0; i < monthlyNets.length; i++) {
+    cash += monthlyNets[i]
+    if (-cash > peakCash) {
+      peakCash = -cash
+      peakMonthIndex = i
+    }
+  }
+  return { peakCash, peakMonthIndex }
+}
+
+/**
+ * Shared support capacity for a month's active customers (D18, D28, D29).
+ * Rounds required FTE upwards to 0.5 FTE increments and charges only required cost above the 10% revenue allowance.
+ */
+export function supportCapacity(activeCustomers, monthlyRevenue, opts = inputs.support) {
+  const requiredHours = activeCustomers * opts.contactRate * (opts.minutesPerContact / 60)
+  const requiredFte = requiredHours / opts.productiveHoursPerFte
+  const fundedFte = requiredFte === 0 ? 0 : Math.ceil((requiredFte - 1e-12) / opts.fteIncrement) * opts.fteIncrement
+  const supportCost = fundedFte * (opts.annualCostPerFte / 12)
+  const supportAllowance = monthlyRevenue * inputs.variableAllocation.support
+  const supportExcess = Math.max(0, supportCost - supportAllowance)
+  return { requiredHours, requiredFte, fundedFte, supportCost, supportAllowance, supportExcess }
+}
+
 // The satisfaction guarantee's expected refund cash per covered gross addition (D21).
 const guaranteeCost = (price, claimRate = inputs.claimRate) => claimRate * inputs.guaranteeMonths * price
 
@@ -175,8 +208,6 @@ export function plan({
   const grossByMonth = []
   const months = []
   let cash = 0
-  let peakCash = 0
-  let peakCashMonthIndex = -1
 
   for (let i = 0; i < 36; i++) {
     const year = Math.floor(i / 12)
@@ -199,15 +230,12 @@ export function plan({
     const revenue = active * price
     const fixed = (teamEur + fixedOther + (year === 0 ? pilotAdmin : 0)) / 12
     const variable = revenue * variableShare
+    const sup = supportCapacity(active, revenue)
     const acquisition = gross * cac
     const refundCash = refunds * inputs.guaranteeMonths * price
-    const cost = fixed + variable + acquisition + refundCash
+    const cost = fixed + variable + sup.supportExcess + acquisition + refundCash
     const net = revenue - cost
     cash += net
-    if (-cash > peakCash) {
-      peakCash = -cash
-      peakCashMonthIndex = i
-    }
 
     months.push({
       month: i + 1,
@@ -222,6 +250,8 @@ export function plan({
       revenue,
       fixed,
       variable,
+      supportFundedFte: sup.fundedFte,
+      supportExcess: sup.supportExcess,
       acquisition,
       refundCash,
       cost,
@@ -236,6 +266,7 @@ export function plan({
   const revenue = byYear('revenue')
   const fixed = byYear('fixed')
   const variable = byYear('variable')
+  const supportExcess = byYear('supportExcess')
   const churned = byYear('churned')
   const refunds = byYear('refunds')
   const losses = churned.map((c, i) => c + refunds[i])
@@ -244,7 +275,10 @@ export function plan({
   const refundCash = byYear('refundCash')
   const costs = byYear('cost')
   const net = byYear('net')
+  const cumulativeNet = sum(net)
   const arr = targets.map((t) => t * 12 * price)
+  const { peakCash, peakMonthIndex } = peakDeficit(months.map((m) => m.net))
+  const peakCashMonthIndex = peakMonthIndex === null ? -1 : peakMonthIndex
 
   return {
     targets,
@@ -259,13 +293,16 @@ export function plan({
     newCustomers,
     fixed,
     variable,
+    supportExcess,
     acquisition,
     refundCash,
     costs,
     net,
+    cumulativeNet,
     peakCash,
     peakCashMonthIndex,
     peakCashMonth: peakCashMonthIndex >= 0 ? monthLabel(peakCashMonthIndex) : 'none',
+    peakCashMonthShort: peakCashMonthIndex >= 0 ? monthLabel(peakCashMonthIndex, 'short') : 'none',
     months,
   }
 }
@@ -412,12 +449,13 @@ const sensitivity = {
   guaranteeStress: plan({ guarantee: true, claimRate: inputs.claimRateStress }),
 }
 
-// Monthly break-even in 2029, growing by the same net new customers each month: price × N covers the monthly fixed
-// costs, the variable share of N's revenue, and the CAC of the month's net new customers and of those replacing churn.
+// Monthly break-even in 2029 on the same 36-month timeline: active customers N where monthly revenue × grossMargin
+// covers fixed costs plus CAC of net new customers and churn applied to opening customers (N − netNewPerMonth/2).
 const netNewPerMonth = base.netNew[2] / 12
 const breakEven =
-  ((teamEur + fixedOther) / 12 + inputs.cac * netNewPerMonth) /
+  ((teamEur + fixedOther) / 12 + inputs.cac * netNewPerMonth * (1 - inputs.churn / 2)) /
   (inputs.price * inputs.grossMargin - inputs.cac * inputs.churn)
+const supportAtY3End = supportCapacity(inputs.targets[2], inputs.targets[2] * inputs.price)
 const breakEvenMonthIndex = base.months.findIndex((m, idx) => idx >= 24 && m.net >= 0) - 24
 // The deck says "{{break_even_month}} 2029", so a break-even outside 2029 must not print a month.
 if (breakEvenMonthIndex < 0 || breakEvenMonthIndex > 11) throw new Error('The monthly break-even is no longer in 2029: reword the deck and the report')
@@ -603,8 +641,20 @@ export const figures = {
   cloud_eur_k: eurK(inputs.year1.cloud),
   legal_specialist_eur_k: eurK(inputs.year1.legalSpecialist),
   pilot_admin_eur_k: eurK(pilotAdmin),
+  fixed_y1_eur_k: eurK(base.fixed[0]),
+  fixed_y2_eur_k: eurK(base.fixed[1]),
+  fixed_y3_eur_k: eurK(base.fixed[2]),
   year1_other_eur_k: eurK(base.costs[0] - teamEur),
+  y1_net_cash_used_eur_k: eurK(-base.net[0]),
   variable_y1_eur_k: eurK(base.variable[0], 1),
+  support_excess_y1_eur_k: eurK(base.supportExcess[0], 1),
+  support_excess_y2_eur_k: eurK(base.supportExcess[1], 1),
+  support_excess_y3_eur_k: eurK(base.supportExcess[2]),
+  hosting_allowance_share: pct(inputs.variableAllocation.hosting),
+  apis_allowance_share: pct(inputs.variableAllocation.apis),
+  support_allowance_share: pct(inputs.variableAllocation.support),
+  support_fte_step: plain(inputs.support.fteIncrement),
+  support_fte_y3_end: plain(supportAtY3End.fundedFte),
 
   // The yearly table, base case
   target_y1: plain(base.targets[0]),
@@ -624,7 +674,8 @@ export const figures = {
   net_y1_eur_k: signedEurK(base.net[0]),
   net_y2_eur_k: signedEurK(base.net[1]),
   net_y3_eur_k: signedEurK(base.net[2]),
-  net_total_eur_k: signedEurK(sum(base.net)),
+  net_total_eur_k: signedEurK(base.cumulativeNet),
+  net_total_abs_eur_k: eurK(Math.abs(base.cumulativeNet)),
 
   // Customer cohort reconciliation and cost drivers (2027–2029)
   fixed_other_eur_k: eurK(fixedOther),
@@ -649,12 +700,15 @@ export const figures = {
   new_customers_y2: plain(Math.round(base.newCustomers[1])),
   new_customers_y3: plain(Math.round(base.newCustomers[2])),
   acquisition_y1_eur_k: eurK(base.acquisition[0]),
+  acquisition_y1_1dp_eur_k: eurK(base.acquisition[0], 1),
   acquisition_y2_eur_k: eurK(base.acquisition[1]),
   acquisition_y3_eur_k: eurK(base.acquisition[2]),
 
   // Break-even and peak cash
   peak_cash_eur_k: eurK(base.peakCash),
   peak_cash_month: base.peakCashMonth,
+  peak_cash_month_short: base.peakCashMonthShort,
+  y3_early_burn_eur_k: eurK(base.peakCash - -(base.net[0] + base.net[1])),
   net_new_per_month: plain(netNewPerMonth),
   monthly_break_even: plain(roundTo(breakEven, 10)),
   break_even_month: breakEvenMonth,
@@ -783,17 +837,21 @@ export const figures = {
   best_arr_y3_eur_m: eurM(best.arr[2]),
   best_net_y3_eur_k: signedEurK(best.net[2]),
   best_peak_cash_eur_k: eurK(best.peakCash),
+  best_peak_cash_month_short: best.peakCashMonthShort,
   high_cac_eur: eur(inputs.highCac),
   high_cac_euros: euros(inputs.highCac),
   high_cac_net_y3_eur_k: signedEurK(sensitivity.highCac.net[2]),
   high_cac_peak_cash_eur_k: eurK(sensitivity.highCac.peakCash),
+  high_cac_peak_cash_month: sensitivity.highCac.peakCashMonthShort,
   high_churn: pct(highChurn, 1),
   high_churn_net_y3_eur_k: signedEurK(sensitivity.highChurn.net[2]),
   high_churn_peak_cash_eur_k: eurK(sensitivity.highChurn.peakCash),
+  high_churn_peak_cash_month: sensitivity.highChurn.peakCashMonthShort,
   rejected_price_eur: eur(inputs.rejectedPrice),
   rejected_price_euros: euros(inputs.rejectedPrice),
   rejected_price_net_y3_eur_k: signedEurK(sensitivity.rejectedPrice.net[2]),
   rejected_price_peak_cash_eur_k: eurK(sensitivity.rejectedPrice.peakCash),
+  rejected_price_peak_cash_month: sensitivity.rejectedPrice.peakCashMonthShort,
   rejected_price_arr_y3_eur_m: eurM(sensitivity.rejectedPrice.arr[2]),
   claim_rate_best: pct(inputs.claimRateBest),
   claim_rate: pct(inputs.claimRate),
@@ -823,10 +881,13 @@ export const figures = {
   guarantee_best_peak_cash_eur_k: eurK(sensitivity.guaranteeBest.peakCash),
   guarantee_net_y3_eur_k: signedEurK(sensitivity.guarantee.net[2]),
   guarantee_peak_cash_eur_k: eurK(sensitivity.guarantee.peakCash),
+  guarantee_peak_cash_month: sensitivity.guarantee.peakCashMonthShort,
   guarantee_adverse_net_y3_eur_k: signedEurK(sensitivity.guaranteeAdverse.net[2]),
   guarantee_adverse_peak_cash_eur_k: eurK(sensitivity.guaranteeAdverse.peakCash),
+  guarantee_adverse_peak_cash_month: sensitivity.guaranteeAdverse.peakCashMonthShort,
   guarantee_stress_net_y3_eur_k: signedEurK(sensitivity.guaranteeStress.net[2]),
   guarantee_stress_peak_cash_eur_k: eurK(sensitivity.guaranteeStress.peakCash),
+  guarantee_stress_peak_cash_month: sensitivity.guaranteeStress.peakCashMonthShort,
 
   // Porto pilot willingness-to-pay test & funnel (D3, D12, D15, D16, D24, D35)
   retention_target_6m: pct(inputs.retentionTarget6m),
