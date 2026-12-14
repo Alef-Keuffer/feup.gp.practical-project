@@ -224,6 +224,22 @@ export function passesPaymentSpeedRoute({ comparableCustomers, medianImprovement
 const unicornArr = inputs.unicornValuation / inputs.revenueMultiple
 const unicornCustomers = roundTo(unicornArr / priceYear, 1e4)
 
+// Accountant referral channel throughput (Issue #134; D4–D6, D14, D23–D24, D33).
+// 2027 uses the D23 quarterly ramp; 2028–2029 use linear midpoint interpolation between year-end active firm counts.
+const activeFirmMonths = [
+  sum(inputs.activeFirms2027ByQuarter) * 3,
+  ((inputs.activeFirmsYearEnd[0] + inputs.activeFirmsYearEnd[1]) / 2) * 12,
+  ((inputs.activeFirmsYearEnd[1] + inputs.activeFirmsYearEnd[2]) / 2) * 12,
+]
+const acctGross = base.newCustomers.map((n, i) => n * inputs.channelMix.accountant[i])
+const acctIntros = acctGross.map((g) => requiredQualifiedIntroductions(g))
+const acctPaidPerFirmMonth = acctGross.map((g, i) => g / activeFirmMonths[i])
+const acctIntrosPerFirmMonth = acctIntros.map((r, i) => r / activeFirmMonths[i])
+const reforecastPaidPerFirmMonthY1 = acctPaidPerFirmMonth[0] * inputs.reforecastSensitivityShare
+const reforecastIntrosPerFirmMonthY1 = acctIntrosPerFirmMonth[0] * inputs.reforecastSensitivityShare
+const reforecastAcctGrossY1 = acctGross[0] * inputs.reforecastSensitivityShare
+const reforecastShortfallY1 = acctGross[0] - reforecastAcctGrossY1
+
 export const figures = {
   price_eur: eur(inputs.price),
   price_euros: euros(inputs.price),
@@ -451,6 +467,44 @@ export const figures = {
   cost_y1_y2_eur_k: eurK(base.costs[0] + base.costs[1]),
   stop_y2_base_cash_eur_k: eurK(-(base.net[0] + base.net[1])),
   stop_y2_high_cac_cash_eur_k: eurK(-(sensitivity.highCac.net[0] + sensitivity.highCac.net[1])),
+
+  // Accountant referral channel & funnel throughput (Issue #134)
+  new_customers_y1: plain(Math.round(base.newCustomers[0])),
+  churned_y1: plain(Math.round(base.churned[0])),
+  direct_share_y1: pct(inputs.channelMix.direct[0]),
+  direct_share_y2: pct(inputs.channelMix.direct[1]),
+  direct_share_y3: pct(inputs.channelMix.direct[2]),
+  acct_share_y1: pct(inputs.channelMix.accountant[0]),
+  acct_share_y2: pct(inputs.channelMix.accountant[1]),
+  acct_share_y3: pct(inputs.channelMix.accountant[2]),
+  invoicing_share_y1: pct(inputs.channelMix.invoicing[0]),
+  invoicing_share_y2: pct(inputs.channelMix.invoicing[1]),
+  invoicing_share_y3: pct(inputs.channelMix.invoicing[2]),
+  active_firms_y1: plain(inputs.activeFirmsYearEnd[0]),
+  active_firms_y2: plain(inputs.activeFirmsYearEnd[1]),
+  active_firms_y3: plain(inputs.activeFirmsYearEnd[2]),
+  reforecast_firms: plain(inputs.reforecastFirmThreshold),
+  reforecast_firms_word: word(inputs.reforecastFirmThreshold),
+  active_firm_months_y1: plain(activeFirmMonths[0]),
+  active_firm_months_y2: plain(activeFirmMonths[1]),
+  active_firm_months_y3: plain(activeFirmMonths[2]),
+  acct_gross_y1: plain(Math.round(acctGross[0])),
+  acct_gross_y2: plain(Math.round(acctGross[1])),
+  acct_gross_y3: plain(Math.round(acctGross[2])),
+  acct_intros_y1: plain(Math.round(acctIntros[0])),
+  acct_intros_y2: plain(Math.round(acctIntros[1])),
+  acct_intros_y3: plain(Math.round(acctIntros[2])),
+  acct_paid_per_fm_y1: fixed(acctPaidPerFirmMonth[0], 1),
+  acct_paid_per_fm_y2: fixed(acctPaidPerFirmMonth[1], 1),
+  acct_paid_per_fm_y3: fixed(acctPaidPerFirmMonth[2], 1),
+  acct_intros_per_fm_y1: fixed(acctIntrosPerFirmMonth[0], 1),
+  acct_intros_per_fm_y2: fixed(acctIntrosPerFirmMonth[1], 1),
+  acct_intros_per_fm_y3: fixed(acctIntrosPerFirmMonth[2], 1),
+  reforecast_share: pct(inputs.reforecastSensitivityShare),
+  reforecast_paid_per_fm_y1: fixed(reforecastPaidPerFirmMonthY1, 1),
+  reforecast_intros_per_fm_y1: fixed(reforecastIntrosPerFirmMonthY1, 1),
+  reforecast_acct_gross_y1: plain(Math.round(reforecastAcctGrossY1)),
+  reforecast_shortfall_y1: plain(Math.round(reforecastShortfallY1)),
 
   // The report's worked calculations: unrounded steps and the best case year by year
   tam_eur: eur(tam),
