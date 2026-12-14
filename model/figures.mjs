@@ -848,6 +848,20 @@ export function delayedFailurePlan(
 const delayedFailure = delayedFailurePlan(base, funnel)
 
 /**
+ * The Go/No-go chart (#189), as [month, cumulative cash] points; month 0 is the start of 2027, month 12 Gate 1, month 24
+ * Gate 2. `base` is the base plan's 36 months. Stopping at Gate 1 starts from the base curve and keeps the Year 1 net loss.
+ * Failing Gate 2 only happens if 2028 went worse than plan, so `delayed`, the delayed-failure case, splits off at Gate 1
+ * and `gate2Stop` runs from its Gate 2 point through the wind-down to the capped loss, then stays there once closed.
+ */
+const cashPoint = (m) => [m.month, m.cumulativeCash]
+export const cashPaths = {
+  base: [[0, 0], ...base.months.map(cashPoint)],
+  delayed: delayedFailure.months.slice(11, 24).map(cashPoint),
+  gate1Stop: [cashPoint(base.months[11]), [36, base.months[11].cumulativeCash]],
+  gate2Stop: delayedFailure.months.slice(23).map(cashPoint),
+}
+
+/**
  * Full commercial rejection (#159; #155 decisions 18, 21, 22, 24): every invoicing platform declines, so the base plan's
  * platform first payments are removed through December 2029 with no replacement. Direct and accountant first payments,
  * churn, refunds and costs follow the base plan; SAF-T import and any independent integration bring no acquisitions.

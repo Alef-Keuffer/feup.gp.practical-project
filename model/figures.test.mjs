@@ -4,6 +4,7 @@ import { inputs } from './inputs.mjs'
 import {
   annualFeeBalance,
   buildFunnel,
+  cashPaths,
   classifyPaidConversion,
   customerAccount,
   delayedFailurePlan,
@@ -1330,4 +1331,25 @@ test('the Budget invoice: its line items add up to the gross total it shows (#18
   assert.equal(items.reduce((s, name) => s + k(name), 0), k('cost_y1_eur_k'))
   assert.equal(figures.y1_customer_costs_eur_k, '€42k')
   assert.equal(figures.y1_team_share, '79%')
+})
+
+// #189: the Go/No-go slide's cash curve, its delayed-failure curve and both stop paths, as [month, cumulative cash].
+test('the Go/No-go chart: both curves and both stop paths', () => {
+  const base = plan()
+  const delayed = delayedFailurePlan()
+  const at = (path, month) => path.find(([m]) => m === month)[1]
+  assert.deepEqual(cashPaths.base[0], [0, 0])
+  assert.equal(cashPaths.base.length, 37)
+  assert.equal(at(cashPaths.base, 36), base.months[35].cumulativeCash)
+  // Stopping at Gate 1 starts from the base curve and loses the Year 1 net.
+  assert.deepEqual(cashPaths.gate1Stop[0], [12, base.months[11].cumulativeCash])
+  assert.equal(cashPaths.gate1Stop.at(-1)[1], base.net[0])
+  // The delayed-failure curve splits off at Gate 1 and runs to Gate 2.
+  assert.deepEqual(cashPaths.delayed.map(([m]) => m), [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24])
+  assert.ok(at(cashPaths.delayed, 24) < at(cashPaths.base, 24), 'reaches Gate 2 deeper than the base curve')
+  // The Gate 2 stop starts from the delayed-failure curve, not the base curve, and ends at the capped loss.
+  assert.deepEqual(cashPaths.gate2Stop[0], cashPaths.delayed.at(-1))
+  assert.equal(Math.min(...cashPaths.gate2Stop.map(([, c]) => c)), -delayed.peakCash)
+  assert.equal(cashPaths.gate2Stop.at(-1)[1], -delayed.cumulativeLoss)
+  assert.equal(cashPaths.gate2Stop.at(-1)[0], 36)
 })
