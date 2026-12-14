@@ -43,7 +43,7 @@ Every number on the six slides and in their speaker notes, with its source. Pric
 | Atradius Collections: success fee and set-up fee | Benchmark | [Atradius FAQ (UK)](https://agora.atradiuscollections.com/uk/faq) |
 | Free injunção form, €0 | Benchmark | [forms-legal.com](https://forms-legal.com/pt/portugal/financial/debt/requerimento-injuncao-portugal) |
 | {{price_eur}}/month ({{price_year_eur}} a year), our price | Benchmark, {{price_eur}} backup | ADR-0005: proposed at {{rejected_price_eur}}, raised to {{price_eur}} after the Year 2 and Year 3 cost check; the Market Opportunity slide's price |
-| ≥ 40% less likely to go more than 30 days late | Competition notes, risk-report notes | The 2029 key result on the Strategy slide, a team target |
+| ≥ 40% less likely to go more than 30 days late | Competition notes, risk-report notes | The 2029 key result on the backup "the strategy's key results", a team target |
 | {{statutory_rate}} a year, statutory commercial late interest, 2H 2026 | {{price_eur}} backup | Aviso n.º 16623/2026/2, DR 3 Jul 2026 (research §3) |
 | Annual {{late_fee_eur}} fee collections vs {{price_year_eur}}/year: 0 fees = €0 ({{fees_zero_net_eur}}); {{fees_below_break_even}} fees = {{fees_below_break_even_eur}} ({{fees_below_break_even_net_eur}}); {{fees_break_even}} fees = {{fees_break_even_eur}} ({{fees_break_even_net_eur}}) | Market notes, {{price_eur}} backup | Calculated from `model/inputs.mjs` (`price`, `lateFee`); conditional on cash actually received |
 | Blue Screen LMS: legal case-management software, sold per user; price not found | Benchmark | `docs/product.md`, competitor 3 |

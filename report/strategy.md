@@ -1,10 +1,10 @@
 # Strategy slide
 
-The Strategy slide and its backup slide on where the targets come from, in `slides/deck.md`; its two backup slides on ambition and exit are in the last section. The agreed text is decision 20 of the grilling record (`docs/grilling/2026-11-30-problem-vision-strategy.md`), its structure is decision 18, and the backup slide is decision 21.
+The Strategy slide, its backup slide with each year's key results, and its backup slide on where the targets come from, in `slides/deck.md`; its two backup slides on ambition and exit are in the last section. The agreed text is decision 20 of the grilling record (`docs/grilling/2026-11-30-problem-vision-strategy.md`), its structure is decision 18, and the backup slide is decision 21.
 
 ## Book references
 
-The slide's footer reads "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, ch. 7 · Value and growth hypotheses: Ries 2011, ch. 4 · {{days_late}}: Informa D&B 2026 · {{ever_charge_share}}: Iberinform 2026.".
+The slide's footer reads "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · {{days_late}} days: Informa D&B 2026 · Key results per year: backup "the strategy's key results".". The key results backup's footer reads "Backup · Stages after Cagan 2017, p. 124 · Lifecycle stages: Melegati & Neves 2026, Lecture 2, slides 7–12 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, ch. 7 · Value and growth hypotheses: Ries 2011, ch. 4 · {{days_late}}: Informa D&B 2026 · {{ever_charge_share}}: Iberinform 2026.".
 
 The strategy is a sequence of three stages, one a year from 2027 to 2029, each a step towards the vision [@cagan2017, ch. 24]^["The product strategy is our sequence of products or releases we plan to deliver on the path to realizing the product vision." (p. 124)].
 
@@ -28,7 +28,7 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 | {{price_eur}} a month per customer | Backup, notes | The group's price (ADR-0005): proposed at {{rejected_price_eur}}, raised to {{price_eur}} after the cost check; the Market Opportunity slide's price, not a source |
 | {{team_eur_k}}, the year-1 team's cost | Backup, notes | The team's capacity plan (grilling record, decision 21), not a source |
 | ≈ {{team_break_even}} customers to break even; ≈ {{target_y3_share}} of *sociedades* | Backup, notes | Calculated below |
-| {{target_y1}}, {{target_y2}} and {{target_y3}} paying customers; ≥ {{strategy_charging_target}}, ≥ {{gate_speed_improvement}}, ≥ 60% and ≥ 40% targets; more than 30 days late; 2 or more invoicing tools (no deal signed); 10 or fewer days late | Slide | The team's targets (grilling record, decision 20), not a source; the {{strategy_charging_target}} charging aspiration is kept separate from the {{gate_charging_share}} Q4 2027 gate floor (issue #124, D13) |
+| {{target_y1}}, {{target_y2}} and {{target_y3}} paying customers; ≥ {{strategy_charging_target}}, ≥ {{gate_speed_improvement}}, ≥ 60% and ≥ 40% targets; more than 30 days late; 2 or more invoicing tools (no deal signed); {{days_late_target}} or fewer days late | Slide | The team's targets (grilling record, decision 20), not a source; the {{strategy_charging_target}} charging aspiration is kept separate from the {{gate_charging_share}} Q4 2027 gate floor (issue #124, D13) |
 | Retention ≥ 70% at 6 months; CAC payback < 12 months; monthly churn < 3% | Slide, backup | Common SaaS benchmarks, team assumptions with no source (grilling record, decision 21) |
 | ≥ {{gate_y1_min_partner_interest}} written expressions of interest; {{commission_15_rate}} first-year share | Notes | Planning decisions (ADR-0008, #155 decisions 11 and 16): negotiation hypotheses, not agreed terms |
 
@@ -84,7 +84,7 @@ The 2029 key result, invoices where the recommended action was followed are at l
 
 A permanent holdout, a group of customers who never get the recommended action, was rejected: "you withhold advice from paying customers?" is an easy attack, and the staggered rollout answers the same question without it. The Strategy slide's speaker notes give the same answer.
 
-The slide shows the three stages as a table, one column a year from 2027 to 2029, under the overall metric as its title (decision 5 of the same record).
+The slide shows the three stages on the invoice timeline, one row a year: the part of the invoice our product covers moves from due → paid in 2027 to invoice → paid in 2028 and deal → paid in 2029, with each year's paying customers at the end of its row and the overall metric on one line below (`docs/grilling/2026-12-14-main-slide-redesign.md`, decision 9, row 7; ADR-0009). The line shows only the two real end points, {{days_late}} today and {{days_late_target}} or fewer by 2029: the strategy sets no days-late target for 2028, and the 2027 speed key result is relative to each customer's own history, so it is a different unit. Each year's objective, hypothesis and key results moved to the backup slide "the strategy's key results", in the three-column table the slide used to show (decision 5 of `docs/grilling/2026-12-13-issue-34.md`).
 
 ## Backup slide: unpaid accountant referrals and required throughput
 

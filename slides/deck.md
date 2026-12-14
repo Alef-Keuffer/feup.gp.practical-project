@@ -248,42 +248,51 @@ If asked why Ana would actually pay {{price_euros}} after the guarantee expires,
 -->
 
 ---
-class: strategy
+class: act-earlier
 graded: ["Product Strategy (2-3 years)"]
 course: ["Vision, strategy and roadmap logic", "Metrics and KPIs", "MVP and product-market fit thinking", "Product role and lifecycle"]
-footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Lifecycle stages: Melegati & Neves 2026, Lecture 2, slides 7–12 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, ch. 7 · Value and growth hypotheses: Ries 2011, ch. 4 · {{days_late}}: Informa D&B 2026 · {{ever_charge_share}}: Iberinform 2026."
+footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · {{days_late}} days: Informa D&B 2026 · Key results per year: backup \"the strategy's key results\"."
 ---
 
-# **Overall metric:** average days late on our customers' invoices, from {{days_late}} (national) to 10 or fewer by 2029.
+# Each year we act earlier on the invoice, until we prevent late payment.
 
-<p class="stage-now"><strong>Today · Conception and creation</strong> — pre-launch, proto-persona, MVP on synthetic data; entering market introduction with the 2027 Porto pilot.</p>
+<div class="years">
+<div class="year first">
+<p class="year-name">2027<br><b>Recovery</b></p>
+<InvoiceTimeline names="above" :ranges="[{ from: 'due', to: 'paid', tone: 'ours' }]">
+<p class="covers" style="margin-left: var(--due)">chase, charge interest, court claim</p>
+</InvoiceTimeline>
+<div class="customers"><p class="col-name">Paying customers</p><p class="figure">{{target_y1}}</p></div>
+</div>
+<div class="year">
+<p class="year-name">2028<br><b>Distribution</b></p>
+<InvoiceTimeline names="none" :ranges="[{ from: 'invoice', to: 'paid', tone: 'ours' }]">
+<p class="covers" style="margin-left: var(--invoice)">from inside the invoicing tool</p>
+</InvoiceTimeline>
+<div class="customers"><p class="figure">{{target_y2}}</p></div>
+</div>
+<div class="year">
+<p class="year-name">2029<br><b>Prevention</b></p>
+<InvoiceTimeline names="none" :ranges="[{ from: 'deal', to: 'paid', tone: 'ours' }]">
+<p class="covers" style="margin-left: var(--deal)">risk check before the deal</p>
+</InvoiceTimeline>
+<div class="customers"><p class="figure">{{target_y3}}</p></div>
+</div>
+</div>
 
-<div class="stages">
-<div class="stage"><div class="stage-h">2027 · Recovery · Market introduction</div><p class="stage-o">Small businesses chase late invoices and charge interest</p><p class="stage-c">Value hypothesis; small B2B service firms in Porto, directly and through accountants; basic risk check on public data</p><ul>
-<li>{{target_y1}} paying customers</li>
-<li>≥ {{strategy_charging_target}} of customers charge statutory interest on at least one late invoice (nationally only {{ever_charge_share}} ever do)</li>
-<li>Customers' late invoices paid ≥ {{gate_speed_improvement}} sooner than in their own history</li>
-<li>6-month retention ≥ 70%</li>
-</ul></div>
-<div class="stage"><div class="stage-h">2028 · Distribution · Growth</div><p class="stage-o">Getting paid is built into the tools small businesses already use</p><p class="stage-c">Growth hypothesis; integrations with 2 or more invoicing tools (no deal signed) or accountant-led growth, national reach</p><ul>
-<li>{{target_y2}} paying customers</li>
-<li>≥ 50% of new customers come through partners or accountants</li>
-<li>CAC payback &lt; 12 months, monthly churn &lt; 3%</li>
-</ul></div>
-<div class="stage"><div class="stage-h">2029 · Prevention · Growth</div><p class="stage-o">Safer terms before the deal, learned from outcome data</p><p class="stage-c">Risk check Phase 2: a risk level and a recommended action learned from outcome data, for <em>sociedades</em> only</p><ul>
-<li>{{target_y3}} paying customers</li>
-<li>≥ 60% of new <em>sociedade</em> clients risk-checked before the first invoice</li>
-<li>Invoices where the recommended action was followed are ≥ 40% less likely to go more than 30 days late</li>
-<li>Average days late ≤ 10</li>
-</ul></div>
+<div class="metric">
+<p><b>Overall metric</b> · average days late on our customers' invoices</p>
+<p class="metric-figures"><span class="late">{{days_late}}</span> today → <span class="paid">≤ {{days_late_target}}</span> by 2029</p>
 </div>
 
 <!--
 Course content: Vision, strategy and roadmap logic; Metrics and KPIs; MVP and product-market fit thinking; Product role and lifecycle.
 
-Start with the overall metric: average days late on our customers' invoices, from the national {{days_late}} days to 10 or fewer by 2029. It is our own choice of one number that runs across the three stages, not a metric from the readings.
+Read the headline, then the three rows from top to bottom: each row is one year on the invoice timeline, and the blue bar is the part of the invoice our product covers. In 2027, Recovery covers due to paid: chase, charge interest, file the court claim. In 2028, Distribution moves us to the invoice, from inside the invoicing tool the customer already uses. In 2029, Prevention reaches the deal itself, with a risk check before the customer gives credit. At the end of each row are the paying customers we target: {{target_y1}}, {{target_y2}} and {{target_y3}}.
 
-Today we are in Conception and creation — pre-launch, with a proto-persona and an MVP on synthetic data. Then the three stages, one a year, in the order we plan to deliver them: Market introduction in 2027, then Growth across 2028 and 2029 (Melegati & Neves 2026, Lecture 2, slides 7–12). Each has one qualitative objective and key results that measure outcomes, not features shipped. Each key result has a baseline and a target, and the baselines come from each customer's own invoice history, which they import when they sign up.
+Then the overall metric, on the line below: average days late on our customers' invoices, from the national {{days_late}} days today to {{days_late_target}} or fewer by 2029. It is our own choice of one number that runs across the three stages, not a metric from the readings. The slide shows no 2028 point because the strategy sets no days-late target for 2028, and the 2027 speed key result is relative to each customer's own history, not to the national {{days_late}} days, so it is not on this line.
+
+The objective, hypothesis and key results of each year are on the backup "the strategy's key results". Today we are in Conception and creation — pre-launch, with a proto-persona and an MVP on synthetic data. Then the three stages, one a year, in the order we plan to deliver them: Market introduction in 2027, then Growth across 2028 and 2029 (Melegati & Neves 2026, Lecture 2, slides 7–12). Each has one qualitative objective and key results that measure outcomes, not features shipped. Each key result has a baseline and a target, and the baselines come from each customer's own invoice history, which they import when they sign up.
 
 Recovery comes before prevention. A risk model is only as good as its outcome data, and recovery is where that data comes from: which reminder worked, whether interest was charged and paid, how the case ended. A basic risk check on public data still ships in 2027, so the differentiator is visible in the MVP.
 
@@ -293,7 +302,7 @@ The invoicing-tool stage is a plan, not a deal. Commercial discovery with Moloni
 
 If asked how we know the 40% comes from the recommended action and not from anything else: a staggered rollout. When the outcome-trained recommended action launches (the risk check's Phase 2), it reaches customer cohorts one after another over a few months. The cohorts not yet switched are the control, and every customer gets it in the end. We don't hold it back from a group of customers for good: withholding advice from paying customers would be hard to defend.
 
-In every stage the customer decides, approves and sends each message. If asked where the targets come from, go to the backup slide; if asked how our channels reach {{target_y3}} customers, go to the next backup, "Backup: acquisition funnel to {{target_y3}} customers". If asked about our lifecycle stage or PM role, go to the backup slide "Where we are in the lifecycle". If asked about a unicorn or an exit, go to the backup slides "No unicorn in 3 years" and "Why an acquirer would want us".
+In every stage the customer decides, approves and sends each message. If asked where the targets come from, go to the backup slide "where the targets come from"; if asked how our channels reach {{target_y3}} customers, go to the next backup, "Backup: acquisition funnel to {{target_y3}} customers". If asked about our lifecycle stage or PM role, go to the backup slide "Where we are in the lifecycle". If asked about a unicorn or an exit, go to the backup slides "No unicorn in 3 years" and "Why an acquirer would want us".
 -->
 
 ---
@@ -364,7 +373,7 @@ We review the roadmap every quarter, and the year ends with the two-route Q4 202
 class: roadmap
 graded: ["Success metrics per key initiative · Measuring success"]
 course: ["Metrics and KPIs"]
-footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slide 29 · Leading and lagging metrics: Lecture 7, slide 17 · Goals: 2027 key results, Strategy slide · {{ever_charge_share}}: Iberinform 2026 · Insolvency notices: Citius portal, CIRE art. 37.º."
+footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slide 29 · Leading and lagging metrics: Lecture 7, slide 17 · Goals: 2027 key results, backup \"the strategy's key results\" · {{ever_charge_share}}: Iberinform 2026 · Insolvency notices: Citius portal, CIRE art. 37.º."
 ---
 
 # Every initiative solves a problem and carries a metric tied to a 2027 goal.
@@ -396,7 +405,7 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
 <!--
 Course content: Metrics and KPIs.
 
-Here is the same year as a Now-Next-Later board. Each card is a product initiative, written as a problem to solve, not a feature promise, and tagged with the 2027 goal it serves. The goals are the 2027 key results on the Strategy slide.
+Here is the same year as a Now-Next-Later board. Each card is a product initiative, written as a problem to solve, not a feature promise, and tagged with the 2027 goal it serves. The goals are the 2027 key results on the backup "the strategy's key results".
 
 Each card has two metrics: a leading one we see within weeks, and a lagging one that proves the outcome. For example, if at least 60% of new customers send their first reminder within a week, we expect at least half of all customers to charge interest, against {{ever_charge_share}} of Portuguese firms today. Where we have no baseline yet, like the court claim, we set the target after the first quarter instead of guessing.
 
@@ -411,20 +420,20 @@ We record four outcomes separately: sent with statutory interest (tracking {{lat
 class: roadmap
 graded: ["Annual roadmap (Now-Next-Later)"]
 course: ["Vision, strategy and roadmap logic", "Requirements and product scope"]
-footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE scores: team estimates (backup) · Goals and overall metric: Strategy slide · Gate: Go/No-go slide · {{days_late}}: Informa D&B 2026."
+footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE scores: team estimates (backup) · Goals: backup \"the strategy's key results\" · Overall metric: Strategy slide · Gate: Go/No-go slide · {{days_late}}: Informa D&B 2026."
 ---
 
 # ICE sets the order; the 2027 goals and the Q4 gate tell us whether to go on.
 
 <div class="measure">
   <div class="tree">
-    <div class="ns"><b>Overall metric:</b> average days late, {{days_late}} → ≤ 10 by 2029</div>
+    <div class="ns"><b>Overall metric:</b> average days late, {{days_late}} → ≤ {{days_late_target}} by 2029</div>
     <div class="branches">
       <div class="goal g1"><div class="goal-h">G1 Value</div>≥ {{strategy_charging_target}} charge interest<br>paid ≥ {{gate_speed_improvement}} sooner<div class="chips"><span>Reminders</span><span>Court claim Ph. 1</span><span>SAF-T</span><span>AI reminders</span></div></div>
       <div class="goal g2"><div class="goal-h">G2 Adoption</div>{{target_y1}} paying customers<br>≥ 70% retained at 6 months<div class="chips"><span>SAF-T</span><span>Accountants</span></div></div>
       <div class="goal g3 dashed"><div class="goal-h">G3 Prevention groundwork</div>for 2029: risk checks run and outcomes recorded<div class="chips"><span>Risk check</span><span>Outcome data</span></div></div>
     </div>
-    <div class="tree-note">Each goal is a 2027 key result on the Strategy slide. "Paid sooner" is measured against each customer's own invoice history, so the baseline is real.</div>
+    <div class="tree-note">Each goal is a 2027 key result on the strategy's key results backup. "Paid sooner" is measured against each customer's own invoice history, so the baseline is real.</div>
   </div>
   <div class="ice">
     <div class="ice-h">ICE = Impact × Confidence × Ease</div>
@@ -447,7 +456,7 @@ Why this order? We scored each initiative with ICE: impact, confidence and ease.
 
 The one exception is our riskiest behavioral assumption, which we test before committing production engineering: the {{discovery_weeks}}-week, {{discovery_owners}}-owner real-invoice discovery runs first in Q1, before the ICE-ranked build begins.
 
-The goal tags on each card are the 2027 key results on the Strategy slide, so every initiative traces back to a target. Those targets feed our overall metric: cutting the average days late from {{days_late}} to 10 by 2029. We measure "paid sooner" against each customer's own invoice history, so the baseline is real, not a guess.
+The goal tags on each card are the 2027 key results on the backup "the strategy's key results", so every initiative traces back to a target. Those targets feed our overall metric: cutting the average days late from {{days_late}} to {{days_late_target}} by 2029. We measure "paid sooner" against each customer's own invoice history, so the baseline is real, not a guess.
 
 At Q4 2027, the gate requires at least {{gate_customers}} paying customers independently of both value routes, plus either the interest route (at least {{gate_charging_share}} of at least {{gate_min_eligible_customers}} eligible paying customers charging statutory interest at least once, keeping our {{strategy_charging_target}} Strategy aspiration separate) or the payment-speed route (at least {{gate_speed_improvement}} median days-late reduction across at least {{gate_min_comparable_customers}} comparable customers, with the {{gate_unpaid_days}}-day unpaid rate flat or improved). If we miss the Q4 2027 gate, we stop before Year 2; if we pass, we review scalable acquisition and retention at Q4 2028 before Year 3. The MVP demo already showed the Now column live, plus a first look at the risk check.
 
@@ -919,6 +928,43 @@ Why now: no regulatory fix is coming. The European Commission proposed a Late Pa
 -->
 
 ---
+class: backup strategy
+graded: ["Product Strategy (2-3 years)"]
+course: ["Vision, strategy and roadmap logic", "Metrics and KPIs", "MVP and product-market fit thinking", "Product role and lifecycle"]
+footer: "Backup · Stages after Cagan 2017, p. 124 · Lifecycle stages: Melegati & Neves 2026, Lecture 2, slides 7–12 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, ch. 7 · Value and growth hypotheses: Ries 2011, ch. 4 · {{days_late}}: Informa D&B 2026 · {{ever_charge_share}}: Iberinform 2026."
+---
+
+# Backup: the strategy's key results
+
+<p class="stage-now"><strong>Today · Conception and creation</strong> — pre-launch, proto-persona, MVP on synthetic data; entering market introduction with the 2027 Porto pilot.</p>
+
+<div class="stages">
+<div class="stage"><div class="stage-h">2027 · Recovery · Market introduction</div><p class="stage-o">Small businesses chase late invoices and charge interest</p><p class="stage-c">Value hypothesis; small B2B service firms in Porto, directly and through accountants; basic risk check on public data</p><ul>
+<li>{{target_y1}} paying customers</li>
+<li>≥ {{strategy_charging_target}} of customers charge statutory interest on at least one late invoice (nationally only {{ever_charge_share}} ever do)</li>
+<li>Customers' late invoices paid ≥ {{gate_speed_improvement}} sooner than in their own history</li>
+<li>6-month retention ≥ {{retention_target_6m}}</li>
+</ul></div>
+<div class="stage"><div class="stage-h">2028 · Distribution · Growth</div><p class="stage-o">Getting paid is built into the tools small businesses already use</p><p class="stage-c">Growth hypothesis; integrations with 2 or more invoicing tools (no deal signed) or accountant-led growth, national reach</p><ul>
+<li>{{target_y2}} paying customers</li>
+<li>≥ {{gate_y2_partner_share}} of new customers come through partners or accountants</li>
+<li>CAC payback &lt; 12 months, monthly churn &lt; {{gate_y2_max_churn}}</li>
+</ul></div>
+<div class="stage"><div class="stage-h">2029 · Prevention · Growth</div><p class="stage-o">Safer terms before the deal, learned from outcome data</p><p class="stage-c">Risk check Phase 2: a risk level and a recommended action learned from outcome data, for <em>sociedades</em> only</p><ul>
+<li>{{target_y3}} paying customers</li>
+<li>≥ 60% of new <em>sociedade</em> clients risk-checked before the first invoice</li>
+<li>Invoices where the recommended action was followed are ≥ 40% less likely to go more than 30 days late</li>
+<li>Average days late ≤ {{days_late_target}}</li>
+</ul></div>
+</div>
+
+<!--
+Course content: Vision, strategy and roadmap logic; Metrics and KPIs; MVP and product-market fit thinking; Product role and lifecycle.
+
+Only for Q&A. The Strategy slide in full: for each year, its lifecycle stage, its qualitative objective, the hypothesis it tests, and key results that measure outcomes, not features shipped. Each key result has a baseline and a target; the baselines come from each customer's own invoice history, which they import when they sign up. The narration is in the Strategy slide's notes. If asked where the targets come from, go to the next backup slide.
+-->
+
+---
 class: backup
 graded: ["Product Strategy (2-3 years)"]
 course: ["Metrics and KPIs"]
@@ -933,7 +979,7 @@ footer: "Backup · INE 2024, p. 3 · Informa D&B 2026, pp. 5–6 · Iberinform 2
 
 **Retention, churn and CAC payback:** common SaaS benchmarks. Team assumptions, no source.
 
-**Overall metric:** {{days_late}} days late is the national average (Informa D&B 2026); 10 or fewer is our target.
+**Overall metric:** {{days_late}} days late is the national average (Informa D&B 2026); {{days_late_target}} or fewer is our target.
 
 **Charging interest:** nationally, {{ever_charge_share}} ever charge it, because {{never_charge_share}} never do (Iberinform 2026).
 

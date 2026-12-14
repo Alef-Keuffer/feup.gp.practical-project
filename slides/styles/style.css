@@ -125,7 +125,7 @@
 .slidev-layout.roadmap .gate-box { margin-top: 22px; border: 2.5px solid var(--late); color: var(--late); padding: 12px 16px; font-size: 17px; line-height: 1.35; transform: rotate(-1.5deg); }
 .slidev-layout.roadmap .tree-note { margin-top: 22px; font-size: 16px; font-style: italic; color: var(--muted); line-height: 1.45; }
 .slidev-layout.roadmap .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-/* Strategy slide: the three stages as columns, 2027 / 2028 / 2029. */
+/* Key results backup of the Strategy slide: the three stages as columns, 2027 / 2028 / 2029. */
 .slidev-layout.strategy p.stage-now { font-size: 16px; color: var(--muted); margin: 4px 0 8px; }
 .slidev-layout.strategy p.stage-now strong { color: var(--ink); }
 .slidev-layout.strategy .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 8px; font-size: 19px; }
@@ -165,3 +165,22 @@ footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 .slidev-layout.problem .solution-name { margin-top: 26px; }
 .slidev-layout.problem .solution { align-items: start; }
 .slidev-layout.problem .solution p { color: var(--ours); font-size: 24px; border-left: 3px solid var(--ours); padding-left: 14px; margin-right: 32px; }
+/* Strategy slide: one invoice timeline per year, the blue bar the part of the invoice our product covers. Columns: the
+   year, the timeline, the paying customers; the first row carries the stop names above its line. */
+.slidev-layout.act-earlier p { margin: 0; line-height: 1.25; }
+.slidev-layout.act-earlier .years { margin-top: 20px; }
+.slidev-layout.act-earlier .year { display: grid; grid-template-columns: 200px 1fr 200px; gap: 28px; align-items: start; margin-bottom: 30px; }
+.slidev-layout.act-earlier .year-name { font-size: 20px; color: var(--muted); margin-top: 14px; }
+.slidev-layout.act-earlier .year-name b { font-size: 26px; color: var(--ink); }
+/* The first row's line sits 30px lower (InvoiceTimeline names="above"), so its labels and figure move down with it. */
+.slidev-layout.act-earlier .year.first .year-name { margin-top: 44px; }
+.slidev-layout.act-earlier .covers { color: var(--ours); font-size: 20px; margin-top: -4px; }
+.slidev-layout.act-earlier .customers { text-align: right; }
+.slidev-layout.act-earlier .customers .col-name { font-size: 20px; color: var(--muted); }
+.slidev-layout.act-earlier .customers .figure { font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 700; margin-top: 22px; }
+.slidev-layout.act-earlier .year.first .customers .figure { margin-top: 27px; }
+.slidev-layout.act-earlier .metric { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--ink); padding-top: 12px; margin-top: 10px; font-size: 22px; }
+.slidev-layout.act-earlier .metric-figures { font-family: 'IBM Plex Mono', monospace; color: var(--muted); }
+.slidev-layout.act-earlier .metric-figures span { font-size: 36px; font-weight: 700; }
+.slidev-layout.act-earlier .late { color: var(--late); }
+.slidev-layout.act-earlier .paid { color: var(--paid); }
