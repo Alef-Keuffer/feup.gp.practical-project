@@ -55,31 +55,33 @@ The product decisions behind the rest of the deck (the baseline, recommended act
 -->
 
 ---
+class: vision
 graded: ["Product Vision"]
 course: ["Vision, strategy and roadmap logic"]
-footer: "Vision box after Pichler 2010, p. 39 · Horizon within Cagan 2017, p. 123 (2–5 years) · 20%: Informa D&B 2026."
+footer: "Vision box after Pichler 2010, p. 39 · Horizon within Cagan 2017, p. 123 (2–5 years) · {{on_time_share}}: Informa D&B 2026 · Ambition: backup \"Portugal paying on time is an ambition, not a target\"."
 ---
 
 # Every small business in Portugal gets paid on time, for every job.
 
-By 2029:
+<div class="vision-box">
+<p class="vision-head">By 2029</p>
+<div class="vision-row"><p class="vision-label">Before the deal</p><p>Know how likely a client is to pay late, and which terms protect you.</p></div>
+<div class="vision-row"><p class="vision-label">After the due date</p><p>Chase, charge statutory interest and prepare the court claim in minutes—without losing the client.</p></div>
+<div class="vision-row"><p class="vision-label">Across our customers</p><p>Paying late stops being free; clients pay on time far more often than Portugal's {{on_time_share}}.</p></div>
+</div>
 
-- **Before the deal:** they know how likely a client is to pay late, and which terms protect them.
-- **After the due date:** chasing, charging the interest the law grants, and preparing the court claim take minutes, not weeks, and don't cost the client relationship.
-- **Across our customers:** paying late stops being free, and their clients pay on time far more often than the national 20%.
-
-*Long term: Portugal pays on time like the rest of Europe.*
+<p class="vision-ambition"><em>Long term: Portugal pays on time like the rest of Europe.</em></p>
 
 <!--
 Course content: Vision, strategy and roadmap logic.
 
-Read the headline: it is the customer's outcome, not a feature. Then the three bullets on what is true by 2029.
+Read the headline: it is the customer's outcome, not a feature. Then the three rows of the vision box on what is true by 2029: before the deal, they know how likely a client is to pay late and which terms protect them; after the due date, chasing, charging the interest the law grants, and preparing the court claim take minutes, not weeks, and don't cost the client relationship; across our customers, paying late stops being free, and their clients pay on time far more often than the national {{on_time_share}}.
 
-The format is Pichler's vision box: a name and three bullets that would sell the product. 2029 is about three years out, inside Cagan's two to five years for a product vision.
+The format is Pichler's vision box: a name and three points that would sell the product. 2029 is about three years out, inside Cagan's two to five years for a product vision.
 
 Before the deal and after the due date match the two sides of the problem on the previous slide. In every case the customer decides, approves and sends each message, and files its own injunção or hands the case to a partner solicitador or lawyer. We never collect on anyone's behalf.
 
-The last line is an ambition, not a target: it has no number and no date. If asked why, go to the backup slide.
+The last line is an ambition, not a target: it has no number and no date. If asked why, go to the backup slide "Portugal paying on time is an ambition, not a target".
 
 If asked why now: no regulatory fix is coming. In November 2026 the European Commission listed its proposed Late Payment Regulation, which would have capped payment terms, for withdrawal (Commission Work Programme 2027, Annex III). So small firms must protect themselves. And AI makes tailored reminders and court-claim preparation nearly free. Lei 10/2024 is not a reason why now: it opened third-party collection rather than restricting it. If asked whether the product is legal, go to the backup "Backup: is this legal?".
 -->
@@ -88,10 +90,10 @@ If asked why now: no regulatory fix is coming. In November 2026 the European Com
 class: positioning persona
 graded: ["Product Positioning"]
 course: ["Personas, segments and benchmark"]
-footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 and 11 · One persona at a time: Cagan 2017, p. 133 · Frustrations: Iberinform 2026."
+footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 and 11 · One persona at a time: Cagan 2017, p. 133 · Frustrations: Iberinform 2026 · Backups: \"why change how Ana works?\", \"why accountants refer without commission\"."
 ---
 
-# Our 2027 beachhead customer: Ana, who runs a small B2B services firm, uses the product and pays for it.
+# Our 2027 beachhead: Ana runs a small B2B services firm, uses the product and pays for it.
 
 <div class="persona-grid">
 <div class="persona-left">
@@ -100,7 +102,7 @@ footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 a
 <div class="monogram" aria-hidden="true">A</div>
 <div>
 <p class="persona-name">Ana, 38</p>
-<p class="persona-role">Managing partner (<em>sócia-gerente</em>) of a 6-person design and IT consultancy in Porto</p>
+<p class="persona-role">Managing partner (<em>sócia-gerente</em>), 6-person design &amp; IT firm in Porto</p>
 </div>
 </div>
 <p class="persona-fact">Sells to companies on 30–60 day terms</p>
@@ -108,25 +110,27 @@ footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 a
 </div>
 <p class="persona-link">recommends us to her</p>
 <div class="channel-card">
-<p><strong>Her <em>contabilista</em>, unpaid channel (hypothesis).</strong> No referral fee: healthier clients pay the accountant's fees on time.</p>
+<p><strong>Her <em>contabilista</em></strong> · unpaid channel (hypothesis)</p>
 </div>
 </div>
 <div class="persona-right">
 <p class="persona-label">Today</p>
-<p>Invoices in Moloni, tracks late payments in a spreadsheet, chases by email when she remembers. Nobody in the firm works in finance.</p>
+<p>Invoices in Moloni, tracks late payers in a spreadsheet, chases by email.</p>
 <p class="persona-label">Frustrations</p>
-<p>Two or three clients always pay late. She doesn't charge the interest the law grants, to protect the relationship. She doesn't know how to take an unpaid invoice to court (the <em>injunção</em>).</p>
+<p>Regular late payers; won't charge interest to keep the client; doesn't know the <em>injunção</em>.</p>
 <p class="persona-label">Goal</p>
-<p>Get paid on time without losing clients: know before the deal who is likely to pay late, then chase and charge interest quickly and politely.</p>
+<p>Get paid on time without losing clients: spot risky deals, then chase and charge interest politely.</p>
 </div>
 </div>
 
-<p class="persona-note"><em>Proto-persona: a hypothesis, to validate in {{discovery_owners}} real-invoice owner observations in Porto.</em></p>
+<p class="persona-note"><em>Proto-persona: hypothesis, to validate in {{discovery_owners}} real-invoice observations in Porto.</em></p>
 
 <!--
 Course content: Personas, segments and benchmark.
 
 This slide narrows the Problem slide's group, small businesses that sell to other businesses on payment terms, to one persona. Ana is the 2027 beachhead, not the whole market. In 2027 we sell to small B2B service sociedades of about 2 to 10 people in Porto: IT, design, engineering and marketing consultancies, directly and through accountants. Ana is one instance. In 2028 and 2029 it is the same kind of firm, nationally, on the way to the Vision's every small business in Portugal.
+
+Today Ana invoices in Moloni, tracks late payments in a spreadsheet, and chases by email when she remembers; nobody in the firm works in finance. Two or three clients always pay late, she doesn't charge the interest the law grants to protect the relationship, and she doesn't know how to take an unpaid invoice to court (the injunção). If asked why she would change how she works, go to the backup "why change how Ana works?".
 
 Ana is both the user and the buyer: in a firm of six, the managing partner runs the invoicing and pays for the tools. The accountant is a planned channel and influencer—no agreements are signed yet. They recommend us to many firms at once, but they don't pay and don't suffer the late invoices themselves. Why they would recommend us without a referral fee is an unverified hypothesis: a client whose invoices get paid on time has the cash to pay the accountant's own fees on time, and needs less ad-hoc chasing help. There is no referral fee, so the {{price}}-euro economics don't change. Accountants are planned for {{acct_share_y1}} of 2027 gross additions alongside {{direct_share_y1}} direct sales. If asked why an accountant would refer unpaid or how we test it, go to the backup "Backup: why accountants refer without commission".
 
@@ -175,32 +179,42 @@ If asked about a product we don't show, go to the benchmark backup slide: it als
 -->
 
 ---
+class: mvp
 graded: ["MVP (demo)", "MVP prompt / AI process"]
 course: ["MVP and product-market fit thinking", "Use of AI for the MVP", "Requirements and product scope"]
-footer: "MVP: synthetic data, rules only, no language model · Sheet checked against the official form, Portaria 21/2020 · Court fee unit {{court_fee_unit_eur}}: Lei 73-A/2025, art. 242.º."
+footer: "MVP: synthetic data, rules only, no language model · Sheet checked against Portaria 21/2020 · Court fee unit {{court_fee_unit_eur}}: Lei 73-A/2025, art. 242.º · Backup: \"how AI built the MVP\"."
 ---
 
 # The MVP runs the whole flow today: risk check, overdue invoice, reminder and court-claim sheet.
 
-<div class="grid grid-cols-[3fr_2fr] gap-8 items-center mt-4">
-
-<img src="./mvp-case.png" alt="The MVP's case screen: an invoice 80 days late, the interest owed and a reminder draft" class="border border-[var(--rule)]" />
-
-<div class="text-[21px]">
-
-- **Try it live:** <DemoLink />
-- Check a client before the deal, then chase an overdue invoice: interest owed, a reminder Ana approves and sends herself, and a sheet for the paper *injunção* (court claim).
-- **Built with AI:** the prompt that rebuilds it is in `docs/mvp/final-prompt.md`.
-
+<div class="mvp-grid">
+<img src="./mvp-case.png" alt="The MVP's case screen: an invoice 80 days late, the interest owed and a reminder draft" class="mvp-shot" />
+<div class="mvp-side">
+<div class="mvp-live">
+<p class="mvp-label">Live demo · 2.5 min</p>
+<p class="mvp-link"><DemoLink /></p>
+</div>
+<div class="mvp-item">
+<p class="mvp-label">One invoice, end to end</p>
+<p>Risk check before the deal, then interest, self-sent reminder and paper <em>injunção</em> sheet.</p>
+</div>
+<div class="mvp-item">
+<p class="mvp-label">Built with AI</p>
+<p>Rebuild prompt: <code>docs/mvp/final-prompt.md</code></p>
+</div>
 </div>
 </div>
 
 <!--
 Course content: MVP and product-market fit thinking; Use of AI for the MVP; Requirements and product scope.
 
-MVP scope — In scope: the risk check on public data (sourced red flags and a recommended action for sociedades only, ADR-0002 and ADR-0007; synthetic data in the demo), template reminders the customer approves and sends (ADR-0001), and the prefilled paper injunção sheet (self-service, ADR-0001). Out of scope: electronic filing (Citius is open only to lawyers and solicitadores; we never file or collect for the customer, ADR-0001), risk levels (deferred to Phase 2 on outcome data, ADR-0007; never for sole traders, ADR-0002), and a language model (deterministic rules and templates only; AI-adapted reminders are in Next and never negotiate on their own, ADR-0001).
+2.5-minute live demo script (one invoice, end to end — all data is synthetic):
+- 0:00–0:20 Open the live demo link. Fallback trigger: if the page does not load within ~10 seconds or the connection fails, stay on this slide and walk through the screenshot on the left (invoice FT 2026/101, 80 days late, interest owed and reminder draft) instead of troubleshooting live.
+- 0:20–0:55 Before the deal (Risk check): enter NIF 502345675 (Norte Construções, S.A., demo). Point out the sourced red flags (past late payment to Ana's firm, Estúdio Lume, plus construction-sector collection days) and the single recommended action (deposit and shorter terms)—no score or risk level (ADR-0007). Note that a sole trader (e.g. NIF 223456780) gets facts only under GDPR (ADR-0002).
+- 0:55–1:45 After the due date (Overdue invoice and reminder): open the invoices list and select FT 2026/101 (€2,400, 80 days late). Show the automatic statutory interest ({{statutory_rate}}) and {{late_fee_eur}} recovery fee, and the template reminder draft. Emphasize that Ana reviews, edits, approves and sends the reminder herself—we never send or collect on her behalf (ADR-0001).
+- 1:45–2:30 Court-claim sheet (injunção): open the prefilled paper injunção data sheet, matched field by field to the official Portaria 21/2020 form, with the court fee calculated from the {{court_fee_unit_euros}} unit of account. Close the tab at 2:30 and return to the deck for Market Opportunity.
 
-This is the working MVP. It walks the demo flow end to end: a risk check by NIF before the deal, the customer's invoices, and an overdue case with statutory interest, a reminder and the injunção sheet. All the data is synthetic.
+MVP scope — In scope: the risk check on public data (sourced red flags and a recommended action for sociedades only, ADR-0002 and ADR-0007; synthetic data in the demo), template reminders the customer approves and sends (ADR-0001), and the prefilled paper injunção sheet (self-service, ADR-0001). Out of scope: electronic filing (Citius is open only to lawyers and solicitadores; we never file or collect for the customer, ADR-0001), risk levels (deferred to Phase 2 on outcome data, ADR-0007; never for sole traders, ADR-0002), and a language model (deterministic rules and templates only; AI-adapted reminders are in Next and never negotiate on their own, ADR-0001).
 
 Where's the AI? We built the MVP with AI: the prompt that rebuilds it from scratch is in docs/mvp/final-prompt.md, and the prompts we used to get there are in docs/mvp/prompt-log.md. If asked how AI built the MVP, go to the backup slide "How AI built the MVP". The product itself runs on rules, on purpose: the risk check is a transparent rule set and the reminders are templates, so the demo is deterministic and cannot fail on a key or a connection.
 
@@ -427,32 +441,31 @@ We record four outcomes separately: sent with statutory interest (tracking {{lat
 class: roadmap
 graded: ["Annual roadmap (Now-Next-Later)"]
 course: ["Vision, strategy and roadmap logic", "Requirements and product scope"]
-footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE scores: team estimates (backup) · Goals: backup \"the strategy's key results\" · Overall metric: Strategy slide · Gate: Gates slide · {{days_late}}: Informa D&B 2026."
+footer: "ICE: Melegati & Neves 2026, Lecture 7, slide 24 · Scores: backup \"how we scored the initiatives\" · Goals: backup \"the strategy's key results\" · Gate rules: backup \"Q1 discovery protocol and Q4 2027 gate rules\" · {{days_late}}: Informa D&B 2026."
 ---
 
 # ICE sets the order; the 2027 goals and the Q4 gate tell us whether to go on.
 
 <div class="measure">
   <div class="tree">
-    <div class="ns"><b>Overall metric:</b> average days late, {{days_late}} → ≤ {{days_late_target}} by 2029</div>
+    <div class="ns"><b>Overall metric:</b> {{days_late}} → ≤ {{days_late_target}} days late by 2029</div>
     <div class="branches">
-      <div class="goal g1"><div class="goal-h">G1 Value</div>≥ {{strategy_charging_target}} charge interest<br>paid ≥ {{gate_speed_improvement}} sooner<div class="chips"><span>Reminders</span><span>Court claim Ph. 1</span><span>SAF-T</span><span>AI reminders</span></div></div>
-      <div class="goal g2"><div class="goal-h">G2 Adoption</div>{{target_y1}} paying customers<br>≥ {{retention_target_6m}} retained at 6 months<div class="chips"><span>SAF-T</span><span>Accountants</span></div></div>
-      <div class="goal g3 dashed"><div class="goal-h">G3 Prevention groundwork</div>for 2029: risk checks run and outcomes recorded<div class="chips"><span>Risk check</span><span>Outcome data</span></div></div>
+      <div class="goal g1"><div class="goal-h">G1 Value</div>≥ {{strategy_charging_target}} charge interest<br>paid ≥ {{gate_speed_improvement}} sooner</div>
+      <div class="goal g2"><div class="goal-h">G2 Adoption</div>{{target_y1}} paying<br>≥ {{retention_target_6m}} at 6 months</div>
+      <div class="goal g3"><div class="goal-h">G3 Prevention</div>Groundwork for 2029: risk checks &amp; outcomes</div>
     </div>
-    <div class="tree-note">Each goal is a 2027 key result on the strategy's key results backup. "Paid sooner" is measured against each customer's own invoice history, so the baseline is real.</div>
   </div>
   <div class="ice">
     <div class="ice-h">ICE = Impact × Confidence × Ease</div>
-    <div class="ice-row"><span>Reminders</span><div class="ice-bar now" style="width: 100%">504</div></div>
-    <div class="ice-row"><span>Court claim Ph. 1</span><div class="ice-bar now" style="width: 68%">343</div></div>
-    <div class="ice-row"><span>Risk check</span><div class="ice-bar next" style="width: 50%">252</div></div>
-    <div class="ice-row"><span>SAF-T import</span><div class="ice-bar next" style="width: 42%">210</div></div>
-    <div class="ice-row"><span>Accountants</span><div class="ice-bar next" style="width: 32%">160</div></div>
-    <div class="ice-row"><span>AI reminders</span><div class="ice-bar next" style="width: 29%">144</div></div>
-    <div class="ice-row"><span>Ph. 2 + outcomes</span><div class="ice-bar later" style="width: 11%">54</div></div>
-    <div class="ice-note">Pre-build discovery (Wks 1–{{discovery_weeks}}) runs before ICE-ranked build work.</div>
-    <div class="gate-box"><b>Go/Kill · Q4 2027 (floor + either route)</b><br>≥ {{gate_customers}} paying AND (≥ {{gate_charging_share}} eligible charge interest [n ≥ {{gate_min_eligible_customers}}] OR ≥ {{gate_speed_improvement}} faster payment [n ≥ {{gate_min_comparable_customers}}, {{gate_unpaid_days}}d unpaid flat/better])</div>
+    <div class="ice-row"><span>Reminders</span><div class="ice-bar now" style="width: {{ice_reminders_bar_pct}}">{{ice_reminders}}</div></div>
+    <div class="ice-row"><span>Court claim Ph. 1</span><div class="ice-bar now" style="width: {{ice_court_claim_1_bar_pct}}">{{ice_court_claim_1}}</div></div>
+    <div class="ice-row"><span>Risk check</span><div class="ice-bar next" style="width: {{ice_risk_check_bar_pct}}">{{ice_risk_check}}</div></div>
+    <div class="ice-row"><span>SAF-T import</span><div class="ice-bar next" style="width: {{ice_saft_bar_pct}}">{{ice_saft}}</div></div>
+    <div class="ice-row"><span>Accountants</span><div class="ice-bar next" style="width: {{ice_accountants_bar_pct}}">{{ice_accountants}}</div></div>
+    <div class="ice-row"><span>AI reminders</span><div class="ice-bar next" style="width: {{ice_ai_reminders_bar_pct}}">{{ice_ai_reminders}}</div></div>
+    <div class="ice-row"><span>Ph. 2 + outcomes</span><div class="ice-bar later" style="width: {{ice_phase_2_bar_pct}}">{{ice_phase_2}}</div></div>
+    <div class="ice-note">Q1 discovery (Wks 1–{{discovery_weeks}}) runs before ICE build.</div>
+    <div class="gate-box"><b>Go/Kill · Q4 2027</b><br>≥ {{gate_customers}} paying AND (≥ {{gate_charging_share}} charge interest OR ≥ {{gate_speed_improvement}} faster)</div>
   </div>
 </div>
 
@@ -1470,13 +1483,13 @@ footer: "Backup · ICE: Melegati & Neves 2026, Lecture 7, slide 24 · Scores 1�
 
 | Initiative | Impact | Confidence | Ease | ICE | Why |
 |---|---|---|---|---|---|
-| Reminders + interest | 9 | 7 | 8 | **504** | Core of G1; {{ever_charge_share}} charge interest today; the MVP already does it |
-| Court claim Phase 1 | 7 | 7 | 7 | **343** | Closes the recovery chain; the MVP prints the data sheet |
-| Basic risk check | 6 | 6 | 7 | **252** | Groundwork for 2029, no 2027 key result, so Next; the MVP shows a first version |
-| SAF-T PT import | 7 | 6 | 5 | **210** | Gives the baseline for "paid sooner"; the MVP uses a sample |
-| Accountant portal | 8 | 5 | 4 | **160** | Reach for G2; needs the first {{active_firms_y1}} Porto accounting firms (planned) |
-| AI-adapted reminders | 6 | 4 | 6 | **144** | Needs a template baseline first; A/B test |
-| Phase 2 + outcome data | 6 | 3 | 3 | **54** | Later: partners and data pipeline, least certain |
+| Reminders + interest | {{ice_reminders_i}} | {{ice_reminders_c}} | {{ice_reminders_e}} | **{{ice_reminders}}** | Core of G1; {{ever_charge_share}} charge interest today; the MVP already does it |
+| Court claim Phase 1 | {{ice_court_claim_1_i}} | {{ice_court_claim_1_c}} | {{ice_court_claim_1_e}} | **{{ice_court_claim_1}}** | Closes the recovery chain; the MVP prints the data sheet |
+| Basic risk check | {{ice_risk_check_i}} | {{ice_risk_check_c}} | {{ice_risk_check_e}} | **{{ice_risk_check}}** | Groundwork for 2029, no 2027 key result, so Next; the MVP shows a first version |
+| SAF-T PT import | {{ice_saft_i}} | {{ice_saft_c}} | {{ice_saft_e}} | **{{ice_saft}}** | Gives the baseline for "paid sooner"; the MVP uses a sample |
+| Accountant portal | {{ice_accountants_i}} | {{ice_accountants_c}} | {{ice_accountants_e}} | **{{ice_accountants}}** | Reach for G2; needs the first {{active_firms_y1}} Porto accounting firms (planned) |
+| AI-adapted reminders | {{ice_ai_reminders_i}} | {{ice_ai_reminders_c}} | {{ice_ai_reminders_e}} | **{{ice_ai_reminders}}** | Needs a template baseline first; A/B test |
+| Phase 2 + outcome data | {{ice_phase_2_i}} | {{ice_phase_2_c}} | {{ice_phase_2_e}} | **{{ice_phase_2}}** | Later: partners and data pipeline, least certain |
 
 <!--
 Course content: Requirements and product scope.

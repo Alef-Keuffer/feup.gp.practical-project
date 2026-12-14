@@ -1871,6 +1871,24 @@ export const figures = {
   rec_recruitment_spend_eur_k: eurK(recovery.recruitmentSpend),
   rec_spend_eur_k: eurK(recovery.spend),
   rec_cost_per_acquisition_eur: eur(Math.round(recovery.costPerAcquisition)),
+
+  // ICE prioritisation (Impact × Confidence × Ease) and bar widths relative to the top score (ICE slide & backup).
+  ...(() => {
+    const entries = Object.entries(inputs.ice).map(([key, { impact, confidence, ease }]) => [
+      key,
+      { impact, confidence, ease, score: impact * confidence * ease },
+    ])
+    const maxScore = Math.max(...entries.map(([, v]) => v.score))
+    return Object.fromEntries(
+      entries.flatMap(([key, { impact, confidence, ease, score }]) => [
+        [`ice_${key}_i`, plain(impact)],
+        [`ice_${key}_c`, plain(confidence)],
+        [`ice_${key}_e`, plain(ease)],
+        [`ice_${key}`, plain(score)],
+        [`ice_${key}_bar_pct`, pct(score / maxScore)],
+      ]),
+    )
+  })(),
 }
 
 // No spaces inside the braces, so a Vue mustache such as `{{ $page }}` is left alone.
