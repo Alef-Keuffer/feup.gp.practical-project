@@ -313,7 +313,7 @@ In every stage the customer decides, approves and sends each message. If asked w
 class: roadmap roadmap-year
 graded: ["Annual roadmap (Now-Next-Later) · Continuous roadmap"]
 course: ["Vision, strategy and roadmap logic"]
-footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27 · Capacity split: Budget slide · Phased initiatives: course assignment · Each metric with its problem: backup \"the success metrics, initiative by initiative\"; court claim Ph. 2: backup \"the court claim, in two phases\"."
+footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27 · Capacity split: Budget slide · Phased initiatives: course assignment · Problems: backup \"the success metrics, initiative by initiative\" · Court claim Ph. 2: its backup."
 ---
 
 # In 2027 we prove the value in Porto, then remove friction, then lay the groundwork for prevention.
@@ -381,7 +381,7 @@ course: ["Metrics and KPIs"]
 footer: "Metric tree: initiative metrics → 2027 goals → overall metric · Leading and lagging metrics: Melegati & Neves 2026, Lecture 7, slide 17 · Goals: backup \"the strategy's key results\" · Each initiative's problem and solution: backup \"the success metrics, initiative by initiative\" · {{days_late}}: Informa D&B 2026."
 ---
 
-# Each initiative's metric feeds a 2027 goal, and each goal cuts the days late.
+# Each initiative's metric feeds a 2027 goal, and the goals lead to fewer days late.
 
 <MetricTree
   :initiatives="[
@@ -397,8 +397,8 @@ footer: "Metric tree: initiative metrics → 2027 goals → overall metric · Le
   ]"
   :goals="[
     { id: 'g1', name: 'G1 Value', targets: ['≥ {{strategy_charging_target}} charge interest', 'paid ≥ {{gate_speed_improvement}} sooner'] },
-    { id: 'g2', name: 'G2 Adoption', targets: ['{{target_y1}} paying customers', '≥ {{retention_target_6m}} kept at 6 months'] },
-    { id: 'g3', name: 'G3 Prevention', targets: ['groundwork for 2029'], dashed: true },
+    { id: 'g2', name: 'G2 Adoption', targets: ['{{target_y1}} paying customers', '≥ {{retention_target_6m}} retained at 6 months'] },
+    { id: 'g3', name: 'G3 Prevention', targets: ['groundwork for 2029'], groundwork: true },
   ]"
 >
 <p class="overall-name">Overall metric</p>
