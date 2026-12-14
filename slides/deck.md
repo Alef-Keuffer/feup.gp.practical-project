@@ -148,7 +148,7 @@ The differentiators are why Ana picks us: the whole chain in one place, a recomm
 
 These are hypotheses about future advantages. Be honest if asked, and give the stages from the Strategy slide. 2027 ships recovery plus a basic risk check on public data, with recovery first and the check in Q2–Q3; we read each customer's invoice history from a SAF-T import and sell directly and through accountants. Distribution inside the invoicing tools is the 2028 stage: there is no partnership signed yet, and the SAF-T import needs none. The recommended action that learns from outcome data is the 2029 stage: invoices where it was followed are at least 40% less likely to go more than 30 days late. Outcome data is thin at launch. The legal design can be copied by anyone; it is a strength only because it is already built in. The statutes behind it: Lei 10/2024 (debt collection) and the GDPR (ADR-0001 and ADR-0002).
 
-If asked about a product we don't show, go to the benchmark backup slide: it also lists an Odoo module that calculates the interest and free injunção templates. Each covers one piece of the chain. If asked whether Moloni will copy us, or why not just buy a 30-euro risk report, go to those backup slides.
+If asked about a product we don't show, go to the benchmark backup slide: it also lists an Odoo module that calculates the interest and free injunção templates. Each covers one piece of the chain. If asked whether Moloni will copy us, go to the backup "Backup: why would invoicing platforms partner with us?". If asked why not just buy a 30-euro risk report, go to that backup slide.
 -->
 
 ---
@@ -742,29 +742,37 @@ Why not use the Q1 Porto discovery: they are {{discovery_owners}} eligible firms
 class: backup
 graded: ["Product Positioning"]
 course: ["Personas, segments and benchmark"]
-footer: "Backup · ADR-0003, integrate with invoicing tools."
+footer: "Backup · ADR-0003, ADR-0008 · No agreement is signed: every term is a negotiation hypothesis · Split from the financial model."
 ---
 
-# Backup: why pay extra if Moloni can copy us?
+# Backup: why would invoicing platforms partner with us?
 
-**Ana keeps Moloni.** When a client pays late, she can calculate interest, approve a reminder and prepare an *injunção* from the same invoice.
+**No agreement is signed.** All terms are hypotheses to test with Moloni, InvoiceXpress, TOConline and Sage in 2027.
 
-**Moloni could copy every step.** It already has the invoices and the customer relationship. Our initial advantage depends on making follow-up easier than Ana’s current routine.
+- **Value to the platform:** extra revenue, Portuguese recovery features sooner, customers who stay.
+- **Why not build it?** We maintain the workflows, calculations and documentation, and do specialised support. Unvalidated.
+- **Promotion we ask for:** an offer when a customer opens an overdue invoice, with a preview before subscribing.
+- **Fallback:** accountant-led: more firms, more referrals per firm, direct sales within CAC limits.
 
-- **2027** · A SAF-T import lets Ana bring invoice history without a partnership.
-- **2028** · We aim to distribute through invoicing tools. No deal is signed.
-- **2029** · Test whether linking actions to payment dates improves recommendations enough to keep customers.
+| Per customer, at {{price_eur}}/month | Platform | Us |
+|---|---|---|
+| First year from first payment ({{commission_15_rate}} share, hypothesis) | {{commission_month_eur}}/month | {{commission_month_kept_eur}}/month |
+| After the first year | nothing | {{price_eur}}/month |
 
 <!--
 Course content: Personas, segments and benchmark.
 
-A reminder alone is a weak reason to subscribe. InvoiceXpress and Sage 50 already send reminders. An Odoo module calculates interest and the {{late_fee_euros}}, and the court forms are free. The reason to try us is the work Ana can complete in one place. We have no durable barrier to copying at launch.
+Only for Q&A. Nothing on this slide is agreed. No platform has signed or accepted these terms; they are the hypotheses we take into commercial discovery alongside the 2027 Porto pilot (ADR-0008).
 
-Payment dates alone cannot tell us which action helped. Recording the action and the result gives us a hypothesis to test. Customers who ask for deposits may already face different risks, so an association alone cannot establish cause.
+What the platform gets. Three things to test: incremental revenue from the share of subscriptions, Portuguese late-payment recovery features delivered sooner than it could build them, and customers who stay because their late invoices get chased. The Porto pilot can show that customers want the product. It cannot show that platforms value it, so we validate that separately.
 
-If asked how much outcome data there is: by the end of 2027, {{target_y1}} customers with about {{late_invoices_per_month}} late invoice a month each, as on Ana's backup, give about {{outcomes_y1}} outcomes a year ({{target_y1}} customers × 12 months). We start recording outcomes only in the last quarter, so 2027 itself records a fraction of that. At {{target_y2}} customers in 2028 the same assumption gives about {{outcomes_y2}} outcomes a year. Any advantage depends on data quality and better decisions.
+Why the platform would not build it itself. Moloni already has the invoices and the customer relationship, so it could copy every step. We have no durable barrier at launch. Our offer is that we maintain the recovery workflows, the interest and fee calculations and the court-form documentation, and handle the specialised support. Whether a platform values the development and maintenance it saves is unvalidated: we ask each platform which capabilities it would build or outsource, and on what terms integration would be attractive. If asked how much outcome data there is: by the end of 2027, {{target_y1}} customers with about {{late_invoices_per_month}} late invoice a month each give about {{outcomes_y1}} outcomes a year; at {{target_y2}} customers in 2028, about {{outcomes_y2}}. Any advantage from that data depends on its quality.
 
-That is why we integrate with them, first by importing the SAF-T export and later through their APIs, and sell through them and through accountants. A tool that adds us gives its customers a reason to stay, and a tool that buys us gets the outcome data. This decision is ADR-0003.
+The split per customer. The customer subscribes through the platform at the same {{price_euros}} a month, and we own and support the product. The platform gets {{commission_15_rate}} of each payment for the first year from first payment, {{commission_month_eur}} a month, which is {{commission_year_eur}} for a full year; we keep {{commission_month_kept_eur}} a month, and the full {{price_eur}} after that. Adjusted for churn, the expected commission is {{commission_15_expected_eur}} per platform customer, so a platform customer costs {{commission_15_platform_cac_eur}} to acquire with our {{cac_euros}} CAC. We also test {{commission_10_rate}} ({{commission_10_expected_eur}} expected) and {{commission_25_rate}} ({{commission_25_expected_eur}} expected). Only the platform credited with the first qualified introduction in the {{commission_attribution_days}} days before first payment is paid. Connecting an existing subscription earns nothing, refunded payments earn nothing, and cancellation stops the share. We prefer the first-year share, accept unpaid promotion if offered, keep a lifetime share for negotiation only, and reject exclusivity and minimum payment guarantees.
+
+Promotion commitments. We synchronise invoices, and ask for promotion in context: when a customer opens an overdue invoice, the platform offers the recovery action, ideally with a preview before subscribing. We seek at least {{gate_y1_min_partner_interest}} written expressions of interest covering technical feasibility, promotion, indicative terms, a decision-maker and a pilot timeline before substantial integration work. A limited, non-exclusive pilot comes first.
+
+The fallback. If fewer than {{gate_y1_min_partner_interest}} credible platforms are interested at the Q4 2027 review, we activate contingency planning before committing the 2028 budget. The accountant-led route recruits more firms, improves referral productivity and expands direct sales within acquisition-cost limits, and SAF-T import keeps working without any partnership. The Q4 2028 review accepts either a live commercial partnership or demonstrated accountant-led capacity, so a platform refusal alone cannot veto expansion.
 -->
 
 ---

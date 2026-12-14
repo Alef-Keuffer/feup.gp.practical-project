@@ -1492,6 +1492,10 @@ export const figures = {
   combined_yield_2dp: pct(combinedYield, 2),
   retained_cac_eur: eur(Math.round(retainedCac)),
   commission_year_eur: `€${fixed(commissionYear, 2)}`,
+  // #160: the per-customer monthly split during the commission window, at the base rate.
+  commission_month_eur: `€${fixed(inputs.price * inputs.invoicingCommission.rate, 2)}`,
+  commission_month_kept_eur: `€${fixed(inputs.price * (1 - inputs.invoicingCommission.rate), 2)}`,
+  commission_attribution_days: plain(inputs.invoicingCommission.attributionDays),
   retained_cac_exact_eur: `€${fixed(retainedCac, 2)}`,
   outcome_history_months: plain(inputs.outcomeHistoryMonths),
   outcome_post_months: plain(inputs.outcomePostMonths),
