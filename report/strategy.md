@@ -4,17 +4,15 @@ The Strategy slide and its backup slide on where the targets come from, in `slid
 
 ## Book references
 
-The slide's footer reads "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, p. 117 · Value and growth hypotheses: Ries 2011, p. 76 · {{days_late}}: Informa D&B 2026 · {{ever_charge_share}}: Iberinform 2026.".
+The slide's footer reads "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, ch. 7 · Value and growth hypotheses: Ries 2011, ch. 4 · {{days_late}}: Informa D&B 2026 · {{ever_charge_share}}: Iberinform 2026.".
 
 The strategy is a sequence of three stages, one a year from 2027 to 2029, each a step towards the vision [@cagan2017, ch. 24]^["The product strategy is our sequence of products or releases we plan to deliver on the path to realizing the product vision." (p. 124)].
 
 Each stage has one qualitative objective, its title, and key results that measure outcomes such as paying customers, interest charged and days late, not features shipped [@cagan2017, ch. 28]^["Objectives should be qualitative; key results need to be quantitative/measurable." and "Key results should be a measure of business results, not output or tasks." (p. 139)].
 
-Each key result has a baseline, measured from each customer's imported invoice history or from the national figures below, and a target. This follows the first step of Ries's innovation accounting [@ries2011]^["Innovation accounting works in three steps: first, use a minimum viable product to establish real data on where the company is right now." (p. 117)].
+Each key result has a baseline, measured from each customer's imported invoice history or from the national figures below, and a target. This follows the first step of Ries's innovation accounting [@ries2011, ch. 7]^["Innovation accounting works in three steps: first, use a minimum viable product to establish real data on where the company is right now."].
 
-The 2027 stage tests the value hypothesis and the 2028 stage the growth hypothesis [@ries2011]^["The two most important assumptions are the value hypothesis and the growth hypothesis." (p. 76)].
-
-The Ries citations name no chapter, because the course PDF of *The Lean Startup* has no chapter outline to check them against. The passage on p. 76 is in the introduction to Part Two, "Steer", and the one on p. 117 in chapter 7, "Measure".
+The 2027 stage tests the value hypothesis and the 2028 stage the growth hypothesis [@ries2011, ch. 4]^["The two most important assumptions are the value hypothesis and the growth hypothesis."].
 
 The overall metric, average days late on our customers' invoices, is the team's own choice. None of the readings defines a "north-star metric", and Kittlaus and Fricker use "North Star" for the product vision, not for a metric [@kittlaus2022, sec. 3.1.3]^["The product vision is the “guiding star” or “North Star” for the strategy and the product team." (p. 55)]. The slide's footer says so, and no note presents it as coming from the readings.
 

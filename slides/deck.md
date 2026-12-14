@@ -194,7 +194,7 @@ If asked why Ana would actually pay {{price_euros}} after the guarantee expires,
 class: strategy
 graded: ["Product Strategy (2-3 years)"]
 course: ["Vision, strategy and roadmap logic", "Metrics and KPIs", "MVP and product-market fit thinking", "Product role and lifecycle"]
-footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Lifecycle stages: Melegati & Neves 2026, Lecture 2, slides 7–12 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, p. 117 · Value and growth hypotheses: Ries 2011, p. 76 · {{days_late}}: Informa D&B 2026 · {{ever_charge_share}}: Iberinform 2026."
+footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Lifecycle stages: Melegati & Neves 2026, Lecture 2, slides 7–12 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, ch. 7 · Value and growth hypotheses: Ries 2011, ch. 4 · {{days_late}}: Informa D&B 2026 · {{ever_charge_share}}: Iberinform 2026."
 ---
 
 # **Overall metric:** average days late on our customers' invoices, from {{days_late}} (national) to 10 or fewer by 2029.
