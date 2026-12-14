@@ -64,7 +64,7 @@ const year1Cost = teamEur + sum(Object.values(inputs.year1))
 const fixedOther = inputs.year1.cloud + inputs.year1.legalSpecialist
 const variableShare = 1 - inputs.grossMargin
 
-// The outcome guarantee's expected refunds per new customer: the claim rate of the first months' price (decision 9).
+// The satisfaction guarantee's expected refunds per new customer: the claim rate of the first months' price (decision 9).
 const guaranteeCost = (price) => inputs.claimRate * inputs.guaranteeMonths * price
 
 /**
@@ -121,7 +121,7 @@ const lateInterest = (lateCash * inputs.statutoryRate * inputs.averageDaysLate) 
 const margin = inputs.price * inputs.grossMargin
 const ltv = margin * inputs.lifetimeMonths
 
-// The outcome guarantee (decision 9): the refund, its expected cost per new customer, the CAC it must bring the channel
+// The satisfaction guarantee (decision 9): the refund, its expected cost per new customer, the CAC it must bring the channel
 // CAC below to pay for itself (rounded down, so "about" never overstates it), and its cost in the 2027 pilot.
 const guaranteeRefund = inputs.guaranteeMonths * inputs.price
 const guaranteeCostPerCustomer = guaranteeCost(inputs.price)

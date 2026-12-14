@@ -189,9 +189,9 @@ test('the outcome data: thin in 2027, growing from 2028', pinned({
   outcomes_y2: '24,000',
 }))
 
-// Grilling record 2026-12-13-issue-63, decision 9: the outcome guarantee in the 2027 pilot, and the CAC it must reach
+// Grilling record 2026-12-13-issue-63, decision 9: the satisfaction guarantee in the 2027 pilot, and the CAC it must reach
 // to continue into 2028.
-test('the outcome guarantee: pilot refunds and the CAC it must reach', pinned({
+test('the satisfaction guarantee: pilot refunds and the CAC it must reach', pinned({
   guarantee_refund_eur: '€57',
   guarantee_refund_euros: '57 euros',
   guarantee_cost_per_customer_eur: '€28.50',

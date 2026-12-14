@@ -32,7 +32,7 @@ export const inputs = {
   // Sensitivity rows on the scenarios backup. Grilling record 2026-12-13, decision 6. The churn row is the LTV's lifetime.
   highCac: 90, // € per customer
   rejectedPrice: 15, // €/month, the price first proposed (ADR-0005)
-  // The outcome guarantee: the first `guaranteeMonths` are refunded to `claimRate` of new customers. Decisions 8 and 9.
+  // The satisfaction guarantee: the first `guaranteeMonths` are refunded to `claimRate` of new customers. Decisions 8 and 9.
   guaranteeMonths: 3,
   claimRate: 0.5,
 
