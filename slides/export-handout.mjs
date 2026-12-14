@@ -6,12 +6,16 @@ import { spawn } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { stripVTControlCharacters } from 'node:util'
 import { checkSlideText } from './check-slide-text.mjs'
+import { checkTypeTiers } from './main-slides.mjs'
 import { chromium } from 'playwright-chromium'
 
 const [deckPdf, output] = process.argv.slice(2)
 if (!deckPdf || !output) throw new Error('usage: node slides/export-handout.mjs <deck.pdf> <deck-handout.pdf>')
 
-const deckSlides = await checkSlideText(await readFile(deckPdf))
+const deckBytes = await readFile(deckPdf)
+const deckSlides = await checkSlideText(deckBytes)
+// The type tiers of ADR-0009, read from the same PDF.
+await checkTypeTiers(deckBytes, await readFile('slides/deck.md', 'utf8'))
 
 // The CLI, not Slidev's Node API: only the CLI loads `setup/preparser.ts`, which fills the figures.
 // Its own process group: on Linux `npx` leaves Slidev as a grandchild, which outlives a plain kill and keeps this script running.
