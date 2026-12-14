@@ -12,6 +12,8 @@ const roundTo = (n, step) => Math.round(n / step) * step
 
 /** €1,576,606 */
 export const eur = (n) => `€${number.format(n)}`
+/** −€28 or +€12, with a minus sign, not a hyphen */
+export const signedEur = (n) => (n === 0 ? eur(0) : `${n < 0 ? '−' : '+'}${eur(Math.abs(n))}`)
 /** 15 euros, for the speaker notes */
 export const euros = (n) => `${number.format(n)} euros`
 /** 1,550, for a count or a bare amount */
@@ -52,6 +54,21 @@ export const timesBelow = (x) => {
 }
 
 const priceYear = inputs.price * 12
+
+/** Smallest whole number of collected late fees covering a year's subscription. */
+export const feeBreakEvenCount = (price = inputs.price, fee = inputs.lateFee) => Math.ceil((price * 12) / fee)
+/** Annual cash received and net balance against the subscription for `collected` late fees actually paid. */
+export const annualFeeBalance = (collected, price = inputs.price, fee = inputs.lateFee) => {
+  const received = collected * fee
+  const annualPrice = price * 12
+  return { collected, received, net: received - annualPrice, coversYear: received >= annualPrice }
+}
+
+const feesBreakEven = feeBreakEvenCount()
+const feesBelowBreakEven = feesBreakEven - 1
+const feeZero = annualFeeBalance(0)
+const feePartial = annualFeeBalance(feesBelowBreakEven)
+const feeBreakEven = annualFeeBalance(feesBreakEven)
 const enterprises = inputs.sociedades + inputs.soleTraders
 const tam = enterprises * priceYear
 const sam = inputs.sociedades * priceYear
@@ -261,7 +278,15 @@ export const figures = {
   late_fee_eur: eur(inputs.lateFee),
   late_fee: plain(inputs.lateFee),
   late_fee_euros: euros(inputs.lateFee),
-  fees_per_year: word(Math.ceil(priceYear / inputs.lateFee)),
+  fees_per_year: word(feesBreakEven),
+  fees_break_even: plain(feesBreakEven),
+  fees_break_even_eur: eur(feeBreakEven.received),
+  fees_break_even_net_eur: signedEur(feeBreakEven.net),
+  fees_below_break_even: plain(feesBelowBreakEven),
+  fees_below_break_even_word: word(feesBelowBreakEven),
+  fees_below_break_even_eur: eur(feePartial.received),
+  fees_below_break_even_net_eur: signedEur(feePartial.net),
+  fees_zero_net_eur: signedEur(feeZero.net),
   late_fee_covers_price: timesBelow(inputs.lateFee / inputs.price),
   never_charge_share: pct(inputs.neverChargeShare),
   ever_charge_share: pct(1 - inputs.neverChargeShare),
