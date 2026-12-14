@@ -12,6 +12,7 @@ import {
   evaluateDiscoveryGate,
   evaluatePilotOfferGate,
   evaluateQ42028Gate,
+  evaluateQ42027PartnerTrigger,
   evaluateQ4Gate,
   feeBreakEvenCount,
   fill,
@@ -374,7 +375,8 @@ test('the Year-1 and Year-2 gate thresholds', pinned({
   gate_y2_partner_share: '50%',
   gate_y2_max_cac_eur: '€75',
   gate_y2_max_churn: '3%',
-  gate_y2_min_integrations: '1',
+  gate_y2_min_partnerships: '1',
+  gate_y1_min_partner_interest: '2',
 }))
 
 test('36-month cohort reconciliation preserves targets, averages and cross-year refunds (D8, D17, D22)', () => {
@@ -924,43 +926,91 @@ test('issue #141: delayed-failure pinned figures', pinned({
   df_spend_avoided_eur_k: '€911k',
 }))
 
+// Issue #158: the Q4 2028 gate passes through either distribution route; the common criteria apply to both.
+const routeA = { livePartnerships: 1, throughputSupportsForecast: true }
+const routeB = { firmProductivitySupportsForecast: true, credibleRecruitmentCapacity: true }
+// Every common criterion at its exact threshold, Route A only.
+const passing = {
+  yearEndCustomers: 1500,
+  routeA,
+  trailingCac: 75,
+  trailingMonthlyChurnRates: [0.028, 0.03, 0.032], // arithmetic mean = 0.03
+  trailingPartnerShare: 0.5,
+}
+
 test('issue #141 (D19, D38, D39): Q4 2028 gate tests all-pass, one miss with corrective review, and wind-down', () => {
   // All-pass at exact thresholds (exact 3% passes gate while missing stricter < 3% strategy target)
-  const allPass = evaluateQ42028Gate({
-    yearEndCustomers: 1500,
-    liveIntegrations: 1,
-    trailingCac: 75,
-    trailingMonthlyChurnRates: [0.028, 0.03, 0.032], // arithmetic mean = 0.03
-    trailingPartnerShare: 0.5,
-    hasCrediblePlan: false,
-  })
+  const allPass = evaluateQ42028Gate({ ...passing, hasCrediblePlan: false })
   assert.equal(allPass.allPass, true)
   assert.equal(allPass.decision, 'release-expansion')
   assert.equal(allPass.meetsStrictChurnTarget, false)
 
   // One miss with credible corrective plan -> suspend expansion and review (recoverable miss)
-  const oneMissReview = evaluateQ42028Gate({
-    yearEndCustomers: 1499,
-    liveIntegrations: 1,
-    trailingCac: 75,
-    trailingMonthlyChurnRates: [0.025, 0.025, 0.025],
-    trailingPartnerShare: 0.55,
-    hasCrediblePlan: true,
-  })
+  const oneMissReview = evaluateQ42028Gate({ ...passing, yearEndCustomers: 1499, hasCrediblePlan: true })
   assert.equal(oneMissReview.allPass, false)
   assert.deepEqual(oneMissReview.failedCriteria, ['customers'])
   assert.equal(oneMissReview.decision, 'suspend-and-review')
 
   // One miss without credible corrective plan -> D30 managed wind-down
-  const noCrediblePlan = evaluateQ42028Gate({
-    yearEndCustomers: 1499,
-    liveIntegrations: 1,
-    trailingCac: 75,
-    trailingMonthlyChurnRates: [0.025, 0.025, 0.025],
-    trailingPartnerShare: 0.55,
-    hasCrediblePlan: false,
-  })
+  const noCrediblePlan = evaluateQ42028Gate({ ...passing, yearEndCustomers: 1499, hasCrediblePlan: false })
   assert.equal(noCrediblePlan.decision, 'wind-down')
+})
+
+test('issue #158: Route A alone, Route B alone, both, and neither', () => {
+  const cases = [
+    ['A alone', { routeA, routeB: undefined }, { a: true, b: false }],
+    ['B alone', { routeA: undefined, routeB }, { a: false, b: true }],
+    ['both', { routeA, routeB }, { a: true, b: true }],
+    ['neither', { routeA: undefined, routeB: undefined }, { a: false, b: false }],
+  ]
+  for (const [name, routes, expected] of cases) {
+    for (const hasCrediblePlan of [true, false]) {
+      const r = evaluateQ42028Gate({ ...passing, ...routes, hasCrediblePlan })
+      assert.deepEqual(r.routes, expected, name)
+      const pass = expected.a || expected.b
+      assert.equal(r.allPass, pass, name)
+      assert.deepEqual(r.failedCriteria, pass ? [] : ['distribution'], name)
+      assert.equal(r.decision, pass ? 'release-expansion' : hasCrediblePlan ? 'suspend-and-review' : 'wind-down', name)
+    }
+  }
+})
+
+test('issue #158: each route needs all its evidence; a live integration alone is not enough', () => {
+  const partial = [
+    { routeA: { livePartnerships: 0, throughputSupportsForecast: true } },
+    { routeA: { livePartnerships: 1, throughputSupportsForecast: false } },
+    { routeA: undefined, routeB: { firmProductivitySupportsForecast: true, credibleRecruitmentCapacity: false } },
+    { routeA: undefined, routeB: { firmProductivitySupportsForecast: false, credibleRecruitmentCapacity: true } },
+  ]
+  for (const routes of partial) {
+    assert.deepEqual(evaluateQ42028Gate({ ...passing, ...routes }).failedCriteria, ['distribution'])
+  }
+})
+
+test('issue #158: each failed common criterion fails under either route, with and without a credible plan', () => {
+  const misses = {
+    customers: { yearEndCustomers: 1499 },
+    cac: { trailingCac: 75.01 },
+    churn: { trailingMonthlyChurnRates: [0.03, 0.03, 0.031] },
+    partnerShare: { trailingPartnerShare: 0.49 },
+  }
+  for (const routes of [{ routeA }, { routeA: undefined, routeB }, { routeA, routeB }]) {
+    for (const [criterion, miss] of Object.entries(misses)) {
+      for (const hasCrediblePlan of [true, false]) {
+        const r = evaluateQ42028Gate({ ...passing, ...routes, ...miss, hasCrediblePlan })
+        assert.equal(r.checks.distribution, true, criterion)
+        assert.deepEqual(r.failedCriteria, [criterion])
+        assert.equal(r.decision, hasCrediblePlan ? 'suspend-and-review' : 'wind-down', criterion)
+      }
+    }
+  }
+})
+
+test('issue #158: Q4 2027 partner trigger activates contingency below two credible expressions of interest', () => {
+  assert.equal(evaluateQ42027PartnerTrigger(0).contingency, true)
+  assert.equal(evaluateQ42027PartnerTrigger(1).contingency, true)
+  assert.equal(evaluateQ42027PartnerTrigger(2).contingency, false)
+  assert.equal(evaluateQ42027PartnerTrigger(3).contingency, false)
 })
 
 test('issue #141 (D20, D22, D25, D30, D34, D38): delayed partner activation, annual vs gate window, and no unapproved post-gate spend', () => {
@@ -994,6 +1044,7 @@ test('issue #141 (D20, D22, D25, D30, D34, D38): delayed partner activation, ann
   assert.ok(df.trailingPartnerShare >= 0.5)
   assert.equal(df.gate2028.decision, 'wind-down')
   assert.deepEqual(df.gate2028.failedCriteria.sort(), ['cac', 'churn', 'customers'])
+  assert.deepEqual(df.gate2028.routes, { a: true, b: false }) // #158: delayed partnership carries Route A
 
   // No unapproved spending after Q4 2028 gate: zero gross additions & €0 acquisition spend in Months 25–36
   for (let i = 24; i < 36; i++) {

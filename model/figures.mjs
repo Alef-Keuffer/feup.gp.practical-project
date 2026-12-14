@@ -446,25 +446,34 @@ const base = plan()
 const funnel = buildFunnel(base)
 
 /**
- * Evaluates the Q4 2028 expansion gate (issue #141: D19, D38, D39).
- * Year-end: paying customers >= 1,500 and live invoicing integrations >= 1.
- * Trailing 3 months (Oct–Dec 2028): incremental CAC <= €75, arithmetic mean monthly churn <= 3%
- * (exact 3% passes the gate while missing the stricter < 3% strategy target), partner/accountant share >= 50%.
- * All 5 pass -> 'release-expansion'; any miss with credible plan -> 'suspend-and-review';
+ * Evaluates the Q4 2028 expansion gate (issue #141: D19, D38, D39; issue #158: #155 decisions 23, 27).
+ * Common criteria — year-end paying customers >= 1,500; trailing 3 months (Oct–Dec 2028): incremental CAC <= €75,
+ * arithmetic mean monthly churn <= 3% (exact 3% passes the gate while missing the stricter < 3% strategy target),
+ * partner/accountant share >= 50%.
+ * Distribution — either route passes:
+ * - Route A: >= 1 live commercial invoicing partnership whose trailing 3-month throughput supports the forecast.
+ * - Route B: trailing 3-month first payments per active accounting firm-month and credible recruitment capacity
+ *   support the forecast.
+ * All pass -> 'release-expansion'; any miss with credible plan -> 'suspend-and-review';
  * any miss without credible plan -> 'wind-down' (D30).
  */
 export function evaluateQ42028Gate({
   yearEndCustomers,
-  liveIntegrations,
+  routeA: { livePartnerships = 0, throughputSupportsForecast = false } = {},
+  routeB: { firmProductivitySupportsForecast = false, credibleRecruitmentCapacity = false } = {},
   trailingCac,
   trailingMonthlyChurnRates,
   trailingPartnerShare,
   hasCrediblePlan = true,
 }) {
   const meanTrailingChurn = sum(trailingMonthlyChurnRates) / trailingMonthlyChurnRates.length
+  const routes = {
+    a: livePartnerships >= inputs.gate2028MinLivePartnerships && throughputSupportsForecast,
+    b: firmProductivitySupportsForecast && credibleRecruitmentCapacity,
+  }
   const checks = {
     customers: yearEndCustomers >= inputs.gate2028Customers,
-    integrations: liveIntegrations >= inputs.gate2028MinIntegrations,
+    distribution: routes.a || routes.b,
     cac: trailingCac <= inputs.gate2028MaxCac,
     churn: meanTrailingChurn <= inputs.gate2028MaxChurn,
     partnerShare: trailingPartnerShare >= inputs.gate2028PartnerShare,
@@ -476,6 +485,7 @@ export function evaluateQ42028Gate({
   const decision = allPass ? 'release-expansion' : hasCrediblePlan ? 'suspend-and-review' : 'wind-down'
   return {
     allPass,
+    routes,
     checks,
     failedCriteria,
     decision,
@@ -483,6 +493,16 @@ export function evaluateQ42028Gate({
     meetsStrictChurnTarget: meanTrailingChurn < inputs.gate2028MaxChurn,
   }
 }
+
+/**
+ * Q4 2027 partner trigger (#155 decisions 16, 25, 26): fewer than two credible written expressions of interest
+ * activates contingency planning, an acquisition reforecast and a review of integration spending before the 2028
+ * budget. Credible interest covers technical feasibility and access, contextual promotion, indicative commercial terms,
+ * a decision-maker and a pilot timeline; paid distribution still needs a signed commercial agreement.
+ */
+export const evaluateQ42027PartnerTrigger = (credibleExpressionsOfInterest) => ({
+  contingency: credibleExpressionsOfInterest < inputs.gate2027MinPartnerInterest,
+})
 
 /**
  * Delayed-failure scenario (issue #141: D10, D13, D19, D20, D25, D30, D34, D38, D39).
@@ -626,7 +646,10 @@ export function delayedFailurePlan(
 
   const gate2028 = evaluateQ42028Gate({
     yearEndCustomers: months[23].close,
-    liveIntegrations: liveIntegrationsEnd2028,
+    // Route A: the delayed partnership keeps its planned per-live-month throughput, so it supports its forecast.
+    // Route B fails: accountant productivity halves against plan, with no recruitment evidence.
+    routeA: { livePartnerships: liveIntegrationsEnd2028, throughputSupportsForecast: true },
+    routeB: { firmProductivitySupportsForecast: false, credibleRecruitmentCapacity: false },
     trailingCac,
     trailingMonthlyChurnRates,
     trailingPartnerShare,
@@ -1380,7 +1403,8 @@ export const figures = {
   gate_y2_partner_share: pct(inputs.gate2028PartnerShare),
   gate_y2_max_cac_eur: eur(inputs.gate2028MaxCac),
   gate_y2_max_churn: pct(inputs.gate2028MaxChurn),
-  gate_y2_min_integrations: plain(inputs.gate2028MinIntegrations),
+  gate_y2_min_partnerships: plain(inputs.gate2028MinLivePartnerships),
+  gate_y1_min_partner_interest: plain(inputs.gate2027MinPartnerInterest),
   cost_y1_y2_eur_k: eurK(base.costs[0] + base.costs[1]),
   stop_y2_base_cash_eur_k: eurK(-(base.net[0] + base.net[1])),
   stop_y2_high_cac_cash_eur_k: eurK(-(sensitivity.highCac.net[0] + sensitivity.highCac.net[1])),
