@@ -28,6 +28,9 @@ _Avoid_: Debt collection, "we collect your debts"
 A small business that uses and pays for the product. In late-payment recovery it is the creditor.
 _Avoid_: User, creditor (outside legal text)
 
+**Invoicing distribution partner**:
+An invoicing platform that integrates the product and actively promotes it to prospective **Customers**.
+
 **Client**:
 A business that a customer invoices. When it pays late, it is the debtor.
 _Avoid_: Debtor (outside legal text), payer
@@ -39,6 +42,11 @@ _Avoid_: Company (ambiguous with sole trader)
 **Sole trader** (*empresário em nome individual*, *trabalhador independente*):
 A natural person who trades in their own name. The GDPR applies, so the product never gives one a risk level or a recommended action.
 _Avoid_: ENI, freelancer (a freelancer is one kind of sole trader)
+
+### Distribution
+
+**Independent invoicing integration**:
+An automatic invoice connection that a **Customer** can use without the invoicing platform promoting the product.
 
 ### Legal expertise
 
