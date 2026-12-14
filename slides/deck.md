@@ -282,7 +282,7 @@ footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · {{
 
 <div class="metric">
 <p><b>Overall metric</b> · average days late on our customers' invoices</p>
-<p class="metric-figures"><span class="late">{{days_late}}</span> today → <span class="paid">≤ {{days_late_target}}</span> by 2029</p>
+<p class="metric-figures"><span class="late">{{days_late}}</span> today → <span class="target">≤ {{days_late_target}}</span> by 2029</p>
 </div>
 
 <!--
