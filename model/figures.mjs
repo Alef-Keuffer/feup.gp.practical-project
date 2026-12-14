@@ -169,6 +169,67 @@ export function customerAccount() {
 }
 
 /**
+ * Expected commission per platform-acquired customer over the commission window, adjusted for churn (#155, D11, D14,
+ * D19): the customer pays in its first month, then survives each later month at `1 − churn`. Under the guarantee,
+ * the `claimRate` refunded customers earn nothing. At churn 0 with no refunds it is one customer's full year.
+ */
+export function expectedCommission({
+  rate = inputs.invoicingCommission.rate,
+  price = inputs.price,
+  churn = inputs.churn,
+  covered = false,
+  claimRate = inputs.claimRate,
+} = {}) {
+  const survival = sum(Array.from({ length: inputs.invoicingCommission.months }, (_, a) => (1 - churn) ** a))
+  return rate * price * (covered ? 1 - claimRate : 1) * survival
+}
+
+/**
+ * Monthly commission on platform-acquired cohorts (#157; #155 D11, D12, D14, D19). Each month, call `month` with the
+ * month's platform first payments, its churn rate and whether the guarantee covers the cohort. It returns:
+ * - `payout`: cash owed this month. A covered cohort's first `guaranteeMonths` months are held and paid together the
+ *   month after the refund window, as in `partnerCommission`.
+ * - `committed`: the new cohort's expected first-year commission at this month's churn, the acquisition commitment.
+ * `tail(churn)` is what open cohorts still owe after the last month, at that churn. Over a run at constant churn,
+ * committed = payouts + tail, so commission is counted once in cash and once, separately, as acquisition cost.
+ */
+function commissionLedger({ rate, price, claimRate }) {
+  const window = inputs.invoicingCommission.months
+  const hold = inputs.guaranteeMonths
+  let cohorts = []
+  return {
+    month(platformGross, churn, covered) {
+      for (const c of cohorts) {
+        c.age++
+        c.survivors *= 1 - churn
+      }
+      const survivors = platformGross * (covered ? 1 - claimRate : 1)
+      cohorts.push({ age: 0, survivors, covered, held: 0 })
+      let payout = 0
+      for (const c of cohorts) {
+        const due = c.survivors * rate * price
+        if (c.covered && c.age < hold) c.held += due
+        else payout += due + (c.covered && c.age === hold ? c.held : 0)
+      }
+      cohorts = cohorts.filter((c) => c.age < window - 1)
+      return { payout, committed: platformGross * expectedCommission({ rate, price, churn, covered, claimRate }) }
+    },
+    tail(churn) {
+      return sum(
+        cohorts.map((c) => {
+          let owed = c.covered && c.age < hold ? c.held : 0
+          for (let age = c.age + 1, s = c.survivors; age < window; age++) {
+            s *= 1 - churn
+            owed += s * rate * price
+          }
+          return owed
+        }),
+      )
+    },
+  }
+}
+
+/**
  * The 36-month customer cohort and cash-flow plan (D8, D17, D21, D22, D31, D32).
  * - Months 1–2 of 2027 have zero paying customers; months 3–12 ramp linearly in monthly net additions, calibrated to
  *   preserve the Year 1 closing target (300) and mid-month average (120). Years 2 and 3 grow linearly to 2,000 and 8,000.
@@ -185,8 +246,10 @@ export function plan({
   claimRate = inputs.claimRate,
   guarantee = false,
   supportContactRate = inputs.support.contactRate,
+  commissionRate = inputs.invoicingCommission.rate,
 } = {}) {
   const targets = inputs.targets.map((t) => t * scale)
+  const ledger = commissionLedger({ rate: commissionRate, price, claimRate })
   const average = inputs.averageCustomers.map((c) => c * scale)
 
   // Calibrate months 3–12 net additions: netNew_k = a + d*(k-1) for k=1..10
@@ -234,7 +297,10 @@ export function plan({
     const sup = supportCapacity(active, revenue, { ...inputs.support, contactRate: supportContactRate })
     const acquisition = gross * cac
     const refundCash = refunds * inputs.guaranteeMonths * price
-    const cost = fixed + variable + sup.supportExcess + acquisition + refundCash
+    // Platform-acquired first payments only (#157); commission adds to CAC, with no assumed savings (D12).
+    const platformGross = gross * inputs.funnel.mix[year].invoicing
+    const { payout: commission, committed: commissionCommitted } = ledger.month(platformGross, churn, isCovered(i))
+    const cost = fixed + variable + sup.supportExcess + acquisition + refundCash + commission
     const net = revenue - cost
     cash += net
 
@@ -245,6 +311,9 @@ export function plan({
       close,
       active,
       gross,
+      platformGross,
+      commission,
+      commissionCommitted,
       churned,
       refunds,
       pendingRefund,
@@ -278,6 +347,10 @@ export function plan({
   const newCustomers = byYear('gross')
   const acquisition = byYear('acquisition')
   const refundCash = byYear('refundCash')
+  const commission = byYear('commission')
+  const commissionCommitted = byYear('commissionCommitted')
+  // Acquisition cost for the growth decision (D19): CAC plus expected commission, not cash, so never added to `costs`.
+  const acquisitionCost = acquisition.map((a, y) => a + commissionCommitted[y])
   const costs = byYear('cost')
   const net = byYear('net')
   const cumulativeNet = sum(net)
@@ -303,6 +376,11 @@ export function plan({
     supportExcess,
     acquisition,
     refundCash,
+    commission,
+    commissionCommitted,
+    // Payments still owed after December 2029 to cohorts inside their twelve months (D19), disclosed separately.
+    commissionTail: ledger.tail(churn),
+    acquisitionCost,
     costs,
     net,
     cumulativeNet,
@@ -525,8 +603,10 @@ export function delayedFailurePlan(
     accountantFactor = inputs.funnel.downsideAccountantFactor,
     windDownMonths = inputs.delayedFailure.windDownMonths,
     hasCrediblePlan = false,
+    commissionRate = inputs.invoicingCommission.rate,
   } = {},
 ) {
+  const ledger = commissionLedger({ rate: commissionRate, price: inputs.price, claimRate: inputs.claimRate })
   const y1Scale = year1ClosingCustomers / inputs.targets[0]
   const y1Target = year1ClosingCustomers
   const y1Avg = inputs.averageCustomers[0] * y1Scale
@@ -596,7 +676,8 @@ export function delayedFailurePlan(
     const sup = supportCapacity(active, revenue)
     const acquisition = gross * cac
     const refundCash = refunds * inputs.guaranteeMonths * inputs.price
-    const cost = fixed + variable + sup.supportExcess + acquisition + refundCash
+    const { payout: commission, committed: commissionCommitted } = ledger.month(invoicing, churnRate, i < 12)
+    const cost = fixed + variable + sup.supportExcess + acquisition + refundCash + commission
     const net = revenue - cost
     cash += net
     prevClose = close
@@ -625,6 +706,8 @@ export function delayedFailurePlan(
       supportExcess: sup.supportExcess,
       acquisition,
       refundCash,
+      commission,
+      commissionCommitted,
       cost,
       net,
       cumulativeCash: cash,
@@ -641,7 +724,8 @@ export function delayedFailurePlan(
   const trailingGross = sum(q4Months.map((m) => m.gross))
   const trailingPartner = sum(q4Months.map((m) => m.accountant + m.invoicing))
   const trailingPartnerShare = trailingGross > 0 ? trailingPartner / trailingGross : 0
-  const trailingCac = trailingGross > 0 ? sum(q4Months.map((m) => m.acquisition)) / trailingGross : 0
+  // D19: the growth decision's acquisition cost includes expected commission.
+  const trailingCac = trailingGross > 0 ? sum(q4Months.map((m) => m.acquisition + m.commissionCommitted)) / trailingGross : 0
   const trailingMonthlyChurnRates = q4Months.map((m) => m.churnRate)
 
   const gate2028 = evaluateQ42028Gate({
@@ -673,7 +757,9 @@ export function delayedFailurePlan(
     const sup = isWindDown ? supportCapacity(active, revenue) : { fundedFte: 0, supportCost: 0, supportAllowance: 0, supportExcess: 0 }
     const acquisition = 0 // No unapproved acquisition spend after Q4 2028 gate (D30)
     const refundCash = refunds * inputs.guaranteeMonths * inputs.price
-    const cost = fixed + variable + sup.supportExcess + acquisition + refundCash
+    // Commission still runs on 2028 platform cohorts while they pay; closing ends every subscription.
+    const { payout: commission } = ledger.month(0, isWindDown ? churnRate : 1, false)
+    const cost = fixed + variable + sup.supportExcess + acquisition + refundCash + commission
     const net = revenue - cost
     cash += net
     prevClose = close
@@ -703,6 +789,8 @@ export function delayedFailurePlan(
       supportExcess: sup.supportExcess,
       acquisition,
       refundCash,
+      commission,
+      commissionCommitted: 0,
       cost,
       net,
       cumulativeCash: cash,
@@ -726,6 +814,7 @@ export function delayedFailurePlan(
     costs: byYear('cost'),
     net: byYear('net'),
     newCustomers: byYear('gross'),
+    commission: byYear('commission'),
     direct2028: sum(y2Months.map((m) => m.direct)),
     accountant2028: sum(y2Months.map((m) => m.accountant)),
     invoicing2028: sum(y2Months.map((m) => m.invoicing)),
@@ -765,11 +854,14 @@ const sensitivity = {
 }
 
 // Monthly break-even in 2029 on the same 36-month timeline: active customers N where monthly revenue × grossMargin
-// covers fixed costs plus CAC of net new customers and churn applied to opening customers (N − netNewPerMonth/2).
+// covers fixed costs plus acquisition cost of net new customers and churn applied to opening customers
+// (N − netNewPerMonth/2). Acquisition cost is CAC plus 2029's platform share of expected commission (#157, D19).
 const netNewPerMonth = base.netNew[2] / 12
+const commissionExpected = expectedCommission()
+const acquisitionCostY3 = inputs.cac + inputs.funnel.mix[2].invoicing * commissionExpected
 const breakEven =
-  ((teamEur + fixedOther) / 12 + inputs.cac * netNewPerMonth * (1 - inputs.churn / 2)) /
-  (inputs.price * inputs.grossMargin - inputs.cac * inputs.churn)
+  ((teamEur + fixedOther) / 12 + acquisitionCostY3 * netNewPerMonth * (1 - inputs.churn / 2)) /
+  (inputs.price * inputs.grossMargin - acquisitionCostY3 * inputs.churn)
 const highSupportContactRate = inputs.support.contactRate * inputs.support.highDemandMultiplier
 const supportAtY3End = supportCapacity(inputs.targets[2], inputs.targets[2] * inputs.price)
 const supportHighAtY3End = supportCapacity(inputs.targets[2], inputs.targets[2] * inputs.price, {
@@ -789,6 +881,31 @@ if (breakEvenMonthIndex < 0 || breakEvenMonthIndex > 11) throw new Error('The mo
 const breakEvenMonth = new Date(Date.UTC(2029, breakEvenMonthIndex)).toLocaleString('en-US', { month: 'long', timeZone: 'UTC' })
 // The channel CAC at which 2029 nets zero, and that CAC rounded down to €5, where paid growth slows.
 const breakEvenCac = inputs.cac + base.net[2] / base.newCustomers[2]
+
+// Commission rate sensitivities (#157; #155 D11): funding need, profitability and acquisition economics at each rate.
+const commissionRates = [inputs.invoicingCommission.sensitivityRates[0], inputs.invoicingCommission.rate, inputs.invoicingCommission.sensitivityRates[1]]
+const q4_2028 = (p, field) => sum(p.months.slice(33 - 12, 36 - 12).map((m) => m[field]))
+const commissionFigures = Object.fromEntries(
+  commissionRates.flatMap((rate) => {
+    const p = rate === inputs.invoicingCommission.rate ? base : plan({ commissionRate: rate })
+    const expected = expectedCommission({ rate })
+    const key = `commission_${Math.round(rate * 100)}`
+    return [
+      [`${key}_rate`, pct(rate)],
+      [`${key}_peak_cash_eur_k`, eurK(p.peakCash)],
+      [`${key}_peak_cash_month`, p.peakCashMonthShort],
+      [`${key}_net_y3_eur_k`, signedEurK(p.net[2])],
+      [`${key}_net_total_eur_k`, signedEurK(p.cumulativeNet)],
+      [`${key}_paid_eur_k`, eurK(sum(p.commission))],
+      [`${key}_tail_eur_k`, eurK(p.commissionTail)],
+      [`${key}_expected_eur`, `€${fixed(expected, 2)}`],
+      [`${key}_platform_cac_eur`, `€${fixed(inputs.cac + expected, 2)}`],
+      [`${key}_acquisition_cost_y3_eur`, eur(Math.round(p.acquisitionCost[2] / p.newCustomers[2]))],
+      [`${key}_q4_2028_acquisition_cost_eur`, eur(Math.round((q4_2028(p, 'acquisition') + q4_2028(p, 'commissionCommitted')) / q4_2028(p, 'gross')))],
+      [`${key}_break_even_cac_eur`, eur(Math.round(inputs.cac + p.net[2] / p.newCustomers[2]))],
+    ]
+  }),
+)
 const cacSlowdown = Math.floor(breakEvenCac / 5) * 5
 
 const lateCash = inputs.sociedadesTurnover * inputs.lateRevenueShare
@@ -1170,11 +1287,22 @@ export const figures = {
   peak_cash_month: base.peakCashMonth,
   peak_cash_month_short: base.peakCashMonthShort,
   y3_early_burn_eur_k: eurK(base.peakCash - -(base.net[0] + base.net[1])),
+  y3_early_burn_months: `Jan–${base.peakCashMonthShort.split(' ')[0]}`,
   net_new_per_month: plain(netNewPerMonth),
   monthly_break_even: plain(roundTo(breakEven, 10)),
   break_even_month: breakEvenMonth,
   team_break_even: plain(roundTo(teamEur / priceYear, 10)),
   break_even_cac_eur: eur(Math.round(breakEvenCac)),
+
+  // Invoicing partner commission (#157; #155 D11, D12, D19): cash paid, acquisition cost and the post-2029 tail
+  commission_y1_eur_k: eurK(base.commission[0]),
+  commission_y2_eur_k: eurK(base.commission[1], 1),
+  commission_y3_eur_k: eurK(base.commission[2]),
+  commission_committed_y3_eur_k: eurK(base.commissionCommitted[2]),
+  acquisition_cost_y3_eur_k: eurK(base.acquisitionCost[2]),
+  commission_tail_eur_k: eurK(base.commissionTail),
+  commission_expected_eur: `€${fixed(commissionExpected, 2)}`,
+  ...commissionFigures,
   cac_slowdown_eur: eur(cacSlowdown),
 
   // Acquisition funnel (issue #132: D4–D6, D12, D14–D16, D23–D25, D33–D34)
