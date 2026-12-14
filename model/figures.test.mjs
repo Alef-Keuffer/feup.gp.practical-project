@@ -7,6 +7,7 @@ import {
   classifyPaidConversion,
   customerAccount,
   eur,
+  eurK,
   evaluateDiscoveryGate,
   evaluatePilotOfferGate,
   evaluateQ4Gate,
@@ -291,6 +292,26 @@ test('D12 paid conversion test at 40 offers: 3, 4, 9 and 10 payments', () => {
   assert.equal(figures.pilot_continue_payments, '10')
   assert.equal(figures.pilot_investigate_payments, '4')
   assert.equal(figures.pilot_investigate_max_payments, '9')
+})
+
+// Issue #136: annual cash flows sum to the cumulative figure before rounding, and cumulative cash remains unrecovered.
+test('annual cash flows sum to cumulative cash flow before rounding', () => {
+  for (const scenario of [
+    plan(),
+    plan({ scale: 1 + inputs.bestCustomerUplift }),
+    plan({ cac: inputs.highCac }),
+    plan({ price: inputs.rejectedPrice }),
+    plan({ guarantee: true }),
+  ]) {
+    const unroundedSum = scenario.net.reduce((a, b) => a + b, 0)
+    assert.equal(scenario.cumulativeNet, unroundedSum)
+  }
+
+  const base = plan()
+  assert.ok(base.net[2] > 0, '2029 annual cash flow is positive in the base case')
+  assert.ok(base.cumulativeNet < 0, 'cumulative 3-year cash remains unrecovered in the base case')
+  assert.equal(signedEurK(base.cumulativeNet), figures.net_total_eur_k)
+  assert.equal(eurK(Math.abs(base.cumulativeNet)), figures.net_total_abs_eur_k)
 })
 
 // D16 & D24 (14 Dec 2026): funnel yield, gross acquisition divisor and dual CAC denominators.
