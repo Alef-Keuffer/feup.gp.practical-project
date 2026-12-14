@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { inputs } from './inputs.mjs'
-import { eur, fill, figures, offerDecision } from './figures.mjs'
+import { eur, fill, figures, offerDecision, subscriptionStart } from './figures.mjs'
 
 test('the price input is 19 euros a month', () => {
   assert.equal(inputs.price, 19)
@@ -196,7 +196,7 @@ test('the satisfaction guarantee: pilot refunds and the CAC it must reach', pinn
   guarantee_refund_eur: '€57',
   guarantee_refund_euros: '57 euros',
   guarantee_cost_per_customer_eur: '€8.55',
-  guarantee_cac_eur: '€51',
+  guarantee_cac_eur: '€42.45',
   pilot_refunds_eur_k: '€3.2k',
 }))
 
@@ -222,4 +222,11 @@ test('offer decisions wait for complete windows and include both boundaries', ()
   assert.equal(offerDecision(39, 10), 'pending')
   assert.deepEqual([3, 4, 9, 10].map(n => offerDecision(40, n)),
     ['reconsider', 'investigate', 'investigate', 'continue'])
+})
+
+test('a refunded business returning at list price has no second acquisition or guarantee', () => {
+  assert.deepEqual(subscriptionStart({ priorPayments: 0, pilot: true }),
+    { gross: 1, eligible: true, price: 19 })
+  assert.deepEqual(subscriptionStart({ priorPayments: 3, pilot: true }),
+    { gross: 0, eligible: false, price: 19 })
 })

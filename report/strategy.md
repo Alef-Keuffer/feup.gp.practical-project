@@ -30,8 +30,8 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 | {{price_eur}} a month per customer | Backup, notes | The group's price (ADR-0005): proposed at {{rejected_price_eur}}, raised to {{price_eur}} after the cost check; the Market Opportunity slide's price, not a source |
 | {{team_eur_k}}, the year-1 team's cost | Backup, notes | The team's capacity plan (grilling record, decision 21), not a source |
 | ≈ {{team_break_even}} customers to break even; ≈ {{target_y3_share}} of *sociedades* | Backup, notes | Calculated below |
-| {{target_y1}}, {{target_y2}} and {{target_y3}} paying customers; ≥ 50%, ≥ 30%, ≥ 60% and ≥ 40% targets; more than 30 days late; 2 or more invoicing tools; 10 or fewer days late | Slide | The team's targets (grilling record, decision 20), not a source |
-| Retention ≥ 70% at 6 months; CAC payback < 12 months; monthly churn < 3% | Slide, backup | Common SaaS benchmarks, team assumptions with no source (grilling record, decision 21) |
+| {{target_y1}}, {{target_y2}} and {{target_y3}} paying customers; ≥ 50%, ≥ 30%, ≥ 60% and ≥ 40% targets; more than 30 days late; {{integration_target}} or more invoicing tools; 10 or fewer days late | Slide | The team's targets (grilling record, decision 20), not a source |
+| Retention ≥ {{retention_target}} at 6 months; CAC payback < 12 months; monthly churn < {{churn}} | Slide, backup | Common SaaS benchmarks, team assumptions with no source (grilling record, decision 21) |
 
 ## Calculations
 

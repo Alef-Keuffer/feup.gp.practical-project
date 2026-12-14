@@ -81,7 +81,7 @@ function plan({ price = inputs.price, scale = 1, cac = inputs.cac, churn = input
   let pending = 0
   for (const [year, target] of targets.entries()) {
     const start = targets[year - 1] ?? 0
-    const n = year === 0 ? 10 : 12
+    const n = year === 0 ? 13 - inputs.launchMonth : 12
     const bend = (average[year] * 12 - n * (start + target) / 2) * 6 / (n * n - 1)
     for (let m = 1; m <= 12; m++) {
       const t = Math.max(0, m - (12 - n))
@@ -147,10 +147,10 @@ const margin = inputs.price * inputs.grossMargin
 const ltv = margin * inputs.lifetimeMonths
 
 // The satisfaction guarantee (decision 9): the refund, its expected cost per new customer, the CAC it must bring the channel
-// CAC below to pay for itself (rounded down, so "about" never overstates it), and its cost in the 2027 pilot.
+// CAC down to for parity per non-refunded customer before ordinary churn, and its pilot cost.
 const guaranteeRefund = inputs.guaranteeMonths * inputs.price
 const guaranteeCostPerCustomer = guaranteeCost(inputs.price)
-const guaranteeCac = Math.floor(inputs.cac - guaranteeCostPerCustomer)
+const guaranteeCac = inputs.cac * (1 - inputs.claimRate) - guaranteeCostPerCustomer
 const pilotRefunds = base.newCustomers[0] * guaranteeCostPerCustomer
 
 const unicornArr = inputs.unicornValuation / inputs.revenueMultiple
@@ -159,9 +159,10 @@ const unicornCustomers = roundTo(unicornArr / priceYear, 1e4)
 // Worked Porto cohort. Compute the blend from receipts, independently of the target.
 const example = inputs.example
 const offers = example.introductions * inputs.offerRate
-const paid = offers * inputs.paymentRate
+const pilotStart = subscriptionStart({ priorPayments: 0, pilot: true })
+const paid = offers * inputs.paymentRate * pilotStart.gross
 const spend = example.directSpend + example.firmSpend
-const retained = paid * (1 - inputs.claimRate)
+const retained = paid * (1 - (pilotStart.eligible ? inputs.claimRate : 0))
 const [direct, firms] = inputs.channelShares[0].map(share => share * paid)
 
 const quarter = base.months.slice(21, 24)
@@ -169,13 +170,21 @@ const quarterSpend = sum(quarter.map(m => m.acquisition))
 const quarterGross = sum(quarter.map(m => m.gross))
 const peakDate = new Date(Date.UTC(2027, base.peakMonth)).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 
+const mixes = inputs.channelShares.map(shares => shares.map(x => pct(x)).join(' / '))
 export const figures = {
+  launch_month: new Date(Date.UTC(2027, inputs.launchMonth - 1)).toLocaleString('en-US', { month: 'long', timeZone: 'UTC' }),
+  expansion_customers: plain(inputs.expansionCustomers),
+  expansion_partners: pct(inputs.expansionPartners),
+  expansion_integrations: plain(inputs.expansionIntegrations),
+  integration_target: plain(inputs.integrationTarget),
+  retention_target: pct(inputs.retentionTarget),
+  partner_share: pct(sum(inputs.channelShares[1].slice(1))),
   peak_date: peakDate,
   best_cost_y1_eur_k: eurK(best.costs[0]),
   pilot_gross: plain(Math.round(base.newCustomers[0])),
-  pilot_mix: inputs.channelShares[0].map(x => pct(x)).join(' / '),
-  scale_mix: inputs.channelShares[1].map(x => pct(x)).join(' / '),
-  final_mix: inputs.channelShares[2].map(x => pct(x)).join(' / '),
+  pilot_mix: mixes[0],
+  scale_mix: mixes[1],
+  final_mix: mixes[2],
   pilot_acquisition: eurK(base.acquisition[0], 1),
   refunds_y1: eurK(base.refunds[0], 1),
   refunds_y2: eurK(base.refunds[1], 1),
@@ -418,4 +427,10 @@ export function offerDecision(completed, payments) {
   const rate = payments / completed
   if (rate < inputs.reviewRate) return 'reconsider'
   return rate < inputs.paymentRate ? 'investigate' : 'continue'
+}
+
+// D22. Use the business's lifetime payment history, including refunded invoices.
+export function subscriptionStart({ priorPayments, pilot }) {
+  const first = priorPayments === 0
+  return { gross: first ? 1 : 0, eligible: first && pilot, price: inputs.price }
 }

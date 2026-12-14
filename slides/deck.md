@@ -203,12 +203,12 @@ footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Li
 <li>{{target_y1}} paying customers</li>
 <li>≥ 50% of customers charge statutory interest on at least one late invoice (nationally only {{ever_charge_share}} ever do)</li>
 <li>Customers' late invoices paid ≥ 30% sooner than in their own history</li>
-<li>6-month retention ≥ 70%</li>
+<li>6-month retention ≥ {{retention_target}}</li>
 </ul></div>
-<div class="stage"><div class="stage-h">2028 · Distribution · Growth</div><p class="stage-o">Getting paid is built into the tools small businesses already use</p><p class="stage-c">Growth hypothesis; integrations with 2 or more invoicing tools, an accountant channel, national reach</p><ul>
+<div class="stage"><div class="stage-h">2028 · Distribution · Growth</div><p class="stage-o">Getting paid is built into the tools small businesses already use</p><p class="stage-c">Growth hypothesis; integrations with {{integration_target}} or more invoicing tools, an accountant channel, national reach</p><ul>
 <li>{{target_y2}} paying customers</li>
-<li>≥ 50% of new customers come through partners or accountants</li>
-<li>CAC payback &lt; 12 months, monthly churn &lt; 3%</li>
+<li>≥ {{expansion_partners}} of new customers come through partners or accountants</li>
+<li>CAC payback &lt; 12 months, monthly churn &lt; {{churn}}</li>
 </ul></div>
 <div class="stage"><div class="stage-h">2029 · Prevention · Growth</div><p class="stage-o">Safer terms before the deal, learned from outcome data</p><p class="stage-c">Risk check Phase 2: a risk level and a recommended action learned from outcome data, for <em>sociedades</em> only</p><ul>
 <li>{{target_y3}} paying customers</li>
@@ -270,7 +270,7 @@ footer: "Internal stakeholders from outside the technical team, as the course as
 - **Sales, Marketing & GTM:** Recruits the first 20 Porto accounting firms, manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
 - **Operations & Customer Support:** Guides customers through paper *injunção* filing (DUC payment + local court secretariat) and handles client disputes or data-correction requests.
 - **DevOps / Security:** Runs encrypted SAF-T PT ingestion, audit trails for sent notices, and public-register data pipelines.
-- **Finance & Executive Leadership:** Tracks unit economics (CAC payback < 12 mo, churn < 3%), manages the {{peak_cash_eur_k}} peak cash envelope, and governs the Year 1 gate.
+- **Finance & Executive Leadership:** Tracks unit economics (CAC payback < 12 mo, churn < {{churn}}), manages the {{peak_cash_eur_k}} peak cash envelope, and governs the Year 1 gate.
 
 <!--
 Course content: Stakeholder management.
@@ -346,7 +346,7 @@ In our base case—matching the Strategy targets of {{target_y1}}, {{target_y2}}
 
 Our recommendation is a Conditional GO: approve Year 1 ({{cost_y1_eur_k}}) to validate our riskiest assumption—that Portuguese small businesses will actually chase clients and charge interest when friction is removed. If we miss the Year 1 gate, we stop before committing Year 2–3 scale spend. The gate is a floor, not the target: the Strategy target is 50% or more charging interest.
 
-The satisfaction guarantee runs only in the 2027 Porto pilot. Refunded customers don't count toward the {{gate_customers}} paying customers at the gate; customers still inside their {{guarantee_months}}-month window do. At the Q4 2027 gate the guarantee continues into 2028 only if the pilot shows it lowers CAC by more than the refunds cost. At a {{claim_rate}} claim rate the refunds cost {{guarantee_cost_per_customer_eur}} per new customer, so CAC must fall from {{cac_eur}} to about {{guarantee_cac_eur}}. Pilot refunds total about {{pilot_refunds_eur_k}}, split between {{refunds_y1}} in 2027 and {{refunds_y2}} in 2028. A full refund ends service. A return at standard price has no second guarantee or acquisition. The claim rate is a signal for keeping the guarantee, not a kill condition. The base case carries no guarantee after 2027.
+The satisfaction guarantee runs only in the 2027 Porto pilot. Refunded customers don't count toward the {{gate_customers}} paying customers at the gate; customers still inside their {{guarantee_months}}-month window do. At the Q4 2027 gate the guarantee continues into 2028 only if the pilot shows savings after refunds and replacement acquisition. At a {{claim_rate}} claim rate the refunds cost {{guarantee_cost_per_customer_eur}} per new customer, so matching {{cac_eur}} per non-refunded customer before ordinary churn requires gross CAC of {{guarantee_cac_eur}}. Pilot refunds total about {{pilot_refunds_eur_k}}, split between {{refunds_y1}} in 2027 and {{refunds_y2}} in 2028. A full refund ends service. A return at standard price has no second guarantee or acquisition. The claim rate is a signal for keeping the guarantee, not a kill condition. The base case carries no guarantee after 2027.
 
 If asked why {{price_euros}} (ADR-0005), go to the rejected-price row of the scenarios backup. If asked about Best/Worst cases or sensitivity, go to the "3-year scenarios and sensitivity" backup slide.
 -->
@@ -435,7 +435,7 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
     <div class="col-h next">NEXT <span>≈ Q2–Q3 · broader, needs discovery</span></div>
     <div class="next-grid">
     <div class="card"><div class="tags"><span class="tag g3">G3</span></div><b>Firms can't see a client's risk before the deal.</b><i>Risk check · Phase 1: public insolvency notices (Citius), <i>sociedades</i> only.</i><div class="metric">≥ 30% of new <i>sociedade</i> clients risk-checked before the first invoice: half of the 2029 key result</div></div>
-    <div class="card"><div class="tags"><span class="tag g1">G1</span><span class="tag g2">G2</span></div><b>Bringing invoice history in is a chore.</b><i>SAF-T PT import.</i><div class="metric">≥ 70% import their history → <b>paid ≥ 30% sooner</b> · <b>≥ 70% retained at 6 months</b></div></div>
+    <div class="card"><div class="tags"><span class="tag g1">G1</span><span class="tag g2">G2</span></div><b>Bringing invoice history in is a chore.</b><i>SAF-T PT import.</i><div class="metric">≥ 70% import their history → <b>paid ≥ 30% sooner</b> · <b>≥ {{retention_target}} retained at 6 months</b></div></div>
     <div class="card"><div class="tags"><span class="tag g2">G2</span></div><b>Owners like Ana are hard to reach one by one.</b><i>Accountant partner portal, first 20 Porto firms.</i><div class="metric">20 firms active → <b>accountant referrals</b></div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Generic reminders may not get clients to pay.</b><i>AI adapts the tone; the customer approves every message.</i><div class="metric">A/B test: % of invoices paid within 14 days, AI vs template</div></div>
     </div>
@@ -446,7 +446,7 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
   </div>
 </div>
 
-<div class="legend"><span class="tag g1">G1 Value: ≥ 50% charge interest, paid ≥ 30% sooner</span><span class="tag g2">G2 Adoption: {{target_y1}} paying, ≥ 70% retained</span><span class="tag g3">G3 Prevention groundwork (2029)</span></div>
+<div class="legend"><span class="tag g1">G1 Value: ≥ 50% charge interest, paid ≥ 30% sooner</span><span class="tag g2">G2 Adoption: {{target_y1}} paying, ≥ {{retention_target}} retained</span><span class="tag g3">G3 Prevention groundwork (2029)</span></div>
 
 <!--
 Course content: Metrics and KPIs.
@@ -476,7 +476,7 @@ footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE s
     <div class="ns"><b>Overall metric:</b> average days late, {{days_late}} → ≤ 10 by 2029</div>
     <div class="branches">
       <div class="goal g1"><div class="goal-h">G1 Value</div>≥ 50% charge interest<br>paid ≥ 30% sooner<div class="chips"><span>Reminders</span><span>Court claim Ph. 1</span><span>SAF-T</span><span>AI reminders</span></div></div>
-      <div class="goal g2"><div class="goal-h">G2 Adoption</div>{{target_y1}} paying customers<br>≥ 70% retained at 6 months<div class="chips"><span>SAF-T</span><span>Accountants</span></div></div>
+      <div class="goal g2"><div class="goal-h">G2 Adoption</div>{{target_y1}} paying customers<br>≥ {{retention_target}} retained at 6 months<div class="chips"><span>SAF-T</span><span>Accountants</span></div></div>
       <div class="goal g3 dashed"><div class="goal-h">G3 Prevention groundwork</div>for 2029: risk checks run and outcomes recorded<div class="chips"><span>Risk check</span><span>Outcome data</span></div></div>
     </div>
     <div class="tree-note">Each goal is a 2027 key result on the Strategy slide. "Paid sooner" is measured against each customer's own invoice history, so the baseline is real.</div>
@@ -990,7 +990,7 @@ footer: "Backup · Porto pilot design and planning assumptions · No observed co
 - **Test demand.** Wait for {{minimum_offers}} unique eligible offers with {{payment_days}} days to pay. At ≥{{payment_rate}} continue testing. From {{review_rate}} to below {{payment_rate}} investigate price, onboarding and value. Below {{review_rate}} rethink the offer.
 
 <!--
-Offer the {{price_eur}} plan even to owners who prefer friendly reminders. Record qualified introductions, offers, first payments and refunds by business ID. Review paid retention after the guarantee and again at six months. Research recruitment and incentives stay in pilot administration. Use time records at loaded hourly rates, counting shared staff only once. The sample is hypothetical. Compare mature channel cohorts before shifting spend.
+Offer the {{price_eur}} plan even to owners who prefer friendly reminders. Record qualified introductions, offers, first payments and refunds by business ID. Review paid retention after the guarantee and again at six months against {{retention_target}}. Research recruitment and incentives stay in pilot administration. Use time records at loaded hourly rates, counting shared staff only once. The sample is hypothetical. Compare mature channel cohorts before shifting spend.
 -->
 
 ---
@@ -1011,12 +1011,14 @@ footer: "Backup · Planning assumptions · Gross additions include replacements 
 | October–December 2028 | {{quarter_spend}} | {{quarter_gross}} | {{quarter_cac}} |
 | Full year 2028 | {{annual_spend}} | {{annual_gross}} | {{annual_cac}} |
 
-**Decision.** Divide total spend by total first payments in each period. Above {{cac_eur}}, investigate the channel mix. Above {{cac_slowdown_eur}} in Q4, slow paid growth and require investment review and a corrective plan before expanding.
+**Q4 2028 expansion.** At year-end require ≥{{expansion_customers}} paying businesses and ≥{{expansion_integrations}} live integration (targets {{target_y2}} and {{integration_target}}). Require ≥{{expansion_partners}} partner or accountant share and mean monthly churn ≤{{churn}}. Both Q4 and full year assume {{partner_share}} and {{churn}}. Equality passes the churn gate but misses strategy.
+
+**Decision.** Divide spend by first payments. Above {{cac_eur}}, investigate mix. Above {{cac_slowdown_eur}} in Q4, slow paid growth. Any gate miss requires investment review and a corrective plan before scaling.
 
 **Why stop there?** At the planned volume, 2029 breaks even near {{break_even_cac_eur}} per first payment. At {{high_cac_eur}} net cash falls to {{high_cac_net_y3_eur_k}}. Pause uneconomic campaigns and retest lower-cost referrals before scaling.
 
 <!--
-These are expected counts, so fractional customers are possible. The plan applies the target from launch. Only measured spend and first payments can validate it. Report the full year alongside the trailing quarter so an early strong month cannot hide a recent miss. The CAC ceiling is one condition for expansion.
+Use the last three months for partner share and average the three monthly churn rates. These are expected counts, so fractional customers are possible. The plan applies the target from launch. Only measured spend and first payments can validate it. Report the full year alongside the trailing quarter so an early strong month cannot hide a recent miss. The CAC ceiling is one condition for expansion.
 -->
 
 ---
@@ -1031,7 +1033,7 @@ footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022,
 | Case | Key assumption | 2029 net | Peak cash need | 2029 ARR |
 |---|---|---|---|---|
 | **Best** | Faster partner attach: +{{best_uplift}} customers ({{best_target_y1}}, {{best_target_y2}}, {{best_target_y3}}) at {{price_eur}}/mo, {{best_claim}} refunds | {{best_net_y3_eur_k}} | {{best_peak_cash_eur_k}} | {{best_arr_y3_eur_m}} |
-| **Base** | {{price_eur}}/mo, accountant + 2 invoicing partners | {{net_y3_eur_k}} | {{peak_cash_eur_k}} | {{arr_y3_eur_m}} |
+| **Base** | {{price_eur}}/mo, accountant + {{integration_target}} invoicing partners | {{net_y3_eur_k}} | {{peak_cash_eur_k}} | {{arr_y3_eur_m}} |
 | **Worst** | Firms fear losing clients; < {{gate_customers}} customers by Q4 2027: killed at the Year-1 gate | — | {{cost_y1_eur_k}} (Y1 cap) | — |
 | CAC {{high_cac_eur}} | Channel CAC above the {{cac_eur}} target | {{high_cac_net_y3_eur_k}} | {{high_cac_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
 | Churn {{high_churn}} | The LTV's {{lifetime_months}}-month lifetime, not {{churn}} | {{high_churn_net_y3_eur_k}} | {{high_churn_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
@@ -1055,7 +1057,7 @@ footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022,
 <!--
 Only for Q&A. Shows the best, base, and worst scenarios required by Kittlaus & Fricker sec. 3.11.6, and how sensitive 2029 is to each driver.
 
-Years 2 and 3 are built from the deck's own drivers, so anyone can check them: multiply the {{cac_euros}} CAC by the new customers and add the team, the fixed costs and {{variable_cost_share}} of revenue. CAC is the most sensitive: at {{high_cac_euros}} 2029 ends at {{high_cac_net_y3_eur_k}}. At {{rejected_price_euros}}, the price first proposed, 2029 ends at {{rejected_price_net_y3_eur_k}}, which is why the price is {{price_euros}}. Keeping the satisfaction guarantee for every new customer from 2028, with {{claim_rate}} claiming their {{guarantee_refund_euros}} back, would leave only {{guarantee_net_y3_eur_k}} in 2029. Include {{refunds_y2}} of late pilot refunds in 2028. That is why it continues past the 2027 pilot only if it lowers CAC by more than the refunds cost.
+Years 2 and 3 are built from the deck's own drivers, so anyone can check them: multiply the {{cac_euros}} CAC by the new customers and add the team, the fixed costs and {{variable_cost_share}} of revenue. CAC is the most sensitive: at {{high_cac_euros}} 2029 ends at {{high_cac_net_y3_eur_k}}. At {{rejected_price_euros}}, the price first proposed, 2029 ends at {{rejected_price_net_y3_eur_k}}, which is why the price is {{price_euros}}. Keeping the satisfaction guarantee for every new customer from 2028, with {{claim_rate}} claiming their {{guarantee_refund_euros}} back, would leave only {{guarantee_net_y3_eur_k}} in 2029. Include {{refunds_y2}} of late pilot refunds in 2028. That is why it continues past the 2027 pilot only if it covers refunds and replacement acquisition.
 
 The biggest risk is behavioral—that small firms refuse to charge interest for fear of losing clients. That is why we cap Year 1 spend at {{cost_y1_eur_k}} and test willingness to charge interest directly in Porto before funding Year 2 scale.
 -->

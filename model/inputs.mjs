@@ -35,6 +35,10 @@ export const inputs = {
   // The satisfaction guarantee: the first `guaranteeMonths` are refunded to `claimRate` of new customers. Decisions 8 and 9.
   guaranteeMonths: 3,
   // #138 D21, D24, D12, D16 and D4–5. Shares ordered direct, accountant, integration.
+  // #138 D17, D19 and D3. First billing month is one-based.
+  launchMonth: 3,
+  expansionCustomers: 1500, expansionPartners: 0.5, expansionIntegrations: 1,
+  integrationTarget: 2, retentionTarget: 0.7,
   claimRate: 0.15,
   bestClaimRate: 0.05, adverseClaimRate: 0.30, stressClaimRate: 0.50,
   offerRate: 0.75, paymentRate: 0.25, reviewRate: 0.10,
