@@ -371,7 +371,7 @@ Two initiatives are phased, and the risk check is the one to lead with. Its Phas
 
 The second phased initiative is the court claim: in Phase 1 the customer files a prefilled paper form, the injunção; Phase 2 starts where the law needs a lawyer or solicitador: the customer escalates the case to a partner, who files electronically for customers who don't want the paper route, and represents the customer if the client contests. The customer pays the partner directly; we never collect for anyone. Electronic filing waits for Phase 2 because it is a paid hand-off to a partner, not a free feature, and Phase 1 first tests whether the paper step makes customers drop off.
 
-We review the roadmap every quarter, and the year ends with the two-route Q4 2027 value gate from the Go/No-go slide (requiring at least {{gate_customers}} paying customers AND either the interest route or the payment-speed route), followed by the Q4 2028 scalable-growth review before Year 3.
+We review the roadmap every quarter, and the year ends with the two-route Q4 2027 value gate from the Gates slide (requiring at least {{gate_customers}} paying customers AND either the interest route or the payment-speed route), followed by the Q4 2028 scalable-growth review before Year 3.
 -->
 
 ---
@@ -427,7 +427,7 @@ We record four outcomes separately: sent with statutory interest (tracking {{lat
 class: roadmap
 graded: ["Annual roadmap (Now-Next-Later)"]
 course: ["Vision, strategy and roadmap logic", "Requirements and product scope"]
-footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE scores: team estimates (backup) · Goals: backup \"the strategy's key results\" · Overall metric: Strategy slide · Gate: Go/No-go slide · {{days_late}}: Informa D&B 2026."
+footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE scores: team estimates (backup) · Goals: backup \"the strategy's key results\" · Overall metric: Strategy slide · Gate: Gates slide · {{days_late}}: Informa D&B 2026."
 ---
 
 # ICE sets the order; the 2027 goals and the Q4 gate tell us whether to go on.
@@ -590,27 +590,27 @@ The sample minima and measurement rules for Gate 1 are on the backup "Q1 discove
 -->
 
 ---
-class: strategy
+class: go-no-go
 graded: ["Product Investment Case · Go / No-go recommendation"]
 course: []
-footer: "Business case, scenarios and explicit assumptions after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110."
+footer: "Business case after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110 · Year by year: backup \"the base case, year by year\" · Stop paths: backup \"3-year scenarios and sensitivity\" · Why stage funding: backup \"Q1 discovery protocol and Q4 2027 gate rules\"."
 ---
 
-# Recommendation: **Conditional GO** — {{peak_cash_eur_k}} peak deficit ({{peak_cash_month}}), {{net_total_eur_k}} 3-year cash, {{arr_y3_eur_m}} exit ARR.
+# Approve {{cost_y1_eur_k}} for 2027; each gate caps what we can lose.
 
-| Metric (Base Case, {{price_eur}}/mo) | 2027 (Y1) | 2028 (Y2) | 2029 (Y3) | 3-Year Cumulative |
-|---|---|---|---|---|
-| Ending paying customers | {{target_y1}} | {{target_y2}} | {{target_y3}} | — |
-| Ending ARR (run rate) / Cash revenue | {{arr_y1_eur_k}} / {{revenue_y1_eur_k}} | {{arr_y2_eur_k}} / {{revenue_y2_eur_k}} | {{arr_y3_eur_m}} / {{revenue_y3_eur_m}} | {{revenue_total_eur_m}} cash |
-| Total cost (team + ops/GTM + partner commission) | {{cost_y1_eur_k}} | {{cost_y2_eur_k}} | {{cost_y3_eur_m}} | {{cost_total_eur_m}} |
-| **Net cash flow** | **{{net_y1_eur_k}}** | **{{net_y2_eur_k}}** | **{{net_y3_eur_k}}** | **{{net_total_eur_k}}** |
-
-**Why stage funding despite an unrecovered 3-year deficit**
-- **Approve Year 1 only (downside cap + evidence):** **{{cost_y1_eur_k}} gross authorization** (**{{y1_net_cash_used_eur_k}} net cash consumed** after {{revenue_y1_eur_k}} revenue; {{pilot_refunds_cross_year_eur_k}} Q4 refunds settle in Q1 2028). Each tranche buys evidence before funding scale toward future cash generation, outcome data, and accountant distribution.
-- **Four distinct metrics (no payback date promised):** Deepest monthly deficit is **{{peak_cash_eur_k}} in {{peak_cash_month}}** ({{y3_early_burn_eur_k}} beyond end-2028's {{cash_y2_eur_k}}); monthly operating break-even hits at **≈ {{monthly_break_even}} customers** (**{{break_even_month}} 2029**); 2029 annual cash is **{{net_y3_eur_k}}**; **{{arr_y3_eur_m}} exit ARR** is a run rate—not cash or profit. Cumulative investment stays **{{net_total_abs_eur_k}} unrecovered** (**{{net_total_eur_k}}**).
-- **Continue or stop:** Q1 {{discovery_weeks}}-week behavior check precedes build. **Q4 2027 gate:** ≥ {{gate_customers}} paying AND (≥ {{gate_charging_share}} charging interest OR ≥ {{gate_speed_improvement}} faster payment, flat/better {{gate_unpaid_days}}-day unpaid rate), else stop at Year 1; < {{gate_y1_min_partner_interest}} credible written platform interests trigger a contingency plan before the 2028 budget. **Q4 2028 review (Finance & Exec):** ≥ {{gate_y2_customers}} customers, Q4 CAC ≤ {{gate_y2_max_cac_eur}}, Q4 mean churn ≤ {{gate_y2_max_churn}}, Q4 partner share ≥ {{gate_y2_partner_share}}, and either route supporting the forecast: A, ≥ {{gate_y2_min_partnerships}} live invoicing partnership; B, accountant-led capacity—any miss suspends expansion for review/corrective plan; without a credible plan, a {{df_wind_down_months}}-mo wind-down caps delayed-failure loss at **{{df_peak_cash_eur_k}}** ({{df_peak_short_date}}).
+<div class="case">
+<CashCurve :labels="{ tranche: 'Year 1 ask', base: 'Both gates pass', delayed: 'if 2028 goes badly', gate1Stop: 'Stop at Gate 1: lose {{y1_net_cash_used_eur_k}}', gate2Stop: 'Stop at Gate 2: lose at most {{df_peak_cash_eur_k}}' }" />
+<div class="tiles">
+<Stamp tone="go" class="verdict">Conditional GO</Stamp>
+<div class="tile"><p class="tile-h">Ask now</p><p class="tile-v ours">{{cost_y1_eur_k}}</p><p>2027 gross, {{y1_net_cash_used_eur_k}} net</p></div>
+<div class="tile"><p class="tile-h">Most we can lose</p><p class="tile-v late">{{y1_net_cash_used_eur_k}} · {{df_peak_cash_eur_k}}</p><p>stopping at Gate 1 · Gate 2</p></div>
+<div class="tile"><p class="tile-h">If both gates pass</p><p class="tile-v go">{{arr_y3_eur_m}}</p><p>ARR at the end of 2029; cash-positive monthly from {{break_even_month}} 2029</p></div>
+</div>
+</div>
 
 <!--
+Read the chart from left to right. The shaded first year is what we ask for today: {{cost_y1_eur_k}} gross, {{y1_net_cash_used_eur_k}} of net cash. If Gate 1 fails in Q4 2027, we stop there, on the base curve, and the loss stays at {{y1_net_cash_used_eur_k}}. Gate 2 can only fail if 2028 went worse than plan, so its stop starts from the faint curve, the delayed-failure case: {{df_gate_cash_eur_k}} down at Gate 2, then a {{df_wind_down_months}}-month wind-down to at most {{df_peak_cash_eur_k}} by {{df_peak_short_date}}. If both gates pass, the base curve bottoms out at {{peak_cash_eur_k}} in {{peak_cash_month}}, is cash-positive every month from {{break_even_month}} 2029, and ends 2029 at {{net_total_eur_k}} with {{arr_y3_eur_m}} of exit ARR. The year-by-year table is on the backup "the base case, year by year"; why we stage the funding is on the gate-rules backup.
+
 Following Kittlaus & Fricker, a credible business case compares costs against benefits with explicit assumptions and scenarios.
 
 In our proposed base case—matching the Strategy targets of {{target_y1}}, {{target_y2}}, and {{target_y3}} customers at {{price_eur}}/month—all 36 months (Jan 2027–Dec 2029) run on one driver schedule: zero paying customers in months 1–2 of 2027, calibrated ramp to {{target_y1}} closing ({{avg_customers_y1}} avg), and linear growth in 2028–2029. Every month carries even fixed costs (the {{team_size}}-person team at {{team_eur_k}}/year, {{fixed_other_eur_k}}/year for the legal specialist and base cloud, plus {{pilot_admin_eur_k}} pilot administration in Year 1), {{variable_cost_share}} of revenue ({{hosting_allowance_share}} hosting, {{apis_allowance_share}} APIs, {{support_allowance_share}} support) plus shared support in {{support_fte_step}} FTE increments above the {{support_allowance_share}} allowance ({{support_excess_y1_eur_k}} in 2027, {{support_excess_y2_eur_k}} in early 2028), {{cac_euros}} incremental CAC for each unique gross addition, the invoicing platforms' {{commission_15_rate}} first-year share on platform cohorts ({{commission_y3_eur_k}} paid in 2029, {{commission_tail_eur_k}} still owed after December 2029), and satisfaction-guarantee refunds for 2027 cohorts. So 2027 costs {{cost_y1_eur_k}}, 2028 costs {{cost_y2_eur_k}} (including {{pilot_refunds_cross_year_eur_k}} of year-crossing 2027 pilot refunds in Q1 2028) and 2029 costs {{cost_y3_eur_m}}; the driver table is on the scenarios backup.
@@ -850,7 +850,7 @@ Conversion thresholds: first payment within {{pilot_offer_window_days}} days of 
 
 Separate states and cohorts: we never mix offered, paid (gross acquisition), refunded, still inside the {{guarantee_months}}-month refund window, and retained after expiry (measured against the {{retention_target_6m}} six-month target). We compare only cohorts old enough to observe. A full {{guarantee_refund_eur}} refund applies regardless of collections, ends the subscription, and is tracked separately from ordinary churn so a customer cannot exit twice; returning later at {{price_eur}}/month gets no second guarantee and does not count as a second gross acquisition. We report CAC on both denominators: {{cac_eur}} target per gross acquisition, or {{retained_cac_exact_eur}} (about {{retained_cac_eur}}) per retained acquisition at the {{claim_rate}} base refund rate ({{claim_rate_best}} best, {{claim_rate_adverse}} adverse, {{claim_rate_stress}} stress). On planning funnel math: {{intro_to_offer_rate}} of qualified introductions reach an offer and {{pilot_continue_conversion}} pay ({{intro_to_paid_rate}} gross conversion, used for gross acquisition sizing), and {{non_refund_rate}} avoid a full refund, giving a {{combined_yield}} combined yield before ordinary churn.
 
-Keep fee receipts and realized-value outcomes separate: the pilot logs eligible overdue invoices, fees requested and fee cash actually received separately, and independently tracks payment delay among settled late invoices, the 30-day unpaid share and the overdue share (measured over {{outcome_history_months}} historical vs {{outcome_post_months}} post-adoption months, or after {{outcome_early_post_months}} months with {{outcome_min_late_invoices}} comparable late invoices) — separate from the paid conversion test and from satisfaction refund eligibility. The Q4 2027 gate definition is on the Go/No-go slide and its backup.
+Keep fee receipts and realized-value outcomes separate: the pilot logs eligible overdue invoices, fees requested and fee cash actually received separately, and independently tracks payment delay among settled late invoices, the 30-day unpaid share and the overdue share (measured over {{outcome_history_months}} historical vs {{outcome_post_months}} post-adoption months, or after {{outcome_early_post_months}} months with {{outcome_min_late_invoices}} comparable late invoices) — separate from the paid conversion test and from satisfaction refund eligibility. The Q4 2027 gate definition is on the Gates slide and its backup.
 
 Price resistance versus weak value: repeat use and recorded reasons for declining or refunding separate the two. If firms use the product repeatedly but cite price when declining or refunding, that is price resistance — we test packaging or open an explicit ADR-0005 price review rather than silently changing the list price. If repeat use is low, objections are non-price ("not urgent", "won't chase clients"), or conversion is below {{pilot_investigate_conversion}}, that is weak value or lack of demand — we fix onboarding/workflow or pivot/stop, because cutting price will not create demand.
 -->
@@ -1380,6 +1380,26 @@ Only for Q&A. The rows are the lines of the Budget slide's invoice; the gross to
 -->
 
 ---
+class: backup positioning
+graded: ["Product Investment Case · Go / No-go recommendation"]
+course: []
+footer: "Backup · Business case after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110 · 36-month cash model · Other cases: backup \"3-year scenarios and sensitivity\"."
+---
+
+# Backup: the base case, year by year
+
+| Metric (Base Case, {{price_eur}}/mo) | 2027 (Y1) | 2028 (Y2) | 2029 (Y3) | 3-Year Cumulative |
+|---|---|---|---|---|
+| Ending paying customers | {{target_y1}} | {{target_y2}} | {{target_y3}} | — |
+| Ending ARR (run rate) / Cash revenue | {{arr_y1_eur_k}} / {{revenue_y1_eur_k}} | {{arr_y2_eur_k}} / {{revenue_y2_eur_k}} | {{arr_y3_eur_m}} / {{revenue_y3_eur_m}} | {{revenue_total_eur_m}} cash |
+| Total cost (team + ops/GTM + partner commission) | {{cost_y1_eur_k}} | {{cost_y2_eur_k}} | {{cost_y3_eur_m}} | {{cost_total_eur_m}} |
+| **Net cash flow** | **{{net_y1_eur_k}}** | **{{net_y2_eur_k}}** | **{{net_y3_eur_k}}** | **{{net_total_eur_k}}** |
+
+<!--
+Only for Q&A. The Go/No-go slide's cash curve, year by year: customers, ARR and cash revenue, total cost and net cash flow in the base case at {{price_eur}} a month. The cumulative column is the end of the curve, {{net_total_eur_k}}; the {{arr_y3_eur_m}} exit ARR is a run rate, not cash or profit.
+-->
+
+---
 class: backup benchmark
 graded: ["Product Investment Case · Go / No-go recommendation"]
 course: []
@@ -1465,7 +1485,7 @@ Impact: how much the initiative moves its 2027 goal. Confidence: how much eviden
 -->
 
 ---
-class: backup strategy
+class: backup strategy gate-rules
 graded: ["Annual roadmap (Now-Next-Later) · Continuous roadmap", "Success metrics per key initiative · Measuring success"]
 course: ["MVP and product-market fit thinking", "Metrics and KPIs"]
 footer: "Backup · Proposed pilot design (not observed results) · Self-service rule: ADR-0001 · Stage-gates: Q1 2027, Q4 2027, Q4 2028."
@@ -1482,6 +1502,11 @@ footer: "Backup · Proposed pilot design (not observed results) · Self-service 
 - **Mandatory floor:** **≥ {{gate_customers}} paying customers** (non-bypassable by either route; refunded customers excluded).
 - **Route 1 · Interest:** **≥ {{gate_charging_share}}** of distinct paying customers with ≥ 1 eligible overdue invoice charge statutory interest at least once (**n ≥ {{gate_min_eligible_customers}}** eligible; report full paying population too; {{strategy_charging_target}} Strategy target stays separate).
 - **Route 2 · Payment speed:** **≥ {{gate_speed_improvement}}** median customer-level days-late reduction (**n ≥ {{gate_min_comparable_customers}}** comparable customers; {{gate_historical_months}} mo pre vs {{gate_post_adoption_months}} mo post, earliest {{gate_early_post_adoption_months}} mo & ≥ {{gate_min_late_invoices}} comparable late invoices/period; report exclusions; no causality claim) **AND {{gate_unpaid_days}}-day unpaid rate flat or improved**.
+
+**Why stage funding despite an unrecovered 3-year deficit**
+- **Approve Year 1 only (downside cap + evidence):** **{{cost_y1_eur_k}} gross authorization** (**{{y1_net_cash_used_eur_k}} net cash consumed** after {{revenue_y1_eur_k}} revenue; {{pilot_refunds_cross_year_eur_k}} Q4 refunds settle in Q1 2028). Each tranche buys evidence before funding scale toward future cash generation, outcome data, and accountant distribution.
+- **Four distinct metrics (no payback date promised):** Deepest monthly deficit is **{{peak_cash_eur_k}} in {{peak_cash_month}}** ({{y3_early_burn_eur_k}} beyond end-2028's {{cash_y2_eur_k}}); monthly operating break-even hits at **≈ {{monthly_break_even}} customers** (**{{break_even_month}} 2029**); 2029 annual cash is **{{net_y3_eur_k}}**; **{{arr_y3_eur_m}} exit ARR** is a run rate—not cash or profit. Cumulative investment stays **{{net_total_abs_eur_k}} unrecovered** (**{{net_total_eur_k}}**).
+- **Continue or stop:** the Q1 check precedes build; fail the Q4 2027 gate above and we stop at Year 1; < {{gate_y1_min_partner_interest}} credible written platform interests trigger a contingency plan before the 2028 budget. **Q4 2028 review (Finance & Exec):** ≥ {{gate_y2_customers}} customers, Q4 CAC ≤ {{gate_y2_max_cac_eur}}, Q4 mean churn ≤ {{gate_y2_max_churn}}, Q4 partner share ≥ {{gate_y2_partner_share}}, and either route supporting the forecast: A, ≥ {{gate_y2_min_partnerships}} live invoicing partnership; B, accountant-led capacity—any miss suspends expansion for review/corrective plan; without a credible plan, a {{df_wind_down_months}}-mo wind-down caps delayed-failure loss at **{{df_peak_cash_eur_k}}** ({{df_peak_short_date}}).
 
 <!--
 Course content: MVP and product-market fit thinking; Metrics and KPIs.

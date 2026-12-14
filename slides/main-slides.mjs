@@ -18,7 +18,6 @@ export const EXEMPT = [
   'Our 2027 beachhead customer: Ana, who runs a small B2B services firm, uses the product and pays for it.', // Ana
   'The MVP runs the whole flow today: risk check, overdue invoice, reminder and court-claim sheet.', // MVP
   'ICE sets the order; the 2027 goals and the Q4 gate tell us whether to go on.', // ICE
-  'Recommendation: **Conditional GO** — {{peak_cash_eur_k}} peak deficit ({{peak_cash_month}}), {{net_total_eur_k}} 3-year cash, {{arr_y3_eur_m}} exit ARR.', // Go/No-go
 ]
 
 const VOID = new Set(['area', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'])

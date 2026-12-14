@@ -292,3 +292,19 @@ footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 .slidev-layout.gates .go-link { width: var(--box); text-align: center; font-size: 18px; color: var(--muted); padding: 6px 0 10px; }
 .slidev-layout.gates .go-link::before { content: "↓"; display: block; font-size: 24px; line-height: 1; color: var(--paid); }
 .slidev-layout.gates .next-slide { margin-top: 18px; font-size: 20px; color: var(--muted); text-align: right; }
+/* Go/No-go (ADR-0009): the cash curve (slides/components/CashCurve.vue) beside three tiles, each figure coloured by meaning
+   and named by its heading: the ask blue, the losses vermilion, the exit ARR bluish-green. The verdict stamp heads the tiles. */
+.slidev-layout.go-no-go { padding-top: 30px; }
+.slidev-layout.go-no-go p { margin: 0; }
+.slidev-layout.go-no-go .verdict { align-self: flex-start; font-size: 26px; margin: 4px 0 6px 6px; }
+.slidev-layout.go-no-go .case { display: flex; gap: 32px; margin-top: 22px; align-items: flex-start; }
+.slidev-layout.go-no-go .tiles { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+.slidev-layout.go-no-go .tile { border-top: 3px solid var(--ink); padding-top: 8px; font-size: 20px; line-height: 1.3; color: var(--muted); }
+.slidev-layout.go-no-go .tile-h { font-family: 'IBM Plex Mono', monospace; font-size: 18px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); }
+.slidev-layout.go-no-go .tile-v { font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 36px; line-height: 1.25; }
+.slidev-layout.go-no-go .ours { color: var(--ours); }
+.slidev-layout.go-no-go .late { color: var(--late); }
+.slidev-layout.go-no-go .go { color: var(--paid); }
+/* The gate-rules backup also carries "why stage funding" from the Go/No-go slide, so it sets a little tighter. */
+.slidev-layout.gate-rules { font-size: 16px; line-height: 1.4; }
+.slidev-layout.gate-rules p, .slidev-layout.gate-rules ul { margin-top: 0.35em; margin-bottom: 0.35em; }
