@@ -1,10 +1,12 @@
 ---
-theme: seriph
+theme: none
 layout: default
 canvasWidth: 1280
 # Slidev preloads the original filename, but Vite ships the fingerprinted screenshot.
 preloadImages: false
 fonts:
+  sans: IBM Plex Sans
+  mono: IBM Plex Mono
   provider: none
 graded: ["Problem / Opportunity"]
 course: ["Personas, segments and benchmark"]
@@ -309,7 +311,7 @@ footer: "MVP: synthetic data, rules only, no language model · Sheet checked aga
 
 <div class="grid grid-cols-[3fr_2fr] gap-8 items-center mt-4">
 
-<img src="./mvp-case.png" alt="The MVP's case screen: an invoice 80 days late, the interest owed and a reminder draft" class="rounded shadow border border-gray-200" />
+<img src="./mvp-case.png" alt="The MVP's case screen: an invoice 80 days late, the interest owed and a reminder draft" class="border border-[var(--rule)]" />
 
 <div class="text-[21px]">
 

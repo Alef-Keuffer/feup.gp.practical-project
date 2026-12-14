@@ -9,8 +9,8 @@ async function checkRendering() {
   try {
     const page = await browser.newPage()
     // Load the bundled stylesheets from the same file origin as the page.
-    await page.goto(pathToFileURL('slides/style.css').href)
-    const css = readFileSync('slides/style.css', 'utf8')
+    await page.goto(pathToFileURL('slides/styles/style.css').href)
+    const css = readFileSync('slides/styles/style.css', 'utf8')
     for (const [, path] of css.matchAll(/@import\s+['"](@fontsource\/[^'"]+)['"]/g)) {
       await page.addStyleTag({ url: import.meta.resolve(path) })
     }
