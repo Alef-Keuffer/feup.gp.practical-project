@@ -241,20 +241,20 @@ course: []
 footer: "Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_eur_k}} at ~{{eur_per_usd}} EUR/USD) · Non-headcount costs: team estimates · Retained legal specialist: Cagan 2017, ch. 10, p. 46; Kittlaus & Fricker 2022, sec. 3.13.1, p. 117."
 ---
 
-# Year 1 requires {{cost_y1_eur_k}} total budget, with 7 FTEs focused on MVP, Porto pilot, and first integrations.
+# Year 1 requires {{cost_y1_eur_k}} gross authorization ({{y1_net_cash_used_eur_k}} net cash), with 7 FTEs focused on MVP and Porto pilot.
 
-| Cost category | Year 1 detail | Annual cost |
+| Cost category | Year 1 detail (monthly model) | Annual cost |
 |---|---|---|
 | **Core product team ({{team_size}} FTEs)** | 1 PM ({{pm_usd_k}}), {{engineers}} Engineers ({{engineers_usd_k}}), 1 Architect ({{architect_usd_k}}), 1 QA ({{qa_usd_k}}) | **{{team_usd_k}} (≈ {{team_eur_k}})** |
-| **Non-headcount operating costs** | Cloud & data APIs ({{cloud_eur_k}}), retained legal specialist ({{legal_specialist_eur_k}}), pilot admin ({{pilot_admin_eur_k}}), variable ops ({{variable_y1_eur_k}}), acquisition ({{acquisition_y1_eur_k}}), in-year refunds ({{pilot_refunds_y1_eur_k}}) | **≈ {{year1_other_eur_k}}** |
-| **Total Year 1 budget** | | **≈ {{cost_y1_eur_k}}** |
+| **Non-headcount operating costs** | Cloud & APIs ({{cloud_eur_k}}), legal specialist ({{legal_specialist_eur_k}}), pilot admin ({{pilot_admin_eur_k}}), {{variable_cost_share}} variable ({{variable_y1_eur_k}}), excess {{support_fte_step}} FTE support ({{support_excess_y1_eur_k}}), acquisition ({{acquisition_y1_eur_k}}), Y1 refunds ({{pilot_refunds_y1_eur_k}}) | **≈ {{year1_other_eur_k}}** |
+| **Total Year 1 gross authorization** | Net cash consumed: **{{y1_net_cash_used_eur_k}}** after {{revenue_y1_eur_k}} revenue (+ {{pilot_refunds_cross_year_eur_k}} Q4-cohort refunds in Q1 2028) | **≈ {{cost_y1_eur_k}}** |
 
 **Year 1 capacity: ~35% Now (Weeks 1–{{discovery_weeks}} pre-build discovery → core MVP) · ~45% Next · ~20% Later**
 
 *Committed annual capacity ({{team_eur_k}} team + initial legal) is fixed by the course; production build, discretionary {{pilot_admin_eur_k}} pilot admin / {{acquisition_y1_eur_k}} acquisition spend and Year 2–3 scale spend are avoidable until gates pass.*
 
 <!--
-The assignment fixes the Year 1 technical team at {{team_size}} people costing {{team_usd_k}} (≈ {{team_eur_k}}). None of the {{team_size}} is a lawyer, and we add no legal person to the team. Instead we budget {{legal_specialist_eur_k}} for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). Alongside {{cloud_eur_k}} for cloud/APIs, we separate pilot administration ({{pilot_admin_eur_k}}) from variable ops ({{variable_y1_eur_k}}), incremental acquisition at {{cac_euros}} per gross addition ({{acquisition_y1_eur_k}} for {{new_customers_y1}} additions) and in-year pilot refunds ({{pilot_refunds_y1_eur_k}}, with {{pilot_refunds_cross_year_eur_k}} of Oct–Dec 2027 cohort refunds maturing in Q1 2028)—bringing total Year 1 spend to {{cost_y1_eur_k}}. For the PM hire we prefer someone with a background in Portuguese commercial law.
+The assignment fixes the Year 1 technical team at {{team_size}} people costing {{team_usd_k}} (≈ {{team_eur_k}}). None of the {{team_size}} is a lawyer, and we add no legal person to the team. Instead we budget {{legal_specialist_eur_k}} for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). Alongside {{cloud_eur_k}} for cloud/APIs, we separate pilot administration ({{pilot_admin_eur_k}}) from {{variable_cost_share}} variable ops ({{variable_y1_eur_k}}, split {{hosting_allowance_share}} hosting, {{apis_allowance_share}} APIs and {{support_allowance_share}} support), excess shared support in {{support_fte_step}} FTE increments above the {{support_allowance_share}} allowance ({{support_excess_y1_eur_k}} during the low-volume ramp), incremental acquisition at {{cac_euros}} per gross addition ({{acquisition_y1_eur_k}} for {{new_customers_y1}} additions) and in-year pilot refunds ({{pilot_refunds_y1_eur_k}}, with {{pilot_refunds_cross_year_eur_k}} of Oct–Dec 2027 cohort refunds maturing in Q1 2028)—bringing total Year 1 gross authorization to {{cost_y1_eur_k}} ({{y1_net_cash_used_eur_k}} net cash consumed after {{revenue_y1_eur_k}} revenue). For the PM hire we prefer someone with a background in Portuguese commercial law.
 
 Annual technical capacity is preserved, but discovery precedes the build: we reserve the first {{discovery_weeks}} weeks of Q1 (plus up to {{discovery_extension_weeks}} extra recruitment week if needed) for the PM and {{discovery_engineers}} engineer to run {{discovery_owners}} real-invoice owner observations, while the other {{discovery_remaining_engineers}} engineers, architect and QA work on feasibility, data access, compliance dependencies and prototypes. Substantial production development and the discretionary {{pilot_admin_eur_k}} pilot admin and {{acquisition_y1_eur_k}} acquisition rollout wait for the readout. That separates committed annual team capacity from avoidable expenditure.
 
@@ -276,7 +276,7 @@ footer: "Internal stakeholders from outside the technical team, as the course as
 - **Sales, Marketing & GTM:** Recruits the first {{active_firms_y1}} Porto accounting firms (planned; none signed yet), manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
 - **Operations & Customer Support:** Guides customers through paper *injunção* filing (DUC payment + local court secretariat) and handles client disputes or data-correction requests.
 - **DevOps / Security:** Runs encrypted SAF-T PT ingestion, audit trails for sent notices, and public-register data pipelines.
-- **Finance & Executive Leadership:** Tracks unit economics (CAC payback < 12 mo, churn < 3%), manages the {{peak_cash_eur_k}} peak cash envelope, and governs the Year 1 gate.
+- **Finance & Executive Leadership:** Tracks unit economics (CAC payback < 12 mo, churn < 3%), manages the **{{peak_cash_eur_k}}** peak funding envelope ({{peak_cash_month}}), and governs staged approvals (**{{cost_y1_eur_k}}** Y1 gross / **{{y1_net_cash_used_eur_k}}** net, then Q4 2027 & Q4 2028 gates).
 
 <!--
 Course content: Stakeholder management.
@@ -332,25 +332,27 @@ course: []
 footer: "Business case, scenarios and explicit assumptions after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110."
 ---
 
-# Recommendation: **Conditional GO** — {{peak_cash_eur_k}} peak cash need, monthly break-even by {{break_even_month}} 2029, {{arr_y3_eur_m}} ARR by 2029.
+# Recommendation: **Conditional GO** — {{peak_cash_eur_k}} peak deficit ({{peak_cash_month}}), {{net_total_eur_k}} 3-year cash, {{arr_y3_eur_m}} exit ARR.
 
-| Metric (Base Case, {{price_eur}}/mo) | 2027 (Y1) | 2028 (Y2) | 2029 (Y3) | 3-Year Total |
+| Metric (Base Case, {{price_eur}}/mo) | 2027 (Y1) | 2028 (Y2) | 2029 (Y3) | 3-Year Cumulative |
 |---|---|---|---|---|
 | Ending paying customers | {{target_y1}} | {{target_y2}} | {{target_y3}} | — |
-| Ending ARR / Cash revenue | {{arr_y1_eur_k}} / {{revenue_y1_eur_k}} | {{arr_y2_eur_k}} / {{revenue_y2_eur_k}} | {{arr_y3_eur_m}} / {{revenue_y3_eur_m}} | {{revenue_total_eur_m}} cash |
+| Ending ARR (run rate) / Cash revenue | {{arr_y1_eur_k}} / {{revenue_y1_eur_k}} | {{arr_y2_eur_k}} / {{revenue_y2_eur_k}} | {{arr_y3_eur_m}} / {{revenue_y3_eur_m}} | {{revenue_total_eur_m}} cash |
 | Total cost (team + ops/GTM) | {{cost_y1_eur_k}} | {{cost_y2_eur_k}} | {{cost_y3_eur_m}} | {{cost_total_eur_m}} |
 | **Net cash flow** | **{{net_y1_eur_k}}** | **{{net_y2_eur_k}}** | **{{net_y3_eur_k}}** | **{{net_total_eur_k}}** |
 
-**Why Conditional GO (not unconditional)**
-- **Strong upside:** monthly break-even at **≈ {{monthly_break_even}} customers** (around {{break_even_month}} 2029), cash-positive in 2029 ({{net_y3_eur_k}}), and acquisition value in outcome data + distribution to small businesses.
-- **Downside capped via Stage-Gates (Q1 2027 · Q4 2027 · Q4 2028):** Q1 {{discovery_weeks}}-week behavior readout precedes core build. Commit **{{cost_y1_eur_k}} for Year 1 only**; stop at Q4 2027 unless **≥ {{gate_customers}} paying customers** AND (**≥ {{gate_charging_share}}** of eligible paying charge interest OR late invoices paid **≥ {{gate_speed_improvement}} sooner** with flat/better {{gate_unpaid_days}}-day unpaid rate); review scalable CAC/retention at Q4 2028 before Year 3.
+**Approval now, peak deficit & unrecovered 3-year investment**
+- **Approve now (Year 1):** **{{cost_y1_eur_k}} gross authorization** (**{{y1_net_cash_used_eur_k}} net cash consumed** after {{revenue_y1_eur_k}} revenue; {{pilot_refunds_cross_year_eur_k}} Q4 refunds settle in Q1 2028). Q1 {{discovery_weeks}}-week behavior readout precedes core build; stop at Q4 2027 unless **≥ {{gate_customers}} paying** AND (**≥ {{gate_charging_share}}** charging interest OR **≥ {{gate_speed_improvement}} faster** payment, flat/better {{gate_unpaid_days}}-day unpaid rate); Q4 2028 review gates Year 3 scale spend.
+- **Peak funding & four distinct metrics:** Deepest monthly deficit is **{{peak_cash_eur_k}} in {{peak_cash_month}}** ({{y3_early_burn_eur_k}} beyond end-2028's {{cash_y2_eur_k}}); monthly break-even hits at **≈ {{monthly_break_even}} customers** (**{{break_even_month}} 2029**); 2029 annual cash is **{{net_y3_eur_k}}**; **{{arr_y3_eur_m}} exit ARR** is a run rate. Cumulative investment stays **{{net_total_abs_eur_k}} unrecovered** (**{{net_total_eur_k}}**)—no post-2029 payback date promised.
 
 <!--
 Following Kittlaus & Fricker, a credible business case compares costs against benefits with explicit assumptions and scenarios.
 
-In our base case—matching the Strategy targets of {{target_y1}}, {{target_y2}}, and {{target_y3}} customers at {{price_eur}}/month—cash revenue lags ending ARR as customers ramp during each year (zero paying customers in months 1–2 of 2027, then ramping to {{target_y1}}, and linear growth in 2028–2029). All three years are built from the same drivers: the {{team_size}}-person team ({{team_eur_k}}), {{fixed_other_eur_k}} for the legal specialist and base cloud (plus {{pilot_admin_eur_k}} pilot administration in Year 1), {{variable_cost_share}} of revenue for hosting, APIs and support (the {{gross_margin}} gross margin), {{cac_euros}} incremental CAC for each unique gross addition (including replacements for {{churn}} monthly churn on opening customers and pilot refunds), and satisfaction-guarantee refunds for 2027 cohorts. So 2027 costs {{cost_y1_eur_k}}, 2028 costs {{cost_y2_eur_k}} (including {{pilot_refunds_cross_year_eur_k}} of year-crossing 2027 pilot refunds in Q1 2028) and 2029 costs {{cost_y3_eur_m}}; the driver table is on the scenarios backup. Cumulative monthly peak cash need is {{peak_cash_eur_k}}, reached in {{peak_cash_month}}, because early 2029 still consumes cash before monthly break-even. In 2029, adding {{net_new_per_month}} net customers a month, revenue covers the month's costs from about {{monthly_break_even}} customers, around {{break_even_month}}. We turn cash-flow positive in 2029 ({{net_y3_eur_k}}) and exit at {{arr_y3_eur_m}} ARR. The {{team_break_even}} on the Strategy backup covers only the year-1 team's cost, not the whole business.
+In our proposed base case—matching the Strategy targets of {{target_y1}}, {{target_y2}}, and {{target_y3}} customers at {{price_eur}}/month—all 36 months (Jan 2027–Dec 2029) run on one driver schedule: zero paying customers in months 1–2 of 2027, calibrated ramp to {{target_y1}} closing ({{avg_customers_y1}} avg), and linear growth in 2028–2029. Every month carries even fixed costs (the {{team_size}}-person team at {{team_eur_k}}/year, {{fixed_other_eur_k}}/year for the legal specialist and base cloud, plus {{pilot_admin_eur_k}} pilot administration in Year 1), {{variable_cost_share}} of revenue ({{hosting_allowance_share}} hosting, {{apis_allowance_share}} APIs, {{support_allowance_share}} support) plus shared support in {{support_fte_step}} FTE increments above the {{support_allowance_share}} allowance ({{support_excess_y1_eur_k}} in 2027, {{support_excess_y2_eur_k}} in early 2028), {{cac_euros}} incremental CAC for each unique gross addition, and satisfaction-guarantee refunds for 2027 cohorts. So 2027 costs {{cost_y1_eur_k}}, 2028 costs {{cost_y2_eur_k}} (including {{pilot_refunds_cross_year_eur_k}} of year-crossing 2027 pilot refunds in Q1 2028) and 2029 costs {{cost_y3_eur_m}}; the driver table is on the scenarios backup.
 
-Our recommendation is a Conditional GO governed by three staged decisions, all planned pilot gates rather than observed results: Q1 2027 (behavior before build: {{discovery_owners}} eligible Porto owners observed over {{discovery_weeks}} weeks before substantial production build and discretionary pilot spend), Q4 2027 (customer value before Year 2 scale spend), and Q4 2028 (economically scalable acquisition and retention before Year 3 scale spend).
+Distinguish what we approve now from peak funding and unrecovered investment: Year 1 gross authorization is {{cost_y1_eur_k}}, which consumes {{y1_net_cash_used_eur_k}} of net cash after {{revenue_y1_eur_k}} revenue. End-2028 cumulative cash sits at {{cash_y2_eur_k}}, but Jan–Apr 2029 still burn {{y3_early_burn_eur_k}} while scaling, putting deepest monthly peak funding at {{peak_cash_eur_k}} in {{peak_cash_month}}. Four metrics remain distinct: monthly operating break-even is reached at about {{monthly_break_even}} customers in {{break_even_month}} 2029 (the {{team_break_even}} on Strategy covers only the Year 1 team); 2029 annual cash flow is {{net_y3_eur_k}}; cumulative 3-year cash remains {{net_total_eur_k}} ({{net_total_abs_eur_k}} unrecovered, with no post-2029 payback date promised); and {{arr_y3_eur_m}} exit ARR is an annualized run rate, not cash or profit.
+
+Our recommendation remains a Conditional GO governed by three staged decisions, all planned pilot gates rather than observed results: Q1 2027 (behavior before build: {{discovery_owners}} eligible Porto owners observed over {{discovery_weeks}} weeks before substantial production build and discretionary pilot spend), Q4 2027 (customer value before Year 2 scale spend), and Q4 2028 (economically scalable acquisition and retention before Year 3 scale spend: ≥ {{gate_y2_customers}} customers, CAC ≤ {{gate_y2_max_cac_eur}}, churn ≤ {{gate_y2_max_churn}}, ≥ {{gate_y2_partner_share}} partner share, ≥ {{gate_y2_min_integrations}} live integration; any miss suspends expansion for review/corrective plan or triggers managed wind-down). If recalculated economics weaken, we reassess the recommendation rather than tuning assumptions.
 
 At the Q4 2027 gate, the {{gate_customers}}-customer paying floor is mandatory independently of both value routes. On top of that floor, the pilot must pass at least one route: either the interest route (at least {{gate_charging_share}} of distinct paying customers with an eligible overdue invoice charging statutory interest at least once, with at least {{gate_min_eligible_customers}} eligible customers, while reporting the full paying population and keeping our {{strategy_charging_target}} Strategy aspiration separate), or the payment-speed route (at least {{gate_speed_improvement}} median customer-level reduction in days late across at least {{gate_min_comparable_customers}} comparable customers over {{gate_historical_months}} historical vs {{gate_post_adoption_months}} post-adoption months—earliest at {{gate_early_post_adoption_months}} months with at least {{gate_min_late_invoices}} comparable late invoices per period—AND a flat or improved {{gate_unpaid_days}}-day unpaid rate). Early Q1 discovery learning is kept strictly separate from subsequent paid conversion, post-refund retention, payment-speed evidence and this Q4 2027 value gate.
 
@@ -1077,32 +1079,31 @@ course: []
 footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110 · Drivers: team assumptions (Budget, unit economics backup)."
 ---
 
-# Backup: 3-year scenarios and sensitivity
+# Backup: 3-year scenarios and sensitivity (36-month cash model)
 
-| Case | Key assumption | 2029 net | Peak cash need | 2029 ARR |
+| Case | Key assumption | 2029 net | Peak funding (month) | 2029 ARR |
 |---|---|---|---|---|
-| **Best** | Faster partner attach: +{{best_uplift}} customers ({{best_target_y1}}, {{best_target_y2}}, {{best_target_y3}}) at {{price_eur}}/mo | {{best_net_y3_eur_k}} | {{best_peak_cash_eur_k}} | {{best_arr_y3_eur_m}} |
-| **Base** | {{price_eur}}/mo, accountant + 2 invoicing partners | {{net_y3_eur_k}} | {{peak_cash_eur_k}} | {{arr_y3_eur_m}} |
-| **Worst (stop Q4 2027)** | Fails Q4 2027 gate (< {{gate_customers}} paying, or misses both interest & speed routes): stopped before Year 2 | — | {{cost_y1_eur_k}} (Y1 cap) | — |
-| **Pass 2027, stop Q4 2028** | Passes Q1 & Q4 2027 gates; fails Q4 2028 CAC/retention review (e.g. {{high_cac_eur}} CAC): stopped before Year 3 | — | {{stop_y2_base_cash_eur_k}}–{{stop_y2_high_cac_cash_eur_k}} (Y1–Y2 net) | — |
-| CAC {{high_cac_eur}} | Channel CAC above the {{cac_eur}} target | {{high_cac_net_y3_eur_k}} | {{high_cac_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
-| Churn {{high_churn}} | The LTV's {{lifetime_months}}-month lifetime, not {{churn}} | {{high_churn_net_y3_eur_k}} | {{high_churn_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
-| Price {{rejected_price_eur}} (rejected) | The price first proposed | {{rejected_price_net_y3_eur_k}} | {{rejected_price_peak_cash_eur_k}} | {{rejected_price_arr_y3_eur_m}} |
-| Satisfaction guarantee kept for all | Offered from 2028, not only the pilot; {{claim_rate}} base ({{claim_rate_stress}} stress) claim {{guarantee_refund_eur}} back | {{guarantee_net_y3_eur_k}} ({{guarantee_stress_net_y3_eur_k}}) | {{guarantee_peak_cash_eur_k}} ({{guarantee_stress_peak_cash_eur_k}}) | {{arr_y3_eur_m}} |
+| **Best** | +{{best_uplift}} customers ({{best_target_y1}}, {{best_target_y2}}, {{best_target_y3}}) at {{price_eur}}/mo | {{best_net_y3_eur_k}} | {{best_peak_cash_eur_k}} ({{best_peak_cash_month_short}}) | {{best_arr_y3_eur_m}} |
+| **Base** | {{price_eur}}/mo, accountant + 2 invoicing partners (3-yr net: **{{net_total_eur_k}}**) | {{net_y3_eur_k}} | {{peak_cash_eur_k}} ({{peak_cash_month_short}}) | {{arr_y3_eur_m}} |
+| **Worst (stop Q4 2027)** | Fails Q4 2027 gate (< {{gate_customers}} paying or misses interest & speed routes) | — | {{cost_y1_eur_k}} Y1 auth | — |
+| **Pass 2027, stop Q4 2028** | Fails Q4 2028 CAC/retention review (e.g. {{high_cac_eur}} CAC): stopped before Y3 | — | {{stop_y2_base_cash_eur_k}}–{{stop_y2_high_cac_cash_eur_k}} (Y1–Y2) | — |
+| CAC {{high_cac_eur}} | Incremental CAC above the {{cac_eur}} target | {{high_cac_net_y3_eur_k}} | {{high_cac_peak_cash_eur_k}} ({{high_cac_peak_cash_month}}) | {{arr_y3_eur_m}} |
+| Churn {{high_churn}} | The LTV's {{lifetime_months}}-month lifetime, not {{churn}} | {{high_churn_net_y3_eur_k}} | {{high_churn_peak_cash_eur_k}} ({{high_churn_peak_cash_month}}) | {{arr_y3_eur_m}} |
+| Price {{rejected_price_eur}} (rejected) | The price first proposed (ADR-0005) | {{rejected_price_net_y3_eur_k}} | {{rejected_price_peak_cash_eur_k}} ({{rejected_price_peak_cash_month}}) | {{rejected_price_arr_y3_eur_m}} |
+| Guarantee kept ({{claim_rate}} / {{claim_rate_stress}}) | Extended from 2028; {{claim_rate}} base ({{claim_rate_stress}} stress) claim {{guarantee_refund_eur}} | {{guarantee_net_y3_eur_k}} ({{guarantee_stress_net_y3_eur_k}}) | {{guarantee_peak_cash_eur_k}} {{guarantee_peak_cash_month}} ({{guarantee_stress_peak_cash_eur_k}}) | {{arr_y3_eur_m}} |
 
-**How Years 2 and 3 are costed (base case; 2028 includes {{pilot_refunds_cross_year_eur_k}} cross-year 2027 pilot refunds)**
+**How all 3 years are costed (base case, summed from 36 months)**
 
-| Cost driver | 2028 | 2029 |
-|---|---|---|
-| Team ({{team_size}} people) + other fixed (legal specialist, base cloud) | {{team_eur_k}} + {{fixed_other_eur_k}} | {{team_eur_k}} + {{fixed_other_eur_k}} |
-| {{variable_cost_share}} of cash revenue (the {{gross_margin}} gross margin) | {{variable_y2_eur_k}} | {{variable_y3_eur_k}} |
-| {{cac_eur}} CAC × unique gross additions (net new + {{churn}} churn + Y1 refunds) | {{acquisition_y2_eur_k}} ({{new_customers_y2}}) | {{acquisition_y3_eur_k}} ({{new_customers_y3}}) |
-| **Total cost** | **{{cost_y2_eur_k}}** | **{{cost_y3_eur_m}}** |
+| Cost driver | 2027 | 2028 | 2029 |
+|---|---|---|---|
+| Fixed: team ({{team_eur_k}}) + cloud & legal ({{fixed_other_eur_k}}) + Y1 pilot admin ({{pilot_admin_eur_k}}) | {{fixed_y1_eur_k}} | {{fixed_y2_eur_k}} | {{fixed_y3_eur_k}} |
+| {{variable_cost_share}} variable ({{hosting_allowance_share}}/{{apis_allowance_share}}/{{support_allowance_share}}) + excess {{support_fte_step}} FTE support | {{variable_y1_eur_k}} + {{support_excess_y1_eur_k}} | {{variable_y2_eur_k}} + {{support_excess_y2_eur_k}} | {{variable_y3_eur_k}} + {{support_excess_y3_eur_k}} |
+| {{cac_eur}} CAC × gross adds + pilot refunds (3-mo lag) | {{acquisition_y1_eur_k}} ({{new_customers_y1}}) + {{pilot_refunds_y1_eur_k}} | {{acquisition_y2_eur_k}} ({{new_customers_y2}}) + {{pilot_refunds_cross_year_eur_k}} | {{acquisition_y3_eur_k}} ({{new_customers_y3}}) |
+| **Total cost** | **{{cost_y1_eur_k}}** | **{{cost_y2_eur_k}}** | **{{cost_y3_eur_m}}** |
 
-**Highest-sensitivity variables & contingencies**
-- **Channel CAC:** 2029 turns negative once CAC passes ≈ {{break_even_cac_eur}}. Above ≈ {{cac_slowdown_eur}}, slow paid growth and lean on accountants.
-- **Episodic churn:** mitigated by pre-deal risk checks creating a monthly habit.
-- **Partner integration delay (ADR-0003):** Mitigated in Year 1 by SAF-T PT file import (no partner API required).
+**Cash metrics & contingencies**
+- **Unrecovered 3-yr deficit:** Break-even ≈ {{monthly_break_even}} ({{break_even_month}} 2029); Y3 net {{net_y3_eur_k}}; 3-yr cash **{{net_total_eur_k}}** (no post-2029 payback promised); {{arr_y3_eur_m}} ARR is a run rate.
+- **Channel CAC & Q4 2028 review:** 2029 turns negative above ≈ {{break_even_cac_eur}} CAC (slow paid growth above ≈ {{cac_slowdown_eur}}); any Q4 2028 miss suspends expansion for review/corrective plan or managed wind-down.
 
 <!--
 Only for Q&A. Shows the best, base, and worst scenarios required by Kittlaus & Fricker sec. 3.11.6, and how sensitive 2029 is to each driver.

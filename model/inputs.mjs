@@ -23,6 +23,16 @@ export const inputs = {
 
   // Unit economics. Common SaaS benchmarks: team assumptions, no source.
   grossMargin: 0.8,
+  // 20% variable allowance allocation (D28): 5% hosting/infra, 5% external data/APIs, 10% support.
+  variableAllocation: { hosting: 0.05, apis: 0.05, support: 0.1 },
+  // Shared support capacity model (D18, D29): 0.5 FTE increments rounded upwards; only cost above 10% allowance is charged.
+  support: {
+    contactRate: 0.1,
+    minutesPerContact: 20,
+    productiveHoursPerFte: 120,
+    annualCostPerFte: 35000,
+    fteIncrement: 0.5,
+  },
   cac: 60, // € per gross acquisition (incremental CAC target, D16/D31)
   paidAdsCac: [150, 300], // € per customer, paid ads
   lifetimeMonths: 24, // conservative average lifetime
