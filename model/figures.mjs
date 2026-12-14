@@ -12,6 +12,8 @@ const roundTo = (n, step) => Math.round(n / step) * step
 
 /** €1,576,606 */
 export const eur = (n) => `€${number.format(n)}`
+/** −€28 or +€12, with a minus sign, not a hyphen */
+export const signedEur = (n) => (n === 0 ? eur(0) : `${n < 0 ? '−' : '+'}${eur(Math.abs(n))}`)
 /** 15 euros, for the speaker notes */
 export const euros = (n) => `${number.format(n)} euros`
 /** 1,550, for a count or a bare amount */
@@ -52,6 +54,21 @@ export const timesBelow = (x) => {
 }
 
 const priceYear = inputs.price * 12
+
+/** Smallest whole number of collected late fees covering a year's subscription. */
+export const feeBreakEvenCount = (price = inputs.price, fee = inputs.lateFee) => Math.ceil((price * 12) / fee)
+/** Annual cash received and net balance against the subscription for `collected` late fees actually paid. */
+export const annualFeeBalance = (collected, price = inputs.price, fee = inputs.lateFee) => {
+  const received = collected * fee
+  const annualPrice = price * 12
+  return { collected, received, net: received - annualPrice, coversYear: received >= annualPrice }
+}
+
+const feesBreakEven = feeBreakEvenCount()
+const feesBelowBreakEven = feesBreakEven - 1
+const feeZero = annualFeeBalance(0)
+const feePartial = annualFeeBalance(feesBelowBreakEven)
+const feeBreakEven = annualFeeBalance(feesBreakEven)
 const enterprises = inputs.sociedades + inputs.soleTraders
 const tam = enterprises * priceYear
 const sam = inputs.sociedades * priceYear
@@ -514,6 +531,22 @@ export function passesPaymentSpeedRoute({ comparableCustomers, medianImprovement
 const unicornArr = inputs.unicornValuation / inputs.revenueMultiple
 const unicornCustomers = roundTo(unicornArr / priceYear, 1e4)
 
+// Accountant referral channel throughput (Issue #134; D4–D6, D14, D23–D24, D33).
+// 2027 uses the D23 quarterly ramp; 2028–2029 use linear midpoint interpolation between year-end active firm counts.
+const activeFirmMonths = [
+  sum(inputs.activeFirms2027ByQuarter) * 3,
+  ((inputs.activeFirmsYearEnd[0] + inputs.activeFirmsYearEnd[1]) / 2) * 12,
+  ((inputs.activeFirmsYearEnd[1] + inputs.activeFirmsYearEnd[2]) / 2) * 12,
+]
+const acctGross = base.newCustomers.map((n, i) => n * inputs.channelMix.accountant[i])
+const acctIntros = acctGross.map((g) => requiredQualifiedIntroductions(g))
+const acctPaidPerFirmMonth = acctGross.map((g, i) => g / activeFirmMonths[i])
+const acctIntrosPerFirmMonth = acctIntros.map((r, i) => r / activeFirmMonths[i])
+const reforecastPaidPerFirmMonthY1 = acctPaidPerFirmMonth[0] * inputs.reforecastSensitivityShare
+const reforecastIntrosPerFirmMonthY1 = acctIntrosPerFirmMonth[0] * inputs.reforecastSensitivityShare
+const reforecastAcctGrossY1 = acctGross[0] * inputs.reforecastSensitivityShare
+const reforecastShortfallY1 = acctGross[0] - reforecastAcctGrossY1
+
 export const figures = {
   price_eur: eur(inputs.price),
   price_euros: euros(inputs.price),
@@ -535,7 +568,15 @@ export const figures = {
   late_fee_eur: eur(inputs.lateFee),
   late_fee: plain(inputs.lateFee),
   late_fee_euros: euros(inputs.lateFee),
-  fees_per_year: word(Math.ceil(priceYear / inputs.lateFee)),
+  fees_per_year: word(feesBreakEven),
+  fees_break_even: plain(feesBreakEven),
+  fees_break_even_eur: eur(feeBreakEven.received),
+  fees_break_even_net_eur: signedEur(feeBreakEven.net),
+  fees_below_break_even: plain(feesBelowBreakEven),
+  fees_below_break_even_word: word(feesBelowBreakEven),
+  fees_below_break_even_eur: eur(feePartial.received),
+  fees_below_break_even_net_eur: signedEur(feePartial.net),
+  fees_zero_net_eur: signedEur(feeZero.net),
   late_fee_covers_price: timesBelow(inputs.lateFee / inputs.price),
   never_charge_share: pct(inputs.neverChargeShare),
   ever_charge_share: pct(1 - inputs.neverChargeShare),
@@ -806,14 +847,79 @@ export const figures = {
   outcome_early_post_months: plain(inputs.outcomeEarlyPostMonths),
   outcome_min_late_invoices: plain(inputs.outcomeMinLateInvoices),
 
-  // Year-1 Go/Kill gate (Q4 2027) and Year-2 expansion gate (Q4 2028, D19)
+  // Q1 2027 pre-build discovery (D1, D2, D11, D15)
+  discovery_owners: plain(inputs.discoveryOwners),
+  discovery_owners_word: word(inputs.discoveryOwners),
+  discovery_interest_sends: plain(inputs.discoveryInterestSendsMin),
+  discovery_interest_sends_word: word(inputs.discoveryInterestSendsMin),
+  discovery_interest_share: pct(inputs.discoveryInterestSendsMin / inputs.discoveryOwners),
+  discovery_total_sends: plain(inputs.discoveryTotalSendsMin),
+  discovery_total_sends_word: word(inputs.discoveryTotalSendsMin),
+  discovery_weeks: plain(inputs.discoveryWeeks),
+  discovery_weeks_word: word(inputs.discoveryWeeks),
+  discovery_extension_weeks: plain(inputs.discoveryExtensionWeeks),
+  discovery_extension_weeks_word: word(inputs.discoveryExtensionWeeks),
+  discovery_max_weeks: plain(inputs.discoveryWeeks + inputs.discoveryExtensionWeeks),
+  discovery_engineers: plain(inputs.discoveryEngineers),
+  discovery_remaining_engineers: plain(inputs.team.engineer.count - inputs.discoveryEngineers),
+  prospect_overdue_window_days: plain(inputs.prospectOverdueWindowDays),
+
+  // Year-1 Go/Kill gate (Q4 2027) and Q4 2028 stage-gate scenarios (D10, D13, D19, D26, D27, D35, D36, D37)
   gate_customers: plain(inputs.gateCustomers),
   gate_charging_share: pct(inputs.gateChargingShare),
+  gate_speed_improvement: pct(inputs.gateSpeedImprovement),
+  gate_min_eligible_customers: plain(inputs.gateMinEligibleCustomers),
+  gate_min_comparable_customers: plain(inputs.gateMinComparableCustomers),
+  gate_historical_months: plain(inputs.gateHistoricalMonths),
+  gate_post_adoption_months: plain(inputs.gatePostAdoptionMonths),
+  gate_early_post_adoption_months: plain(inputs.gateEarlyPostAdoptionMonths),
+  gate_min_late_invoices: plain(inputs.gateMinLateInvoicesPerPeriod),
+  gate_unpaid_days: plain(inputs.gateUnpaidSafeguardDays),
+  strategy_charging_target: pct(inputs.strategyChargingTarget),
   gate_y2_customers: plain(inputs.gate2028Customers),
   gate_y2_partner_share: pct(inputs.gate2028PartnerShare),
   gate_y2_max_cac_eur: eur(inputs.gate2028MaxCac),
   gate_y2_max_churn: pct(inputs.gate2028MaxChurn),
   gate_y2_min_integrations: plain(inputs.gate2028MinIntegrations),
+  cost_y1_y2_eur_k: eurK(base.costs[0] + base.costs[1]),
+  stop_y2_base_cash_eur_k: eurK(-(base.net[0] + base.net[1])),
+  stop_y2_high_cac_cash_eur_k: eurK(-(sensitivity.highCac.net[0] + sensitivity.highCac.net[1])),
+
+  // Accountant referral channel & funnel throughput (Issue #134)
+  direct_share_y1: pct(inputs.channelMix.direct[0]),
+  direct_share_y2: pct(inputs.channelMix.direct[1]),
+  direct_share_y3: pct(inputs.channelMix.direct[2]),
+  acct_share_y1: pct(inputs.channelMix.accountant[0]),
+  acct_share_y2: pct(inputs.channelMix.accountant[1]),
+  acct_share_y3: pct(inputs.channelMix.accountant[2]),
+  invoicing_share_y1: pct(inputs.channelMix.invoicing[0]),
+  invoicing_share_y2: pct(inputs.channelMix.invoicing[1]),
+  invoicing_share_y3: pct(inputs.channelMix.invoicing[2]),
+  active_firms_y1: plain(inputs.activeFirmsYearEnd[0]),
+  active_firms_y2: plain(inputs.activeFirmsYearEnd[1]),
+  active_firms_y3: plain(inputs.activeFirmsYearEnd[2]),
+  reforecast_firms: plain(inputs.reforecastFirmThreshold),
+  reforecast_firms_word: word(inputs.reforecastFirmThreshold),
+  active_firm_months_y1: plain(activeFirmMonths[0]),
+  active_firm_months_y2: plain(activeFirmMonths[1]),
+  active_firm_months_y3: plain(activeFirmMonths[2]),
+  acct_gross_y1: plain(Math.round(acctGross[0])),
+  acct_gross_y2: plain(Math.round(acctGross[1])),
+  acct_gross_y3: plain(Math.round(acctGross[2])),
+  acct_intros_y1: plain(Math.round(acctIntros[0])),
+  acct_intros_y2: plain(Math.round(acctIntros[1])),
+  acct_intros_y3: plain(Math.round(acctIntros[2])),
+  acct_paid_per_fm_y1: fixed(acctPaidPerFirmMonth[0], 1),
+  acct_paid_per_fm_y2: fixed(acctPaidPerFirmMonth[1], 1),
+  acct_paid_per_fm_y3: fixed(acctPaidPerFirmMonth[2], 1),
+  acct_intros_per_fm_y1: fixed(acctIntrosPerFirmMonth[0], 1),
+  acct_intros_per_fm_y2: fixed(acctIntrosPerFirmMonth[1], 1),
+  acct_intros_per_fm_y3: fixed(acctIntrosPerFirmMonth[2], 1),
+  reforecast_share: pct(inputs.reforecastSensitivityShare),
+  reforecast_paid_per_fm_y1: fixed(reforecastPaidPerFirmMonthY1, 1),
+  reforecast_intros_per_fm_y1: fixed(reforecastIntrosPerFirmMonthY1, 1),
+  reforecast_acct_gross_y1: plain(Math.round(reforecastAcctGrossY1)),
+  reforecast_shortfall_y1: plain(Math.round(reforecastShortfallY1)),
 
   // The report's worked calculations: unrounded steps and the best case year by year
   tam_eur: eur(tam),
@@ -856,4 +962,78 @@ export function fill(text) {
     if (!Object.hasOwn(figures, name)) throw new Error(`Unknown figure placeholder {{${name}}}: add it to model/figures.mjs`)
     return figures[name]
   })
+}
+
+/**
+ * Evaluates the Q1 2027 pre-build discovery readout (issue #124, D1 and D11).
+ * One real overdue invoice decision per eligible owner; owners send or decline themselves.
+ */
+export function evaluateDiscoveryGate({ eligibleOwners, sentWithInterest, sentWithoutInterest }) {
+  if (eligibleOwners < inputs.discoveryOwners) {
+    return { outcome: 'inconclusive', reason: 'insufficient_eligible_owners' }
+  }
+  if (sentWithInterest >= inputs.discoveryInterestSendsMin) {
+    return { outcome: 'advance_recovery', interestRate: sentWithInterest / eligibleOwners }
+  }
+  const totalSent = sentWithInterest + sentWithoutInterest
+  if (totalSent >= inputs.discoveryTotalSendsMin) {
+    return { outcome: 'relationship_reminders', totalSendRate: totalSent / eligibleOwners }
+  }
+  return { outcome: 'investigate_prevention', totalSendRate: totalSent / eligibleOwners }
+}
+
+/**
+ * Evaluates the Q4 2027 customer-value gate (issue #124, D13, D27, D36 and D37).
+ * Requires >= 150 paying customers AND at least one passing value route:
+ *  - Interest route: >= 30 eligible paying customers AND >= 30% charging statutory interest at least once.
+ *  - Payment-speed route: >= 30 comparable customers AND median days-late improvement >= 30%
+ *    AND the 30-day unpaid rate stays flat or improves (postUnpaid30dRate <= preUnpaid30dRate).
+ */
+export function evaluateQ4Gate({
+  payingCustomers,
+  eligibleInterestCustomers = 0,
+  interestChargingCustomers = 0,
+  comparableSpeedCustomers = 0,
+  medianSpeedImprovement = 0,
+  preUnpaid30dRate = 0,
+  postUnpaid30dRate = 0,
+}) {
+  const floorPassed = payingCustomers >= inputs.gateCustomers
+
+  let interestRoute
+  if (eligibleInterestCustomers < inputs.gateMinEligibleCustomers) {
+    interestRoute = {
+      status: 'inconclusive',
+      share: eligibleInterestCustomers > 0 ? interestChargingCustomers / eligibleInterestCustomers : 0,
+    }
+  } else {
+    const share = interestChargingCustomers / eligibleInterestCustomers
+    interestRoute = { status: share >= inputs.gateChargingShare ? 'pass' : 'fail', share }
+  }
+
+  let speedRoute
+  const unpaidSafeguardPassed = postUnpaid30dRate <= preUnpaid30dRate
+  if (comparableSpeedCustomers < inputs.gateMinComparableCustomers) {
+    speedRoute = {
+      status: 'inconclusive',
+      medianImprovement: medianSpeedImprovement,
+      unpaidSafeguardPassed,
+    }
+  } else {
+    const speedPassed = medianSpeedImprovement >= inputs.gateSpeedImprovement && unpaidSafeguardPassed
+    speedRoute = {
+      status: speedPassed ? 'pass' : 'fail',
+      medianImprovement: medianSpeedImprovement,
+      unpaidSafeguardPassed,
+    }
+  }
+
+  const valuePassed = interestRoute.status === 'pass' || speedRoute.status === 'pass'
+  return {
+    pass: floorPassed && valuePassed,
+    floorPassed,
+    valuePassed,
+    interestRoute,
+    speedRoute,
+  }
 }

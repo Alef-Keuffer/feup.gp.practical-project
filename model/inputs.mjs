@@ -85,28 +85,62 @@ export const inputs = {
     downsideAccountantFactor: 0.5,
   },
 
-  // Year-1 Go/Kill gate (Q4 2027) and Year-2 expansion gate (Q4 2028, D19).
+  // Q1 2027 pre-build discovery (issue #124, decisions D1, D2, D11, D15).
+  discoveryOwners: 10, // eligible owners observed, one real overdue invoice decision each (D1)
+  discoveryInterestSendsMin: 4, // actual sends with interest to advance recovery (D1)
+  discoveryTotalSendsMin: 6, // total actual sends to prioritize relationship-friendly reminders when interest < 4 (D1)
+  discoveryWeeks: 2, // initial Q1 discovery time box (D2)
+  discoveryExtensionWeeks: 1, // max extra recruitment week if < 10 eligible owners observed (D11)
+  discoveryEngineers: 1, // engineer paired with the PM during discovery (D2)
+  prospectOverdueWindowDays: 90, // overdue-invoice lookback for a qualified pilot prospect (D15)
+
+  // Year-1 Go/Kill gate thresholds (Q4 2027), Year-2 expansion gate (Q4 2028, D19), and Strategy aspiration.
+  // Go/No-go slide; grilling record docs/grilling/2026-12-13-issue-63.md, decision 7; issues #124 and #132.
   gateCustomers: 150,
   gateChargingShare: 0.3,
+  gateSpeedImprovement: 0.3, // median customer-level reduction in days late (D13, D27)
+  gateMinEligibleCustomers: 30, // min distinct paying customers with >= 1 eligible overdue invoice (D36)
+  gateMinComparableCustomers: 30, // min comparable customers for the payment-speed route (D27)
+  gateHistoricalMonths: 6, // historical baseline window (D26, D35)
+  gatePostAdoptionMonths: 6, // standard post-adoption window (D35)
+  gateEarlyPostAdoptionMonths: 3, // earliest permitted post-adoption assessment window (D26, D35)
+  gateMinLateInvoicesPerPeriod: 5, // min comparable late invoices in each period (D26, D35)
+  gateUnpaidSafeguardDays: 30, // overdue invoices still unpaid after N days safeguard (D37)
+  strategyChargingTarget: 0.5, // 2027 Strategy aspiration, kept separate from the 30% gate floor (D13)
   gate2028Customers: 1500,
   gate2028PartnerShare: 0.5,
   gate2028MaxCac: 75,
   gate2028MaxChurn: 0.03,
   gate2028MinIntegrations: 1,
 
+  // Accountant referral channel & throughput assumptions (Issue #134; 14 Dec 2026 decisions D4–D6, D14, D23, D33).
+  // Reuses D12/D15/D16/D21/D24 pilot rules above. Planning assumptions only — not observed results; no signed partnerships.
+  channelMix: {
+    direct: [0.4, 0.3, 0.2], // D4–D5: 2027, 2028, 2029 share of gross additions
+    accountant: [0.6, 0.45, 0.3], // D4–D5: 2027, 2028, 2029 share of gross additions
+    invoicing: [0, 0.25, 0.5], // D4–D5: 2027, 2028, 2029 share of gross additions
+  },
+  activeFirmsYearEnd: [20, 100, 250], // D33: provisional year-end active accounting firms (2027–2029)
+  activeFirms2027ByQuarter: [0, 10, 20, 20], // D23: Q1/Q2/Q3/Q4 2027 active firms → 150 active firm-months
+  reforecastFirmThreshold: 10, // D23: reforecast productivity once first 10 firms activate
+  reforecastSensitivityShare: 0.5, // Illustrative 50%-of-plan productivity check at 10 active firms (not observed data)
+
   // Firms in Portugal. INE, Empresas em Portugal 2024, p. 3.
   sociedades: 532174,
   soleTraders: 1044432,
   sociedadesTurnover: 551.8e9, // €
 
-  // Late payment. €40 per late invoice: DL 62/2013, art. 7.º. Rate: Diário da República, 2H 2026.
+  // Late payment. €40 statutory minimum recovery entitlement per overdue B2B invoice (not assured cash): DL 62/2013,
+  // art. 7.º. Statutory interest rate: Diário da República, 2H 2026.
   lateFee: 40,
   statutoryRate: 0.104,
   lateRevenueShare: 0.1027, // of revenue received late: Intrum 2026, via DN/Lusa
   averageDaysLate: 23, // Informa D&B 2026
-  neverChargeShare: 0.72, // of firms never charge late-payment interest: Iberinform, Jun 2026
-  // Late invoices per customer a month: Ana's backup, "two or three clients always pay late, so one €40 fee a month is
-  // realistic". A team assumption about the persona, no source.
+  // Share of firms that never charge late-payment interest (Iberinform, Jun 2026). Measures interest only, not the €40
+  // fee or any fee collection rate.
+  neverChargeShare: 0.72,
+  // Overdue invoices per customer a month: a team assumption about the Ana proto-persona (no source), not an assumption
+  // that the €40 fee is charged or collected.
   lateInvoicesPerMonth: 1,
 
   // Unicorn backup. A $1 B valuation at about 10× revenue: a rule of thumb, no source; $1 ≈ €1.
