@@ -302,7 +302,7 @@ If asked who supports {{target_y3}} customers while the {{team_size}}-person tec
 ---
 graded: ["MVP (demo)", "MVP prompt / AI process"]
 course: ["MVP and product-market fit thinking", "Use of AI for the MVP", "Requirements and product scope"]
-footer: "MVP: synthetic data, rules only, no language model · Sheet checked against the official form, Portaria 21/2020 · Court fee unit €102: Lei 73-A/2025, art. 242.º."
+footer: "MVP: synthetic data, rules only, no language model · Sheet checked against the official form, Portaria 21/2020 · Court fee unit {{court_fee_unit_eur}}: Lei 73-A/2025, art. 242.º."
 ---
 
 # The MVP runs the whole flow today: risk check, overdue invoice, reminder and court-claim sheet.
@@ -331,7 +331,7 @@ Where's the AI? We built the MVP with AI: the prompt that rebuilds it from scrat
 
 AI-adapted reminders are in Next on the roadmap, with an A/B test against these templates. The templates give us the baseline; the test tells us whether AI reminders get invoices paid sooner before we pay for them.
 
-We checked the injunção sheet against the official form in Portaria 21/2020: it follows the form field by field, but it is not the form itself, so the customer copies it onto the official form and files on paper. The court fee uses a unit of 102 euros, which the 2026 State Budget law, article 242, keeps at its 2025 value.
+We checked the injunção sheet against the official form in Portaria 21/2020: it follows the form field by field, but it is not the form itself, so the customer copies it onto the official form and files on paper. The court fee uses a unit of {{court_fee_unit_euros}}, which the 2026 State Budget law, article 242, keeps at its 2025 value.
 -->
 
 ---
@@ -434,7 +434,7 @@ In the last quarter we start recording what happens to every late invoice. That 
 
 Two initiatives are phased, and the risk check is the one to lead with. Its Phase 2 cannot exist without Phase 1: Phase 2 learns from outcome data, and that data comes only from running recovery and the basic risk check first. The data is our moat, and Phase 2's outcome-trained recommended action is behind the 2029 key result. Phase 1 uses the public insolvency notices on Citius, the courts' portal, where the law requires them to be published (CIRE, art. 37.º). Anyone can search the notices free, with no login, by NIF, name or date, and the results come back as structured pages a program can read. There is no API and no licence for reuse, so we read those pages and must get permission to reuse them before launch. We checked the other public sources on company data: they are paid per company, closed to programs, or give only totals, so Phase 1 uses only Citius.
 
-The second phased initiative is the court claim: in Phase 1 the customer files a prefilled paper form; Phase 2 starts where the law needs a lawyer or solicitador: the customer escalates the case to a partner, who files electronically for customers who don't want the paper route, and represents the customer if the client contests. The customer pays the partner directly; we never collect for anyone.
+The second phased initiative is the court claim: in Phase 1 the customer files a prefilled paper form; Phase 2 starts where the law needs a lawyer or solicitador: the customer escalates the case to a partner, who files electronically for customers who don't want the paper route, and represents the customer if the client contests. The customer pays the partner directly; we never collect for anyone. Electronic filing waits for Phase 2 because it is a paid hand-off to a partner, not a free feature, and Phase 1 first tests whether the paper step makes customers drop off.
 
 We review the roadmap every quarter, and the year ends with the two-route Q4 2027 value gate from the Go/No-go slide (requiring at least {{gate_customers}} paying customers AND either the interest route or the payment-speed route), followed by the Q4 2028 scalable-growth review before Year 3.
 -->
@@ -571,7 +571,7 @@ Only for Q&A, covering how AI built the MVP.
 
 The assignment asks for one prompt that reproduces the MVP on another model. That self-contained prompt lives in docs/mvp/final-prompt.md: it specifies the vocabulary, the three legal rules (self-service only, no recommended action for sole traders, paper injunção), the React 19 + Vite stack with pure business rules in src/logic.js, the three screens and nine-section print sheet, synthetic demo data, tests and acceptance checks.
 
-We reached it in 4 logged iterations in docs/mvp/prompt-log.md (6 December 2026): kickoff from the repo's docs and ADRs, switching the UI from vanilla JS to React + Vite, auditing the injunção sheet against DL 269/98, and distilling the final rebuild prompt. Later hand-verified updates — matching the official Portaria 21/2020 form, confirming the €102 court-fee unit in Lei 73-A/2025 art. 242.º, and replacing risk scores/levels with sourced red flags and a recommended action (ADR-0007) — were folded into final-prompt.md so it always reproduces the live MVP.
+We reached it in 4 logged iterations in docs/mvp/prompt-log.md (6 December 2026): kickoff from the repo's docs and ADRs, switching the UI from vanilla JS to React + Vite, auditing the injunção sheet against DL 269/98, and distilling the final rebuild prompt. Later hand-verified updates — matching the official Portaria 21/2020 form, confirming the {{court_fee_unit_eur}} court-fee unit in Lei 73-A/2025 art. 242.º, and replacing risk scores/levels with sourced red flags and a recommended action (ADR-0007) — were folded into final-prompt.md so it always reproduces the live MVP.
 
 What AI did well: it read README, GLOSSARY, docs/product.md and ADRs 0001–0003 on its own, isolated pure rules in src/logic.js with node:test coverage so changing frameworks did not touch business logic, and ran an end-to-end headless browser check with no console errors.
 
@@ -1083,14 +1083,14 @@ footer: "Backup · DL 269/98 · Court fees: RCP Tabela II (OCC Guia Prático 202
 
 **Filing the court claim (*injunção*)**
 - **No lawyer needed to file** for unpaid invoices up to **€15,000** (DL 269/98).
-- **Court fee:** **€51** for claims up to €5,000, **€102** above, recoverable from the client.
+- **Court fee:** **{{duc_fee_low_eur}}** for claims up to €5,000, **{{duc_fee_mid_eur}}** above, recoverable from the client.
 
 <!--
 Only for Q&A, if challenged on how a {{price_eur}}/month product can make money, or on what the court claim pack costs Ana. Whether {{price_euros}} pays for itself for her is the other backup, "Backup: does {{price_eur}} a month pay for itself for Ana?".
 
 First, unit economics explain why ADR-0003 and the accountant channel are financially mandatory: {{price_eur}}/month cannot support paid-ad CAC at scale, so distribution through accountants and invoicing tools keeps LTV:CAC above 3× and payback under 12 months. {{lifetime_months}} months is a conservative lifetime on purpose: the base case assumes {{churn}} monthly churn, which would give a longer one. The scenarios backup shows {{high_churn}} churn.
 
-Second, the injunção pack in the price works because Ana needs no lawyer to file an injunção up to 15,000 euros (DL 269/98). The court fee is 51 euros up to 5,000 and 102 above; it is recoverable if the client pays or is ordered to. A lawyer only becomes necessary if the client contests and the case goes to court. Non-lawyers file on paper at the local court secretariat, which is why our MVP generates a ready-to-print filing pack plus DUC guide.
+Second, the injunção pack in the price works because Ana needs no lawyer to file an injunção up to 15,000 euros (DL 269/98). The court fee is {{duc_fee_low_euros}} up to 5,000 euros and {{duc_fee_mid_euros}} above; it is recoverable if the client pays or is ordered to. A lawyer only becomes necessary if the client contests and the case goes to court. Non-lawyers file on paper at the local court secretariat, which is why our MVP generates a ready-to-print filing pack plus DUC guide.
 -->
 
 ---
@@ -1267,7 +1267,7 @@ At Q4 2027, the {{gate_customers}}-customer floor is tested independently of bot
 class: backup strategy
 graded: ["Annual roadmap (Now-Next-Later) · Continuous roadmap"]
 course: ["Requirements and product scope"]
-footer: "Backup · Initiative brief after Melegati & Neves 2026, Lecture 4, slide 32 · Contested claims and who pays: Market Opportunity slide and report (Part C) · Citius: research · Data sheet vs Portaria 21/2020: MVP README."
+footer: "Backup · Initiative brief after Melegati & Neves 2026, Lecture 4, slide 32 · Contested claims and who pays: Market Opportunity slide and report (Part C) · Citius, court fee (RCP Tabela II): research · Data sheet vs Portaria 21/2020: MVP README · Why e-filing waits: docs/grilling/2026-12-14-issue-55.md."
 ---
 
 # Backup: the court claim, in two phases
@@ -1275,15 +1275,23 @@ footer: "Backup · Initiative brief after Melegati & Neves 2026, Lecture 4, slid
 | | Phase 1 · Now (Q1) | Phase 2 · Later (Q4+) |
 |---|---|---|
 | **Problem** | After the reminders, the client still doesn't pay, and the *injunção* is tedious | The next step needs a lawyer or *solicitador*: electronic filing (Citius), or court if the client contests (*oposição*) |
-| **Idea** | Prefilled paper *injunção* + guide to paying the court fee (DUC) | Escalation to a partner lawyer or *solicitador*, paid by the customer directly: files electronically if the customer doesn't want the paper route; represents the customer if the client contests |
-| **Metric** | Court claim packs a month → % paid within 30 days (target from Q1 baseline) | Share of escalated cases that end paid (no target: no baseline yet) |
+| **Idea** | Print, sign, drop off: the official form (Portaria 21/2020) filled as a PDF · the exact court fee (DUC: {{duc_fee_low_eur}} / {{duc_fee_mid_eur}} / {{duc_fee_high_eur}}) + payment guide · the competent court secretariat, its address + what to bring · deadline tracker (5-day notification, 15-day opposition window, then enforceable title or escalation). Q1 closes the gap from today's MVP data sheet | Escalation to a partner lawyer or *solicitador*, paid by the customer directly: files electronically if the customer doesn't want the paper route; represents the customer if the client contests |
+| **Metric** | Court claim packs a month → % paid within 30 days (target from Q1 baseline) · packs generated → claims filed (paper drop-off) | Share of escalated cases that end paid (no target: no baseline yet) |
 | **Out of scope** | Electronic filing (Citius is open only to lawyers and *solicitadores*: Phase 2); filing for the customer | Third-party collection (ADR-0001) |
-| **Risk** | The data sheet follows the official form (Portaria 21/2020) but is not the form: the customer copies it onto the form by hand | No partner-lawyer agreement signed yet |
+| **Risk** | Customers drop off at the paper step: packs generated but never filed | Customers won't pay a *solicitador* on top of {{price_eur}}/month: demand unproven until Q1 shows they reach the *injunção* |
 
 <!--
 Course content: Requirements and product scope.
 
 The assignment asks for at least one initiative with a phased approach. The court claim is one: Phase 1 is what a customer can do alone, on paper; Phase 2 starts where the law needs a lawyer or solicitador. The customer escalates the case to a partner, who files electronically for customers who don't want the paper route, and represents the customer if the client contests. The customer pays the partner directly, so we never do third-party collection. The contested case is the same hand-off as on the Market Opportunity slide and in C's caveats. Its metric is the share of escalated cases that end paid; it has no target until we have a baseline.
+
+Phase 1 is a complete pack the customer prints, signs and drops off, so it needs no electronic filing to save her from learning the legal steps. It has four parts: the official Portaria 21/2020 form filled as a PDF; the exact court fee ({{duc_fee_low_euros}}, {{duc_fee_mid_euros}} or {{duc_fee_high_euros}} by claim value) with a step-by-step guide to paying it; the competent first-instance court secretariat, matched from the place of performance or the client's address, with its address and a checklist of what to bring; and a deadline tracker that, once she marks the claim filed, follows the 5-day notification and the 15-day opposition window, then prompts the next step: an enforceable title or escalation. Today's MVP prints a data sheet the customer copies onto the form by hand; that prototype gap is what Q1 closes. Generating the Ministry of Justice's XML file stays out unless the retained legal specialist confirms in Q1 that court secretariats accept it from non-lawyers.
+
+Why electronic filing is Phase 2, not Phase 1. First, it is a paid legal hand-off, not free software convenience: filing on Citius means escalation, a power of attorney (procuração) and a separate solicitador fee the customer pays directly, which is a different product and price point from {{price_euros}} a month. Second, Q1 tests the riskier bottleneck first: whether customers chase clients and reach the injunção at all. That comes before partner onboarding, service levels and Lei 10/2024 compliance for referrals. Third, one clean legal seam: Phase 1 is everything the customer can legally do alone; Phase 2 starts where the law requires a lawyer or solicitador, for both electronic filing and a contested claim (oposição).
+
+The second Phase 1 metric, packs generated to claims actually filed, is the paper drop-off signal. With feedback from Operations & Customer Support and the Porto pilot, it gates any decision to pull electronic filing forward on the continuous roadmap.
+
+The retained legal specialist advises only us and never holds a customer's mandate. They design the escalation hand-off and vet two or three independent Porto solicitadores, and the Legal & Compliance team signs any Phase 2 agreement. So if a 2027 pilot customer refuses paper or faces an oposição, we refer them by hand to an independent solicitador: zero code.
 -->
 
 ---

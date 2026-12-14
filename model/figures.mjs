@@ -1227,6 +1227,16 @@ export const figures = {
   never_charge_share: pct(inputs.neverChargeShare),
   ever_charge_share: pct(1 - inputs.neverChargeShare),
 
+  // The injunção court fee (DUC), by claim value
+  court_fee_unit_eur: eur(inputs.courtFeeUnit),
+  court_fee_unit_euros: euros(inputs.courtFeeUnit),
+  duc_fee_low_eur: eur(inputs.courtFeeUnit * inputs.courtFeeUnits[0]),
+  duc_fee_mid_eur: eur(inputs.courtFeeUnit * inputs.courtFeeUnits[1]),
+  duc_fee_high_eur: eur(inputs.courtFeeUnit * inputs.courtFeeUnits[2]),
+  duc_fee_low_euros: euros(inputs.courtFeeUnit * inputs.courtFeeUnits[0]),
+  duc_fee_mid_euros: euros(inputs.courtFeeUnit * inputs.courtFeeUnits[1]),
+  duc_fee_high_euros: euros(inputs.courtFeeUnit * inputs.courtFeeUnits[2]),
+
   // The cost of late payment
   turnover_eur_bn: eurBn(inputs.sociedadesTurnover, 1),
   late_revenue_share: pct(inputs.lateRevenueShare, 2),

@@ -1299,3 +1299,14 @@ test('full commercial rejection and recovery figures', pinned({
   rec_spend_eur_k: '€409k',
   rec_cost_per_acquisition_eur: '€93',
 }))
+
+test('the injunção court fee (DUC) by claim value', pinned({
+  court_fee_unit_eur: '€102',
+  court_fee_unit_euros: '102 euros',
+  duc_fee_low_eur: '€51',
+  duc_fee_mid_eur: '€102',
+  duc_fee_high_eur: '€153',
+  duc_fee_low_euros: '51 euros',
+  duc_fee_mid_euros: '102 euros',
+  duc_fee_high_euros: '153 euros',
+}))
