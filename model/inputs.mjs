@@ -96,14 +96,17 @@ export const inputs = {
   soleTraders: 1044432,
   sociedadesTurnover: 551.8e9, // €
 
-  // Late payment. €40 per late invoice: DL 62/2013, art. 7.º. Rate: Diário da República, 2H 2026.
+  // Late payment. €40 statutory minimum recovery entitlement per overdue B2B invoice (not assured cash): DL 62/2013,
+  // art. 7.º. Statutory interest rate: Diário da República, 2H 2026.
   lateFee: 40,
   statutoryRate: 0.104,
   lateRevenueShare: 0.1027, // of revenue received late: Intrum 2026, via DN/Lusa
   averageDaysLate: 23, // Informa D&B 2026
-  neverChargeShare: 0.72, // of firms never charge late-payment interest: Iberinform, Jun 2026
-  // Late invoices per customer a month: Ana's backup, "two or three clients always pay late, so one €40 fee a month is
-  // realistic". A team assumption about the persona, no source.
+  // Share of firms that never charge late-payment interest (Iberinform, Jun 2026). Measures interest only, not the €40
+  // fee or any fee collection rate.
+  neverChargeShare: 0.72,
+  // Overdue invoices per customer a month: a team assumption about the Ana proto-persona (no source), not an assumption
+  // that the €40 fee is charged or collected.
   lateInvoicesPerMonth: 1,
 
   // Unicorn backup. A $1 B valuation at about 10× revenue: a rule of thumb, no source; $1 ≈ €1.

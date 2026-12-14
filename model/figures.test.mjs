@@ -2,10 +2,12 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { inputs } from './inputs.mjs'
 import {
+  annualFeeBalance,
   classifyPaidConversion,
   eur,
   evaluateDiscoveryGate,
   evaluateQ4Gate,
+  feeBreakEvenCount,
   fill,
   figures,
   passesPaymentSpeedRoute,
@@ -497,3 +499,35 @@ test('accountant referral channel mix, active firm-months and required throughpu
   reforecast_acct_gross_y1: '103',
   reforecast_shortfall_y1: '103',
 }))
+
+// Issue #133: annual €40 fee collections against the €228/year subscription — zero, one fewer than break-even, and
+// break-even.
+test('annual fee collections: zero, partial (one fewer), and break-even', () => {
+  const n = feeBreakEvenCount()
+  assert.equal(n, 6)
+
+  const zero = annualFeeBalance(0)
+  assert.equal(zero.received, 0)
+  assert.equal(zero.net, -228)
+  assert.equal(zero.coversYear, false)
+
+  const oneFewer = annualFeeBalance(n - 1)
+  assert.equal(oneFewer.received, 200)
+  assert.equal(oneFewer.net, -28)
+  assert.equal(oneFewer.coversYear, false)
+
+  const breakEven = annualFeeBalance(n)
+  assert.equal(breakEven.received, 240)
+  assert.equal(breakEven.net, 12)
+  assert.equal(breakEven.coversYear, true)
+
+  assert.equal(figures.fees_per_year, 'six')
+  assert.equal(figures.fees_break_even, '6')
+  assert.equal(figures.fees_break_even_eur, '€240')
+  assert.equal(figures.fees_break_even_net_eur, '+€12')
+  assert.equal(figures.fees_below_break_even, '5')
+  assert.equal(figures.fees_below_break_even_word, 'five')
+  assert.equal(figures.fees_below_break_even_eur, '€200')
+  assert.equal(figures.fees_below_break_even_net_eur, '−€28')
+  assert.equal(figures.fees_zero_net_eur, '−€228')
+})
