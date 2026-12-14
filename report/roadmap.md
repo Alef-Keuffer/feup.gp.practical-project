@@ -54,6 +54,7 @@ Every number on the six slides and in their speaker notes, with its source.
 | ≥ {{risk_check_share_y1}} of new *sociedade* clients risk-checked before the first invoice | 1-year slide, board | Part D's choice: half of the 2029 key result (≥ {{risk_check_share_y3}} of new *sociedade* clients risk-checked before the first invoice, backup "the strategy's key results") |
 | ≥ {{import_history_share}} import their invoice history | 1-year slide, board | Part D's choice: "paid sooner" is measured against imported history, so it should cover most customers; set at the retention key result |
 | % of invoices paid within {{ab_paid_within_days}} days, AI vs template | 1-year slide, board | Part D's choice of A/B window |
+| Court claim packs: % paid within {{court_claim_paid_within_days}} days, target set from the Q1 baseline | 1-year slide, board | Part D's choice of window; no target until a baseline exists |
 | 7-person team (ICE Ease is the inverse of its effort) | ICE backup notes | Budget slide (the assignment's Year 1 technical team) |
 | ICE scores (504, 343, 252, 210, 160, 144, 54) | Third slide, ICE backup | Team estimates, 1–10 each, with the reason on the backup slide |
 

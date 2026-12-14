@@ -67,7 +67,6 @@ export const inputs = {
   firstReminderShare: 0.6, // new customers who send a first reminder within firstReminderDays
   firstReminderDays: 7,
   riskCheckShare2029: 0.6, // 2029 key result: new sociedade clients risk-checked before the first invoice (Strategy backup)
-  importHistoryShare: 0.7, // customers who import their SAF-T PT invoice history
   abPaidWithinDays: 14, // A/B test of AI vs template reminders: share of invoices paid within this many days
   courtClaimPaidWithinDays: 30, // court claim packs: share paid within this many days
   pilotOfferWindowDays: 30, // D12: measure first payment within 30 days of a qualified offer
