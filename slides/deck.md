@@ -86,7 +86,7 @@ footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 a
 </div>
 <p class="persona-link">recommends us to her</p>
 <div class="channel-card">
-<p><strong>Her <em>contabilista</em>, the channel.</strong> Clients with healthy cash flow pay the accountant's fees on time.</p>
+<p><strong>Her <em>contabilista</em>, unpaid channel (hypothesis).</strong> No referral fee: healthier clients pay the accountant's fees on time.</p>
 </div>
 </div>
 <div class="persona-right">
@@ -106,7 +106,7 @@ Course content: Personas, segments and benchmark.
 
 This slide narrows the Problem slide's group, small businesses that sell to other businesses on payment terms, to one persona. Ana is the 2027 beachhead, not the whole market. In 2027 we sell to small B2B service sociedades of about 2 to 10 people in Porto: IT, design, engineering and marketing consultancies, directly and through accountants. Ana is one instance. In 2028 and 2029 it is the same kind of firm, nationally, on the way to the Vision's every small business in Portugal.
 
-Ana is both the user and the buyer: in a firm of six, the managing partner runs the invoicing and pays for the tools. The accountant is the channel and an influencer: they recommend us to many firms at once, but they don't pay and don't suffer the late invoices themselves. Why they recommend us: a client whose invoices get paid on time has the cash to pay the accountant's own fees on time. There is no referral fee, so the {{price}}-euro economics don't change. Accountants are part of the channel from 2027; in 2028 they become the growth engine.
+Ana is both the user and the buyer: in a firm of six, the managing partner runs the invoicing and pays for the tools. The accountant is a planned channel and influencer—no agreements are signed yet. They recommend us to many firms at once, but they don't pay and don't suffer the late invoices themselves. Why they would recommend us without a referral fee is an unverified hypothesis: a client whose invoices get paid on time has the cash to pay the accountant's own fees on time, and needs less ad-hoc chasing help. There is no referral fee, so the {{price}}-euro economics don't change. Accountants are planned for {{acct_share_y1}} of 2027 gross additions alongside {{direct_share_y1}} direct sales. If asked why an accountant would refer unpaid or how we test it, go to the backup "Backup: why accountants refer without commission".
 
 Her frustrations come from the Problem slide's sources: {{never_charge_share}} of firms never charge late-payment interest, and two in three delay chasing to protect the relationship. The firm size, the payment terms, the invoicing tool and about 20 to 60 invoices a month are our assumptions.
 
@@ -267,7 +267,7 @@ footer: "Internal stakeholders from outside the technical team, as the course as
 
 - **Legal & Compliance team:** approves launch; keeps us a software tool that never does third-party collection; keeps recommended actions, and from 2029 risk levels, for *sociedades* only; signs partner-lawyer agreements.
   - Its Q1 sign-off includes permission to reuse Citius insolvency notices: a launch dependency.
-- **Sales, Marketing & GTM:** Recruits the first 20 Porto accounting firms, manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
+- **Sales, Marketing & GTM:** Recruits the first {{active_firms_y1}} Porto accounting firms (planned; none signed yet), manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
 - **Operations & Customer Support:** Guides customers through paper *injunção* filing (DUC payment + local court secretariat) and handles client disputes or data-correction requests.
 - **DevOps / Security:** Runs encrypted SAF-T PT ingestion, audit trails for sent notices, and public-register data pipelines.
 - **Finance & Executive Leadership:** Tracks unit economics (CAC payback < 12 mo, churn < 3%), manages the {{peak_cash_eur_k}} peak cash envelope, and governs the Year 1 gate.
@@ -381,7 +381,7 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
   <div class="bar g1 exp" style="grid-column: 3 / 5; grid-row: 5"><span>A/B test: AI vs template reminders</span></div>
 
   <div class="tl-lane" style="grid-row: 6">Go-to-market</div>
-  <div class="bar g2" style="grid-column: 3 / 5; grid-row: 6"><span>Accountant partner portal, first 20 Porto firms</span></div>
+  <div class="bar g2" style="grid-column: 3 / 5; grid-row: 6"><span>Accountant partner portal, first {{active_firms_y1}} Porto firms</span></div>
 
   <div class="tl-lane" style="grid-row: 7">Checkpoints</div>
   <div class="ms" style="grid-column: 2; grid-row: 7">◆ Review + interview readout</div>
@@ -436,7 +436,7 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
     <div class="next-grid">
     <div class="card"><div class="tags"><span class="tag g3">G3</span></div><b>Firms can't see a client's risk before the deal.</b><i>Risk check · Phase 1: public insolvency notices (Citius), <i>sociedades</i> only.</i><div class="metric">≥ 30% of new <i>sociedade</i> clients risk-checked before the first invoice: half of the 2029 key result</div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span><span class="tag g2">G2</span></div><b>Bringing invoice history in is a chore.</b><i>SAF-T PT import.</i><div class="metric">≥ 70% import their history → <b>paid ≥ 30% sooner</b> · <b>≥ 70% retained at 6 months</b></div></div>
-    <div class="card"><div class="tags"><span class="tag g2">G2</span></div><b>Owners like Ana are hard to reach one by one.</b><i>Accountant partner portal, first 20 Porto firms.</i><div class="metric">20 firms active → <b>{{target_y1}} paying customers</b></div></div>
+    <div class="card"><div class="tags"><span class="tag g2">G2</span></div><b>Owners like Ana are hard to reach one by one.</b><i>Accountant partner portal, first {{active_firms_y1}} Porto firms (planned; unpaid referrals).</i><div class="metric">{{active_firms_y1}} active firms ({{acct_share_y1}} share, + {{direct_share_y1}} direct) → <b>{{target_y1}} paying customers</b></div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Generic reminders may not get clients to pay.</b><i>AI adapts the tone; the customer approves every message.</i><div class="metric">A/B test: % of invoices paid within 14 days, AI vs template</div></div>
     </div>
   </div>
@@ -455,7 +455,7 @@ Here is the same year as a Now-Next-Later board. Each card is a product initiati
 
 Each card has two metrics: a leading one we see within weeks, and a lagging one that proves the outcome. For example, if at least 60% of new customers send their first reminder within a week, we expect at least half of all customers to charge interest, against {{ever_charge_share}} of Portuguese firms today. Where we have no baseline yet, like the court claim, we set the target after the first quarter instead of guessing.
 
-Now is specific and tests only the value hypothesis: charging interest and getting paid sooner. Next is broader: SAF-T import, accountants to reach customers like Ana, the basic risk check, and AI. The risk check has no 2027 key result, so it comes after the value test, still within 2027. The demo shows the Now column, plus a first look at the risk check. AI comes once we have a baseline from the templates, so we can prove it really helps. Later is deliberately open, so it has a metric but no target yet.
+Now is specific and tests only the value hypothesis: charging interest and getting paid sooner. Next is broader: SAF-T import, accountants to reach customers like Ana, the basic risk check, and AI. The {{active_firms_y1}} active Porto accounting firms are planned for {{acct_share_y1}} of 2027 gross additions alongside {{direct_share_y1}} direct sales—not every Year 1 customer—and we reforecast productivity once the first {{reforecast_firms}} firms activate before expanding (see the accountant referral backup). The risk check has no 2027 key result, so it comes after the value test, still within 2027. The demo shows the Now column, plus a first look at the risk check. AI comes once we have a baseline from the templates, so we can prove it really helps. Later is deliberately open, so it has a metric but no target yet.
 
 The interviews have a clear pass line: at least 40% of owners would charge interest on one of their own overdue invoices. We ask about a real invoice, not a hypothetical one, because "would you?" gets polite yeses. 40% sits between the {{gate_charging_share}} gate on the Go/No-go slide and the 50% target on the Strategy slide, so the numbers line up. The interviews measure intent; the gate measures behaviour. If it fails, we don't keep pushing: the risk check moves from Next to Now, and we lead with prevention. That is what a continuous roadmap is for. The interviews also validate Ana, who is still a proto-persona.
 
@@ -860,7 +860,42 @@ At {{price_euros}} a month, a customer pays {{price_year_eur}} a year. About {{t
 
 Retention, churn and CAC payback are common SaaS benchmarks. They are our assumptions, and we have no source for them.
 
-The price is the one on the Market Opportunity slide. If it changes, every customer target rescales.
+The price is the one on the Market Opportunity slide. If it changes, every customer target rescales. If asked why accountants would refer without commission or what throughput the channel requires, go to the next backup slide.
+-->
+
+---
+class: backup benchmark
+graded: ["Product Strategy (2-3 years)", "Product Positioning"]
+course: ["Metrics and KPIs", "Personas, segments and benchmark"]
+footer: "Backup · Planning assumptions only, not observed pilot results; no signed partnerships · Recompute after monthly funding model (#137)."
+---
+
+# Backup: why accountants refer without commission
+
+- **No referral fee (€0):** keeps {{price_eur}}/mo economics intact. **Hypothesized benefit (unverified):** clients paid on time pay the accountant's own fees on time and need less ad-hoc chasing help. **Work asked:** flag overdue B2B clients during routine closing/VAT reviews and share an intro link; we handle demos, onboarding and support. **No signed agreements today:** all firms and invoicing integrations are planned channels.
+- **Definitions & measurement:** **Invited** (contacted) ≠ **Participating** (enrolled in portal) ≠ **Active** (≥ 1 unique qualified intro in trailing {{qualification_overdue_days}} days). **Qualified prospect** (counted once across channels): Portuguese B2B service firm in pilot segment selling on terms, ≥ 1 overdue invoice in last {{qualification_overdue_days}} days, decision-maker willing to evaluate. Track enrollment, activation, unique intros, eligible offers, first payments within {{pilot_offer_window_days}} days (gross acquisition; first-touch within {{qualification_overdue_days}} days), and refunds separately once (excluded from retained; CAC reported on both denominators). At **≥ {{pilot_min_offers}}** completed {{pilot_offer_window_days}}-day offer windows: **≥ {{pilot_continue_conversion}}** continue · **{{pilot_investigate_conversion}}–{{pilot_continue_conversion}}** investigate price/onboarding/value · **< {{pilot_investigate_conversion}}** reconsider proposition.
+
+| Year | Mix (Dir / Acct / Inv) | Acct gross add | Active firms (end) | Active firm-mo | Req. paid / fm | Req. intros / fm |
+|---|---|---|---|---|---|---|
+| **2027** | {{direct_share_y1}} / {{acct_share_y1}} / {{invoicing_share_y1}} | {{acct_gross_y1}} | {{active_firms_y1}} (Q1–Q4: 0/10/20/20) | {{active_firm_months_y1}} | {{acct_paid_per_fm_y1}} | **{{acct_intros_per_fm_y1}}** |
+| **2028** | {{direct_share_y2}} / {{acct_share_y2}} / {{invoicing_share_y2}} | {{acct_gross_y2}} | {{active_firms_y2}} (linear midpoint) | {{active_firm_months_y2}} | {{acct_paid_per_fm_y2}} | **{{acct_intros_per_fm_y2}}** |
+| **2029** | {{direct_share_y3}} / {{acct_share_y3}} / {{invoicing_share_y3}} | {{acct_gross_y3}} | {{active_firms_y3}} (linear midpoint) | {{active_firm_months_y3}} | {{acct_paid_per_fm_y3}} | **{{acct_intros_per_fm_y3}}** |
+
+- **Funnel assumptions & feasibility flag:** {{intro_to_offer_rate}} intro→offer × {{pilot_continue_conversion}} offer→paid = {{intro_to_paid_rate}} gross ({{combined_yield}} net after {{claim_rate}} base refunds, applied once in cohort model). {{acct_intros_per_fm_y1}} intros/firm-month is aggressive and unverified—flagged for target or channel revision.
+- **Reforecast at {{reforecast_firms}} active firms & weak-uptake plan:** once {{reforecast_firms}} firms activate (Q2 2027), reforecast before expanding: *observed paid/fm × remaining firm-months* (illustrative {{reforecast_share}}-of-plan check: {{reforecast_intros_per_fm_y1}} intros/fm → {{reforecast_paid_per_fm_y1}} paid/fm → {{reforecast_acct_gross_y1}} additions, a {{reforecast_shortfall_y1}} shortfall; not pilot data). On weak uptake or delay, do not compress referrals into fewer months or backfill with paid ads ({{paid_cac_low_eur}}–{{paid_cac_high_eur}} CAC > {{break_even_cac_eur}} break-even): lower targets, recruit more firms before scaling spend, or hold expansion until invoicing integrations launch—and enforce the {{gate_customers}}-customer Q4 Kill gate.
+
+<!--
+Course content: Metrics and KPIs; Personas, segments and benchmark.
+
+Only for Q&A. The Persona slide names the accountant as an unpaid channel; this slide states why they might refer, what we ask of them, how we test it in Porto, and what changes if uptake is weak.
+
+First, there is no referral fee: paying commission breaks our {{price_euros}}-a-month unit economics. The hypothesized benefit to the accountant is indirect and unverified: clients whose invoices get paid on time have healthier cash flow to pay the accountant's own fees on time and need less ad-hoc chasing or reconciliation help. The work asked of the firm is light: flag overdue B2B clients during routine closing or VAT reviews and share an introduction link. We handle demos, onboarding and customer support. No accounting firms or invoicing tools are signed today—every channel in the plan is a planned channel, not a signed agreement.
+
+Second, we separate three firm states so participation is not confused with results: invited firms (contacted), participating firms (enrolled in the pilot portal) and active firms (at least one unique qualified introduction in the trailing {{qualification_overdue_days}} days). A qualified pilot prospect is counted once across all channels: a Portuguese B2B service company in the pilot segment selling on terms, with at least one overdue invoice in the last {{qualification_overdue_days}} days and a decision-maker willing to evaluate the product. We track enrollment, activation, unique introductions, eligible offers, first payments within {{pilot_offer_window_days}} days of a qualified offer (gross acquisition, attributed to the first qualified channel within {{qualification_overdue_days}} days before payment), and refunds separately once, excluding full refunds from retained acquisitions and reporting CAC on both denominators. Before judging offer-to-paid conversion, we wait for at least {{pilot_min_offers}} unique eligible offers with completed {{pilot_offer_window_days}}-day windows: at {{pilot_continue_conversion}} or above we continue validation; from {{pilot_investigate_conversion}} to below {{pilot_continue_conversion}} we investigate price, onboarding and perceived value; below {{pilot_investigate_conversion}} we reconsider the proposition.
+
+Third, the table works backwards from the annual gross additions including churn replacements ({{new_customers_y1}}, {{new_customers_y2}} and {{new_customers_y3}}), split {{direct_share_y1}}/{{acct_share_y1}}/{{invoicing_share_y1}} in 2027, {{direct_share_y2}}/{{acct_share_y2}}/{{invoicing_share_y2}} in 2028 and {{direct_share_y3}}/{{acct_share_y3}}/{{invoicing_share_y3}} in 2029 across direct, accountants and invoicing integrations. That corrects any reading that {{active_firms_y1}} firms deliver every Year 1 customer: they are planned for {{acct_share_y1}} ({{acct_gross_y1}} gross additions), with direct sales covering {{direct_share_y1}}. Using 0/10/20/20 active firms by quarter in 2027 gives {{active_firm_months_y1}} active firm-months, and linear midpoint interpolation to {{active_firms_y2}} in 2028 and {{active_firms_y3}} in 2029 gives {{active_firm_months_y2}} and {{active_firm_months_y3}} firm-months. At the planning rates of {{intro_to_offer_rate}} intro-to-offer and {{pilot_continue_conversion}} offer-to-paid ({{intro_to_paid_rate}} gross; {{combined_yield}} net after {{claim_rate}} base refunds applied once in the cohort model), 2027 requires {{acct_intros_y1}} qualified introductions, or {{acct_intros_per_fm_y1}} per active firm-month ({{acct_paid_per_fm_y1}} paying per firm-month). These 2027 numbers are illustrative planning assumptions and will recompute once the monthly funding model (#137) updates Year 1 gross additions. {{acct_intros_per_fm_y1}} introductions per firm-month is aggressive and unverified, so we flag it explicitly for target or channel revision.
+
+Finally, once the first {{reforecast_firms}} firms activate in Q2 2027, we reforecast from observed productivity before expanding: observed paying customers per active firm-month times remaining active firm-months. As an illustrative sensitivity—not pilot results—if observed productivity is {{reforecast_share}} of plan ({{reforecast_intros_per_fm_y1}} intros and {{reforecast_paid_per_fm_y1}} paying per firm-month), 2027 accountant additions drop to {{reforecast_acct_gross_y1}}, a {{reforecast_shortfall_y1}}-customer shortfall. When uptake is weak or launches slip, we do not compress a year of referrals into fewer months or backfill missing customers with paid ads ({{paid_cac_low_eur}} to {{paid_cac_high_eur}} CAC is above the {{break_even_cac_eur}} break-even). Instead we lower customer targets, recruit more firms before scaling spend, or wait for invoicing-tool integrations in 2028, and enforce the {{gate_customers}}-customer Q4 Kill gate.
 -->
 
 ---
@@ -1035,7 +1070,7 @@ footer: "Backup · ICE: Melegati & Neves 2026, Lecture 7, slide 24 · Scores 1�
 | Court claim Phase 1 | 7 | 7 | 7 | **343** | Closes the recovery chain; the MVP prints the data sheet |
 | Basic risk check | 6 | 6 | 7 | **252** | Groundwork for 2029, no 2027 key result, so Next; the MVP shows a first version |
 | SAF-T PT import | 7 | 6 | 5 | **210** | Gives the baseline for "paid sooner"; the MVP uses a sample |
-| Accountant portal | 8 | 5 | 4 | **160** | Reach for G2; needs the first 20 Porto accounting firms |
+| Accountant portal | 8 | 5 | 4 | **160** | Reach for G2; needs the first {{active_firms_y1}} Porto accounting firms (planned) |
 | AI-adapted reminders | 6 | 4 | 6 | **144** | Needs a template baseline first; A/B test |
 | Phase 2 + outcome data | 6 | 3 | 3 | **54** | Later: partners and data pipeline, least certain |
 
@@ -1083,7 +1118,7 @@ footer: "Backup · Influence × interest map after Melegati & Neves 2026, Lectur
 | **Low influence** | **Monitor:** none | **Keep informed:** Operations & Customer Support (usability) |
 
 - **Keep satisfied:** Finance & Executive Leadership governs the Year 1 gate.
-- **Manage closely:** at the quarterly roadmap reviews. The Legal & Compliance team approves the launch and signs the partner-lawyer agreements that the court claim's Phase 2 depends on; Sales, Marketing & GTM recruits the first 20 Porto accounting firms; DevOps / Security runs the SAF-T PT ingestion and audit trails.
+- **Manage closely:** at the quarterly roadmap reviews. The Legal & Compliance team approves the launch and signs the partner-lawyer agreements that the court claim's Phase 2 depends on; Sales, Marketing & GTM recruits the first {{active_firms_y1}} Porto accounting firms (planned); DevOps / Security runs the SAF-T PT ingestion and audit trails.
 - **Keep informed:** Operations & Customer Support guides customers through the paper *injunção* filing.
 - In brackets, the product risk each one helps cover. The retained legal specialist is an outside paid specialist, not an internal stakeholder, so is not on the map.
 

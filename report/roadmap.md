@@ -39,7 +39,7 @@ Every number on the six slides and in their speaker notes, with its source.
 | {{ever_charge_share}} of firms ever charge late-payment interest | Board, notes, ICE backup | Strategy slide (Iberinform 2026) |
 | Average days late, {{days_late}} → ≤ 10 by 2029 | Third slide | Strategy slide ({{days_late}}: Informa D&B 2026) |
 | < {{gate_customers}} paying customers or < {{gate_charging_share}} charging interest by Q4 2027 | Third slide, notes | Go/No-go slide |
-| First 20 Porto accounting firms | 1-year slide, board, stakeholder backup | Stakeholders slide |
+| First {{active_firms_y1}} Porto accounting firms ({{acct_share_y1}} of 2027 gross additions, + {{direct_share_y1}} direct; planned, none signed) | 1-year slide, board, stakeholder backup, accountant referral backup | Stakeholders slide; funnel throughput in `report/strategy.md` |
 | 5–10 interviews in Porto | 1-year slide, board | `docs/product.md`, next step 3 |
 | Pass: ≥ 40% would send a reminder charging interest + {{late_fee_eur}} on one of their own overdue invoices | Board, notes | `docs/grilling/2026-12-12-interview-success-metric.md`: between the {{gate_charging_share}} gate and the 50% target |
 | ≥ 60% send a first reminder within 7 days | Board | Part D's choice: above the 50% key result, because only a customer who sends a reminder can charge interest (grilling record, decision 5) |

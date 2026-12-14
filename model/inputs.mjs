@@ -60,6 +60,18 @@ export const inputs = {
   gateCustomers: 150,
   gateChargingShare: 0.3,
 
+  // Accountant referral channel & throughput assumptions (Issue #134; 14 Dec 2026 decisions D4–D6, D14, D23, D33).
+  // Reuses D12/D15/D16/D21/D24 pilot rules above. Planning assumptions only — not observed results; no signed partnerships.
+  channelMix: {
+    direct: [0.4, 0.3, 0.2], // D4–D5: 2027, 2028, 2029 share of gross additions
+    accountant: [0.6, 0.45, 0.3], // D4–D5: 2027, 2028, 2029 share of gross additions
+    invoicing: [0, 0.25, 0.5], // D4–D5: 2027, 2028, 2029 share of gross additions
+  },
+  activeFirmsYearEnd: [20, 100, 250], // D33: provisional year-end active accounting firms (2027–2029)
+  activeFirms2027ByQuarter: [0, 10, 20, 20], // D23: Q1/Q2/Q3/Q4 2027 active firms → 150 active firm-months
+  reforecastFirmThreshold: 10, // D23: reforecast productivity once first 10 firms activate
+  reforecastSensitivityShare: 0.5, // Illustrative 50%-of-plan productivity check at 10 active firms (not observed data)
+
   // Firms in Portugal. INE, Empresas em Portugal 2024, p. 3.
   sociedades: 532174,
   soleTraders: 1044432,
