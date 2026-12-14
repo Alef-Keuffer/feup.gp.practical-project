@@ -24,7 +24,8 @@ const ticks = Array.from({ length: -lowestTick / TICK + 1 }, (_, i) => -i * TICK
 const tickLabel = (c: number) => c === 0 ? '0' : signedEurK(c)
 const years = Array.from({ length: months / 12 }, (_, i) => 2027 + i)
 const gates = [paths.gate1Stop[0], paths.gate2Stop[0]] // where each stop path leaves its curve
-const capped = Math.min(...paths.gate2Stop.map(([, c]) => c))
+const capped1 = Math.min(...paths.gate1Stop.map(([, c]) => c))
+const capped2 = Math.min(...paths.gate2Stop.map(([, c]) => c))
 const delayedEnd = lastPoint(paths.delayed)
 </script>
 
@@ -55,9 +56,9 @@ const delayedEnd = lastPoint(paths.delayed)
     <text :x="x(36)" :y="y(lastPoint(paths.base)[1]) - 14" text-anchor="end" class="label strong">{{ labels.base }}</text>
 
     <path :d="line(paths.gate1Stop)" class="stop" />
-    <text :x="x(36)" :y="y(gates[0][1]) - 10" text-anchor="end" class="label late">{{ labels.gate1Stop }}</text>
+    <text :x="x(36)" :y="y(capped1) - 10" text-anchor="end" class="label late">{{ labels.gate1Stop }}</text>
     <path :d="line(paths.gate2Stop)" class="stop" />
-    <text :x="x(36)" :y="y(capped) + 26" text-anchor="end" class="label late">{{ labels.gate2Stop }}</text>
+    <text :x="x(36)" :y="y(capped2) + 26" text-anchor="end" class="label late">{{ labels.gate2Stop }}</text>
     <circle v-for="[m, c] of gates" :key="m" :cx="x(m)" :cy="y(c)" r="6" class="stop-start" />
   </svg>
 </template>

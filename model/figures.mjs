@@ -589,6 +589,130 @@ export const evaluateQ42027PartnerTrigger = (credibleExpressionsOfInterest) => (
 })
 
 /**
+ * Shared post-gate managed wind-down (months `startIndex`..35): runs `windDownMonths` of continuing service with
+ * committed fixed costs, zero acquisition, ordinary churn on customers not slated for a guarantee refund, due
+ * 2027-cohort refunds, and any open partner commission; after the wind-down, spend and revenue are zero.
+ */
+function windDown({
+  startIndex,
+  open: initialOpen,
+  cash: initialCash,
+  grossByMonth,
+  windDownMonths = inputs.delayedFailure.windDownMonths,
+  churnRate,
+  ledger,
+  price = inputs.price,
+}) {
+  const activeThroughIndex = startIndex + windDownMonths
+  const months = []
+  let prevClose = initialOpen
+  let cash = initialCash
+
+  for (let i = startIndex; i < 36; i++) {
+    const open = prevClose
+    const isWindDown = i < activeThroughIndex
+    const refundCohort = i - inputs.guaranteeMonths
+    const refunds = refundCohort >= 0 && refundCohort < 12 ? grossByMonth[refundCohort] * inputs.claimRate : 0
+    let pendingRefund = 0
+    for (let k = 1; k <= inputs.guaranteeMonths; k++) {
+      const idx = i - k
+      if (idx >= 0 && idx < 12) pendingRefund += grossByMonth[idx] * inputs.claimRate
+    }
+    const churnEligible = Math.max(0, open - pendingRefund)
+    const monthChurnRate = isWindDown ? churnRate : 0
+    const churned = isWindDown ? churnEligible * monthChurnRate : 0
+    const close = isWindDown ? Math.max(0, open - churned - refunds) : 0
+    const active = isWindDown ? (open + close) / 2 : 0
+    const revenue = active * price
+    const fixed = isWindDown ? (teamEur + fixedOther) / 12 : 0
+    const variable = revenue * variableShare
+    const sup = isWindDown ? supportCapacity(active, revenue) : { fundedFte: 0, supportCost: 0, supportAllowance: 0, supportExcess: 0 }
+    const acquisition = 0
+    const refundCash = refunds * inputs.guaranteeMonths * price
+    // Commission still runs on open platform cohorts while they pay; closing ends every subscription.
+    const commission = ledger ? ledger.month(0, isWindDown ? monthChurnRate : 1, false).payout : 0
+    const cost = fixed + variable + sup.supportExcess + acquisition + refundCash + commission
+    const net = revenue - cost
+    cash += net
+    prevClose = close
+
+    months.push({
+      month: i + 1,
+      year: 2027 + Math.floor(i / 12),
+      open,
+      close,
+      active,
+      direct: 0,
+      accountant: 0,
+      invoicing: 0,
+      gross: 0,
+      churnRate: monthChurnRate,
+      churned,
+      refunds,
+      pendingRefund: isWindDown ? pendingRefund : 0,
+      cac: 0,
+      revenue,
+      fixed,
+      variable,
+      supportFundedFte: sup.fundedFte,
+      supportCost: sup.supportCost,
+      supportAllowance: sup.supportAllowance,
+      supportExcess: sup.supportExcess,
+      acquisition,
+      refundCash,
+      commission,
+      commissionCommitted: 0,
+      cost,
+      net,
+      cumulativeCash: cash,
+    })
+  }
+  return months
+}
+
+/**
+ * Gate 1 stop path (#207): the base plan through December 2027 (month 12), followed by a `windDownMonths` managed
+ * wind-down from January 2028 using the same rules as Gate 2 (committed fixed costs continue, zero acquisition,
+ * existing customers churn at the base rate, due 2027-cohort refunds are paid, then spend and revenue are zero).
+ */
+export function gate1StopPlan(
+  basePlan = base,
+  { windDownMonths = inputs.delayedFailure.windDownMonths } = {},
+) {
+  const y1Months = basePlan.months.slice(0, 12)
+  const postGate = windDown({
+    startIndex: 12,
+    open: y1Months[11].close,
+    cash: y1Months[11].cumulativeCash,
+    grossByMonth: y1Months.map((m) => m.gross),
+    windDownMonths,
+    churnRate: inputs.churn,
+  })
+  const months = [...y1Months, ...postGate]
+  const windDownSlice = months.slice(12, 12 + windDownMonths)
+  const windDownRevenue = sum(windDownSlice.map((m) => m.revenue))
+  const windDownFixed = sum(windDownSlice.map((m) => m.fixed))
+  const windDownCost = sum(windDownSlice.map((m) => m.cost))
+  const windDownNet = sum(windDownSlice.map((m) => m.net))
+  const { peakCash, peakMonthIndex } = peakDeficit(months.map((m) => m.net))
+  const cumulativeLoss = -months[35].cumulativeCash
+
+  return {
+    gateCash: y1Months[11].cumulativeCash,
+    windDownRevenue,
+    windDownFixed,
+    windDownCost,
+    windDownNet,
+    peakCash,
+    peakCashMonthIndex: peakMonthIndex === null ? -1 : peakMonthIndex,
+    peakCashMonth: peakMonthIndex !== null ? monthLabel(peakMonthIndex) : 'none',
+    peakCashMonthShort: peakMonthIndex !== null ? monthLabel(peakMonthIndex, 'short') : 'none',
+    cumulativeLoss,
+    months,
+  }
+}
+
+/**
  * Delayed-failure scenario (issue #141: D10, D13, D19, D20, D25, D30, D34, D38, D39).
  * Uses the shared #137 36-month monthly cash-flow model, #140 supportCapacity(), and #132 buildFunnel() capacities:
  * - Year 1 (2027): narrow pass at 150 paying customers and 30% of eligible charging statutory interest (D13, D20).
@@ -747,61 +871,17 @@ export function delayedFailurePlan(
   })
 
   // Months 25–36: managed wind-down (D30) if no credible plan, then closed (€0 spend/revenue)
-  const activeThroughIndex = gate2028.decision === 'wind-down' ? 24 + windDownMonths : 24
-  for (let i = 24; i < 36; i++) {
-    const open = prevClose
-    const refundCohort = i - inputs.guaranteeMonths
-    const refunds = refundCohort >= 0 && refundCohort < 12 ? grossByMonth[refundCohort] * inputs.claimRate : 0
-    const isWindDown = i < activeThroughIndex
-    const churnRate = isWindDown ? churn2028 : 0
-    const churned = isWindDown ? open * churnRate : 0
-    const close = isWindDown ? Math.max(0, open - churned - refunds) : 0
-    const active = isWindDown ? (open + close) / 2 : 0
-    const revenue = active * inputs.price
-    const fixed = isWindDown ? (teamEur + fixedOther) / 12 : 0
-    const variable = revenue * variableShare
-    const sup = isWindDown ? supportCapacity(active, revenue) : { fundedFte: 0, supportCost: 0, supportAllowance: 0, supportExcess: 0 }
-    const acquisition = 0 // No unapproved acquisition spend after Q4 2028 gate (D30)
-    const refundCash = refunds * inputs.guaranteeMonths * inputs.price
-    // Commission still runs on 2028 platform cohorts while they pay; closing ends every subscription.
-    const { payout: commission } = ledger.month(0, isWindDown ? churnRate : 1, false)
-    const cost = fixed + variable + sup.supportExcess + acquisition + refundCash + commission
-    const net = revenue - cost
-    cash += net
-    prevClose = close
-    grossByMonth.push(0)
-
-    months.push({
-      month: i + 1,
-      year: 2029,
-      open,
-      close,
-      active,
-      direct: 0,
-      accountant: 0,
-      invoicing: 0,
-      gross: 0,
-      churnRate,
-      churned,
-      refunds,
-      pendingRefund: 0,
-      cac: 0,
-      revenue,
-      fixed,
-      variable,
-      supportFundedFte: sup.fundedFte,
-      supportCost: sup.supportCost,
-      supportAllowance: sup.supportAllowance,
-      supportExcess: sup.supportExcess,
-      acquisition,
-      refundCash,
-      commission,
-      commissionCommitted: 0,
-      cost,
-      net,
-      cumulativeCash: cash,
-    })
-  }
+  months.push(
+    ...windDown({
+      startIndex: 24,
+      open: prevClose,
+      cash,
+      grossByMonth,
+      windDownMonths: gate2028.decision === 'wind-down' ? windDownMonths : 0,
+      churnRate: churn2028,
+      ledger,
+    }),
+  )
 
   const byYear = (field) => [0, 1, 2].map((y) => sum(months.slice(y * 12, (y + 1) * 12).map((m) => m[field])))
   const { peakCash, peakMonthIndex } = peakDeficit(months.map((m) => m.net))
@@ -845,19 +925,21 @@ export function delayedFailurePlan(
   }
 }
 
+const gate1Stop = gate1StopPlan(base)
 const delayedFailure = delayedFailurePlan(base, funnel)
 
 /**
- * The Go/No-go chart (#189), as [month, cumulative cash] points; month 0 is the start of 2027, month 12 Gate 1, month 24
- * Gate 2. `base` is the base plan's 36 months. Stopping at Gate 1 starts from the base curve and keeps the Year 1 net loss.
- * Failing Gate 2 only happens if 2028 went worse than plan, so `delayed`, the delayed-failure case, splits off at Gate 1
- * and `gate2Stop` runs from its Gate 2 point through the wind-down to the capped loss, then stays there once closed.
+ * The Go/No-go chart (#189, #207), as [month, cumulative cash] points; month 0 is the start of 2027, month 12 Gate 1,
+ * month 24 Gate 2. `base` is the base plan's 36 months. Stopping at Gate 1 starts from the base curve at month 12 and
+ * runs through its 3-month managed wind-down (including Q4-cohort refunds) to the capped loss, then stays there once
+ * closed. Failing Gate 2 only happens if 2028 went worse than plan, so `delayed`, the delayed-failure case, splits off
+ * at Gate 1 and `gate2Stop` runs from its Gate 2 point through the wind-down to the capped loss, then stays there.
  */
 const cashPoint = (m) => [m.month, m.cumulativeCash]
 export const cashPaths = {
   base: [[0, 0], ...base.months.map(cashPoint)],
   delayed: delayedFailure.months.slice(11, 24).map(cashPoint),
-  gate1Stop: [cashPoint(base.months[11]), [36, base.months[11].cumulativeCash]],
+  gate1Stop: gate1Stop.months.slice(11).map(cashPoint),
   gate2Stop: delayedFailure.months.slice(23).map(cashPoint),
 }
 
@@ -1656,6 +1738,12 @@ export const figures = {
   gate_y2_min_partnerships: plain(inputs.gate2028MinLivePartnerships),
   gate_y1_min_partner_interest: plain(inputs.gate2027MinPartnerInterest),
   cost_y1_y2_eur_k: eurK(base.costs[0] + base.costs[1]),
+  gate1_stop_loss_eur_k: eurK(gate1Stop.peakCash),
+  gate1_stop_wind_down_rev_eur_k: eurK(gate1Stop.windDownRevenue),
+  gate1_stop_wind_down_cost_eur_k: eurK(gate1Stop.windDownCost),
+  gate1_stop_wind_down_net_eur_k: signedEurK(gate1Stop.windDownNet),
+  gate1_stop_peak_date: gate1Stop.peakCashMonth,
+  gate1_stop_peak_short_date: gate1Stop.peakCashMonthShort,
   stop_y2_base_cash_eur_k: eurK(-(base.net[0] + base.net[1])),
   stop_y2_high_cac_cash_eur_k: eurK(-(sensitivity.highCac.net[0] + sensitivity.highCac.net[1])),
 
