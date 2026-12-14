@@ -155,9 +155,9 @@ footer: "Direct and indirect competition, key strengths, differentiators after M
 
 <p class="why">Why Ana picks <span class="us">us</span></p>
 <div class="cards">
-<div class="card"><p class="name">The whole chain</p><p>Risk check, reminders, interest and the {{late_fee_eur}} fee, prefilled <em>injunção</em>, from her own invoices.</p></div>
-<div class="card"><p class="name">A recommended action, not a risk level</p><p>A deposit, shorter terms or a contract clause.</p></div>
-<div class="card"><p class="name">Portuguese law and invoicing tools</p><p>Portuguese late-payment law built in; her invoices come in as a SAF-T file from her invoicing tool.</p></div>
+<div class="card"><p class="name">The whole chain</p><p>Risk check to prefilled <em>injunção</em>, from her own invoices.</p></div>
+<div class="card"><p class="name">A recommended action, not a risk level</p><p>Deposit, shorter terms or a contract clause.</p></div>
+<div class="card"><p class="name">Portuguese law and invoicing tools</p><p>Interest and the {{late_fee_eur}} fee built in; SAF-T import.</p></div>
 </div>
 
 <!--
@@ -167,7 +167,7 @@ Start with the map. Each product covers one side of the problem: risk reports, s
 
 Invoicing tools are the biggest competitive threat and a potential distribution channel. Our offer to them, a hypothesis no platform has accepted: the customer subscribes through the platform at the same {{price_euros}} a month, we own and support the product, and the platform keeps {{commission_15_rate}} of each payment for the first year from first payment ({{commission_month_eur}} a month) in exchange for promoting us in context, when a customer opens an overdue invoice. We start commercial discovery with Moloni, InvoiceXpress, TOConline and Sage alongside the 2027 Porto pilot, seek at least {{gate_y1_min_partner_interest}} written expressions of interest, run a limited non-exclusive pilot, and build production integrations only in 2028. If platforms say no, the accountant-led route is the fallback.
 
-The differentiators are why Ana picks us: the whole chain in one place, a recommended action rather than a bare report, and Portuguese law built in. Price is not one of them.
+The differentiators are why Ana picks us: the whole chain in one place, from her own invoices (risk check, reminders, legal interest and the {{late_fee_eur}} fee per late invoice, prefilled court claim); a recommended action such as a deposit, shorter terms or a contract clause, rather than a bare risk report; and Portuguese law and Portuguese invoicing tools built in, starting with a SAF-T import. Price is not one of them.
 
 What could help us compete over time is on the benchmark backup. These are hypotheses about future advantages. Be honest if asked, and give the stages from the Strategy slide. 2027 ships recovery plus a basic risk check on public data, with recovery first and the check in Q2–Q3; we read each customer's invoice history from a SAF-T import and sell directly and through accountants. Distribution inside the invoicing tools is the 2028 stage: there is no partnership signed yet, and the SAF-T import needs none. The recommended action that learns from outcome data is the 2029 stage: invoices where it was followed are at least 40% less likely to go more than 30 days late. Outcome data is thin at launch. The legal design can be copied by anyone; it is a strength only because it is already built in. The statutes behind it: Lei 10/2024 (debt collection) and the GDPR (ADR-0001 and ADR-0002).
 
