@@ -1573,6 +1573,13 @@ export const figures = {
 
   // Porto pilot willingness-to-pay test & funnel (D3, D12, D15, D16, D24, D35)
   retention_target_6m: pct(inputs.retentionTarget6m),
+  first_reminder_share: pct(inputs.firstReminderShare),
+  first_reminder_days: plain(inputs.firstReminderDays),
+  risk_check_share_y3: pct(inputs.riskCheckShare2029),
+  risk_check_share_y1: pct(inputs.riskCheckShare2029 / 2), // the 2027 target is half of the 2029 key result
+  import_history_share: pct(inputs.importHistoryShare),
+  ab_paid_within_days: plain(inputs.abPaidWithinDays),
+  court_claim_paid_within_days: plain(inputs.courtClaimPaidWithinDays),
   pilot_offer_window_days: plain(inputs.pilotOfferWindowDays),
   pilot_continue_conversion: pct(inputs.pilotContinueConversion),
   pilot_investigate_conversion: pct(inputs.pilotInvestigateConversion),
