@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { inputs } from './inputs.mjs'
 import {
   annualFeeBalance,
-  cashPaths,
   buildFunnel,
+  cashPaths,
   classifyPaidConversion,
   customerAccount,
   delayedFailurePlan,

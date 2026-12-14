@@ -853,12 +853,12 @@ const delayedFailure = delayedFailurePlan(base, funnel)
  * Failing Gate 2 only happens if 2028 went worse than plan, so `delayed`, the delayed-failure case, splits off at Gate 1
  * and `gate2Stop` runs from its Gate 2 point through the wind-down to the capped loss, then stays there once closed.
  */
-const point = (m) => [m.month, m.cumulativeCash]
+const cashPoint = (m) => [m.month, m.cumulativeCash]
 export const cashPaths = {
-  base: [[0, 0], ...base.months.map(point)],
-  delayed: delayedFailure.months.slice(11, 24).map(point),
-  gate1Stop: [point(base.months[11]), [36, base.months[11].cumulativeCash]],
-  gate2Stop: delayedFailure.months.slice(23).map(point),
+  base: [[0, 0], ...base.months.map(cashPoint)],
+  delayed: delayedFailure.months.slice(11, 24).map(cashPoint),
+  gate1Stop: [cashPoint(base.months[11]), [36, base.months[11].cumulativeCash]],
+  gate2Stop: delayedFailure.months.slice(23).map(cashPoint),
 }
 
 /**
