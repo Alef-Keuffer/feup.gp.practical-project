@@ -65,8 +65,8 @@ The protective term a risk check suggests: a deposit or advance payment, shorter
 
 ### After the due date
 
-**Outcome guarantee**:
-The promise that the product pays for itself in a **Customer**'s first 3 months: if the late-payment interest and €40 fees the customer recovers in that time don't cover what it paid, those months are refunded. It refunds a fixed fee and never takes a share of what is recovered.
+**Satisfaction guarantee**:
+A **Customer** who is dissatisfied after the first three months can request a one-time refund of those subscription payments, regardless of what its clients paid.
 _Avoid_: Success fee, "no win, no fee", free trial
 
 **Days late**:
