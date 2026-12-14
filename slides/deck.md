@@ -169,7 +169,7 @@ footer: "INE, Empresas em Portugal 2024, p. 3 · {{late_fee_eur}} per late invoi
 - **One subscription:** **{{price_eur}}/month ({{price_year_eur}}/year)**: risk checks (capped per month), reminders, legal interest and {{late_fee_eur}} fee, and the prefilled court claim (*injunção*) pack, all included.
 - **Satisfaction guarantee (2027 Porto pilot):** “Unhappy after {{guarantee_months}} months? Ask for your {{guarantee_refund_eur}} back.”
 - **Contested claims (Phase 2):** handed to a partner lawyer or court agent (*solicitador*); the customer pays them directly.
-- **Why Ana pays it:** it comes on top of her invoicing tool, not instead of it. Reminders alone cost €29/month at InvoiceXpress, and {{fees_per_year}} {{late_fee_eur}} fees the law grants per late invoice cover a year.
+- **Why pay monthly?** Ana checks new clients and tracks each invoice. Recovering {{fees_per_year}} fees of {{late_fee_eur}} also covers a year.
 
 <!--
 Course content: Personas, segments and benchmark.
@@ -181,6 +181,8 @@ TAM and SAM are upper bounds, not the market we expect to win. TAM is all {{ente
 On monetization: we never take a share of the money recovered, because that would be third-party collection under Lei 10/2024 (ADR-0001). One price, {{price_euros}} a month, billed monthly ({{price_year}} a year), with the court claim pack included. We are not the cheapest: invoicing tools cost 3 to 8.33 euros a month and an Odoo module does the interest for about 89 euros once. Price is not our differentiator. Ana pays us on top of her invoicing tool. InvoiceXpress charges 29 euros a month for reminders alone, and {{fees_per_year}} {{late_fee}}-euro fees on late invoices cover the year. {{never_charge_share}} of firms never charge that fee, so the other half of the value is cash: late invoices paid sooner.
 
 The pilot offers a one-time refund of the first {{guarantee_months}} subscription payments on request if Ana is dissatisfied. She can recover no fees because clients paid on time and still be happy. Track payment speed separately. The {{claim_rate}} refund assumption needs testing.
+
+For occasional recovery, paying per case may be cheaper. Our hypothesis is that recurring checks and follow-up justify the subscription. Test repeat use and paid retention after the refund window.
 
 If asked whether {{price_euros}} pays for itself for Ana, go to the backup "Backup: does {{price_eur}} a month pay for itself for Ana?". If asked about unit economics or what filing the injunção costs, go to the "Backup: unit economics, and filing an injunção without a lawyer" slide.
 -->
