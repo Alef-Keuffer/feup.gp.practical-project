@@ -222,5 +222,6 @@ footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 .slidev-layout.market .eq-name { font-size: 20px; color: var(--muted); }
 .slidev-layout.market .year-price { font-family: 'IBM Plex Mono', monospace; font-size: 38px; font-weight: 700; color: var(--ours); margin-top: 6px; }
 .slidev-layout.market .approx { font-size: 44px; line-height: 1.2; }
-.slidev-layout.market .fees { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 18px 22px; margin: 6px 0 16px; }
+/* Wraps however many stamps fees_break_even gives; six fit three to a row. */
+.slidev-layout.market .fees { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 22px; max-width: 340px; margin: 6px auto 16px; }
 .slidev-layout.market .fees .stamp { font-size: 22px; }
