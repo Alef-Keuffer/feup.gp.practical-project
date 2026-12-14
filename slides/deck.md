@@ -86,7 +86,7 @@ footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 a
 </div>
 <p class="persona-link">recommends us to her</p>
 <div class="channel-card">
-<p><strong>Her <em>contabilista</em>, the channel.</strong> Clients with healthy cash flow pay the accountant's fees on time.</p>
+<p><strong>Her <em>contabilista</em>, unpaid channel (hypothesis).</strong> No referral fee: healthier clients pay the accountant's fees on time.</p>
 </div>
 </div>
 <div class="persona-right">
@@ -99,14 +99,14 @@ footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 a
 </div>
 </div>
 
-<p class="persona-note"><em>Proto-persona: a hypothesis, to validate in 5–10 interviews in Porto.</em></p>
+<p class="persona-note"><em>Proto-persona: a hypothesis, to validate in {{discovery_owners}} real-invoice owner observations in Porto.</em></p>
 
 <!--
 Course content: Personas, segments and benchmark.
 
 This slide narrows the Problem slide's group, small businesses that sell to other businesses on payment terms, to one persona. Ana is the 2027 beachhead, not the whole market. In 2027 we sell to small B2B service sociedades of about 2 to 10 people in Porto: IT, design, engineering and marketing consultancies, directly and through accountants. Ana is one instance. In 2028 and 2029 it is the same kind of firm, nationally, on the way to the Vision's every small business in Portugal.
 
-Ana is both the user and the buyer: in a firm of six, the managing partner runs the invoicing and pays for the tools. The accountant is the channel and an influencer: they recommend us to many firms at once, but they don't pay and don't suffer the late invoices themselves. Why they recommend us: a client whose invoices get paid on time has the cash to pay the accountant's own fees on time. There is no referral fee, so the {{price}}-euro economics don't change. Accountants are part of the channel from 2027; in 2028 they become the growth engine.
+Ana is both the user and the buyer: in a firm of six, the managing partner runs the invoicing and pays for the tools. The accountant is a planned channel and influencer—no agreements are signed yet. They recommend us to many firms at once, but they don't pay and don't suffer the late invoices themselves. Why they would recommend us without a referral fee is an unverified hypothesis: a client whose invoices get paid on time has the cash to pay the accountant's own fees on time, and needs less ad-hoc chasing help. There is no referral fee, so the {{price}}-euro economics don't change. Accountants are planned for {{acct_share_y1}} of 2027 gross additions alongside {{direct_share_y1}} direct sales. If asked why an accountant would refer unpaid or how we test it, go to the backup "Backup: why accountants refer without commission".
 
 Her frustrations come from the Problem slide's sources: {{never_charge_share}} of firms never charge late-payment interest, and two in three delay chasing to protect the relationship. The firm size, the payment terms, the invoicing tool and about 20 to 60 invoices a month are our assumptions.
 
@@ -114,7 +114,7 @@ Ana's clients are companies, so the risk check flags warning signs and recommend
 
 Not our customer: a large company with a credit-control team, which already uses collection agencies or enterprise software.
 
-It is a proto-persona: nobody has been interviewed yet. The interviews are the first experiment on the roadmap.
+It is a proto-persona: nobody has been observed yet. The {{discovery_owners}}-owner real-invoice discovery is the first step on the roadmap, before the core build.
 -->
 
 ---
@@ -158,7 +158,7 @@ course: ["Personas, segments and benchmark"]
 footer: "INE, Empresas em Portugal 2024, p. 3 · {{late_fee_eur}} per late invoice: DL 62/2013, art. 7.º · Competitor prices: benchmark backup (Positioning)."
 ---
 
-# A {{sam_eur_m}} serviceable market in Portugal; at {{price_eur}}/month, {{fees_per_year}} {{late_fee_eur}} late-payment fees pay for a year.
+# A {{sam_eur_m}} serviceable market in Portugal; at {{price_eur}}/month, {{fees_per_year}} collected {{late_fee_eur}} fees cover a year.
 
 **Market sizing (at {{price_eur}}/month = {{price_year_eur}}/year)**
 - **TAM — {{tam_eur_m}}/year (upper bound):** all {{enterprises}} non-financial enterprises in Portugal ({{sociedades}} *sociedades* + {{sole_traders}} sole traders, INE 2024).
@@ -166,10 +166,10 @@ footer: "INE, Empresas em Portugal 2024, p. 3 · {{late_fee_eur}} per late invoi
 - **SOM (2029) — {{arr_y3_eur_m}} ARR:** {{target_y3}} paying customers (≈ {{target_y3_share}} of *sociedades*), starting from {{target_y1}} small B2B service firms in Porto in 2027 (the beachhead).
 
 **Monetization (self-service only, no success fee — ADR-0001)**
-- **One subscription:** **{{price_eur}}/month ({{price_year_eur}}/year)**: risk checks (capped per month), reminders, legal interest and {{late_fee_eur}} fee, and the prefilled court claim (*injunção*) pack, all included.
-- **Satisfaction guarantee (2027 Porto pilot):** “Unhappy after {{guarantee_months}} months? Ask for your {{guarantee_refund_eur}} back.”
+- **One subscription (pricing hypothesis):** **{{price_eur}}/month ({{price_year_eur}}/year)**: risk checks (capped per month), reminders, legal interest and {{late_fee_eur}} fee, and the prefilled court claim (*injunção*) pack, all included.
+- **Satisfaction guarantee (2027 Porto pilot):** “Unhappy after {{guarantee_months}} months? Ask for your {{guarantee_refund_eur}} back.” One-time refund; pilot tests willingness to pay across ≥ {{pilot_min_offers}} qualified offers.
 - **Contested claims (Phase 2):** handed to a partner lawyer or court agent (*solicitador*); the customer pays them directly.
-- **Why pay monthly?** Ana checks new clients and tracks each invoice. Recovering {{fees_per_year}} fees of {{late_fee_eur}} also covers a year.
+- **Why pay monthly?** Ana checks new clients and tracks invoices; if collected, {{fees_per_year}} {{late_fee_eur}} fees cover a year, otherwise value rests on faster payment.
 
 <!--
 Course content: Personas, segments and benchmark.
@@ -178,13 +178,13 @@ Walk top to bottom: size of the prize first, then how we monetize it.
 
 TAM and SAM are upper bounds, not the market we expect to win. TAM is all {{enterprises_million}} Portuguese non-financial enterprises from INE 2024 at {{price_year_eur}} a year. SAM is all {{sociedades_thousand}} sociedades, nationally, because from 2028 we sell to that kind of firm across Portugal; sole traders can still be customers, so they are upside. Both include firms that sell only to consumers: the share that sells to other businesses on payment terms is unknown. If asked how we would narrow the SAM to those firms, go to the backup "Backup: narrowing the SAM to firms that sell on credit". Don't confuse these with the {{late_interest_eur_m}} on the Problem slide: that is the cost of late payment, not our market. SOM matches our 2029 Strategy target: {{target_y3}} paying customers, about {{target_y3_share}} of sociedades, or {{arr_y3_eur_m}} ARR.
 
-On monetization: we never take a share of the money recovered, because that would be third-party collection under Lei 10/2024 (ADR-0001). One price, {{price_euros}} a month, billed monthly ({{price_year}} a year), with the court claim pack included. We are not the cheapest: invoicing tools cost 3 to 8.33 euros a month and an Odoo module does the interest for about 89 euros once. Price is not our differentiator. Ana pays us on top of her invoicing tool. InvoiceXpress charges 29 euros a month for reminders alone, and {{fees_per_year}} {{late_fee}}-euro fees on late invoices cover the year. {{never_charge_share}} of firms never charge that fee, so the other half of the value is cash: late invoices paid sooner.
+On monetization: we never take a share of the money recovered, because that would be third-party collection under Lei 10/2024 (ADR-0001). One price, {{price_euros}} a month, billed monthly ({{price_year}} a year), with the court claim pack included. {{price_eur}}/month is a pricing hypothesis: the scenario slide shows our margin and the benchmark gives price anchors (invoicing tools cost 3 to 8.33 euros a month, an Odoo module is 89 euros once, InvoiceXpress charges 29 euros a month for reminders alone), but neither establishes willingness to pay. Price is not our differentiator. Ana pays us on top of her invoicing tool. Only if clients actually pay the statutory {{late_fee}}-euro fee do {{fees_per_year}} collected fees ({{fees_break_even_eur}}) cover a {{price_year}}-euro year; {{fees_below_break_even_word}} collected fees ({{fees_below_break_even_eur}}) leave {{fees_below_break_even_net_eur}}, and zero leave {{fees_zero_net_eur}}. The {{never_charge_share}} Iberinform survey is about statutory interest, not the {{late_fee}}-euro fee, so we do not infer a fee collection rate from it; the Porto pilot measures eligible invoices, fees requested and cash received separately, and tracks payment speed and 30-day unpaid overdue invoices independently.
 
-The pilot offers a one-time refund of the first {{guarantee_months}} subscription payments on request if Ana is dissatisfied. She can recover no fees because clients paid on time and still be happy. Track payment speed separately. The {{claim_rate}} refund assumption needs testing.
+The pilot offers the {{price}}-euro subscription to eligible firms, including owners who prefer friendly reminders, with a one-time refund of the first {{guarantee_months}} payments ({{guarantee_refund_eur}}) on request if Ana is dissatisfied, irrespective of collections. A full refund ends the subscription; returning later is at {{price_eur}}/month with no second guarantee. The {{claim_rate}} base refund assumption ({{claim_rate_best}} best, {{claim_rate_adverse}} adverse, {{claim_rate_stress}} stress) is a planning assumption to validate in Porto, not an observed result.
 
-For occasional recovery, paying per case may be cheaper. Our hypothesis is that recurring checks and follow-up justify the subscription. Test repeat use and paid retention after the refund window.
+For occasional recovery, paying per case may be cheaper. Our hypothesis is that recurring checks and follow-up justify the subscription. After Q1 discovery validates reminder sends, the Porto pilot tests willingness to pay with real {{price_eur}}/month offers to at least {{pilot_min_offers}} unique eligible firms, tracking {{pilot_offer_window_days}}-day paid conversion, refunds, repeat use and post-guarantee retention against the {{retention_target_6m}} six-month target.
 
-If asked whether {{price_euros}} pays for itself for Ana, go to the backup "Backup: does {{price_eur}} a month pay for itself for Ana?". If asked about unit economics or what filing the injunção costs, go to the "Backup: unit economics, and filing an injunção without a lawyer" slide.
+If asked why Ana would actually pay {{price_euros}} after the guarantee expires, go to the backup "Backup: does {{price_eur}} a month pay for itself for Ana?". If asked about unit economics or what filing the injunção costs, go to the "Backup: unit economics, and filing an injunção without a lawyer" slide.
 -->
 
 ---
@@ -201,8 +201,8 @@ footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · Li
 <div class="stages">
 <div class="stage"><div class="stage-h">2027 · Recovery · Market introduction</div><p class="stage-o">Small businesses chase late invoices and charge interest</p><p class="stage-c">Value hypothesis; small B2B service firms in Porto, directly and through accountants; basic risk check on public data</p><ul>
 <li>{{target_y1}} paying customers</li>
-<li>≥ 50% of customers charge statutory interest on at least one late invoice (nationally only {{ever_charge_share}} ever do)</li>
-<li>Customers' late invoices paid ≥ 30% sooner than in their own history</li>
+<li>≥ {{strategy_charging_target}} of customers charge statutory interest on at least one late invoice (nationally only {{ever_charge_share}} ever do)</li>
+<li>Customers' late invoices paid ≥ {{gate_speed_improvement}} sooner than in their own history</li>
 <li>6-month retention ≥ 70%</li>
 </ul></div>
 <div class="stage"><div class="stage-h">2028 · Distribution · Growth</div><p class="stage-o">Getting paid is built into the tools small businesses already use</p><p class="stage-c">Growth hypothesis; integrations with 2 or more invoicing tools, an accountant channel, national reach</p><ul>
@@ -227,11 +227,11 @@ Today we are in Conception and creation — pre-launch, with a proto-persona and
 
 Recovery comes before prevention. A risk model is only as good as its outcome data, and recovery is where that data comes from: which reminder worked, whether interest was charged and paid, how the case ended. A basic risk check on public data still ships in 2027, so the differentiator is visible in the MVP.
 
-2027 tests the value hypothesis: do small businesses use it and pay for it? We start with small B2B service firms in Porto, sold directly and through accountants. 2028 tests the growth hypothesis: integrations with invoicing tools and the accountant channel take it national. 2029 turns the outcome data into safer terms before the deal.
+2027 tests the value hypothesis: do small businesses use it and pay for it? We start with a {{discovery_weeks}}-week pre-build behavioral observation of {{discovery_owners}} eligible Porto owners on real overdue invoices before committing full production build, then run the Porto pilot sold directly and through accountants. At Q4 2027 we check the two-route value gate: at least {{gate_customers}} paying customers AND either at least {{gate_charging_share}} of eligible paying customers charging statutory interest or late invoices paid at least {{gate_speed_improvement}} sooner with a flat or improved {{gate_unpaid_days}}-day unpaid rate (keeping our {{strategy_charging_target}} charging aspiration separate from the {{gate_charging_share}} gate floor). 2028 tests the growth hypothesis: integrations with invoicing tools and the accountant channel take it national, reviewed at Q4 2028 for economically scalable acquisition and retention before Year 3. 2029 turns the outcome data into safer terms before the deal.
 
 If asked how we know the 40% comes from the recommended action and not from anything else: a staggered rollout. When the outcome-trained recommended action launches (the risk check's Phase 2), it reaches customer cohorts one after another over a few months. The cohorts not yet switched are the control, and every customer gets it in the end. We don't hold it back from a group of customers for good: withholding advice from paying customers would be hard to defend.
 
-In every stage the customer decides, approves and sends each message. If asked where the targets come from, go to the backup slide. If asked about our lifecycle stage or PM role, go to the backup slide "Where we are in the lifecycle". If asked about a unicorn or an exit, go to the backup slides "No unicorn in 3 years" and "Why an acquirer would want us".
+In every stage the customer decides, approves and sends each message. If asked where the targets come from, go to the backup slide; if asked how our channels reach {{target_y3}} customers, go to the next backup, "Backup: acquisition funnel to {{target_y3}} customers". If asked about our lifecycle stage or PM role, go to the backup slide "Where we are in the lifecycle". If asked about a unicorn or an exit, go to the backup slides "No unicorn in 3 years" and "Why an acquirer would want us".
 -->
 
 ---
@@ -241,18 +241,24 @@ course: []
 footer: "Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_eur_k}} at ~{{eur_per_usd}} EUR/USD) · Non-headcount costs: team estimates · Retained legal specialist: Cagan 2017, ch. 10, p. 46; Kittlaus & Fricker 2022, sec. 3.13.1, p. 117."
 ---
 
-# Year 1 requires {{cost_y1_eur_k}} total budget, with 7 FTEs focused on MVP, Porto pilot, and first integrations.
+# Year 1 requires {{cost_y1_eur_k}} gross authorization ({{y1_net_cash_used_eur_k}} net cash), with 7 FTEs focused on MVP and Porto pilot.
 
-| Cost category | Year 1 detail | Annual cost |
+| Cost category | Year 1 detail (monthly model) | Annual cost |
 |---|---|---|
 | **Core product team ({{team_size}} FTEs)** | 1 PM ({{pm_usd_k}}), {{engineers}} Engineers ({{engineers_usd_k}}), 1 Architect ({{architect_usd_k}}), 1 QA ({{qa_usd_k}}) | **{{team_usd_k}} (≈ {{team_eur_k}})** |
-| **Non-headcount operating costs** | Cloud & data APIs ({{cloud_eur_k}}), retained legal specialist ({{legal_specialist_eur_k}}), Porto pilot & accountant GTM ({{pilot_eur_k}}) | **≈ {{year1_other_eur_k}}** |
-| **Total Year 1 budget** | | **≈ {{cost_y1_eur_k}}** |
+| **Non-headcount operating costs** | Cloud & APIs ({{cloud_eur_k}}), legal specialist ({{legal_specialist_eur_k}}), pilot admin ({{pilot_admin_eur_k}}), {{variable_cost_share}} variable ({{variable_y1_eur_k}}), excess {{support_fte_step}} FTE support ({{support_excess_y1_eur_k}}), acquisition ({{acquisition_y1_eur_k}}), Y1 refunds ({{pilot_refunds_y1_eur_k}}) | **≈ {{year1_other_eur_k}}** |
+| **Total Year 1 gross authorization** | Net cash consumed: **{{y1_net_cash_used_eur_k}}** after {{revenue_y1_eur_k}} revenue (+ {{pilot_refunds_cross_year_eur_k}} Q4-cohort refunds in Q1 2028) | **≈ {{cost_y1_eur_k}}** |
 
-**Year 1 capacity: ~35% Now · ~45% Next · ~20% Later (roadmap in part D)**
+**Year 1 capacity: ~35% Now (Weeks 1–{{discovery_weeks}} pre-build discovery → core MVP) · ~45% Next · ~20% Later**
+
+*Committed annual capacity ({{team_eur_k}} team + initial legal) is fixed by the course; production build, discretionary {{pilot_admin_eur_k}} pilot admin / {{acquisition_y1_eur_k}} acquisition spend and Year 2–3 scale spend are avoidable until gates pass.*
 
 <!--
-The assignment fixes the Year 1 technical team at {{team_size}} people costing {{team_usd_k}} (≈ {{team_eur_k}}). None of the {{team_size}} is a lawyer, and we add no legal person to the team. Instead we budget {{legal_specialist_eur_k}} for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). This sits alongside {{cloud_eur_k}} for cloud/APIs and {{pilot_eur_k}} for the Porto pilot—bringing total Year 1 spend to {{cost_y1_eur_k}}. For the PM hire we prefer someone with a background in Portuguese commercial law. Years 2 and 3 ({{cost_y2_eur_k}} and {{cost_y3_eur_m}}) keep the same {{team_size}}-person team and the legal specialist and base cloud ({{fixed_other_eur_k}}); the rest grows with customers: {{variable_cost_share}} of revenue for hosting, APIs and support, and {{cac_euros}} to acquire each new customer. The driver table is on the scenarios backup.
+The assignment fixes the Year 1 technical team at {{team_size}} people costing {{team_usd_k}} (≈ {{team_eur_k}}). None of the {{team_size}} is a lawyer, and we add no legal person to the team. Instead we budget {{legal_specialist_eur_k}} for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). Alongside {{cloud_eur_k}} for cloud/APIs, we separate pilot administration ({{pilot_admin_eur_k}}) from {{variable_cost_share}} variable ops ({{variable_y1_eur_k}}, split {{hosting_allowance_share}} hosting, {{apis_allowance_share}} APIs and {{support_allowance_share}} support), excess shared support in {{support_fte_step}} FTE increments above the {{support_allowance_share}} allowance ({{support_excess_y1_eur_k}} during the low-volume ramp), incremental acquisition at {{cac_euros}} per gross addition ({{acquisition_y1_eur_k}} for {{new_customers_y1}} additions) and in-year pilot refunds ({{pilot_refunds_y1_eur_k}}, with {{pilot_refunds_cross_year_eur_k}} of Oct–Dec 2027 cohort refunds maturing in Q1 2028)—bringing total Year 1 gross authorization to {{cost_y1_eur_k}} ({{y1_net_cash_used_eur_k}} net cash consumed after {{revenue_y1_eur_k}} revenue). For the PM hire we prefer someone with a background in Portuguese commercial law.
+
+Annual technical capacity is preserved, but discovery precedes the build: we reserve the first {{discovery_weeks}} weeks of Q1 (plus up to {{discovery_extension_weeks}} extra recruitment week if needed) for the PM and {{discovery_engineers}} engineer to run {{discovery_owners}} real-invoice owner observations, while the other {{discovery_remaining_engineers}} engineers, architect and QA work on feasibility, data access, compliance dependencies and prototypes. Substantial production development and the discretionary {{pilot_admin_eur_k}} pilot admin and {{acquisition_y1_eur_k}} acquisition rollout wait for the readout. That separates committed annual team capacity from avoidable expenditure.
+
+Years 2 and 3 ({{cost_y2_eur_k}} and {{cost_y3_eur_m}}) keep the same {{team_size}}-person team and the legal specialist and base cloud ({{fixed_other_eur_k}}); the rest grows with customers: {{variable_cost_share}} of revenue for hosting, APIs and support, and {{cac_euros}} to acquire each new customer. The driver table is on the scenarios backup.
 
 The capacity split follows Part D's Now–Next–Later roadmap.
 -->
@@ -267,10 +273,10 @@ footer: "Internal stakeholders from outside the technical team, as the course as
 
 - **Legal & Compliance team:** approves launch; keeps us a software tool that never does third-party collection; keeps recommended actions, and from 2029 risk levels, for *sociedades* only; signs partner-lawyer agreements.
   - Its Q1 sign-off includes permission to reuse Citius insolvency notices: a launch dependency.
-- **Sales, Marketing & GTM:** Recruits the first 20 Porto accounting firms, manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
+- **Sales, Marketing & GTM:** Recruits the first {{active_firms_y1}} Porto accounting firms (planned; none signed yet), manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
 - **Operations & Customer Support:** Guides customers through paper *injunção* filing (DUC payment + local court secretariat) and handles client disputes or data-correction requests.
 - **DevOps / Security:** Runs encrypted SAF-T PT ingestion, audit trails for sent notices, and public-register data pipelines.
-- **Finance & Executive Leadership:** Tracks unit economics (CAC payback < 12 mo, churn < 3%), manages the {{peak_cash_eur_k}} peak cash envelope, and governs the Year 1 gate.
+- **Finance & Executive Leadership:** Tracks unit economics (CAC payback < 12 mo, churn < 3%), manages the **{{peak_cash_eur_k}}** peak funding envelope ({{peak_cash_month}}), and governs staged approvals (**{{cost_y1_eur_k}}** Y1 gross / **{{y1_net_cash_used_eur_k}}** net, then Q4 2027 & Q4 2028 gates).
 
 <!--
 Course content: Stakeholder management.
@@ -326,7 +332,7 @@ course: []
 footer: "Business case, scenarios and explicit assumptions after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110."
 ---
 
-# Recommendation: **Conditional GO** — {{peak_cash_eur_k}} peak funding, {{net_total_eur_k}} 3-year cumulative cash, {{arr_y3_eur_m}} exit ARR.
+# Recommendation: **Conditional GO** — {{peak_cash_eur_k}} peak deficit ({{peak_cash_month}}), {{net_total_eur_k}} 3-year cash, {{arr_y3_eur_m}} exit ARR.
 
 | Metric (Base Case, {{price_eur}}/mo) | 2027 (Y1) | 2028 (Y2) | 2029 (Y3) | 3-Year Cumulative |
 |---|---|---|---|---|
@@ -335,25 +341,25 @@ footer: "Business case, scenarios and explicit assumptions after Kittlaus & Fric
 | Total cost (team + ops/GTM) | {{cost_y1_eur_k}} | {{cost_y2_eur_k}} | {{cost_y3_eur_m}} | {{cost_total_eur_m}} |
 | **Net cash flow** | **{{net_y1_eur_k}}** | **{{net_y2_eur_k}}** | **{{net_y3_eur_k}}** | **{{net_total_eur_k}}** |
 
-**Why invest despite an unrecovered 3-year deficit**
-- **Four distinct metrics (no payback date promised):** Monthly operating break-even is reached at **≈ {{monthly_break_even}} customers** ({{break_even_month}} 2029) and annual cash flow turns positive in 2029 (**{{net_y3_eur_k}}**), while **{{arr_y3_eur_m}} exit ARR** is an annualized run rate—not cash or profit. Cumulative investment remains **{{net_total_abs_eur_k}} unrecovered** (**{{net_total_eur_k}}**) at end-2029; cumulative payback depends on unmodeled post-2029 performance.
-- **Staged funding caps downside while buying evidence:** Approve **{{cost_y1_eur_k}} for Year 1 only** (vs. **{{peak_cash_eur_k}}** peak cumulative funding across the plan). Scale capital is released only after proving willingness to act and unit economics that support future cash generation, outcome data, and accountant distribution.
-- **Continue or stop:** Validate behavior in **Q1 2027** before build. **Q4 2027 gate:** ≥ {{gate_customers}} paying customers AND (≥ {{gate_charging_share}} of eligible charging interest OR ≥ {{gate_speed_improvement}} faster late-invoice payment), else stop at Year 1. **Q4 2028 review:** ≥ {{gate_y2_customers}} customers, CAC ≤ {{gate_y2_cac_eur}}, churn ≤ {{gate_y2_churn}}, ≥ {{gate_y2_partner_share}} partner share, ≥ {{gate_y2_integrations}} live integration—any miss suspends expansion for a corrective plan, or triggers managed wind-down.
+**Why stage funding despite an unrecovered 3-year deficit**
+- **Approve Year 1 only (downside cap + evidence):** **{{cost_y1_eur_k}} gross authorization** (**{{y1_net_cash_used_eur_k}} net cash consumed** after {{revenue_y1_eur_k}} revenue; {{pilot_refunds_cross_year_eur_k}} Q4 refunds settle in Q1 2028). Each tranche buys evidence before funding scale toward future cash generation, outcome data, and accountant distribution.
+- **Four distinct metrics (no payback date promised):** Deepest monthly deficit is **{{peak_cash_eur_k}} in {{peak_cash_month}}** ({{y3_early_burn_eur_k}} beyond end-2028's {{cash_y2_eur_k}}); monthly operating break-even hits at **≈ {{monthly_break_even}} customers** (**{{break_even_month}} 2029**); 2029 annual cash is **{{net_y3_eur_k}}**; **{{arr_y3_eur_m}} exit ARR** is a run rate—not cash or profit. Cumulative investment stays **{{net_total_abs_eur_k}} unrecovered** (**{{net_total_eur_k}}**).
+- **Continue or stop:** Q1 {{discovery_weeks}}-week behavior check precedes build. **Q4 2027 gate:** ≥ {{gate_customers}} paying AND (≥ {{gate_charging_share}} charging interest OR ≥ {{gate_speed_improvement}} faster payment, flat/better {{gate_unpaid_days}}-day unpaid rate), else stop at Year 1. **Q4 2028 review:** ≥ {{gate_y2_customers}} customers, CAC ≤ {{gate_y2_max_cac_eur}}, churn ≤ {{gate_y2_max_churn}}, ≥ {{gate_y2_partner_share}} partner share, ≥ {{gate_y2_min_integrations}} live integration—any miss suspends expansion for review/corrective plan, or triggers managed wind-down.
 
 <!--
 Following Kittlaus & Fricker, a credible business case compares costs against benefits with explicit assumptions and scenarios.
 
-In our proposed base case—matching the Strategy targets of {{target_y1}}, {{target_y2}}, and {{target_y3}} customers at {{price_eur}}/month—cash revenue lags ending ARR as customers ramp during each year. Year 1 is the {{cost_y1_eur_k}} budget. Years 2 and 3 are built from drivers, not estimated top-down: the same {{team_size}}-person team ({{team_eur_k}}), {{fixed_other_eur_k}} for the legal specialist and base cloud, {{variable_cost_share}} of revenue for hosting, APIs and support (the {{gross_margin}} gross margin), and {{cac_euros}} for each new customer, including those replacing a {{churn}} monthly churn. So 2028 costs {{cost_y2_eur_k}} and 2029 {{cost_y3_eur_m}}; the driver table is on the scenarios backup.
+In our proposed base case—matching the Strategy targets of {{target_y1}}, {{target_y2}}, and {{target_y3}} customers at {{price_eur}}/month—all 36 months (Jan 2027–Dec 2029) run on one driver schedule: zero paying customers in months 1–2 of 2027, calibrated ramp to {{target_y1}} closing ({{avg_customers_y1}} avg), and linear growth in 2028–2029. Every month carries even fixed costs (the {{team_size}}-person team at {{team_eur_k}}/year, {{fixed_other_eur_k}}/year for the legal specialist and base cloud, plus {{pilot_admin_eur_k}} pilot administration in Year 1), {{variable_cost_share}} of revenue ({{hosting_allowance_share}} hosting, {{apis_allowance_share}} APIs, {{support_allowance_share}} support) plus shared support in {{support_fte_step}} FTE increments above the {{support_allowance_share}} allowance ({{support_excess_y1_eur_k}} in 2027, {{support_excess_y2_eur_k}} in early 2028), {{cac_euros}} incremental CAC for each unique gross addition, and satisfaction-guarantee refunds for 2027 cohorts. So 2027 costs {{cost_y1_eur_k}}, 2028 costs {{cost_y2_eur_k}} (including {{pilot_refunds_cross_year_eur_k}} of year-crossing 2027 pilot refunds in Q1 2028) and 2029 costs {{cost_y3_eur_m}}; the driver table is on the scenarios backup.
 
-It is important to be plain about the cash position: cumulative investment remains unrecovered at the end of the 3-year plan. The three annual cash flows ({{net_y1_eur_k}}, {{net_y2_eur_k}}, and {{net_y3_eur_k}}) sum before rounding to {{net_total_eur_k}}, leaving {{net_total_abs_eur_k}} unrecovered at end-2029. Four metrics are distinct and should not be conflated: first, monthly operating break-even is reached at about {{monthly_break_even}} customers around {{break_even_month}} 2029, when monthly subscription revenue covers that month's fixed, variable, and growth acquisition costs (the {{team_break_even}} on the Strategy backup covers only the Year 1 team). Second, annual cash flow turns positive in 2029 at {{net_y3_eur_k}}. Third, peak cumulative funding reaches {{peak_cash_eur_k}} and cumulative 3-year cash remains {{net_total_eur_k}}—we do not promise a payback date without modeled post-2029 retention, growth, and cost assumptions. Fourth, {{arr_y3_eur_m}} exit ARR is an annualized revenue run rate, not cash collected and not profit.
+Distinguish what we approve now from peak funding and unrecovered investment: Year 1 gross authorization is {{cost_y1_eur_k}}, which consumes {{y1_net_cash_used_eur_k}} of net cash after {{revenue_y1_eur_k}} revenue. End-2028 cumulative cash sits at {{cash_y2_eur_k}}, but Jan–Apr 2029 still burn {{y3_early_burn_eur_k}} while scaling, putting deepest monthly peak funding at {{peak_cash_eur_k}} in {{peak_cash_month}}. The three annual cash flows ({{net_y1_eur_k}}, {{net_y2_eur_k}}, and {{net_y3_eur_k}}) sum before rounding to {{net_total_eur_k}}, leaving {{net_total_abs_eur_k}} unrecovered at end-2029. Four metrics remain distinct: monthly operating break-even is reached at about {{monthly_break_even}} customers in {{break_even_month}} 2029 (the {{team_break_even}} on Strategy covers only the Year 1 team); 2029 annual cash flow is {{net_y3_eur_k}}; cumulative 3-year cash remains {{net_total_eur_k}} ({{net_total_abs_eur_k}} unrecovered, with no post-2029 payback date promised); and {{arr_y3_eur_m}} exit ARR is an annualized run rate, not cash or profit.
 
-Why still recommend a Conditional GO? Because funding is staged to cap downside while buying evidence before scaling. We ask only to authorize Year 1 ({{cost_y1_eur_k}}) now—not the full {{peak_cash_eur_k}} peak cumulative funding—to test whether Portuguese small businesses will act on overdue invoices when friction is removed. If the evidence holds, we fund expansion toward positive cash generation, outcome data, and accountant distribution. If recalculated economics weaken, we reassess the recommendation rather than tuning assumptions to keep a Conditional GO.
+Our recommendation remains a Conditional GO because funding is staged to cap downside at {{cost_y1_eur_k}} for Year 1 while buying evidence before scaling toward positive cash generation, outcome data, and accountant distribution. Three staged decisions govern continuation, all planned pilot gates rather than observed results: Q1 2027 (behavior before build: {{discovery_owners}} eligible Porto owners observed over {{discovery_weeks}} weeks before substantial production build and discretionary pilot spend), Q4 2027 (customer value before Year 2 scale spend), and Q4 2028 (economically scalable acquisition and retention before Year 3 scale spend: ≥ {{gate_y2_customers}} customers, CAC ≤ {{gate_y2_max_cac_eur}}, churn ≤ {{gate_y2_max_churn}}, ≥ {{gate_y2_partner_share}} partner share, ≥ {{gate_y2_min_integrations}} live integration; any miss suspends expansion for review/corrective plan, and only absence of a credible plan triggers managed wind-down). If recalculated economics weaken, we reassess the recommendation rather than tuning assumptions.
 
-Continuation depends on three staged checks, all proposed pilot targets rather than observed results: Q1 2027 validates behavior before full build. Q4 2027 requires at least {{gate_customers}} paying customers AND either at least {{gate_charging_share}} of eligible customers charging statutory interest (with at least {{gate_min_sample}} eligible) or late invoices paid at least {{gate_speed_improvement}} sooner across at least {{gate_min_sample}} comparable customers with the 30-day unpaid rate flat or improved; otherwise we stop or pivot at the Year 1 cap. The 50% charging figure on Strategy remains an aspiration, not the gate floor. Q4 2028 releases expansion funding only if all five criteria pass: at least {{gate_y2_customers}} paying customers, trailing 3-month incremental CAC at most {{gate_y2_cac_eur}}, mean monthly churn at most {{gate_y2_churn}}, at least {{gate_y2_partner_share}} of new customers from partners or accountants, and at least {{gate_y2_integrations}} live invoicing integration. Any miss suspends expansion and requires a review and corrective plan; only the absence of a credible corrective plan triggers a managed wind-down.
+At the Q4 2027 gate, the {{gate_customers}}-customer paying floor is mandatory independently of both value routes. On top of that floor, the pilot must pass at least one route: either the interest route (at least {{gate_charging_share}} of distinct paying customers with an eligible overdue invoice charging statutory interest at least once, with at least {{gate_min_eligible_customers}} eligible customers, while reporting the full paying population and keeping our {{strategy_charging_target}} Strategy aspiration separate), or the payment-speed route (at least {{gate_speed_improvement}} median customer-level reduction in days late across at least {{gate_min_comparable_customers}} comparable customers over {{gate_historical_months}} historical vs {{gate_post_adoption_months}} post-adoption months—earliest at {{gate_early_post_adoption_months}} months with at least {{gate_min_late_invoices}} comparable late invoices per period—AND a flat or improved {{gate_unpaid_days}}-day unpaid rate). Early Q1 discovery learning is kept strictly separate from subsequent paid conversion, post-refund retention, payment-speed evidence and this Q4 2027 value gate.
 
-The satisfaction guarantee runs only in the proposed 2027 Porto pilot. Refunded customers don't count toward the {{gate_customers}} paying customers at the gate; customers still inside their {{guarantee_months}}-month window do. At the Q4 2027 gate the guarantee continues into 2028 only if the pilot shows it lowers CAC by more than the refunds cost. At a {{claim_rate}} claim rate the refunds cost {{guarantee_cost_per_customer_eur}} per new customer, so CAC must fall from {{cac_eur}} to about {{guarantee_cac_eur}}. In the pilot that is about {{pilot_refunds_eur_k}} of refunds, paid from the {{pilot_eur_k}} Porto pilot and accountant GTM line. The claim rate is a signal for keeping the guarantee, not a kill condition. The base case carries no guarantee after 2027.
+The satisfaction guarantee runs only in the 2027 Porto pilot. A full refund ({{guarantee_refund_eur}}) ends the subscription, is one-time only (resubscription at {{price_eur}}/month carries no second guarantee and no second gross acquisition), and is tracked separately from ordinary churn so the same customer cannot exit twice. Refunded customers don't count toward the {{gate_customers}} paying customers at the gate; customers still inside their {{guarantee_months}}-month window do. At the Q4 2027 gate the guarantee continues into 2028 only if the pilot shows it lowers CAC by more than the refunds cost. At the {{claim_rate}} base refund rate ({{claim_rate_best}} best, {{claim_rate_adverse}} adverse, {{claim_rate_stress}} stress), refunds cost {{guarantee_cost_per_customer_eur}} per covered gross addition, so CAC must fall from {{cac_eur}} to about {{guarantee_cac_eur}} just to cover refund cash. Across 2027 cohorts that is {{pilot_refunds_eur_k}} total ({{pilot_refunds_y1_eur_k}} in 2027 plus {{pilot_refunds_cross_year_eur_k}} maturing in Q1 2028; {{pilot_refunds_stress_eur_k}} in the {{claim_rate_stress}} stress case), modeled as its own line rather than hidden in a combined pilot allowance. The claim rate is a signal for keeping the guarantee, not a kill condition. The base case carries no guarantee after 2027.
 
-If asked why {{price_euros}} (ADR-0005), go to the rejected-price row of the scenarios backup. If asked about Best/Worst cases, sensitivity, or why invest with an unrecovered 3-year deficit, go to the "3-year scenarios and sensitivity" backup slide.
+If asked why {{price_euros}} (ADR-0005), go to the rejected-price row of the scenarios backup. If asked about Best/Worst cases, failing the Q4 2028 review, or sensitivity, go to the "3-year scenarios and sensitivity" backup slide. If asked about the Q1 discovery protocol or Q4 2027 sample minima and unpaid-rate safeguard, go to the "Q1 discovery protocol and Q4 2027 gate rules" backup slide.
 -->
 
 ---
@@ -373,8 +379,8 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
   <div class="tl-q later">Q4 · Later</div>
 
   <div class="tl-lane" style="grid-row: 2 / 5">Product</div>
-  <div class="bar g1" style="grid-column: 2; grid-row: 2"><span>Core MVP: reminders + {{statutory_rate}} + {{late_fee_eur}}</span></div>
-  <div class="bar g1 phase" style="grid-column: 2; grid-row: 3"><span>Court claim (<i>injunção</i>) · Phase 1: paper form ⟶</span></div>
+  <div class="bar g1" style="grid-column: 2; grid-row: 2"><span>Post-readout MVP: reminders + {{statutory_rate}} + {{late_fee_eur}}</span></div>
+  <div class="bar g1 phase" style="grid-column: 2; grid-row: 3"><span>Post-readout court claim (<i>injunção</i>) · Phase 1: paper form ⟶</span></div>
   <div class="bar g3 phase" style="grid-column: 3 / 5; grid-row: 4"><span>Risk check · Phase 1: Citius insolvency notices, <i>sociedades</i> only ⟶</span></div>
   <div class="bar g1g2" style="grid-column: 3 / 5; grid-row: 2"><span>SAF-T PT import: invoice history in</span></div>
   <div class="bar g1" style="grid-column: 3 / 5; grid-row: 3"><span>AI-adapted reminders, customer approves</span></div>
@@ -382,17 +388,17 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
   <div class="bar g3 phase" style="grid-column: 5; grid-row: 4"><span>⟶ Risk check · Phase 2: outcome data</span></div>
 
   <div class="tl-lane" style="grid-row: 5">Learning</div>
-  <div class="bar g1 exp" style="grid-column: 2; grid-row: 5"><span>5–10 interviews in Porto: interest test + validate Ana</span></div>
+  <div class="bar g1 exp" style="grid-column: 2; grid-row: 5"><span><b>Wks 1–{{discovery_weeks}} (pre-build):</b> {{discovery_owners}} Porto owners, real-invoice send test + validate Ana</span></div>
   <div class="bar g1 exp" style="grid-column: 3 / 5; grid-row: 5"><span>A/B test: AI vs template reminders</span></div>
 
   <div class="tl-lane" style="grid-row: 6">Go-to-market</div>
-  <div class="bar g2" style="grid-column: 3 / 5; grid-row: 6"><span>Accountant partner portal, first 20 Porto firms</span></div>
+  <div class="bar g2" style="grid-column: 3 / 5; grid-row: 6"><span>Accountant partner portal, first {{active_firms_y1}} Porto firms</span></div>
 
   <div class="tl-lane" style="grid-row: 7">Checkpoints</div>
-  <div class="ms" style="grid-column: 2; grid-row: 7">◆ Review + interview readout</div>
+  <div class="ms gate" style="grid-column: 2; grid-row: 7">◆ Wk {{discovery_weeks}} readout (build gate)</div>
   <div class="ms" style="grid-column: 3; grid-row: 7">◆ Review</div>
   <div class="ms" style="grid-column: 4; grid-row: 7">◆ Review</div>
-  <div class="ms gate" style="grid-column: 5; grid-row: 7">◆ Go/Kill gate</div>
+  <div class="ms gate" style="grid-column: 5; grid-row: 7">◆ Q4 Value gate</div>
 
   <div class="tl-lane" style="grid-row: 8">Capacity</div>
   <div class="cap" style="grid-column: 2; grid-row: 8">~35%</div>
@@ -407,7 +413,7 @@ Course content: Vision, strategy and roadmap logic.
 
 This is our first year on one page. It turns the 2027 stage of the Strategy into product initiatives, and it fits the capacity split on the Budget slide: about 35% on Now, 45% on Next, 20% on Later.
 
-In the first quarter we launch the core product in Porto: reminders, the statutory interest and a simple court claim. Now tests only the value hypothesis: do customers charge interest and get paid sooner? At the same time we interview 5 to 10 business owners to test our riskiest assumption: that small firms are afraid to chase their clients. The same interviews validate Ana, who is still a proto-persona.
+In the first quarter, discovery precedes the build. We reserve the first {{discovery_weeks}} weeks (with at most {{discovery_extension_weeks}} extra recruitment week if fewer than {{discovery_owners}} eligible owners are observed) for the PM and {{discovery_engineers}} engineer to observe {{discovery_owners}} eligible Porto business owners making one real overdue-invoice reminder decision each, while the other {{discovery_remaining_engineers}} engineers, architect and QA investigate feasibility, Citius/SAF-T data access, compliance dependencies and prototypes. Substantial production development and the discretionary {{pilot_admin_eur_k}} pilot admin and {{acquisition_y1_eur_k}} acquisition rollout wait for the readout, preserving annual technical capacity while keeping avoidable spend gated. Only after the readout passes do we build and launch the core recovery MVP (reminders, statutory interest and Phase 1 paper court claim) in Porto. The same sessions validate Ana, who is still a proto-persona.
 
 In the middle of the year we make it easy to bring invoices in from SAF-T, we reach customers directly and through accountants, we add a basic risk check on public data, and we test whether AI-adapted reminders get paid faster than our templates.
 
@@ -417,7 +423,7 @@ Two initiatives are phased, and the risk check is the one to lead with. Its Phas
 
 The second phased initiative is the court claim: in Phase 1 the customer files a prefilled paper form; Phase 2 starts where the law needs a lawyer or solicitador: the customer escalates the case to a partner, who files electronically for customers who don't want the paper route, and represents the customer if the client contests. The customer pays the partner directly; we never collect for anyone.
 
-We review the roadmap every quarter, and the year ends with the Go/Kill gate from the Go/No-go slide.
+We review the roadmap every quarter, and the year ends with the two-route Q4 2027 value gate from the Go/No-go slide (requiring at least {{gate_customers}} paying customers AND either the interest route or the payment-speed route), followed by the Q4 2028 scalable-growth review before Year 3.
 -->
 
 ---
@@ -432,8 +438,8 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
 <div class="nnl">
   <div class="col">
     <div class="col-h now">NOW <span>≈ Q1 · specific, our MVP</span></div>
-    <div class="exp-badge"><b>Experiment:</b> 5–10 interviews in Porto, about one of the owner's own overdue invoices. <b>Pass:</b> ≥ 40% would send a reminder charging interest + {{late_fee_eur}}, now. <b>Fail:</b> lead with the risk check (prevention) before building more. <i>Also validates Ana.</i></div>
-    <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Small firms don't chase late invoices.</b><i>Reminders from templates + automatic {{statutory_rate}} interest + {{late_fee_eur}}.</i><div class="metric">≥ 60% send a 1st reminder within 7 days → <b>≥ 50% charge interest</b> (vs {{ever_charge_share}})</div></div>
+    <div class="exp-badge"><b>Pre-build discovery (Wks 1–{{discovery_weeks}}, PM + {{discovery_engineers}} eng):</b> {{discovery_owners}} eligible Porto owners, 1 real overdue invoice each (owner sends/edits/declines). <b>≥ {{discovery_interest_sends}}</b> w/ interest → build recovery; else <b>≥ {{discovery_total_sends}}</b> total sends → relationship reminders; else test prevention. &lt; {{discovery_owners}} (+{{discovery_extension_weeks}} wk) → inconclusive. <i>Validates Ana.</i></div>
+    <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Small firms don't chase late invoices.</b><i>Post-readout: reminders from templates + automatic {{statutory_rate}} interest + {{late_fee_eur}}.</i><div class="metric">≥ 60% send a 1st reminder within 7 days → <b>≥ {{strategy_charging_target}} charge interest</b> (vs {{ever_charge_share}})</div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>The court claim is too hard to prepare.</b><i>Prefilled paper <i>injunção</i> · Phase 1.</i><div class="metric">Court claim packs a month → % paid within 30 days (target set from Q1 baseline)</div></div>
   </div>
   <div class="col">
@@ -441,7 +447,7 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
     <div class="next-grid">
     <div class="card"><div class="tags"><span class="tag g3">G3</span></div><b>Firms can't see a client's risk before the deal.</b><i>Risk check · Phase 1: public insolvency notices (Citius), <i>sociedades</i> only.</i><div class="metric">≥ 30% of new <i>sociedade</i> clients risk-checked before the first invoice: half of the 2029 key result</div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span><span class="tag g2">G2</span></div><b>Bringing invoice history in is a chore.</b><i>SAF-T PT import.</i><div class="metric">≥ 70% import their history → <b>paid ≥ 30% sooner</b> · <b>≥ 70% retained at 6 months</b></div></div>
-    <div class="card"><div class="tags"><span class="tag g2">G2</span></div><b>Owners like Ana are hard to reach one by one.</b><i>Accountant partner portal, first 20 Porto firms.</i><div class="metric">20 firms active → <b>{{target_y1}} paying customers</b></div></div>
+    <div class="card"><div class="tags"><span class="tag g2">G2</span></div><b>Owners like Ana are hard to reach one by one.</b><i>Accountant partner portal, first {{firms_y1}} Porto firms (planned; unpaid referrals).</i><div class="metric">{{firms_y1}} active firms ({{mix_acc_y1}} of Y1 gross; {{mix_direct_y1}} direct) → <b>{{target_y1}} paying customers</b></div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Generic reminders may not get clients to pay.</b><i>AI adapts the tone; the customer approves every message.</i><div class="metric">A/B test: % of invoices paid within 14 days, AI vs template</div></div>
     </div>
   </div>
@@ -451,7 +457,7 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
   </div>
 </div>
 
-<div class="legend"><span class="tag g1">G1 Value: ≥ 50% charge interest, paid ≥ 30% sooner</span><span class="tag g2">G2 Adoption: {{target_y1}} paying, ≥ 70% retained</span><span class="tag g3">G3 Prevention groundwork (2029)</span></div>
+<div class="legend"><span class="tag g1">G1 Value: ≥ {{strategy_charging_target}} charge interest, paid ≥ {{gate_speed_improvement}} sooner</span><span class="tag g2">G2 Adoption: {{target_y1}} paying, ≥ 70% retained</span><span class="tag g3">G3 Prevention groundwork (2029)</span></div>
 
 <!--
 Course content: Metrics and KPIs.
@@ -460,11 +466,11 @@ Here is the same year as a Now-Next-Later board. Each card is a product initiati
 
 Each card has two metrics: a leading one we see within weeks, and a lagging one that proves the outcome. For example, if at least 60% of new customers send their first reminder within a week, we expect at least half of all customers to charge interest, against {{ever_charge_share}} of Portuguese firms today. Where we have no baseline yet, like the court claim, we set the target after the first quarter instead of guessing.
 
-Now is specific and tests only the value hypothesis: charging interest and getting paid sooner. Next is broader: SAF-T import, accountants to reach customers like Ana, the basic risk check, and AI. The risk check has no 2027 key result, so it comes after the value test, still within 2027. The demo shows the Now column, plus a first look at the risk check. AI comes once we have a baseline from the templates, so we can prove it really helps. Later is deliberately open, so it has a metric but no target yet.
+Now is specific and tests only the value hypothesis: charging interest and getting paid sooner. Next is broader: SAF-T import, accountants to reach customers like Ana, the basic risk check, and AI. The {{firms_y1}} active Porto accounting firms are planned for {{mix_acc_y1}} of 2027 gross additions alongside {{mix_direct_y1}} direct sales (with zero API distribution in 2027)—not every Year 1 customer—and we reforecast productivity once the first {{reforecast_firms}} firms activate before expanding (see the acquisition funnel and accountant referral backups). The risk check has no 2027 key result, so it comes after the value test, still within 2027. The demo shows the Now column, plus a first look at the risk check. AI comes once we have a baseline from the templates, so we can prove it really helps. Later is deliberately open, so it has a metric but no target yet.
 
-The interviews have a clear pass line: at least 40% of owners would charge interest on one of their own overdue invoices. We ask about a real invoice, not a hypothetical one, because "would you?" gets polite yeses. 40% sits between the {{gate_charging_share}} gate on the Go/No-go slide and the 50% target on the Strategy slide, so the numbers line up. The interviews measure intent; the gate measures behaviour. If it fails, we don't keep pushing: the risk check moves from Next to Now, and we lead with prevention. That is what a continuous roadmap is for. The interviews also validate Ana, who is still a proto-persona.
+Pre-build discovery replaces stated intent with observed behavior before we commit production engineering. Previously, two of five owners saying they would charge interest cleared a 40% intent line. Now the PM and {{discovery_engineers}} engineer observe {{discovery_owners}} eligible Porto owners over Weeks 1–{{discovery_weeks}} (plus at most {{discovery_extension_weeks}} extra recruitment week if fewer than {{discovery_owners}} are observed; if still short, we report inconclusive evidence and investigate recruitment before authorizing substantial build). A qualified pilot prospect is counted once across channels: a Portuguese B2B service company in the pilot segment selling on terms, with at least one overdue invoice in the last {{prospect_overdue_window_days}} days and a consenting decision-maker. Each owner makes one independent decision on a real overdue invoice—choosing to send a reminder themselves, edit it or decline; we never send on their behalf (ADR-0001).
 
-If asked: we also ask whether owners would request a deposit from a high-risk client. It has no threshold; it tells us whether the prevention fallback holds.
+We record four outcomes separately: sent with statutory interest (tracking {{late_fee_eur}} fee uptake separately from interest uptake), sent without interest, declined with reasons, and unobservable cases. At least {{discovery_interest_sends}} actual sends with interest ({{discovery_interest_share}}) advances the recovery build and releases pilot GTM spend. If interest sends are below {{discovery_interest_sends}} but total sends are at least {{discovery_total_sends}}, owners are willing to remind but reluctant to charge, so we prioritize relationship-friendly reminders. Below {{discovery_total_sends}} total sends, we test prevention (e.g., risk checks and deposits) before committing to a pivot. These are pilot decisions, not population estimates, and remain separate from subsequent paid conversion, post-refund retention, payment-speed evidence and the Q4 2027 value gate. The sessions also validate Ana, who is still a proto-persona.
 -->
 
 ---
@@ -480,7 +486,7 @@ footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE s
   <div class="tree">
     <div class="ns"><b>Overall metric:</b> average days late, {{days_late}} → ≤ 10 by 2029</div>
     <div class="branches">
-      <div class="goal g1"><div class="goal-h">G1 Value</div>≥ 50% charge interest<br>paid ≥ 30% sooner<div class="chips"><span>Reminders</span><span>Court claim Ph. 1</span><span>SAF-T</span><span>AI reminders</span></div></div>
+      <div class="goal g1"><div class="goal-h">G1 Value</div>≥ {{strategy_charging_target}} charge interest<br>paid ≥ {{gate_speed_improvement}} sooner<div class="chips"><span>Reminders</span><span>Court claim Ph. 1</span><span>SAF-T</span><span>AI reminders</span></div></div>
       <div class="goal g2"><div class="goal-h">G2 Adoption</div>{{target_y1}} paying customers<br>≥ 70% retained at 6 months<div class="chips"><span>SAF-T</span><span>Accountants</span></div></div>
       <div class="goal g3 dashed"><div class="goal-h">G3 Prevention groundwork</div>for 2029: risk checks run and outcomes recorded<div class="chips"><span>Risk check</span><span>Outcome data</span></div></div>
     </div>
@@ -495,8 +501,8 @@ footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE s
     <div class="ice-row"><span>Accountants</span><div class="ice-bar next" style="width: 32%">160</div></div>
     <div class="ice-row"><span>AI reminders</span><div class="ice-bar next" style="width: 29%">144</div></div>
     <div class="ice-row"><span>Ph. 2 + outcomes</span><div class="ice-bar later" style="width: 11%">54</div></div>
-    <div class="ice-note">The riskiest assumption is tested first, whatever its score.</div>
-    <div class="gate-box"><b>Go/Kill · Q4 2027</b><br>&lt; {{gate_customers}} paying customers or &lt; {{gate_charging_share}} charging interest → kill or pivot</div>
+    <div class="ice-note">Pre-build discovery (Wks 1–{{discovery_weeks}}) runs before ICE-ranked build work.</div>
+    <div class="gate-box"><b>Go/Kill · Q4 2027 (floor + either route)</b><br>≥ {{gate_customers}} paying AND (≥ {{gate_charging_share}} eligible charge interest [n ≥ {{gate_min_eligible_customers}}] OR ≥ {{gate_speed_improvement}} faster payment [n ≥ {{gate_min_comparable_customers}}, {{gate_unpaid_days}}d unpaid flat/better])</div>
   </div>
 </div>
 
@@ -505,13 +511,13 @@ Course content: Vision, strategy and roadmap logic; Requirements and product sco
 
 Why this order? We scored each initiative with ICE: impact, confidence and ease. The class slides call it the quicker method for early-stage ideas, which suits a product with no usage data yet. The ranking matches the capacity split on the Budget slide.
 
-The one exception is our riskiest assumption, which we always test first. That is why the interviews start on day one.
+The one exception is our riskiest behavioral assumption, which we test before committing production engineering: the {{discovery_weeks}}-week, {{discovery_owners}}-owner real-invoice discovery runs first in Q1, before the ICE-ranked build begins.
 
 The goal tags on each card are the 2027 key results on the Strategy slide, so every initiative traces back to a target. Those targets feed our overall metric: cutting the average days late from {{days_late}} to 10 by 2029. We measure "paid sooner" against each customer's own invoice history, so the baseline is real, not a guess.
 
-And if we miss the gate at the end of 2027, we stop before spending on Year 2. Now the MVP demo shows the Now column live, plus a first look at the risk check.
+At Q4 2027, the gate requires at least {{gate_customers}} paying customers independently of both value routes, plus either the interest route (at least {{gate_charging_share}} of at least {{gate_min_eligible_customers}} eligible paying customers charging statutory interest at least once, keeping our {{strategy_charging_target}} Strategy aspiration separate) or the payment-speed route (at least {{gate_speed_improvement}} median days-late reduction across at least {{gate_min_comparable_customers}} comparable customers, with the {{gate_unpaid_days}}-day unpaid rate flat or improved). If we miss the Q4 2027 gate, we stop before Year 2; if we pass, we review scalable acquisition and retention at Q4 2028 before Year 3. Now the MVP demo shows the Now column live, plus a first look at the risk check.
 
-If asked how we scored, go to the backup slide "How we scored the initiatives".
+If asked how we scored, go to the backup slide "How we scored the initiatives". If asked for the Q1 discovery protocol or Q4 2027 gate sample minima and unpaid-rate safeguard, go to the backup slide "Q1 discovery protocol and Q4 2027 gate rules".
 -->
 
 ---
@@ -658,27 +664,43 @@ Not found: TOConline's reminder and interest features, Blue Screen's prices, Int
 -->
 
 ---
-class: backup
+class: backup benchmark
 graded: ["Product Investment Case · Market Opportunity"]
 course: ["MVP and product-market fit thinking"]
-footer: "Backup · Excl. VAT; Moloni checked 10 Dec, InvoiceXpress 5 Dec 2026 · {{late_fee_eur}}: DL 62/2013, art. 7.º · {{statutory_rate}}: 2H 2026 · Iberinform 2026."
+footer: "Backup · Pricing hypothesis (ADR-0005), not observed willingness to pay · Excl. VAT; Moloni 10 Dec, InvoiceXpress 5 Dec 2026 · {{late_fee_eur}}: DL 62/2013 art. 7.º · {{statutory_rate}}: 2H 2026 · Iberinform 2026 (interest only)."
 ---
 
 # Backup: does {{price_eur}} a month pay for itself for Ana?
 
-- **On top of Moloni, not instead of it:** we read her Moloni invoices. Moloni tracks debts, but sends no reminders and charges no interest.
-- **Reminders alone cost more elsewhere:** InvoiceXpress charges €29/month for collection alerts, with no interest, no {{late_fee_eur}} and no court claim.
-- **One late invoice pays for it:** the law grants {{late_fee_eur}} per late invoice, plus {{statutory_rate}} a year in interest. One {{late_fee_eur}} fee a month covers {{price_eur}} more than {{late_fee_covers_price}}.
-- **And if she won't charge it:** {{never_charge_share}} never do, to protect the relationship. The other half of the value is cash: our 2027 target is late invoices paid at least 30% sooner than in her own history.
+**{{price_eur}}/month ({{price_year_eur}}/year) is a pricing hypothesis:** on top of Moloni (InvoiceXpress alerts are €29/mo). Under DL 62/2013, an overdue B2B invoice is *eligible* for {{late_fee_eur}} (+ {{statutory_rate}}/yr interest), which is distinct from *charging* it and receiving *cash*. No fee-collection rate is inferred from Iberinform’s {{never_charge_share}} survey (interest only); {{late_invoices_per_month}} overdue invoice/month is an untested persona assumption.
+
+| Annual {{late_fee_eur}} fees actually collected | Cash received | Net vs {{price_year_eur}}/year | What has to justify the subscription |
+|---|---:|---:|---|
+| **Zero** (0 fees) | €0 | **{{fees_zero_net_eur}}** | Faster payment on overdue invoices (tracked separately) |
+| **Partial** ({{fees_below_break_even}} fees, one short) | {{fees_below_break_even_eur}} | **{{fees_below_break_even_net_eur}}** | Faster payment + partial fee receipts |
+| **Break-even** ({{fees_break_even}} fees) | {{fees_break_even_eur}} | **{{fees_break_even_net_eur}}** | Collected fees alone cover the year |
+
+- **Real paid offer & denominator (after Q1 discovery):** Offer {{price_eur}}/month (with one-time {{guarantee_months}}-month {{guarantee_refund_eur}} satisfaction refund regardless of collections) to unique qualified Porto B2B service firms (selling on terms, ≥ 1 overdue invoice in last {{qualification_overdue_days}} days, decision-maker evaluating, including owners who prefer friendly reminders; counted once across channels). Wait for **≥ {{pilot_min_offers}} unique eligible offers** with completed **{{pilot_offer_window_days}}-day** windows.
+- **Paid conversion rule (first payment within {{pilot_offer_window_days}} days):** **≥ {{pilot_continue_conversion}}** ({{pilot_continue_payments}}/{{pilot_min_offers}}) → continue · **{{pilot_investigate_conversion}}–&lt; {{pilot_continue_conversion}}** ({{pilot_investigate_payments}}–{{pilot_investigate_max_payments}}/{{pilot_min_offers}}) → investigate price, onboarding and value · **&lt; {{pilot_investigate_conversion}}** → reconsider proposition.
+- **Separate lifecycle & outcome tracking (mature cohorts only):** Report **offered**, **paid** ({{cac_eur}} gross vs {{retained_cac_eur}} retained CAC at {{claim_rate}} base refunds), **refunded** (ends subscription, separate from ordinary churn, one-time; return has no second guarantee or gross acquisition), **in refund window**, and **retained after expiry** (vs {{retention_target_6m}} 6-month target). Log **eligible invoices, fees requested and fee cash received** separately; track **days late on settled late invoices** and **30-day unpaid rate** independently.
+- **Price resistance vs weak value (never silently change {{price_eur}}):** *Price resistance* (repeat use + price objections) → test packaging or explicit ADR-0005 review; *weak value* (low repeat use, non-price objections, or &lt; {{pilot_investigate_conversion}} conversion) → fix workflow or pivot/stop.
 
 <!--
 Course content: MVP and product-market fit thinking.
 
-Only for Q&A. The first question an executive asks when they see {{price_euros}} next to Moloni's 8.33.
+Only for Q&A, answering why Ana would actually pay {{price_euros}} after the satisfaction guarantee expires, and whether an overdue invoice pays for the subscription if the client never pays the fee.
 
-Ana keeps Moloni: we are a layer on top of it. The nearest Portuguese price for reminders alone is InvoiceXpress's 29-euro plan, which has no interest, no {{late_fee_euros}} and no court claim. She has two or three clients who always pay late, so one {{late_fee}}-euro fee a month is realistic.
+Start by separating anchors from proof, and eligibility from cash. Ana keeps Moloni (we are a layer on top of it); InvoiceXpress charges 29 euros a month for reminders alone with no interest, no {{late_fee_euros}} fee and no court claim. An overdue B2B invoice does not by itself pay for the subscription: legal eligibility under DL 62/2013, deciding to charge the {{late_fee}}-euro fee, and actually receiving the cash are three separate steps. Only if clients pay {{fees_per_year}} fees in a year ({{fees_break_even_eur}}) do collected fees alone cover the {{price_year}}-euro subscription ({{fees_break_even_net_eur}}); {{fees_below_break_even_word}} collected fees ({{fees_below_break_even_eur}}) leave {{fees_below_break_even_net_eur}}, and zero collected fees leave {{fees_zero_net_eur}}. One overdue invoice a month is an untested proto-persona assumption, not a collection forecast, and Iberinform's {{never_charge_share}} figure measures statutory interest only, so we do not infer a fee collection rate from it. Still, scenarios only show margin and benchmarks only give anchors: {{price_eur}}/month is a pricing hypothesis to test in the proposed Porto pilot, not an observed result.
 
-Don't rest the case on the {{late_fee_euros}} alone: {{never_charge_share}} of firms never charge it. The cash-flow benefit, invoices paid sooner, is the 2027 key result on the Strategy slide.
+Who gets the offer and when: after Q1 discovery validates actual reminder sends on real overdue invoices, we make a real {{price_eur}}/month offer to unique qualified Porto B2B service firms — selling on terms, with at least one overdue invoice in the last {{qualification_overdue_days}} days and a decision-maker willing to evaluate, including owners who prefer friendly reminders without interest. Each prospect is counted once across channels (attributed to the first qualified channel within {{qualification_overdue_days}} days before payment). We wait for at least {{pilot_min_offers}} unique eligible offers with completed {{pilot_offer_window_days}}-day observation windows before judging paid conversion.
+
+Conversion thresholds: first payment within {{pilot_offer_window_days}} days of a qualified offer. At {{pilot_continue_conversion}} or more ({{pilot_continue_payments}} or more of {{pilot_min_offers}}), continue validation. Between {{pilot_investigate_conversion}} and {{pilot_continue_conversion}} ({{pilot_investigate_payments}} to {{pilot_investigate_max_payments}} of {{pilot_min_offers}}), investigate price, onboarding and perceived value. Below {{pilot_investigate_conversion}}, reconsider the proposition.
+
+Separate states and cohorts: we never mix offered, paid (gross acquisition), refunded, still inside the {{guarantee_months}}-month refund window, and retained after expiry (measured against the {{retention_target_6m}} six-month target). We compare only cohorts old enough to observe. A full {{guarantee_refund_eur}} refund applies regardless of collections, ends the subscription, and is tracked separately from ordinary churn so a customer cannot exit twice; returning later at {{price_eur}}/month gets no second guarantee and does not count as a second gross acquisition. We report CAC on both denominators: {{cac_eur}} target per gross acquisition, or {{retained_cac_exact_eur}} (about {{retained_cac_eur}}) per retained acquisition at the {{claim_rate}} base refund rate ({{claim_rate_best}} best, {{claim_rate_adverse}} adverse, {{claim_rate_stress}} stress). On planning funnel math: {{intro_to_offer_rate}} of qualified introductions reach an offer and {{pilot_continue_conversion}} pay ({{intro_to_paid_rate}} gross conversion, used for gross acquisition sizing), and {{non_refund_rate}} avoid a full refund, giving a {{combined_yield}} combined yield before ordinary churn.
+
+Keep fee receipts and realized-value outcomes separate: the pilot logs eligible overdue invoices, fees requested and fee cash actually received separately, and independently tracks payment delay among settled late invoices, the 30-day unpaid share and the overdue share (measured over {{outcome_history_months}} historical vs {{outcome_post_months}} post-adoption months, or after {{outcome_early_post_months}} months with {{outcome_min_late_invoices}} comparable late invoices) — separate from the paid conversion test and from satisfaction refund eligibility. The Q4 2027 gate definition is on the Go/No-go slide and its backup.
+
+Price resistance versus weak value: repeat use and recorded reasons for declining or refunding separate the two. If firms use the product repeatedly but cite price when declining or refunding, that is price resistance — we test packaging or open an explicit ADR-0005 price review rather than silently changing the list price. If repeat use is low, objections are non-price ("not urgent", "won't chase clients"), or conversion is below {{pilot_investigate_conversion}}, that is weak value or lack of demand — we fix onboarding/workflow or pivot/stop, because cutting price will not create demand.
 -->
 
 ---
@@ -696,7 +718,7 @@ footer: "Backup · INE, Empresas em Portugal 2024, p. 3 · DL 62/2013 covers tra
 
 **What would measure *q*:** a random sample of *sociedades* from a national register, stratified by sector and size: do you invoice other businesses, and on payment terms? Weighted to INE's mix, the yes-to-both share estimates *q* with a margin of error.
 
-**Why not the Porto interviews:** 5–10 firms, in one city, chosen rather than drawn, and chosen because they sell on credit. They test the problem, not how common it is.
+**Why not the Porto discovery:** {{discovery_owners}} eligible firms, in one city, chosen rather than drawn, and chosen because they sell on credit. They guide a pilot decision, not a population estimate.
 
 <!--
 Course content: Personas, segments and benchmark.
@@ -707,7 +729,7 @@ Two kinds of firm don't have our problem. A firm that sells only to consumers ha
 
 What would measure it: a random sample of sociedades drawn from a national register, stratified by sector and size, with two screening questions: do you invoice other businesses, and do you give them payment terms? Weight the answers to INE's sector and size mix, and the share that says yes to both estimates q, with a margin of error we can state.
 
-Why not use the Porto interviews: they are 5 to 10 firms we choose, not a random draw, all in one city, and we choose them because they already sell to businesses on credit. So by design nearly all of them qualify. They test whether the problem hurts; they cannot tell us what share of Portuguese firms have it.
+Why not use the Q1 Porto discovery: they are {{discovery_owners}} eligible firms we choose, not a random draw, all in one city, and we choose them because they already sell to businesses on credit with an overdue invoice in the last {{prospect_overdue_window_days}} days. So by design nearly all of them qualify. They guide a pilot decision; they are not a population estimate.
 -->
 
 ---
@@ -842,7 +864,7 @@ footer: "Backup · INE 2024, p. 3 · Informa D&B 2026, pp. 5–6 · Iberinform 2
 
 **Charging interest:** nationally, {{ever_charge_share}} ever charge it, because {{never_charge_share}} never do (Iberinform 2026).
 
-*At {{price_eur}}/month ({{price_year_eur}}/year). If the price changes, all the customer targets rescale.*
+*At {{price_eur}}/month ({{price_year_eur}}/year). If the price changes, all the customer targets rescale. Channel throughput, conversion and downside are on the next backup slide.*
 
 <!--
 Course content: Metrics and KPIs.
@@ -853,7 +875,85 @@ At {{price_euros}} a month, a customer pays {{price_year_eur}} a year. About {{t
 
 Retention, churn and CAC payback are common SaaS benchmarks. They are our assumptions, and we have no source for them.
 
-The price is the one on the Market Opportunity slide. If it changes, every customer target rescales.
+The price is the one on the Market Opportunity slide. If it changes, every customer target rescales. If asked how our channels reach {{target_y3}} paying customers or why accountants would refer without commission, go to the next two backup slides ("Backup: acquisition funnel to {{target_y3}} customers" and "Backup: why accountants refer without commission").
+-->
+
+---
+class: backup benchmark
+graded: ["Product Strategy (2-3 years)"]
+course: ["Metrics and KPIs"]
+footer: "Backup · Sourced: {{sociedades}} sociedades (INE 2024) · Planning assumptions (not observed results): mix, {{intro_to_offer_rate}}/{{offer_to_paid_rate}} conversion, {{claim_rate}} pilot refunds, partner ramps · Pilot validates before scaling."
+---
+
+# Backup: acquisition funnel to {{target_y3}} customers *(planning assumptions, not observed results)*
+
+| Backwards from target (36-month cohort model) | 2027 (Porto pilot) | 2028 (National) | 2029 (Scale) |
+|---|---|---|---|
+| **Opening + unique gross − losses (churn + refunds) = closing** | 0 + **{{new_customers_y1}}** − {{losses_y1}} ({{churned_y1}} + {{refunded_y1}}) = **{{target_y1}}** | {{target_y1}} + **{{new_customers_y2}}** − {{losses_y2}} ({{churned_y2}} + {{refunded_y2}}) = **{{target_y2}}** | {{target_y2}} + **{{new_customers_y3}}** − {{losses_y3}} ({{churned_y3}} + {{refunded_y3}}) = **{{target_y3}}** |
+| **Channel mix** (Direct / Accountants / Invoicing) | {{mix_direct_y1}} / {{mix_acc_y1}} / {{mix_inv_y1}} *(no API deals)* | {{mix_direct_y2}} / {{mix_acc_y2}} / {{mix_inv_y2}} (**{{mix_partner_y2}} partner**) | {{mix_direct_y3}} / {{mix_acc_y3}} / {{mix_inv_y3}} (**{{mix_partner_y3}} partner**) |
+| **Unique gross additions** (Direct / Acc. / Invoicing) | {{gross_direct_y1}} / {{gross_acc_y1}} / {{gross_inv_y1}} | {{gross_direct_y2}} / {{gross_acc_y2}} / {{gross_inv_y2}} | {{gross_direct_y3}} / {{gross_acc_y3}} / {{gross_inv_y3}} |
+| **Qualified leads / intros** (÷ {{intro_to_paid_rate}}: {{intro_to_offer_rate}} offer × {{offer_to_paid_rate}} paid) | {{leads_total_y1}} ({{leads_direct_y1}} dir. · {{intros_acc_y1}} acc.) | {{leads_total_y2}} ({{leads_direct_y2}} · {{intros_acc_y2}} · {{intros_inv_y2}}) | {{leads_total_y3}} ({{leads_direct_y3}} · {{intros_acc_y3}} · {{intros_inv_y3}}) |
+| **Active accounting firms** (firm-months) → **intros / firm-mo** | {{firms_y1}} (0/10/20/20 = {{firm_months_y1}} mo) → **{{acc_intros_per_firm_mo_y1}}** | {{firms_y2}} (linear = {{firm_months_y2}} mo) → **{{acc_intros_per_firm_mo_y2}}** | {{firms_y3}} (linear = {{firm_months_y3}} mo) → **{{acc_intros_per_firm_mo_y3}}** |
+| **Live invoicing tools** (live-months) → **intros / live-mo** | 0 (SAF-T import only) | 2 (Q2 + Q3 = {{inv_months_y2}} mo) → **{{inv_intros_per_mo_y2}}** | 2 (full year = {{inv_months_y3}} mo) → **{{inv_intros_per_mo_y3}}** |
+| **Acquisition spend** ({{cac_eur}} × gross; Y1 retained CAC) | {{acquisition_y1_eur_k}} ({{cac_retained_y1_eur}}/retained) | {{acquisition_y2_eur_k}} (≥ {{gate_y2_partner_share}} partner target met) | {{acquisition_y3_eur_k}} |
+
+- **Deduplication & refunds (modeling rules):** Count each prospect once across channels; attribute first payment to the first qualified channel within 90 days. Full refunds ({{claim_rate}} base, 3-month lag incl. {{refunded_y2}} Oct–Dec 2027 exits in Q1 2028) end the subscription separately from {{churn}} churn; returning customers are never counted as a second gross addition. Divide gross targets by {{intro_to_paid_rate}} only ({{intro_to_retained_rate}} retained yield after refunds).
+- **2028 downside (no backfill, no compression):** Delaying both integrations 6 months cuts {{delay_inv_unavail_months_y2}} of {{inv_months_y2}} live months → **−{{delay_gross_shortfall_y2}} gross** ({{delay_close_y2}} closing, {{delay_partner_share_y2}} partner). Adding a 50% accountant shock → **−{{downside_gross_shortfall_y2}} gross**, **{{downside_close_y2}} closing**, **{{downside_partner_share_y2}} partner** — misses both Q4 2028 gates (≥ {{gate_y2_customers}} customers, ≥ {{gate_y2_partner_share}} partner).
+- **Required throughput ≠ capacity evidence — Porto pilot must measure:** *Sourced:* {{sociedades}} *sociedades* (INE 2024). *Assumed:* mix, conversion, firm counts, un-signed 2028 APIs. *Pilot gates:* wait for ≥ {{pilot_min_offers}} completed offers (≥ {{offer_to_paid_rate}} continue, {{pilot_investigate_rate}}–24% investigate, &lt; {{pilot_investigate_rate}} reconsider); reforecast {{acc_intros_per_firm_mo_y1}} intros/firm-mo once the first 10 firms activate (≥ 1 qualified intro in 90 days) before expanding.
+
+<!--
+Course content: Metrics and KPIs.
+
+Only for Q&A, answering how we reach {{target_y3}} paying customers through channels we can actually access.
+
+Work backwards from the closing targets of {{target_y1}}, {{target_y2}} and {{target_y3}} using the 36-month monthly cohort model. Months 1 and 2 of 2027 have zero paying customers while discovery and launch run; months 3 to 12 ramp to {{target_y1}} (preserving the 120-customer annual average), and 2028 and 2029 grow linearly. Ordinary monthly churn of {{churn}} applies to opening customers not already slated for a full guarantee refund, so no customer exits twice. At the {{claim_rate}} base pilot refund rate ({{refund_best}} best, {{refund_adverse}} adverse, {{refund_stress}} stress), {{refunded_y1}} refunds occur in 2027 and {{refunded_y2}} year-crossing refunds from Oct–Dec 2027 cohorts occur in Q1 2028 ({{refunded_y1_cohort_total}} total). That requires {{new_customers_y1}}, {{new_customers_y2}} and {{new_customers_y3}} unique gross additions across 2027–2029.
+
+Every number in the table is a required planning throughput, not evidence of channel capacity. We split gross additions across direct, accounting firms and invoicing integrations as {{mix_direct_y1}}/{{mix_acc_y1}}/{{mix_inv_y1}} in 2027, {{mix_direct_y2}}/{{mix_acc_y2}}/{{mix_inv_y2}} in 2028 and {{mix_direct_y3}}/{{mix_acc_y3}}/{{mix_inv_y3}} in 2029. The first {{firms_y1}} Porto accounting firms do not deliver all {{target_y1}} Year 1 customers: they account for {{mix_acc_y1}} ({{gross_acc_y1}} gross additions), while direct sales deliver {{mix_direct_y1}} ({{gross_direct_y1}}) and invoicing APIs deliver zero in 2027 (SAF-T import needs no signed deal). In 2028 partners deliver {{mix_partner_y2}}, clearing the Strategy slide's ≥ {{gate_y2_partner_share}} partner target.
+
+To prevent double counting, a prospect is counted once across channels (Portuguese B2B service firm selling on terms, ≥ 1 overdue invoice in 90 days, willing decision-maker), and first payment is attributed to the first qualified channel within 90 days. Returning customers after a full refund can resubscribe at {{price_euros}} without a second guarantee and are never counted as a second gross addition. For conversion we assume {{intro_to_offer_rate}} of qualified introductions reach an eligible offer and {{offer_to_paid_rate}} of offers pay within 30 days ({{intro_to_paid_rate}} combined to gross; {{intro_to_retained_rate}} retained after {{claim_rate}} refunds). We divide gross requirements by {{intro_to_paid_rate}} only, because refunds are already replaced once in the cohort model.
+
+Active accounting firms ramp 0/10/20/20 by quarter in 2027 ({{firm_months_y1}} firm-months), then linearly from {{firms_y1}} to {{firms_y2}} in 2028 ({{firm_months_y2}} firm-months) and {{firms_y2}} to {{firms_y3}} in 2029 ({{firm_months_y3}} firm-months). That implies {{acc_intros_per_firm_mo_y1}}, {{acc_intros_per_firm_mo_y2}} and {{acc_intros_per_firm_mo_y3}} qualified introductions per active firm-month—an ambitious requirement we explicitly reforecast once the first 10 Porto firms activate, before expanding. An active firm is defined as one introducing at least one qualified prospect in the trailing 90 days. Invoicing integrations plan for Q2 and Q3 2028 ({{inv_months_y2}} live integration-months in 2028, {{inv_months_y3}} in 2029; no signed deals assumed), requiring {{inv_intros_per_mo_y2}} and {{inv_intros_per_mo_y3}} qualified introductions per live integration-month.
+
+Acquisition spend uses the same {{cac_euros}} incremental CAC per gross addition from 2027 onward: {{acquisition_y1_eur_k}} in 2027 ({{cac_retained_y1_eur}} per retained customer after refunds), {{acquisition_y2_eur_k}} in 2028 and {{acquisition_y3_eur_k}} in 2029.
+
+Downside without backfilling direct sales or compressing referrals: delaying each 2028 integration by six months removes {{delay_inv_unavail_months_y2}} of {{inv_months_y2}} live months (leaving only {{delay_inv_months_y2}} in Q4 2028), cutting gross additions by {{delay_gross_shortfall_y2}} and closing customers to {{delay_close_y2}} ({{delay_partner_share_y2}} partner share). Combining that delay with a 50% accountant productivity shock cuts gross additions by {{downside_gross_shortfall_y2}} to {{downside_gross_y2}}, leaving {{downside_close_y2}} closing customers and {{downside_partner_share_y2}} partner share—missing both Q4 2028 expansion gates (≥ {{gate_y2_customers}} customers and ≥ {{gate_y2_partner_share}} partner share) and triggering an investment review before scaling.
+
+What the Porto pilot must measure: wait for at least {{pilot_min_offers}} completed offers (30-day window) before judging conversion—≥ {{offer_to_paid_rate}} continues validation, {{pilot_investigate_rate}} to 24% investigates price, onboarding and value, and below {{pilot_investigate_rate}} reconsiders the proposition—and track firm enrollment, activation, unique qualified introductions, paid conversion and refunds separately.
+-->
+
+---
+class: backup benchmark
+graded: ["Product Strategy (2-3 years)", "Product Positioning"]
+course: ["Metrics and KPIs", "Personas, segments and benchmark"]
+footer: "Backup · Planning assumptions only, not observed pilot results; no signed partnerships · Recompute after monthly funding model (#137)."
+---
+
+# Backup: why accountants refer without commission
+
+- **No referral fee (€0):** keeps {{price_eur}}/mo economics intact. **Hypothesized benefit (unverified):** clients paid on time pay the accountant's own fees on time and need less ad-hoc chasing help. **Work asked:** flag overdue B2B clients during routine closing/VAT reviews and share an intro link; we handle demos, onboarding and support. **No signed agreements today:** all firms and invoicing integrations are planned channels.
+- **Definitions & measurement:** **Invited** (contacted) ≠ **Participating** (enrolled in portal) ≠ **Active** (≥ 1 unique qualified intro in trailing {{qualification_overdue_days}} days). **Qualified prospect** (counted once across channels): Portuguese B2B service firm in pilot segment selling on terms, ≥ 1 overdue invoice in last {{qualification_overdue_days}} days, decision-maker willing to evaluate. Track enrollment, activation, unique intros, eligible offers, first payments within {{pilot_offer_window_days}} days (gross acquisition; first-touch within {{qualification_overdue_days}} days), and refunds separately once (excluded from retained; CAC reported on both denominators). At **≥ {{pilot_min_offers}}** completed {{pilot_offer_window_days}}-day offer windows: **≥ {{pilot_continue_conversion}}** continue · **{{pilot_investigate_conversion}}–{{pilot_continue_conversion}}** investigate price/onboarding/value · **< {{pilot_investigate_conversion}}** reconsider proposition.
+
+| Year | Mix (Dir / Acct / Inv) | Acct gross add | Active firms (end) | Active firm-mo | Req. paid / fm | Req. intros / fm |
+|---|---|---|---|---|---|---|
+| **2027** | {{direct_share_y1}} / {{acct_share_y1}} / {{invoicing_share_y1}} | {{acct_gross_y1}} | {{active_firms_y1}} (Q1–Q4: 0/10/20/20) | {{active_firm_months_y1}} | {{acct_paid_per_fm_y1}} | **{{acct_intros_per_fm_y1}}** |
+| **2028** | {{direct_share_y2}} / {{acct_share_y2}} / {{invoicing_share_y2}} | {{acct_gross_y2}} | {{active_firms_y2}} (linear midpoint) | {{active_firm_months_y2}} | {{acct_paid_per_fm_y2}} | **{{acct_intros_per_fm_y2}}** |
+| **2029** | {{direct_share_y3}} / {{acct_share_y3}} / {{invoicing_share_y3}} | {{acct_gross_y3}} | {{active_firms_y3}} (linear midpoint) | {{active_firm_months_y3}} | {{acct_paid_per_fm_y3}} | **{{acct_intros_per_fm_y3}}** |
+
+- **Funnel assumptions & feasibility flag:** {{intro_to_offer_rate}} intro→offer × {{pilot_continue_conversion}} offer→paid = {{intro_to_paid_rate}} gross ({{combined_yield}} net after {{claim_rate}} base refunds, applied once in cohort model). {{acct_intros_per_fm_y1}} intros/firm-month is aggressive and unverified—flagged for target or channel revision.
+- **Reforecast at {{reforecast_firms}} active firms & weak-uptake plan:** once {{reforecast_firms}} firms activate (Q2 2027), reforecast before expanding: *observed paid/fm × remaining firm-months* (illustrative {{reforecast_share}}-of-plan check: {{reforecast_intros_per_fm_y1}} intros/fm → {{reforecast_paid_per_fm_y1}} paid/fm → {{reforecast_acct_gross_y1}} additions, a {{reforecast_shortfall_y1}} shortfall; not pilot data). On weak uptake or delay, do not compress referrals into fewer months or backfill with paid ads ({{paid_cac_low_eur}}–{{paid_cac_high_eur}} CAC > {{break_even_cac_eur}} break-even): lower targets, recruit more firms before scaling spend, or hold expansion until invoicing integrations launch—and enforce the {{gate_customers}}-customer Q4 Kill gate.
+
+<!--
+Course content: Metrics and KPIs; Personas, segments and benchmark.
+
+Only for Q&A. The Persona slide names the accountant as an unpaid channel; this slide states why they might refer, what we ask of them, how we test it in Porto, and what changes if uptake is weak.
+
+First, there is no referral fee: paying commission breaks our {{price_euros}}-a-month unit economics. The hypothesized benefit to the accountant is indirect and unverified: clients whose invoices get paid on time have healthier cash flow to pay the accountant's own fees on time and need less ad-hoc chasing or reconciliation help. The work asked of the firm is light: flag overdue B2B clients during routine closing or VAT reviews and share an introduction link. We handle demos, onboarding and customer support. No accounting firms or invoicing tools are signed today—every channel in the plan is a planned channel, not a signed agreement.
+
+Second, we separate three firm states so participation is not confused with results: invited firms (contacted), participating firms (enrolled in the pilot portal) and active firms (at least one unique qualified introduction in the trailing {{qualification_overdue_days}} days). A qualified pilot prospect is counted once across all channels: a Portuguese B2B service company in the pilot segment selling on terms, with at least one overdue invoice in the last {{qualification_overdue_days}} days and a decision-maker willing to evaluate the product. We track enrollment, activation, unique introductions, eligible offers, first payments within {{pilot_offer_window_days}} days of a qualified offer (gross acquisition, attributed to the first qualified channel within {{qualification_overdue_days}} days before payment), and refunds separately once, excluding full refunds from retained acquisitions and reporting CAC on both denominators. Before judging offer-to-paid conversion, we wait for at least {{pilot_min_offers}} unique eligible offers with completed {{pilot_offer_window_days}}-day windows: at {{pilot_continue_conversion}} or above we continue validation; from {{pilot_investigate_conversion}} to below {{pilot_continue_conversion}} we investigate price, onboarding and perceived value; below {{pilot_investigate_conversion}} we reconsider the proposition.
+
+Third, the table works backwards from the annual gross additions including churn replacements ({{new_customers_y1}}, {{new_customers_y2}} and {{new_customers_y3}}), split {{direct_share_y1}}/{{acct_share_y1}}/{{invoicing_share_y1}} in 2027, {{direct_share_y2}}/{{acct_share_y2}}/{{invoicing_share_y2}} in 2028 and {{direct_share_y3}}/{{acct_share_y3}}/{{invoicing_share_y3}} in 2029 across direct, accountants and invoicing integrations. That corrects any reading that {{active_firms_y1}} firms deliver every Year 1 customer: they are planned for {{acct_share_y1}} ({{acct_gross_y1}} gross additions), with direct sales covering {{direct_share_y1}}. Using 0/10/20/20 active firms by quarter in 2027 gives {{active_firm_months_y1}} active firm-months, and linear midpoint interpolation to {{active_firms_y2}} in 2028 and {{active_firms_y3}} in 2029 gives {{active_firm_months_y2}} and {{active_firm_months_y3}} firm-months. At the planning rates of {{intro_to_offer_rate}} intro-to-offer and {{pilot_continue_conversion}} offer-to-paid ({{intro_to_paid_rate}} gross; {{combined_yield}} net after {{claim_rate}} base refunds applied once in the cohort model), 2027 requires {{acct_intros_y1}} qualified introductions, or {{acct_intros_per_fm_y1}} per active firm-month ({{acct_paid_per_fm_y1}} paying per firm-month). These 2027 numbers are illustrative planning assumptions and will recompute once the monthly funding model (#137) updates Year 1 gross additions. {{acct_intros_per_fm_y1}} introductions per firm-month is aggressive and unverified, so we flag it explicitly for target or channel revision.
+
+Finally, once the first {{reforecast_firms}} firms activate in Q2 2027, we reforecast from observed productivity before expanding: observed paying customers per active firm-month times remaining active firm-months. As an illustrative sensitivity—not pilot results—if observed productivity is {{reforecast_share}} of plan ({{reforecast_intros_per_fm_y1}} intros and {{reforecast_paid_per_fm_y1}} paying per firm-month), 2027 accountant additions drop to {{reforecast_acct_gross_y1}}, a {{reforecast_shortfall_y1}}-customer shortfall. When uptake is weak or launches slip, we do not compress a year of referrals into fewer months or backfill missing customers with paid ads ({{paid_cac_low_eur}} to {{paid_cac_high_eur}} CAC is above the {{break_even_cac_eur}} break-even). Instead we lower customer targets, recruit more firms before scaling spend, or wait for invoicing-tool integrations in 2028, and enforce the {{gate_customers}}-customer Q4 Kill gate.
 -->
 
 ---
@@ -867,7 +967,7 @@ footer: "Backup · Lifecycle stages & PM role: Melegati & Neves 2026, Lecture 2,
 
 - **Stage now — Conception and creation** (moving into **Market introduction** in 2027): observable signals are no launch yet, a proto-persona (Ana), and an MVP on synthetic data.
 - **PM tasks we are doing (L2, slides 7–8):**
-  - *Conception and creation:* the Porto interviews are **early discovery**; the investment case is **opportunity evaluation**.
+  - *Conception and creation:* the Q1 {{discovery_owners}}-owner real-invoice discovery is **early discovery** (before production build); the investment case is **opportunity evaluation**.
   - *Market introduction (2027):* the Porto pilot is **validation with customers** (and testing the accountant channel).
 - **Requirements we put first now (L8, slide 22):** an exploratory, discovery-driven **MVP scope** — fixed rules and templates, no ML (ADR-0007) — to test the value hypothesis cheaply.
 - **What changes in later stages (L2, slides 9–10; L8, slide 22):**
@@ -880,7 +980,7 @@ Course content: Product role and lifecycle; Requirements and product scope.
 
 Only for Q&A, answering the lifecycle exercise from Lecture 8, slide 23.
 
-Today we are in Conception and creation (Lecture 2, slide 7): nothing is launched, Ana is a proto-persona, and the MVP runs on synthetic data. The PM tasks map directly: our Porto interviews are early discovery, the investment case is opportunity evaluation, and the 2027 Porto pilot is Market introduction — validation of the product with customers and testing the accountant channel (Lecture 2, slide 8).
+Today we are in Conception and creation (Lecture 2, slide 7): nothing is launched, Ana is a proto-persona, and the MVP runs on synthetic data. The PM tasks map directly: our Q1 {{discovery_owners}}-owner real-invoice observation is pre-build early discovery, the investment case is opportunity evaluation, and the 2027 Porto pilot is Market introduction — validation of the product with customers and testing the accountant channel (Lecture 2, slide 8).
 
 Following Lecture 8, slide 22, early stages call for exploratory, discovery-driven requirements and a tight MVP scope. That is why Phase 1 uses transparent rules and templates rather than ML (ADR-0007): we validate whether small businesses actually chase invoices and charge interest before investing in a model.
 
@@ -979,40 +1079,40 @@ course: []
 footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110 · Drivers: team assumptions (Budget, unit economics backup)."
 ---
 
-# Backup: 3-year scenarios and sensitivity
+# Backup: 3-year scenarios and sensitivity (36-month cash model)
 
-| Case | Key assumption | 2029 net | Peak funding | 2029 ARR |
+| Case | Key assumption | 2029 net | Peak funding (month) | 2029 ARR |
 |---|---|---|---|---|
-| **Best** | Faster partner attach: +{{best_uplift}} customers ({{best_target_y1}}, {{best_target_y2}}, {{best_target_y3}}) at {{price_eur}}/mo | {{best_net_y3_eur_k}} | {{best_peak_cash_eur_k}} | {{best_arr_y3_eur_m}} |
-| **Base** | {{price_eur}}/mo, accountant + 2 invoicing partners (3-yr cumulative: **{{net_total_eur_k}}**) | {{net_y3_eur_k}} | {{peak_cash_eur_k}} | {{arr_y3_eur_m}} |
-| **Worst (early stop)** | Misses Q4 2027 gate (< {{gate_customers}} paying or fails interest/speed value routes): stopped at Year 1 | — | {{cost_y1_eur_k}} (Y1 auth.) | — |
-| CAC {{high_cac_eur}} | Channel CAC above the {{cac_eur}} target | {{high_cac_net_y3_eur_k}} | {{high_cac_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
-| Churn {{high_churn}} | The LTV's {{lifetime_months}}-month lifetime, not {{churn}} | {{high_churn_net_y3_eur_k}} | {{high_churn_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
-| Price {{rejected_price_eur}} (rejected) | The price first proposed | {{rejected_price_net_y3_eur_k}} | {{rejected_price_peak_cash_eur_k}} | {{rejected_price_arr_y3_eur_m}} |
-| Satisfaction guarantee kept for all | Offered to every new customer from 2028, not only the pilot; {{claim_rate}} claim their {{guarantee_refund_eur}} back | {{guarantee_net_y3_eur_k}} | {{guarantee_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
+| **Best** | +{{best_uplift}} customers ({{best_target_y1}}, {{best_target_y2}}, {{best_target_y3}}) at {{price_eur}}/mo | {{best_net_y3_eur_k}} | {{best_peak_cash_eur_k}} ({{best_peak_cash_month_short}}) | {{best_arr_y3_eur_m}} |
+| **Base** | {{price_eur}}/mo, accountant + 2 invoicing partners (3-yr net: **{{net_total_eur_k}}**) | {{net_y3_eur_k}} | {{peak_cash_eur_k}} ({{peak_cash_month_short}}) | {{arr_y3_eur_m}} |
+| **Worst (stop Q4 2027)** | Fails Q4 2027 gate (< {{gate_customers}} paying or misses interest & speed routes) | — | {{cost_y1_eur_k}} Y1 auth | — |
+| **Pass 2027, stop Q4 2028** | Fails Q4 2028 CAC/retention review (e.g. {{high_cac_eur}} CAC): stopped before Y3 | — | {{stop_y2_base_cash_eur_k}}–{{stop_y2_high_cac_cash_eur_k}} (Y1–Y2) | — |
+| CAC {{high_cac_eur}} | Incremental CAC above the {{cac_eur}} target | {{high_cac_net_y3_eur_k}} | {{high_cac_peak_cash_eur_k}} ({{high_cac_peak_cash_month}}) | {{arr_y3_eur_m}} |
+| Churn {{high_churn}} | The LTV's {{lifetime_months}}-month lifetime, not {{churn}} | {{high_churn_net_y3_eur_k}} | {{high_churn_peak_cash_eur_k}} ({{high_churn_peak_cash_month}}) | {{arr_y3_eur_m}} |
+| Price {{rejected_price_eur}} (rejected) | The price first proposed (ADR-0005) | {{rejected_price_net_y3_eur_k}} | {{rejected_price_peak_cash_eur_k}} ({{rejected_price_peak_cash_month}}) | {{rejected_price_arr_y3_eur_m}} |
+| Guarantee kept ({{claim_rate}} / {{claim_rate_stress}}) | Extended from 2028; {{claim_rate}} base ({{claim_rate_stress}} stress) claim {{guarantee_refund_eur}} | {{guarantee_net_y3_eur_k}} ({{guarantee_stress_net_y3_eur_k}}) | {{guarantee_peak_cash_eur_k}} {{guarantee_peak_cash_month}} ({{guarantee_stress_peak_cash_eur_k}}) | {{arr_y3_eur_m}} |
 
-**How Years 2 and 3 are costed (base case)**
+**How all 3 years are costed (base case, summed from 36 months)**
 
-| Cost driver | 2028 | 2029 |
-|---|---|---|
-| Team ({{team_size}} people) + other fixed (legal specialist, base cloud) | {{team_eur_k}} + {{fixed_other_eur_k}} | {{team_eur_k}} + {{fixed_other_eur_k}} |
-| {{variable_cost_share}} of cash revenue (the {{gross_margin}} gross margin) | {{variable_y2_eur_k}} | {{variable_y3_eur_k}} |
-| {{cac_eur}} CAC × new customers (net new + {{churn}} monthly churn) | {{acquisition_y2_eur_k}} ({{new_customers_y2}}) | {{acquisition_y3_eur_k}} ({{new_customers_y3}}) |
-| **Total cost** | **{{cost_y2_eur_k}}** | **{{cost_y3_eur_m}}** |
+| Cost driver | 2027 | 2028 | 2029 |
+|---|---|---|---|
+| Fixed: team ({{team_eur_k}}) + cloud & legal ({{fixed_other_eur_k}}) + Y1 pilot admin ({{pilot_admin_eur_k}}) | {{fixed_y1_eur_k}} | {{fixed_y2_eur_k}} | {{fixed_y3_eur_k}} |
+| {{variable_cost_share}} variable ({{hosting_allowance_share}}/{{apis_allowance_share}}/{{support_allowance_share}}) + excess {{support_fte_step}} FTE support | {{variable_y1_eur_k}} + {{support_excess_y1_eur_k}} | {{variable_y2_eur_k}} + {{support_excess_y2_eur_k}} | {{variable_y3_eur_k}} + {{support_excess_y3_eur_k}} |
+| {{cac_eur}} CAC × gross adds + pilot refunds (3-mo lag) | {{acquisition_y1_eur_k}} ({{new_customers_y1}}) + {{pilot_refunds_y1_eur_k}} | {{acquisition_y2_eur_k}} ({{new_customers_y2}}) + {{pilot_refunds_cross_year_eur_k}} | {{acquisition_y3_eur_k}} ({{new_customers_y3}}) |
+| **Total cost** | **{{cost_y1_eur_k}}** | **{{cost_y2_eur_k}}** | **{{cost_y3_eur_m}}** |
 
 **Cash metrics & contingencies**
-- **Investment stays unrecovered in 2027–2029:** Monthly break-even ≈ {{monthly_break_even}} customers ({{break_even_month}} 2029); 2029 net {{net_y3_eur_k}}; cumulative cash **{{net_total_eur_k}}** (no post-2029 payback date promised); {{arr_y3_eur_m}} exit ARR is a run rate.
-- **Channel CAC & Q4 2028 review:** 2029 turns negative above ≈ {{break_even_cac_eur}} CAC (slow paid growth above ≈ {{cac_slowdown_eur}}). Any Q4 2028 gate miss suspends expansion for review/corrective plan; only no credible plan triggers managed wind-down.
-- **Episodic churn & partner delay:** Pre-deal risk checks build monthly habit; SAF-T PT file import mitigates Year 1 integration delay (ADR-0003).
+- **Unrecovered 3-yr deficit:** Break-even ≈ {{monthly_break_even}} ({{break_even_month}} 2029); Y3 net {{net_y3_eur_k}}; 3-yr cash **{{net_total_eur_k}}** (no post-2029 payback promised); {{arr_y3_eur_m}} ARR is a run rate.
+- **Channel CAC & Q4 2028 review:** 2029 turns negative above ≈ {{break_even_cac_eur}} CAC (slow paid growth above ≈ {{cac_slowdown_eur}}); any Q4 2028 miss suspends expansion for review/corrective plan, or triggers managed wind-down.
 
 <!--
 Only for Q&A. Shows the best, base, and worst scenarios required by Kittlaus & Fricker sec. 3.11.6, how sensitive 2029 is to each driver, and how the four cash metrics differ.
 
 In the base case, annual cash flows ({{net_y1_eur_k}}, {{net_y2_eur_k}}, {{net_y3_eur_k}}) sum before rounding to {{net_total_eur_k}}: the investment remains {{net_total_abs_eur_k}} unrecovered at end-2029. Monthly operating break-even is reached at about {{monthly_break_even}} customers around {{break_even_month}} 2029, 2029 annual cash flow is {{net_y3_eur_k}}, peak cumulative funding is {{peak_cash_eur_k}}, and {{arr_y3_eur_m}} exit ARR is an annualized run rate rather than cash or profit. We do not promise a payback date without modeled post-2029 assumptions.
 
-Years 2 and 3 are built from the deck's own drivers, so anyone can check them: multiply the {{cac_euros}} CAC by the new customers and add the team, the fixed costs and {{variable_cost_share}} of revenue. CAC is the most sensitive: at {{high_cac_euros}} 2029 ends at {{high_cac_net_y3_eur_k}}. At {{rejected_price_euros}}, the price first proposed, 2029 ends at {{rejected_price_net_y3_eur_k}}, which is why the price is {{price_euros}}. Keeping the satisfaction guarantee for every new customer from 2028, with {{claim_rate}} claiming their {{guarantee_refund_euros}} back, would also make 2029 negative ({{guarantee_net_y3_eur_k}}), unless it lowers CAC to about {{guarantee_cac_eur}}. That is why it continues past the 2027 pilot only if it lowers CAC by more than the refunds cost.
+All three years are built from the same 36-month monthly cohort drivers, so anyone can check them: multiply the {{cac_euros}} CAC by unique gross additions and add the team, the fixed costs, {{variable_cost_share}} of revenue, and pilot refunds (including {{pilot_refunds_cross_year_eur_k}} of Oct–Dec 2027 cohort refunds maturing in Q1 2028). Peak cumulative cash deficit is {{peak_cash_eur_k}} in {{peak_cash_month}}. CAC is the most sensitive: at {{high_cac_euros}} 2029 ends at {{high_cac_net_y3_eur_k}}. At {{rejected_price_euros}}, the price first proposed, 2029 ends at {{rejected_price_net_y3_eur_k}}, which is why the price is {{price_euros}}. Keeping the satisfaction guarantee for every new customer from 2028 cuts 2029 net to {{guarantee_net_y3_eur_k}} at the {{claim_rate}} base claim rate (requiring CAC to fall to about {{guarantee_cac_eur}} to pay for itself), turns 2029 negative at {{claim_rate_adverse}} adverse ({{guarantee_adverse_net_y3_eur_k}}), and drops to {{guarantee_stress_net_y3_eur_k}} at {{claim_rate_stress}} stress (peak cash {{guarantee_stress_peak_cash_eur_k}}). That is why the base policy does not extend it past the 2027 pilot unless it lowers CAC by more than the refunds cost.
 
-Staged funding caps downside while buying evidence: Year 1 authorization is {{cost_y1_eur_k}} to test the riskiest behavioral assumption in the proposed Porto pilot before funding Year 2 scale. If the pilot passes Q4 2027 (≥ {{gate_customers}} paying customers and either the interest or payment-speed value route) but misses any Q4 2028 expansion criterion (≥ {{gate_y2_customers}} customers, CAC ≤ {{gate_y2_cac_eur}}, churn ≤ {{gate_y2_churn}}, ≥ {{gate_y2_partner_share}} partner share, ≥ {{gate_y2_integrations}} live integration), expansion funding is suspended pending a review and corrective plan, and only the absence of a credible plan triggers a managed wind-down.
+The biggest risk is behavioral—that small firms refuse to remind clients or charge interest. We stage decisions at three gates: Q1 2027 (behavior before build: {{discovery_owners}} real-invoice owner observations over {{discovery_weeks}} weeks), Q4 2027 (customer value: {{gate_customers}} paying customers plus either the interest or payment-speed route, capping Year 1 gross spend at {{cost_y1_eur_k}}), and Q4 2028 (economically scalable acquisition and retention before Year 3: ≥ {{gate_y2_customers}} customers, CAC ≤ {{gate_y2_max_cac_eur}}, churn ≤ {{gate_y2_max_churn}}, ≥ {{gate_y2_partner_share}} partner share, ≥ {{gate_y2_min_integrations}} live integration). Any Q4 2028 miss suspends expansion pending a review and corrective plan, and only the absence of a credible plan triggers a managed wind-down; stopping before Year 3 avoids {{cost_y3_eur_m}} of Year 3 scale spend and caps cumulative net cash need at {{stop_y2_base_cash_eur_k}} in base volume or {{stop_y2_high_cac_cash_eur_k}} at {{high_cac_euros}} CAC (versus {{high_cac_peak_cash_eur_k}} if we kept spending through 2029).
 -->
 
 ---
@@ -1030,14 +1130,43 @@ footer: "Backup · ICE: Melegati & Neves 2026, Lecture 7, slide 24 · Scores 1�
 | Court claim Phase 1 | 7 | 7 | 7 | **343** | Closes the recovery chain; the MVP prints the data sheet |
 | Basic risk check | 6 | 6 | 7 | **252** | Groundwork for 2029, no 2027 key result, so Next; the MVP shows a first version |
 | SAF-T PT import | 7 | 6 | 5 | **210** | Gives the baseline for "paid sooner"; the MVP uses a sample |
-| Accountant portal | 8 | 5 | 4 | **160** | Reach for G2; needs the first 20 Porto accounting firms |
+| Accountant portal | 8 | 5 | 4 | **160** | Reach for G2; needs the first {{active_firms_y1}} Porto accounting firms (planned) |
 | AI-adapted reminders | 6 | 4 | 6 | **144** | Needs a template baseline first; A/B test |
 | Phase 2 + outcome data | 6 | 3 | 3 | **54** | Later: partners and data pipeline, least certain |
 
 <!--
 Course content: Requirements and product scope.
 
-Impact: how much the initiative moves its 2027 goal. Confidence: how much evidence we have today. Ease: the inverse of the effort for our 7-person team; the less work, the higher the score. The interviews are not scored: the riskiest assumption is always tested first.
+Impact: how much the initiative moves its 2027 goal. Confidence: how much evidence we have today. Ease: the inverse of the effort for our 7-person team; the less work, the higher the score. The Q1 pre-build discovery observation is not scored: the riskiest behavioral assumption is always tested before production build.
+-->
+
+---
+class: backup strategy
+graded: ["Annual roadmap (Now-Next-Later) · Continuous roadmap", "Success metrics per key initiative · Measuring success"]
+course: ["MVP and product-market fit thinking", "Metrics and KPIs"]
+footer: "Backup · Proposed pilot design (not observed results) · Self-service rule: ADR-0001 · Stage-gates: Q1 2027, Q4 2027, Q4 2028."
+---
+
+# Backup: Q1 discovery protocol and Q4 2027 gate rules
+
+**Q1 2027 pre-build discovery (proposed pilot — Weeks 1–{{discovery_weeks}}, +{{discovery_extension_weeks}} wk max)**
+- **Owner & resources:** PM + {{discovery_engineers}} engineer run discovery; remaining {{discovery_remaining_engineers}} engineers, architect & QA do feasibility, data access, compliance & prototypes. Substantial build & {{pilot_admin_eur_k}} pilot admin / {{acquisition_y1_eur_k}} acquisition spend wait for readout.
+- **Eligibility & protocol:** {{discovery_owners}} qualified Porto B2B service firms (on terms, ≥ 1 overdue invoice in last {{prospect_overdue_window_days}} days, consenting decision-maker, counted once across channels); 1 real overdue invoice decision each. Owner sends, edits or declines themselves; we never send on their behalf (ADR-0001).
+- **Separate outcomes & next step:** Track sent w/ interest (separating {{late_fee_eur}} fee vs statutory interest), sent w/o interest, declined (+ reasons) & unobservable. **≥ {{discovery_interest_sends}}** w/ interest ({{discovery_interest_share}}) → build recovery; else **≥ {{discovery_total_sends}}** total sends → relationship-friendly reminders; else test prevention before pivoting. **< {{discovery_owners}}** eligible → inconclusive; investigate recruitment. *Pilot decisions, not population estimates.*
+
+**Q4 2027 customer-value gate (mandatory floor + either value route)**
+- **Mandatory floor:** **≥ {{gate_customers}} paying customers** (non-bypassable by either route; refunded customers excluded).
+- **Route 1 · Interest:** **≥ {{gate_charging_share}}** of distinct paying customers with ≥ 1 eligible overdue invoice charge statutory interest at least once (**n ≥ {{gate_min_eligible_customers}}** eligible; report full paying population too; {{strategy_charging_target}} Strategy target stays separate).
+- **Route 2 · Payment speed:** **≥ {{gate_speed_improvement}}** median customer-level days-late reduction (**n ≥ {{gate_min_comparable_customers}}** comparable customers; {{gate_historical_months}} mo pre vs {{gate_post_adoption_months}} mo post, earliest {{gate_early_post_adoption_months}} mo & ≥ {{gate_min_late_invoices}} comparable late invoices/period; report exclusions; no causality claim) **AND {{gate_unpaid_days}}-day unpaid rate flat or improved**.
+
+<!--
+Course content: MVP and product-market fit thinking; Metrics and KPIs.
+
+Only for Q&A. This is a proposed pilot design; none of these targets are observed results.
+
+In Q1 2027, discovery precedes the build. Replacing the old 5–10 interview 40% intent test (where 2 of 5 saying yes passed) with {{discovery_owners}} eligible owner observations on real overdue invoices tests actual self-sent behavior before committing production engineering. Early Q1 discovery learning is kept strictly separate from subsequent paid conversion, post-refund retention, payment-speed evidence and the Q4 2027 value gate.
+
+At Q4 2027, the {{gate_customers}}-customer floor is tested independently of both value routes. For the interest route, example: 25 of 80 eligible customers among {{gate_customers}} paying passes at 31.25%; fewer than {{gate_min_eligible_customers}} eligible customers is inconclusive, leaving the speed route available. For the payment-speed route, we report three metrics on matched cohorts with adequate follow-up: payment delay among settled late invoices, the share of overdue invoices still unpaid after {{gate_unpaid_days}} days, and the share of all invoices becoming overdue. A faster settled cohort with a worse {{gate_unpaid_days}}-day unpaid rate fails the speed route. Fewer than {{gate_min_comparable_customers}} comparable customers is inconclusive, leaving the interest route available. Passing Q4 2027 advances to Year 2; Q4 2028 then reviews economically scalable acquisition and retention before Year 3.
 -->
 
 ---
@@ -1078,7 +1207,7 @@ footer: "Backup · Influence × interest map after Melegati & Neves 2026, Lectur
 | **Low influence** | **Monitor:** none | **Keep informed:** Operations & Customer Support (usability) |
 
 - **Keep satisfied:** Finance & Executive Leadership governs the Year 1 gate.
-- **Manage closely:** at the quarterly roadmap reviews. The Legal & Compliance team approves the launch and signs the partner-lawyer agreements that the court claim's Phase 2 depends on; Sales, Marketing & GTM recruits the first 20 Porto accounting firms; DevOps / Security runs the SAF-T PT ingestion and audit trails.
+- **Manage closely:** at the quarterly roadmap reviews. The Legal & Compliance team approves the launch and signs the partner-lawyer agreements that the court claim's Phase 2 depends on; Sales, Marketing & GTM recruits the first {{active_firms_y1}} Porto accounting firms (planned); DevOps / Security runs the SAF-T PT ingestion and audit trails.
 - **Keep informed:** Operations & Customer Support guides customers through the paper *injunção* filing.
 - In brackets, the product risk each one helps cover. The retained legal specialist is an outside paid specialist, not an internal stakeholder, so is not on the map.
 
