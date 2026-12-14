@@ -4,7 +4,7 @@ status: accepted
 
 # Self-service only: the customer always sends, the AI never negotiates on its own, and there is no success fee
 
-Under Lei 10/2024, negotiating to collect a debt is reserved to lawyers, *solicitadores* and *art. 9.º sociedades* when it is done in a third party's interest (art. 4.º n.º 5), and advertising it without that status is an offence (art. 12.º). A customer chasing its own invoices acts in its own interest, so the product stays legal only while the customer decides, approves, sends and signs every message. The AI drafts reminders and recommends the next step; it never negotiates with a client on its own.
+Under Lei 10/2024, negotiating to collect a debt is reserved to lawyers, *solicitadores* and *art. 9.º sociedades* when it is done in a third party's interest (art. 4.º n.º 5), and advertising it without that status is an offence (art. 12.º). A customer chasing its own invoices acts in its own interest, so the product stays legal only while the customer decides, approves, sends and signs every message. The AI drafts reminders and recommends the next step; it never negotiates with a client on its own. This rule applies from day one of Q1 discovery as well: during the 10-owner real-invoice observation, each owner chooses whether to send, edit or decline a reminder themselves; the team never sends on an owner's behalf.
 
 Pricing is one subscription, with the court claim pack included. No fee grows with the amounts recovered, because a cut of recovered amounts looks like third-party collection. The [2026-12-14 decision](../grilling/2026-12-14-pm-defense.md) makes the pilot refund independent of collections. The customer sends every message and the retained legal specialist reviews the offer before launch.
 

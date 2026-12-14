@@ -4,6 +4,8 @@ import { inputs } from './inputs.mjs'
 import {
   classifyPaidConversion,
   eur,
+  evaluateDiscoveryGate,
+  evaluateQ4Gate,
   fill,
   figures,
   passesPaymentSpeedRoute,
@@ -291,8 +293,167 @@ test('D37 payment-speed route rejects a faster settled cohort with a worse 30-da
   )
 })
 
-// Grilling record 2026-12-13-issue-63, decision 7: the Year-1 Go/Kill gate thresholds.
-test('the Year-1 Go/Kill gate thresholds', pinned({
+// Grilling record 2026-12-13-issue-63, decision 7, and issue #124 (D1, D2, D10, D11, D13, D15, D26, D27, D35, D36, D37).
+test('Q1 discovery and Q4 2027 gate figures', pinned({
+  discovery_owners: '10',
+  discovery_owners_word: 'ten',
+  discovery_interest_sends: '4',
+  discovery_interest_sends_word: 'four',
+  discovery_interest_share: '40%',
+  discovery_total_sends: '6',
+  discovery_total_sends_word: 'six',
+  discovery_weeks: '2',
+  discovery_weeks_word: 'two',
+  discovery_extension_weeks: '1',
+  discovery_extension_weeks_word: 'one',
+  discovery_max_weeks: '3',
+  discovery_engineers: '1',
+  discovery_remaining_engineers: '3',
+  prospect_overdue_window_days: '90',
   gate_customers: '150',
   gate_charging_share: '30%',
+  gate_speed_improvement: '30%',
+  gate_min_eligible_customers: '30',
+  gate_min_comparable_customers: '30',
+  gate_historical_months: '6',
+  gate_post_adoption_months: '6',
+  gate_early_post_adoption_months: '3',
+  gate_min_late_invoices: '5',
+  gate_unpaid_days: '30',
+  strategy_charging_target: '50%',
+  cost_y1_y2_eur_k: '€814k',
+  stop_y2_base_cash_eur_k: '€525k',
+  stop_y2_high_cac_cash_eur_k: '€588k',
 }))
+
+test('Q1 discovery decision rules (D1 and D11)', () => {
+  // Fewer than 10 eligible owners is inconclusive
+  assert.equal(evaluateDiscoveryGate({ eligibleOwners: 9, sentWithInterest: 5, sentWithoutInterest: 2 }).outcome, 'inconclusive')
+  // >= 4 actual sends with interest advances recovery
+  const advance = evaluateDiscoveryGate({ eligibleOwners: 10, sentWithInterest: 4, sentWithoutInterest: 0 })
+  assert.equal(advance.outcome, 'advance_recovery')
+  assert.equal(advance.interestRate, 0.4)
+  // < 4 with interest, >= 6 total sends prioritizes relationship-friendly reminders
+  const reminders = evaluateDiscoveryGate({ eligibleOwners: 10, sentWithInterest: 3, sentWithoutInterest: 3 })
+  assert.equal(reminders.outcome, 'relationship_reminders')
+  assert.equal(reminders.totalSendRate, 0.6)
+  // < 4 with interest and < 6 total sends investigates prevention before further development
+  const prevention = evaluateDiscoveryGate({ eligibleOwners: 10, sentWithInterest: 2, sentWithoutInterest: 3 })
+  assert.equal(prevention.outcome, 'investigate_prevention')
+  assert.equal(prevention.totalSendRate, 0.5)
+})
+
+test('Q4 2027 gate: 150-customer floor is mandatory independently of both value routes (D13, D27, D36)', () => {
+  // 149 paying customers fails even when both value routes pass
+  const belowFloor = evaluateQ4Gate({
+    payingCustomers: 149,
+    eligibleInterestCustomers: 80,
+    interestChargingCustomers: 30,
+    comparableSpeedCustomers: 40,
+    medianSpeedImprovement: 0.35,
+    preUnpaid30dRate: 0.2,
+    postUnpaid30dRate: 0.15,
+  })
+  assert.equal(belowFloor.floorPassed, false)
+  assert.equal(belowFloor.valuePassed, true)
+  assert.equal(belowFloor.pass, false)
+
+  // 150 paying customers with neither value route passing fails
+  const atFloorNoValue = evaluateQ4Gate({
+    payingCustomers: 150,
+    eligibleInterestCustomers: 80,
+    interestChargingCustomers: 20,
+    comparableSpeedCustomers: 40,
+    medianSpeedImprovement: 0.25,
+    preUnpaid30dRate: 0.2,
+    postUnpaid30dRate: 0.2,
+  })
+  assert.equal(atFloorNoValue.floorPassed, true)
+  assert.equal(atFloorNoValue.valuePassed, false)
+  assert.equal(atFloorNoValue.pass, false)
+})
+
+test('Q4 2027 gate: interest route sample minimum and D36 example (25 of 80 eligible among 150 paying)', () => {
+  // D36 example: 25 of 80 eligible among 150 paying passes at 31.25%
+  const example = evaluateQ4Gate({
+    payingCustomers: 150,
+    eligibleInterestCustomers: 80,
+    interestChargingCustomers: 25,
+    comparableSpeedCustomers: 20,
+    medianSpeedImprovement: 0.1,
+  })
+  assert.equal(example.interestRoute.status, 'pass')
+  assert.equal(example.interestRoute.share, 0.3125)
+  assert.equal(example.speedRoute.status, 'inconclusive')
+  assert.equal(example.pass, true)
+
+  // Fewer than 30 eligible customers is inconclusive, leaving the speed route available
+  const smallEligible = evaluateQ4Gate({
+    payingCustomers: 150,
+    eligibleInterestCustomers: 29,
+    interestChargingCustomers: 15,
+    comparableSpeedCustomers: 30,
+    medianSpeedImprovement: 0.3,
+    preUnpaid30dRate: 0.2,
+    postUnpaid30dRate: 0.2,
+  })
+  assert.equal(smallEligible.interestRoute.status, 'inconclusive')
+  assert.equal(smallEligible.speedRoute.status, 'pass')
+  assert.equal(smallEligible.pass, true)
+})
+
+test('Q4 2027 gate: payment-speed route tests 29 vs 30 customers, 30% equality, and D37 unpaid-rate safeguard', () => {
+  // 29 comparable customers is inconclusive even at >= 30% improvement
+  const n29 = evaluateQ4Gate({
+    payingCustomers: 150,
+    eligibleInterestCustomers: 20,
+    interestChargingCustomers: 10,
+    comparableSpeedCustomers: 29,
+    medianSpeedImprovement: 0.35,
+    preUnpaid30dRate: 0.2,
+    postUnpaid30dRate: 0.15,
+  })
+  assert.equal(n29.speedRoute.status, 'inconclusive')
+  assert.equal(n29.pass, false)
+
+  // 30 comparable customers at exact 30% equality with flat 30-day unpaid rate passes
+  const n30Exact = evaluateQ4Gate({
+    payingCustomers: 150,
+    eligibleInterestCustomers: 20,
+    interestChargingCustomers: 10,
+    comparableSpeedCustomers: 30,
+    medianSpeedImprovement: 0.3,
+    preUnpaid30dRate: 0.2,
+    postUnpaid30dRate: 0.2,
+  })
+  assert.equal(n30Exact.speedRoute.status, 'pass')
+  assert.equal(n30Exact.speedRoute.unpaidSafeguardPassed, true)
+  assert.equal(n30Exact.pass, true)
+
+  // Below 30% improvement fails even with 30 customers
+  const belowThreshold = evaluateQ4Gate({
+    payingCustomers: 150,
+    eligibleInterestCustomers: 20,
+    interestChargingCustomers: 10,
+    comparableSpeedCustomers: 30,
+    medianSpeedImprovement: 0.299,
+    preUnpaid30dRate: 0.2,
+    postUnpaid30dRate: 0.15,
+  })
+  assert.equal(belowThreshold.speedRoute.status, 'fail')
+  assert.equal(belowThreshold.pass, false)
+
+  // D37: a faster settled cohort with a worse 30-day unpaid rate MUST fail the speed route
+  const worseUnpaid = evaluateQ4Gate({
+    payingCustomers: 150,
+    eligibleInterestCustomers: 50,
+    interestChargingCustomers: 10, // interest route fails (20%)
+    comparableSpeedCustomers: 35,
+    medianSpeedImprovement: 0.4, // faster settled invoices
+    preUnpaid30dRate: 0.15,
+    postUnpaid30dRate: 0.18, // worse 30-day unpaid rate
+  })
+  assert.equal(worseUnpaid.speedRoute.unpaidSafeguardPassed, false)
+  assert.equal(worseUnpaid.speedRoute.status, 'fail')
+  assert.equal(worseUnpaid.pass, false)
+})

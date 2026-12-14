@@ -419,9 +419,38 @@ export const figures = {
   outcome_early_post_months: plain(inputs.outcomeEarlyPostMonths),
   outcome_min_late_invoices: plain(inputs.outcomeMinLateInvoices),
 
-  // Year-1 Go/Kill gate (Q4 2027)
+  // Q1 2027 pre-build discovery (D1, D2, D11, D15)
+  discovery_owners: plain(inputs.discoveryOwners),
+  discovery_owners_word: word(inputs.discoveryOwners),
+  discovery_interest_sends: plain(inputs.discoveryInterestSendsMin),
+  discovery_interest_sends_word: word(inputs.discoveryInterestSendsMin),
+  discovery_interest_share: pct(inputs.discoveryInterestSendsMin / inputs.discoveryOwners),
+  discovery_total_sends: plain(inputs.discoveryTotalSendsMin),
+  discovery_total_sends_word: word(inputs.discoveryTotalSendsMin),
+  discovery_weeks: plain(inputs.discoveryWeeks),
+  discovery_weeks_word: word(inputs.discoveryWeeks),
+  discovery_extension_weeks: plain(inputs.discoveryExtensionWeeks),
+  discovery_extension_weeks_word: word(inputs.discoveryExtensionWeeks),
+  discovery_max_weeks: plain(inputs.discoveryWeeks + inputs.discoveryExtensionWeeks),
+  discovery_engineers: plain(inputs.discoveryEngineers),
+  discovery_remaining_engineers: plain(inputs.team.engineer.count - inputs.discoveryEngineers),
+  prospect_overdue_window_days: plain(inputs.prospectOverdueWindowDays),
+
+  // Year-1 Go/Kill gate (Q4 2027) and Q4 2028 stage-gate scenarios (D10, D13, D26, D27, D35, D36, D37)
   gate_customers: plain(inputs.gateCustomers),
   gate_charging_share: pct(inputs.gateChargingShare),
+  gate_speed_improvement: pct(inputs.gateSpeedImprovement),
+  gate_min_eligible_customers: plain(inputs.gateMinEligibleCustomers),
+  gate_min_comparable_customers: plain(inputs.gateMinComparableCustomers),
+  gate_historical_months: plain(inputs.gateHistoricalMonths),
+  gate_post_adoption_months: plain(inputs.gatePostAdoptionMonths),
+  gate_early_post_adoption_months: plain(inputs.gateEarlyPostAdoptionMonths),
+  gate_min_late_invoices: plain(inputs.gateMinLateInvoicesPerPeriod),
+  gate_unpaid_days: plain(inputs.gateUnpaidSafeguardDays),
+  strategy_charging_target: pct(inputs.strategyChargingTarget),
+  cost_y1_y2_eur_k: eurK(base.costs[0] + base.costs[1]),
+  stop_y2_base_cash_eur_k: eurK(-(base.net[0] + base.net[1])),
+  stop_y2_high_cac_cash_eur_k: eurK(-(sensitivity.highCac.net[0] + sensitivity.highCac.net[1])),
 
   // The report's worked calculations: unrounded steps and the best case year by year
   tam_eur: eur(tam),
@@ -462,4 +491,78 @@ export function fill(text) {
     if (!Object.hasOwn(figures, name)) throw new Error(`Unknown figure placeholder {{${name}}}: add it to model/figures.mjs`)
     return figures[name]
   })
+}
+
+/**
+ * Evaluates the Q1 2027 pre-build discovery readout (issue #124, D1 and D11).
+ * One real overdue invoice decision per eligible owner; owners send or decline themselves.
+ */
+export function evaluateDiscoveryGate({ eligibleOwners, sentWithInterest, sentWithoutInterest }) {
+  if (eligibleOwners < inputs.discoveryOwners) {
+    return { outcome: 'inconclusive', reason: 'insufficient_eligible_owners' }
+  }
+  if (sentWithInterest >= inputs.discoveryInterestSendsMin) {
+    return { outcome: 'advance_recovery', interestRate: sentWithInterest / eligibleOwners }
+  }
+  const totalSent = sentWithInterest + sentWithoutInterest
+  if (totalSent >= inputs.discoveryTotalSendsMin) {
+    return { outcome: 'relationship_reminders', totalSendRate: totalSent / eligibleOwners }
+  }
+  return { outcome: 'investigate_prevention', totalSendRate: totalSent / eligibleOwners }
+}
+
+/**
+ * Evaluates the Q4 2027 customer-value gate (issue #124, D13, D27, D36 and D37).
+ * Requires >= 150 paying customers AND at least one passing value route:
+ *  - Interest route: >= 30 eligible paying customers AND >= 30% charging statutory interest at least once.
+ *  - Payment-speed route: >= 30 comparable customers AND median days-late improvement >= 30%
+ *    AND the 30-day unpaid rate stays flat or improves (postUnpaid30dRate <= preUnpaid30dRate).
+ */
+export function evaluateQ4Gate({
+  payingCustomers,
+  eligibleInterestCustomers = 0,
+  interestChargingCustomers = 0,
+  comparableSpeedCustomers = 0,
+  medianSpeedImprovement = 0,
+  preUnpaid30dRate = 0,
+  postUnpaid30dRate = 0,
+}) {
+  const floorPassed = payingCustomers >= inputs.gateCustomers
+
+  let interestRoute
+  if (eligibleInterestCustomers < inputs.gateMinEligibleCustomers) {
+    interestRoute = {
+      status: 'inconclusive',
+      share: eligibleInterestCustomers > 0 ? interestChargingCustomers / eligibleInterestCustomers : 0,
+    }
+  } else {
+    const share = interestChargingCustomers / eligibleInterestCustomers
+    interestRoute = { status: share >= inputs.gateChargingShare ? 'pass' : 'fail', share }
+  }
+
+  let speedRoute
+  const unpaidSafeguardPassed = postUnpaid30dRate <= preUnpaid30dRate
+  if (comparableSpeedCustomers < inputs.gateMinComparableCustomers) {
+    speedRoute = {
+      status: 'inconclusive',
+      medianImprovement: medianSpeedImprovement,
+      unpaidSafeguardPassed,
+    }
+  } else {
+    const speedPassed = medianSpeedImprovement >= inputs.gateSpeedImprovement && unpaidSafeguardPassed
+    speedRoute = {
+      status: speedPassed ? 'pass' : 'fail',
+      medianImprovement: medianSpeedImprovement,
+      unpaidSafeguardPassed,
+    }
+  }
+
+  const valuePassed = interestRoute.status === 'pass' || speedRoute.status === 'pass'
+  return {
+    pass: floorPassed && valuePassed,
+    floorPassed,
+    valuePassed,
+    interestRoute,
+    speedRoute,
+  }
 }
