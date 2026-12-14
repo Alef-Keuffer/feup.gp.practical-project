@@ -1210,6 +1210,9 @@ export const figures = {
   sam_eur_m: eurM(sam, 0),
   // The SAM narrowed to firms that sell to businesses on credit is that share × SAM; per 10 points of share:
   sam_per_10pts_eur_m: eurM(sam / 10, 0),
+  // The Market slide's bars at true scale, each a share of the TAM bar's length.
+  sam_bar_pct: pct(sam / tam, 2),
+  som_bar_pct: pct(base.arr[2] / tam, 2),
   target_y3_share: pct(inputs.targets[2] / inputs.sociedades, 1),
   late_fee_eur: eur(inputs.lateFee),
   late_fee: plain(inputs.lateFee),

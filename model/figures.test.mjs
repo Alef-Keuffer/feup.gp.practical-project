@@ -76,6 +76,8 @@ test('market sizing: TAM, SAM, SOM and the late-payment cost', pinned({
   late_interest_eur_m: '€370 M',
   fees_per_year: 'six',
   late_fee_covers_price: 'twice',
+  sam_bar_pct: '33.75%',
+  som_bar_pct: '0.51%',
 }))
 
 test('the base-case yearly table', pinned({
