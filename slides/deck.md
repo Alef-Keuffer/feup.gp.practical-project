@@ -128,25 +128,25 @@ footer: "Direct and indirect competition, key strengths, differentiators after M
 
 | | **Before the deal** | **After the due date** | **Both: from the quote to the court** |
 |---|---|---|---|
-| **Small businesses, self-service** | Risk reports | Doing nothing · Invoicing tools (*threat and partner*) | **Us** |
+| **Small businesses, self-service** | Risk reports | Spreadsheet, email or delay · Invoicing tools | **Us** |
 | **Large creditors, quotes and lawyers** | | Dunning software · Collection agencies, law firms | |
 
-| **Differentiators:** why Ana picks us | **Key strengths:** why it lasts |
+| **Differentiators:** why Ana picks us | **What could help us compete over time** |
 |---|---|
-| The whole chain, from her own invoices: risk check, reminders, legal interest and {{late_fee_eur}} fee per late invoice, prefilled court claim (*injunção*) | **Outcome data** (from 2029) that compounds: more customers, better recommended actions |
+| The whole chain, from her own invoices: risk check, reminders, legal interest and {{late_fee_eur}} fee per late invoice, prefilled court claim (*injunção*) | **Outcome data:** test whether linking actions to payment dates improves recommendations by 2029 |
 | A recommended action (deposit, shorter terms, contract clause), not a bare risk report | **Distribution:** through the accountants Ana already uses (2027); inside the invoicing tools (to build, 2028) |
 | Built for Portuguese law and Portuguese invoicing tools | **Legal to sell as software:** the customer sends every message (no collection licence); recommended actions and, from 2029, risk levels for companies (*sociedades*) only (no personal credit scores) |
 
 <!--
 Course content: Personas, segments and benchmark.
 
-Start with the map. Each product covers one side of the problem: risk reports, such as eInforma and Iberinform, tell you before the deal who is risky; invoicing tools such as Moloni, InvoiceXpress and Sage 50, dunning software such as Chaser and Upflow, and collection agencies and law firms such as Intrum and Atradius act after the due date. The most common alternative is doing nothing, which is why {{never_charge_share}} of firms never charge the interest. None of the 13 products and services we checked on 5 December 2026, plus the free injunção templates, covers both sides for a small business. Two cells on the benchmark say not found or not checked, so we say "we checked", not "nobody".
+Start with the map. Each product covers one side of the problem: risk reports, such as eInforma and Iberinform, tell you before the deal who is risky; invoicing tools such as Moloni, InvoiceXpress and Sage 50, dunning software such as Chaser and Upflow, and collection agencies and law firms such as Intrum and Atradius act after the due date. Our first competitor is Ana’s current routine. The fact that {{never_charge_share}} of firms never charge interest does not tell us how many send reminders. None of the 13 products and services we checked on 5 December 2026, plus the free injunção templates, covers both sides for a small business. Two cells on the benchmark say not found or not checked, so we say "we checked", not "nobody".
 
-Invoicing tools are both the biggest threat and our channel: we read their invoices and sell through them.
+Invoicing tools are the biggest competitive threat and a potential distribution channel.
 
 The differentiators are why Ana picks us: the whole chain in one place, a recommended action rather than a bare report, and Portuguese law built in. Price is not one of them.
 
-The key strengths are why it lasts. Be honest if asked, and give the stages from the Strategy slide. 2027 ships recovery plus a basic risk check on public data, so the differentiator is visible from the start; we read each customer's invoice history from a SAF-T import and sell directly and through accountants. Distribution inside the invoicing tools is the 2028 stage: there is no partnership signed yet, and the SAF-T import needs none. The recommended action that learns from outcome data is the 2029 stage: invoices where it was followed are at least 40% less likely to go more than 30 days late. Outcome data is thin at launch. The legal design can be copied by anyone; it is a strength only because it is already built in. The statutes behind it: Lei 10/2024 (debt collection) and the GDPR (ADR-0001 and ADR-0002).
+These are hypotheses about future advantages. Be honest if asked, and give the stages from the Strategy slide. 2027 ships recovery plus a basic risk check on public data, with recovery first and the check in Q2–Q3; we read each customer's invoice history from a SAF-T import and sell directly and through accountants. Distribution inside the invoicing tools is the 2028 stage: there is no partnership signed yet, and the SAF-T import needs none. The recommended action that learns from outcome data is the 2029 stage: invoices where it was followed are at least 40% less likely to go more than 30 days late. Outcome data is thin at launch. The legal design can be copied by anyone; it is a strength only because it is already built in. The statutes behind it: Lei 10/2024 (debt collection) and the GDPR (ADR-0001 and ADR-0002).
 
 If asked about a product we don't show, go to the benchmark backup slide: it also lists an Odoo module that calculates the interest and free injunção templates. Each covers one piece of the chain. If asked whether Moloni will copy us, or why not just buy a 30-euro risk report, go to those backup slides.
 -->
@@ -683,28 +683,49 @@ course: ["Personas, segments and benchmark"]
 footer: "Backup · ADR-0003, integrate with invoicing tools."
 ---
 
-# Backup: why won't Moloni copy us?
+# Backup: why pay extra if Moloni can copy us?
 
-**What they could copy:** reminders. InvoiceXpress and Sage 50 already send them.
+**Ana keeps Moloni.** When a client pays late, she can calculate interest, approve a reminder and prepare an *injunção* from the same invoice.
 
-**What they can't copy quickly**
+**Moloni could copy every step.** It already has the invoices and the customer relationship. Our initial advantage depends on making follow-up easier than Ana’s current routine.
 
-- **2027: speed and the integration.** We ship first and read their SAF-T export. No partnership is signed yet.
-- **Outcome data (2029):** they know when an invoice was paid, not what made it paid.
-- **Focus:** an €8.33/month invoicing tool has little reason to build recovery and court workflows for the minority of its users who chase late invoices.
-
-**Why it matters less:** we integrate with them and sell through them, which makes them our channel and a possible acquirer.
+- **2027** · A SAF-T import lets Ana bring invoice history without a partnership.
+- **2028** · We aim to distribute through invoicing tools. No deal is signed.
+- **2029** · Test whether linking actions to payment dates improves recommendations enough to keep customers.
 
 <!--
 Course content: Personas, segments and benchmark.
 
-Only for Q&A. Invoicing tools are the biggest threat: they own the customer and the invoice data, and two of them already send reminders. They could copy that layer quickly.
+A reminder alone is a weak reason to subscribe. InvoiceXpress and Sage 50 already send reminders. An Odoo module calculates interest and the {{late_fee_euros}}, and the court forms are free. The reason to try us is the work Ana can complete in one place. We have no durable barrier to copying at launch.
 
-Be honest: the interest calculation and the injunção form are easy to copy. An Odoo module already does the interest and the {{late_fee_euros}}, and the forms are free. What we sell is all the pieces in one chain, which is differentiator 1. The defence is focus and, from 2029, the outcome data: they know when an invoice was paid, not what made it paid. In 2027, before that data exists, the defence is speed and the integration with their tools.
+Payment dates alone cannot tell us which action helped. Recording the action and the result gives us a hypothesis to test. Customers who ask for deposits may already face different risks, so an association alone cannot establish cause.
 
-If asked how much outcome data there is: by the end of 2027, {{target_y1}} customers with about {{late_invoices_per_month}} late invoice a month each, as on Ana's backup, give about {{outcomes_y1}} outcomes a year ({{target_y1}} customers × 12 months). We start recording outcomes only in the last quarter, so 2027 itself records a fraction of that. That is thin in 2027; the 2027 defence is speed and the integration; the data moat starts in 2028, when {{target_y2}} customers give about {{outcomes_y2}} a year.
+If asked how much outcome data there is: by the end of 2027, {{target_y1}} customers with about {{late_invoices_per_month}} late invoice a month each, as on Ana's backup, give about {{outcomes_y1}} outcomes a year ({{target_y1}} customers × 12 months). We start recording outcomes only in the last quarter, so 2027 itself records a fraction of that. At {{target_y2}} customers in 2028 the same assumption gives about {{outcomes_y2}} outcomes a year. Any advantage depends on data quality and better decisions.
 
 That is why we integrate with them, first by importing the SAF-T export and later through their APIs, and sell through them and through accountants. A tool that adds us gives its customers a reason to stay, and a tool that buys us gets the outcome data. This decision is ADR-0003.
+-->
+
+---
+class: backup
+graded: ["Product Positioning"]
+course: ["Personas, segments and benchmark"]
+footer: "Backup · Ana’s routine is a hypothesis for the Porto pilot."
+---
+
+# Backup: why change how Ana works?
+
+**Who do we compete with first?** Ana tracks invoices in a spreadsheet and emails when she remembers. Keeping that routine costs her no extra subscription. Moloni is the bigger threat if it adds the same workflow.
+
+**Why pay if ChatGPT can draft the email?** For one email, Ana may prefer ChatGPT. For repeated cases, she can reuse the invoice details for the interest calculation, her reminder and the court form. The pilot must show that she comes back and pays.
+
+**Why start with recovery?** An overdue invoice lets us observe whether Ana sends a reminder and when the client pays. Prevention takes a new deal and a payment deadline to observe. We add a basic risk check in Q2–Q3 to help Ana choose terms for the next deal.
+
+<!--
+Course content: Personas, segments and benchmark.
+
+Ask what Ana did with her last overdue invoice. A spreadsheet, a draft email and postponing the conversation are all alternatives. If she needs only occasional writing help, we have a weak subscription case.
+
+The demo illustrates both stages with synthetic data. The Q1 pilot focuses on recovery. We can test that workflow with a template before spending on AI tone adaptation. By the next quote, the same customer can use payment history to decide whether to ask for a deposit. The roadmap postpones recommendations learned from outcomes until we can test them.
 -->
 
 ---
