@@ -18,7 +18,6 @@ export const EXEMPT = [
   'Our 2027 beachhead customer: Ana, who runs a small B2B services firm, uses the product and pays for it.', // Ana
   'None of the products we checked covers both before the deal and after the due date for small businesses.', // Benchmark
   'The MVP runs the whole flow today: risk check, overdue invoice, reminder and court-claim sheet.', // MVP
-  'A {{sam_eur_m}} serviceable market in Portugal; at {{price_eur}}/month, {{fees_per_year}} collected {{late_fee_eur}} fees cover a year.', // Market
   'In 2027 we prove the value in Porto, then remove friction, then lay the groundwork for prevention.', // Roadmap
   'Every initiative solves a problem and carries a metric tied to a 2027 goal.', // Success metrics
   'ICE sets the order; the 2027 goals and the Q4 gate tell us whether to go on.', // ICE

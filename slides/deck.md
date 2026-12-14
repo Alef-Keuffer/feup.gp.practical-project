@@ -209,32 +209,35 @@ We checked the injunção sheet against the official form in Portaria 21/2020: i
 -->
 
 ---
-class: strategy
+class: market
 graded: ["Product Investment Case · Market Opportunity"]
 course: ["Personas, segments and benchmark"]
-footer: "INE, Empresas em Portugal 2024, p. 3 · {{late_fee_eur}} per late invoice: DL 62/2013, art. 7.º · Competitor prices: benchmark backup (Positioning)."
+footer: "INE, Empresas em Portugal 2024, p. 3 · {{late_fee_eur}} per late invoice: DL 62/2013, art. 7.º · Price: a hypothesis (ADR-0005) · Backup: \"how we charge\"."
 ---
 
 # A {{sam_eur_m}} serviceable market in Portugal; at {{price_eur}}/month, {{fees_per_year}} collected {{late_fee_eur}} fees cover a year.
 
-**Market sizing (at {{price_eur}}/month = {{price_year_eur}}/year)**
-- **TAM — {{tam_eur_m}}/year (upper bound):** all {{enterprises}} non-financial enterprises in Portugal ({{sociedades}} *sociedades* + {{sole_traders}} sole traders, INE 2024).
-- **SAM — {{sam_eur_m}}/year (upper bound):** all {{sociedades}} *sociedades*, nationally: the kind of firm we serve from 2028. The share that sells to businesses on credit is not yet measured.
-- **SOM (2029) — {{arr_y3_eur_m}} ARR:** {{target_y3}} paying customers (≈ {{target_y3_share}} of *sociedades*), starting from {{target_y1}} small B2B service firms in Porto in 2027 (the beachhead).
-
-**Monetization (self-service only, no success fee — ADR-0001)**
-- **One subscription (pricing hypothesis):** **{{price_eur}}/month ({{price_year_eur}}/year)**: risk checks (capped per month), reminders, legal interest and {{late_fee_eur}} fee, and the prefilled court claim (*injunção*) pack, all included.
-- **Satisfaction guarantee (2027 Porto pilot):** “Unhappy after {{guarantee_months}} months? Ask for your {{guarantee_refund_eur}} back.” One-time refund; pilot tests willingness to pay across ≥ {{pilot_min_offers}} qualified offers.
-- **Through invoicing platforms (2028, unsigned hypothesis):** same {{price_eur}}/month; the platform keeps {{commission_15_rate}} of the first year's payments for promoting us.
-- **Contested claims (Phase 2):** handed to a partner lawyer or court agent (*solicitador*); the customer pays them directly.
-- **Why pay monthly?** Ana checks new clients and tracks invoices; if collected, {{fees_per_year}} {{late_fee_eur}} fees cover a year, otherwise value rests on faster payment.
+<div class="sizing">
+<div class="bars">
+<div class="bar-row"><p class="bar-name"><b>TAM</b> {{tam_eur_m}} a year</p><div class="bar tam" style="width: 100%"></div><p class="bar-note">All {{enterprises}} enterprises in Portugal</p></div>
+<div class="bar-row"><p class="bar-name"><b>SAM</b> {{sam_eur_m}} a year</p><div class="bar sam" style="width: {{sam_bar_pct}}"></div><p class="bar-note">All {{sociedades}} <em>sociedades</em>, our market from 2028</p></div>
+<div class="bar-row ours"><p class="bar-name"><b>SOM</b> {{arr_y3_eur_m}} ARR in 2029</p><div class="bar som" style="width: {{som_bar_pct}}"></div><p class="bar-note">Our target: {{target_y3}} paying customers, {{target_y3_share}} of <em>sociedades</em></p></div>
+</div>
+<div class="price">
+<p class="eq-name">A year of our subscription</p>
+<p class="year-price">{{price_eur}} × 12 = {{price_year_eur}}</p>
+<p class="approx">≈</p>
+<div class="fees"><Stamp v-for="i in {{fees_break_even}}" :key="i">{{late_fee_eur}}</Stamp></div>
+<p class="eq-name">{{fees_break_even}} late-payment fees, if collected: {{fees_break_even_eur}}</p>
+</div>
+</div>
 
 <!--
 Course content: Personas, segments and benchmark.
 
-Walk top to bottom: size of the prize first, then how we monetize it.
+Read the headline, then the bars from top to bottom. They are drawn at true scale, each from the model: the TAM, the SAM about a third of it, and the SOM, our 2029 target, a sliver at the left of the SAM. Then the equation on the right: a year of the subscription, {{price_year_eur}}, is about {{fees_per_year}} statutory {{late_fee_eur}} late-payment fees, if clients pay them. How we charge in full is on the backup "how we charge".
 
-TAM and SAM are upper bounds, not the market we expect to win. TAM is all {{enterprises_million}} Portuguese non-financial enterprises from INE 2024 at {{price_year_eur}} a year. SAM is all {{sociedades_thousand}} sociedades, nationally, because from 2028 we sell to that kind of firm across Portugal; sole traders can still be customers, so they are upside. Both include firms that sell only to consumers: the share that sells to other businesses on payment terms is unknown. If asked how we would narrow the SAM to those firms, go to the backup "Backup: narrowing the SAM to firms that sell on credit". Don't confuse these with the {{late_interest_eur_m}} on the Problem slide: that is the cost of late payment, not our market. SOM matches our 2029 Strategy target: {{target_y3}} paying customers, about {{target_y3_share}} of sociedades, or {{arr_y3_eur_m}} ARR.
+TAM and SAM are upper bounds, not the market we expect to win. TAM is all {{enterprises_million}} Portuguese non-financial enterprises from INE 2024 at {{price_year_eur}} a year. SAM is all {{sociedades_thousand}} sociedades, nationally, because from 2028 we sell to that kind of firm across Portugal; sole traders can still be customers, so they are upside. Both include firms that sell only to consumers: the share that sells to other businesses on payment terms is unknown. If asked how we would narrow the SAM to those firms, go to the backup "Backup: narrowing the SAM to firms that sell on credit". Don't confuse these with the {{late_interest_eur_m}} on the Problem slide: that is the cost of late payment, not our market. SOM matches our 2029 Strategy target: {{target_y3}} paying customers, about {{target_y3_share}} of sociedades, or {{arr_y3_eur_m}} ARR, starting from {{target_y1}} small B2B service firms in Porto in 2027, the beachhead.
 
 On monetization: we never take a share of the money recovered, because that would be third-party collection under Lei 10/2024 (ADR-0001). One price, {{price_euros}} a month, billed monthly ({{price_year}} a year), with the court claim pack included. {{price_eur}}/month is a pricing hypothesis: the scenario slide shows our margin and the benchmark gives price anchors (invoicing tools cost 3 to 8.33 euros a month, an Odoo module is 89 euros once, InvoiceXpress charges 29 euros a month for reminders alone), but neither establishes willingness to pay. Price is not our differentiator. Ana pays us on top of her invoicing tool. Only if clients actually pay the statutory {{late_fee}}-euro fee do {{fees_per_year}} collected fees ({{fees_break_even_eur}}) cover a {{price_year}}-euro year; {{fees_below_break_even_word}} collected fees ({{fees_below_break_even_eur}}) leave {{fees_below_break_even_net_eur}}, and zero leave {{fees_zero_net_eur}}. The {{never_charge_share}} Iberinform survey is about statutory interest, not the {{late_fee}}-euro fee, so we do not infer a fee collection rate from it; the Porto pilot measures eligible invoices, fees requested and cash received separately, and tracks payment speed and 30-day unpaid overdue invoices independently.
 
@@ -753,6 +756,28 @@ Only for Q&A. Every product on the same criteria, as the lecture's benchmark ask
 What it changes for us. Risk reports are cheap and self-service, 30 euros at eInforma, so what we sell is the recommended action, not a risk level. The interest calculation exists in an Odoo module and injunção templates are free, but no product chains the pieces from the customer's own invoices. Invoicing tools start at 3 to 8.33 euros a month. Ana pays our {{price_euros}} on top of her invoicing tool, not instead of it: see the backup on whether {{price_euros}} pays for itself. No dunning product supports Portuguese invoicing tools or the injunção.
 
 Not found: TOConline's reminder and interest features, Blue Screen's prices, Intrum's fees. Sage 50's price is not on the slide because we could not read its price page. Moloni's price was rechecked on 10 December 2026: Base is 8.33 euros a month excl. VAT, and the old 3.50-euro plan is gone. Our price, {{price_euros}} a month, billed monthly ({{price_year}} a year).
+-->
+
+---
+class: backup
+graded: ["Product Investment Case · Market Opportunity"]
+course: ["Personas, segments and benchmark"]
+footer: "Backup · No success fee: ADR-0001 · Pricing hypothesis: ADR-0005 · Platform terms: ADR-0003, ADR-0008, unsigned · Competitor prices: benchmark backup (Positioning) · {{late_fee_eur}}: DL 62/2013, art. 7.º."
+---
+
+# Backup: how we charge
+
+**Monetization (self-service only, no success fee — ADR-0001)**
+- **One subscription (pricing hypothesis):** **{{price_eur}}/month ({{price_year_eur}}/year)**: risk checks (capped per month), reminders, legal interest and {{late_fee_eur}} fee, and the prefilled court claim (*injunção*) pack, all included.
+- **Satisfaction guarantee (2027 Porto pilot):** “Unhappy after {{guarantee_months}} months? Ask for your {{guarantee_refund_eur}} back.” One-time refund; pilot tests willingness to pay across ≥ {{pilot_min_offers}} qualified offers.
+- **Through invoicing platforms (2028, unsigned hypothesis):** same {{price_eur}}/month; the platform keeps {{commission_15_rate}} of the first year's payments for promoting us.
+- **Contested claims (Phase 2):** handed to a partner lawyer or court agent (*solicitador*); the customer pays them directly.
+- **Why pay monthly?** Ana checks new clients and tracks invoices; if collected, {{fees_per_year}} {{late_fee_eur}} fees cover a year, otherwise value rests on faster payment.
+
+<!--
+Course content: Personas, segments and benchmark.
+
+Only for Q&A, answering how we make money from the market on the Market slide. The Market slide's notes walk through each line.
 -->
 
 ---
