@@ -17,6 +17,22 @@ fi
 if [[ "$MODE" == production ]]; then
   find "$dir" -mindepth 1 -maxdepth 1 ! -name .git ! -name pr-preview -exec rm -rf {} +
   cp -a "$SITE/." "$dir/"
+
+  # Recover missed close deployments from the latest snapshot. Keep the
+  # preview when GitHub cannot confirm closure, without blocking production.
+  for dest in "$dir"/pr-preview/pr-*; do
+    [[ -d "$dest" && ${dest##*/} =~ ^pr-([0-9]+)$ ]] || continue
+    pr=${BASH_REMATCH[1]}
+    if ! info=$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json headRefOid,isCrossRepository,state \
+      --jq '[.headRefOid, (.isCrossRepository|tostring), .state] | @tsv'); then
+      echo "Could not check #$pr. Keeping its preview." >&2
+      continue
+    fi
+    read -r sha cross state <<< "$info"
+    [[ "$cross" == false && ( "$state" == CLOSED || "$state" == MERGED ) ]] || continue
+    rm -rf "$dest"
+    printf 'remove %s %s\n' "$pr" "$sha" >> "$comments"
+  done
 else
   [[ "$MODE" == preview || "$MODE" == remove ]]
   [[ "$PR" =~ ^[0-9]+$ && "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]

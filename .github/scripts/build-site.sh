@@ -27,11 +27,9 @@ mvp_pid=$!
   # --out is relative to the deck's folder. --output uses the working directory.
   npx slidev build slides/deck.md --base ./ --router-mode hash --out ../_site
 
-  npx slidev export slides/deck.md --output _site/deck.pdf &
-  slides_pid=$!
-  npx slidev export-notes slides/deck.md --output _site/deck-notes.pdf &
-  notes_pid=$!
-  wait_all "$slides_pid" "$notes_pid"
+  # Concurrent Slidev exports have returned success with a blank slide deck.
+  npx slidev export slides/deck.md --output _site/deck.pdf
+  npx slidev export-notes slides/deck.md --output _site/deck-notes.pdf
 
   # Compare the handout's slide count with the completed slides PDF.
   node slides/export-handout.mjs _site/deck.pdf _site/deck-handout.pdf

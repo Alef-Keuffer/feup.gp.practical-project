@@ -24,6 +24,7 @@ gh() {
       fi
       printf '1\n2\n3\n4\n' ;;
     "pr view")
+      [[ "$3" != 5 ]] || return 1
       local author=alice cross=false
       [[ "$3" != 2 ]] || author=app/dependabot
       [[ "$3" != 3 ]] || cross=true
@@ -158,3 +159,29 @@ export PLAN=$(jq -Rn --arg sha "$GITHUB_SHA" '"pr=1 sha=\($sha)"')
 export EVENT=workflow_dispatch
 (cd "$tmp" && eval "$step")
 grep -Fx updated "$checkout/pr-preview/pr-1/index.html"
+
+# Production retries a missed closure, but only records it after deployment.
+mkdir -p "$checkout/pr-preview/pr-5" "$checkout/pr-preview/pr-3"
+STATE=MERGED publish production 0
+test -d "$checkout/pr-preview/pr-5"
+test -d "$checkout/pr-preview/pr-3"
+test ! -d "$checkout/pr-preview/pr-1"
+preview_exists 1
+record
+if preview_exists 1; then echo 'Orphaned preview' >&2; exit 1; fi
+grep -F 'The preview for this pull request has been removed.' "$tmp/comments"
+
+# The Pages upload can finish before its artifact is visible to deploy-pages.
+visibility=$(workflow_step pages-deploy visibility)
+test -n "$visibility"
+(
+  sleep() { :; }
+  gh() {
+    echo attempt >> "$tmp/attempts"
+    if [[ $(wc -l < "$tmp/attempts") -eq 1 ]]; then return 1; fi
+    if [[ $(wc -l < "$tmp/attempts") -eq 2 ]]; then echo 41; else echo 42; fi
+  }
+  (ARTIFACT_ID=42 eval "$visibility")
+  test "$(wc -l < "$tmp/attempts")" -eq 3
+  if (ARTIFACT_ID=43 eval "$visibility"); then echo 'Accepted wrong artifact' >&2; exit 1; fi
+)
