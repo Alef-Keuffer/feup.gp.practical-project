@@ -11,10 +11,6 @@ const CANVAS_PX = 1280 // the deck's canvasWidth
 export const BODY_PX = 24 // claims and body text
 export const LABEL_PX = 18 // chart labels and captions
 
-// Main slides that may still break both checks, by their headline as written in deck.md. Each slide ticket
-// removes its own headline once its slide passes; the ticket "Remove the exempt list" deletes the list.
-export const EXEMPT = []
-
 const VOID = new Set(['area', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'])
 
 // The Markdown text outside HTML elements and components: tags are dropped with everything inside them.
@@ -46,14 +42,12 @@ function slides(markdown) {
   })
 }
 
-const checked = (markdown, exempt) => slides(markdown).filter(s => !isBackup(s.frontmatter) && !exempt.includes(s.title))
+const mainSlides = markdown => slides(markdown).filter(s => !isBackup(s.frontmatter))
 const name = s => `Slide ${s.no} ("${s.headline}")`
 
-export function checkWordCap(markdown, exempt = EXEMPT) {
-  const titles = slides(markdown).filter(s => !isBackup(s.frontmatter)).map(s => s.title)
-  const errors = exempt.filter(t => !titles.includes(t))
-    .map(t => `"${t}" is on the exempt list but is no main slide's headline: remove it from EXEMPT in slides/main-slides.mjs.`)
-  for (const s of checked(markdown, exempt)) {
+export function checkWordCap(markdown) {
+  const errors = []
+  for (const s of mainSlides(markdown)) {
     const count = s.prose.split(' ').filter(w => /[\p{L}\p{N}]/u.test(w)).length
     if (count > WORD_CAP) errors.push(`${name(s)} has ${count} prose words outside its visual; the cap is ${WORD_CAP} (ADR-0009).`)
   }
@@ -62,15 +56,15 @@ export function checkWordCap(markdown, exempt = EXEMPT) {
 
 // Reads each main slide's text sizes from the slides PDF. Text from the headline or the Markdown prose is
 // body (24 px); any other text, from the visual's HTML or components, is a label (18 px). The eyebrow, the
-// footer and the page number are slide furniture and exempt.
-export async function checkTypeTiers(bytes, markdown, exempt = EXEMPT) {
+// footer and the page number are slide furniture and skipped.
+export async function checkTypeTiers(bytes, markdown) {
   const all = slides(markdown)
   const task = getDocument({ data: new Uint8Array(bytes), useSystemFonts: true })
   try {
     const pdf = await task.promise
     if (pdf.numPages !== all.length) throw new Error(`The PDF has ${pdf.numPages} slides, the deck has ${all.length}.`)
     const errors = []
-    for (const s of checked(markdown, exempt)) {
+    for (const s of all.filter(s => !isBackup(s.frontmatter))) {
       const page = await pdf.getPage(s.no)
       const pxPerPt = CANVAS_PX / page.view[2]
       const body = ` ${s.headline} ${s.prose} `

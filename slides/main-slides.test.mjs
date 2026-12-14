@@ -37,19 +37,11 @@ ${words(200)}
 `
 
 test('a main slide with more prose than the cap fails, naming the slide', () => {
-  assert.throws(() => checkWordCap(deck(words(31)), []), /Slide 1 \("A short claim"\) has 31 prose words/)
+  assert.throws(() => checkWordCap(deck(words(31))), /Slide 1 \("A short claim"\) has 31 prose words/)
 })
 
 test('prose inside HTML, components, tables and notes does not count, and backups are skipped', () => {
-  assert.doesNotThrow(() => checkWordCap(deck(`- **Bold** and [a link](https://example.com): ${words(25)}`), []))
-})
-
-test('an exempt main slide passes the word cap', () => {
-  assert.doesNotThrow(() => checkWordCap(deck(words(31)), ['A short claim']))
-})
-
-test('an exempt headline that is no longer a main slide fails, so its entry is removed', () => {
-  assert.throws(() => checkWordCap(deck(words(5)), ['A gone claim']), /"A gone claim" is on the exempt list/)
+  assert.doesNotThrow(() => checkWordCap(deck(`- **Bold** and [a link](https://example.com): ${words(25)}`)))
 })
 
 test('the deck passes the word cap', async () => {
@@ -71,24 +63,19 @@ const backup = [['Backup: the detail', 40], ['tiny backup text', 10]]
 
 test('body text below 24 px on a main slide fails', async () => {
   const bytes = await pdf([['A short claim', 40], ['word0 word1 word2', 20], ['1', 15]], backup)
-  await assert.rejects(checkTypeTiers(bytes, deck('word0 word1 word2'), []), /Slide 1 \("A short claim"\): "word0 word1 word2" is 20 px, below 24 px/)
+  await assert.rejects(checkTypeTiers(bytes, deck('word0 word1 word2')), /Slide 1 \("A short claim"\): "word0 word1 word2" is 20 px, below 24 px/)
 })
 
-test('a label below 18 px on a main slide fails, and the footer and page number are exempt', async () => {
+test('a label below 18 px on a main slide fails, and the footer and page number are skipped', async () => {
   const bytes = await pdf([['A short claim', 40], ['A chart label', 16], ['A citation footer', 15], ['1', 15]], backup)
-  await assert.rejects(checkTypeTiers(bytes, deck(''), []), /"A chart label" is 16 px, below 18 px/)
+  await assert.rejects(checkTypeTiers(bytes, deck('')), /"A chart label" is 16 px, below 18 px/)
 })
 
 test('labels at 18 px and body at 24 px pass', async () => {
   const bytes = await pdf([['A short claim', 40], ['word0 word1 word2', 24], ['A chart label', 18], ['A citation footer', 15]], backup)
-  await checkTypeTiers(bytes, deck('word0 word1 word2'), [])
-})
-
-test('an exempt main slide passes the type tiers', async () => {
-  const bytes = await pdf([['A short claim', 40], ['word0 word1 word2', 12]], backup)
-  await checkTypeTiers(bytes, deck('word0 word1 word2'), ['A short claim'])
+  await checkTypeTiers(bytes, deck('word0 word1 word2'))
 })
 
 test('a PDF with a different number of slides than the deck fails', async () => {
-  await assert.rejects(checkTypeTiers(await pdf([['A short claim', 40]]), deck(''), []), /1 slides, the deck has 2/)
+  await assert.rejects(checkTypeTiers(await pdf([['A short claim', 40]]), deck('')), /1 slides, the deck has 2/)
 })
