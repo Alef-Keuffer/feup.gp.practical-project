@@ -25,30 +25,34 @@ const colour = (tone: Tone = 'ink') => COLOUR[tone]
 const uid = useId() // one hatch pattern per tone and timeline, so several timelines can share a slide
 const hatchId = (tone: Tone = 'ink') => `${uid}-hatch-${tone}`
 const vars = Object.fromEntries(Object.entries(STOPS).map(([stop, at]) => [`--${stop}`, pc(at)]))
-const LINE_Y = computed(() => props.names === 'above' ? 76 : 46)
-const NAME_Y = computed(() => props.names === 'above' ? 22 : LINE_Y.value + 42)
-const HEIGHT = computed(() => props.names === 'below' ? 96 : LINE_Y.value + 18)
+// Where the line, the stop names and the bottom sit for each placement of the names; `above` lowers the line by 30px.
+const LAYOUT = {
+  below: { lineY: 46, nameY: 88, height: 96 },
+  above: { lineY: 76, nameY: 22, height: 94 },
+  none: { lineY: 46, nameY: 0, height: 64 },
+}
+const layout = computed(() => LAYOUT[props.names])
 </script>
 
 <template>
   <div class="invoice-timeline" :style="vars">
     <slot name="above" />
-    <svg width="100%" :height="HEIGHT" role="img" aria-label="Invoice timeline: deal, invoice, due, paid">
+    <svg width="100%" :height="layout.height" role="img" aria-label="Invoice timeline: deal, invoice, due, paid">
       <defs>
         <pattern v-for="tone of Object.keys(COLOUR) as Tone[]" :id="hatchId(tone)" :key="tone" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="12" :style="{ stroke: colour(tone) }" stroke-width="4" opacity="0.7" />
         </pattern>
       </defs>
-      <rect v-for="(r, i) of ranges" :key="`r${i}`" :x="pc(x(r.from))" :y="LINE_Y - 14" :width="pc(x(r.to) - x(r.from))" height="28"
+      <rect v-for="(r, i) of ranges" :key="`r${i}`" :x="pc(x(r.from))" :y="layout.lineY - 14" :width="pc(x(r.to) - x(r.from))" height="28"
         :style="{ fill: r.hatch ? `url(#${hatchId(r.tone)})` : colour(r.tone) }" />
-      <line x1="0" :y1="LINE_Y" x2="100%" :y2="LINE_Y" style="stroke: var(--ink)" stroke-width="3" />
+      <line x1="0" :y1="layout.lineY" x2="100%" :y2="layout.lineY" style="stroke: var(--ink)" stroke-width="3" />
       <g v-for="(at, stop) of STOPS" :key="stop">
-        <circle :cx="pc(at)" :cy="LINE_Y" r="8" style="fill: var(--ink)" />
-        <text v-if="names !== 'none'" :x="pc(at)" :y="NAME_Y" text-anchor="middle" class="stop-name">{{ NAMES[stop] }}</text>
+        <circle :cx="pc(at)" :cy="layout.lineY" r="8" style="fill: var(--ink)" />
+        <text v-if="names !== 'none'" :x="pc(at)" :y="layout.nameY" text-anchor="middle" class="stop-name">{{ NAMES[stop] }}</text>
       </g>
       <g v-for="(m, i) of marks" :key="`m${i}`">
-        <circle :cx="pc(x(m.at))" :cy="LINE_Y" r="11" :style="{ fill: colour(m.tone), stroke: 'var(--paper)' }" stroke-width="3" />
-        <text v-if="m.label" :x="pc(x(m.at))" :y="LINE_Y - 22" text-anchor="middle" class="mark-label" :style="{ fill: colour(m.tone) }">{{ m.label }}</text>
+        <circle :cx="pc(x(m.at))" :cy="layout.lineY" r="11" :style="{ fill: colour(m.tone), stroke: 'var(--paper)' }" stroke-width="3" />
+        <text v-if="m.label" :x="pc(x(m.at))" :y="layout.lineY - 22" text-anchor="middle" class="mark-label" :style="{ fill: colour(m.tone) }">{{ m.label }}</text>
       </g>
     </svg>
     <slot />

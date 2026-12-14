@@ -183,4 +183,5 @@ footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 .slidev-layout.act-earlier .metric-figures { font-family: 'IBM Plex Mono', monospace; color: var(--muted); }
 .slidev-layout.act-earlier .metric-figures span { font-size: 36px; font-weight: 700; }
 .slidev-layout.act-earlier .late { color: var(--late); }
-.slidev-layout.act-earlier .paid { color: var(--paid); }
+/* The target in ink: 10 days late is still late, so it is neither vermilion's late nor bluish-green's paid. */
+.slidev-layout.act-earlier .target { color: var(--ink); }
