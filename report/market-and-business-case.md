@@ -27,7 +27,7 @@ The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and
 
 - **TAM:** {{enterprises}} × {{price_year_eur}} = {{tam_eur}} ≈ **{{tam_eur_m}}/year**.
 - **SAM (*sociedades* only):** {{sociedades}} × {{price_year_eur}} = {{sam_eur}} ≈ **{{sam_eur_m}}/year**.
-- **SAM narrowed to firms that sell to businesses on credit (backup):** *q* × {{sam_eur_m}}, where *q* is the unmeasured share of *sociedades* that invoice other businesses on payment terms; each 10 points of *q* is {{sam_per_tenth_eur_m}}/year.
+- **SAM narrowed to firms that sell to businesses on credit (backup):** *q* × {{sam_eur_m}}, where *q* is the unmeasured share of *sociedades* that invoice other businesses on payment terms; each 10 points of *q* is {{sam_per_10pts_eur_m}}/year.
 - **SOM (2029):** {{target_y3}} × {{price_year_eur}} = **{{arr_y3_eur_m}} ARR** ({{target_y3}} ÷ {{sociedades}} ≈ **{{target_y3_share}}** of *sociedades*).
 - **Base-case cash revenue** (using average active customers per year rather than ending ARR):
   - 2027 (0 → {{target_y1}}, avg ~{{avg_customers_y1}}): {{avg_customers_y1}} × {{price_year_eur}} ≈ **{{revenue_y1_eur_k}}** (Ending ARR: {{arr_y1_eur_k}}).

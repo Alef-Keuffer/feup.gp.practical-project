@@ -685,7 +685,7 @@ footer: "Backup · INE, Empresas em Portugal 2024, p. 3 · DL 62/2013 covers tra
 
 **Take out** firms that sell only to consumers (no business client, so no statutory interest or {{late_fee_eur}} fee) and firms paid at once (cash, card, on delivery: no payment terms, so nothing falls late).
 
-**Narrowed SAM** = {{sociedades}} × *q* × {{price_year_eur}} = *q* × {{sam_eur_m}}, where *q* is the share left. Each 10 points of *q* is {{sam_per_tenth_eur_m}} a year. We don't guess *q*; until it is measured, the SAM stays an upper bound.
+**Narrowed SAM** = {{sociedades}} × *q* × {{price_year_eur}} = *q* × {{sam_eur_m}}, where *q* is the share left. Each 10 points of *q* is {{sam_per_10pts_eur_m}} a year. We don't guess *q*; until it is measured, the SAM stays an upper bound.
 
 **What would measure *q*:** a random sample of *sociedades* from a national register, stratified by sector and size: do you invoice other businesses, and on payment terms? Weighted to INE's mix, the yes-to-both share estimates *q* with a margin of error.
 
@@ -696,7 +696,7 @@ Course content: Personas, segments and benchmark.
 
 Only for Q&A. The SAM on the Market Opportunity slide counts every sociedade, so it is an upper bound. Here is how we would narrow it.
 
-Two kinds of firm don't have our problem. A firm that sells only to consumers has no business client, and the late-payment law, DL 62/2013, covers only transactions between businesses. A firm paid at once, in cash, by card or on delivery, gives no payment terms, so no invoice falls late. Take both out and a share q of the {{sociedades_thousand}} sociedades is left. The narrowed SAM is q times {{sam_eur_m}}: every 10 points of q is {{sam_per_tenth_eur_m}} a year. We give no value for q, because we have not measured it, and any number we put on the slide now would be invented.
+Two kinds of firm don't have our problem. A firm that sells only to consumers has no business client, and the late-payment law, DL 62/2013, covers transactions with businesses and public bodies, not with consumers. A firm paid at once, in cash, by card or on delivery, gives no payment terms, so no invoice falls late. Take both out and a share q of the {{sociedades_thousand}} sociedades is left. The narrowed SAM is q times {{sam_eur_m}}: every 10 points of q is {{sam_per_10pts_eur_m}} a year. We give no value for q, because we have not measured it, and any number we put on the slide now would be invented.
 
 What would measure it: a random sample of sociedades drawn from a national register, stratified by sector and size, with two screening questions: do you invoice other businesses, and do you give them payment terms? Weight the answers to INE's sector and size mix, and the share that says yes to both estimates q, with a margin of error we can state.
 
