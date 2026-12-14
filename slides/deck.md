@@ -281,7 +281,7 @@ footer: "Internal stakeholders from outside the technical team, as the course as
 - **Legal & Compliance team:** approves launch; keeps us a software tool that never does third-party collection; keeps recommended actions, and from 2029 risk levels, for *sociedades* only; signs partner-lawyer agreements.
   - Its Q1 sign-off includes permission to reuse Citius insolvency notices: a launch dependency.
 - **Sales, Marketing & GTM:** Recruits the first {{active_firms_y1}} Porto accounting firms (planned; none signed yet), manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
-- **Operations & Customer Support:** Guides customers through paper *injunção* filing (DUC payment + competent court secretariat) and handles client disputes or data-correction requests.
+- **Operations & Customer Support:** Guides paper *injunção* filing (DUC payment + competent first-instance court secretariat); handles client disputes and data corrections.
 - **DevOps / Security:** Runs encrypted SAF-T PT ingestion, audit trails for sent notices, and public-register data pipelines.
 - **Finance & Executive Leadership:** Tracks unit economics (CAC payback < 12 mo, churn < 3%), manages the **{{peak_cash_eur_k}}** peak funding envelope ({{peak_cash_month}}), and governs staged approvals (**{{cost_y1_eur_k}}** Y1 gross / **{{y1_net_cash_used_eur_k}}** net, then Q4 2027 & Q4 2028 gates).
 
@@ -1090,7 +1090,7 @@ Only for Q&A, if challenged on how a {{price_eur}}/month product can make money,
 
 First, unit economics explain why ADR-0003 and the accountant channel are financially mandatory: {{price_eur}}/month cannot support paid-ad CAC at scale, so distribution through accountants and invoicing tools keeps LTV:CAC above 3× and payback under 12 months. {{lifetime_months}} months is a conservative lifetime on purpose: the base case assumes {{churn}} monthly churn, which would give a longer one. The scenarios backup shows {{high_churn}} churn.
 
-Second, the injunção pack in the price works because Ana needs no lawyer to file an injunção up to 15,000 euros (DL 269/98). The court fee is {{duc_fee_low_euros}} up to 5,000 euros and {{duc_fee_mid_euros}} up to 15,000 and {{duc_fee_high_euros}} above; it is recoverable if the client pays or is ordered to. A lawyer only becomes necessary if the client contests and the case goes to court. Non-lawyers file on paper at the competent court secretariat, which is why our MVP prints a data sheet that follows the official form, and Q1 turns it into a filled form plus a DUC guide (court claim backup).
+Second, the injunção pack in the price works because Ana needs no lawyer to file an injunção up to 15,000 euros (DL 269/98). The court fee is {{duc_fee_low_euros}} up to 5,000 euros and {{duc_fee_mid_euros}} up to 15,000 and {{duc_fee_high_euros}} above; it is recoverable if the client pays or is ordered to. A lawyer only becomes necessary if the client contests and the case goes to court. Non-lawyers file on paper at the competent first-instance court secretariat, which is why our MVP prints a data sheet that follows the official form, and Q1 turns it into a filled form plus a DUC guide (court claim backup).
 -->
 
 ---
