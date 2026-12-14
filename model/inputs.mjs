@@ -190,6 +190,11 @@ export const inputs = {
   // Share of firms that never charge late-payment interest (Iberinform, Jun 2026). Measures interest only, not the €40
   // fee or any fee collection rate.
   neverChargeShare: 0.72,
+
+  // Injunção court fee (DUC). Unit of account (UC), €: Lei 73-A/2025 (OE 2026), art. 242.º, keeps the 2025 value.
+  // UCs by claim value (≤ €5,000, €5,000.01–€15,000, > €15,000): RCP, Tabela II. docs/research/late-payment-recovery.md §2.
+  courtFeeUnit: 102,
+  courtFeeUnits: [0.5, 1, 1.5],
   // Overdue invoices per customer a month: a team assumption about the Ana proto-persona (no source), not an assumption
   // that the €40 fee is charged or collected.
   lateInvoicesPerMonth: 1,
