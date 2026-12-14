@@ -59,7 +59,7 @@ const roles = Object.values(inputs.team)
 const teamUsd = sum(roles.map((role) => role.count * role.usd))
 // The plan rounds to €10k: $300k × 0.93 = €279k, taken as €280k.
 const teamEur = roundTo(teamUsd * inputs.eurPerUsd, 1e4)
-const year1Cost = teamEur + sum(Object.values(inputs.year1))
+
 // Years 2 and 3 keep the retained legal specialist and the base cloud.
 const fixedOther = inputs.year1.cloud + inputs.year1.legalSpecialist
 const variableShare = 1 - inputs.grossMargin
@@ -67,32 +67,57 @@ const variableShare = 1 - inputs.grossMargin
 // The satisfaction guarantee's expected refunds per new customer: the claim rate of the first months' price (decision 9).
 const guaranteeCost = (price) => inputs.claimRate * inputs.guaranteeMonths * price
 
-/**
- * The 3-year plan. Year 1 costs its budget; Years 2 and 3 cost the team, the other fixed costs, the variable share of
- * revenue, and the CAC of each new customer (grilling record 2026-12-13, decision 4). `guarantee` adds the outcome
- * guarantee's refunds to each new customer from 2028; the 2027 pilot pays its own from the Year 1 budget (decision 9).
- */
-function plan({ price = inputs.price, scale = 1, cac = inputs.cac, churn = inputs.churn, guarantee = false } = {}) {
-  const targets = inputs.targets.map((t) => t * scale)
-  const average = inputs.averageCustomers.map((c) => c * scale)
-  const revenue = average.map((c) => c * 12 * price)
+// #138 D17, D22, D31. Fit a quadratic through both endpoints with the requested
+// mean of monthly midpoint balances. A straight line suffices in Years 2 and 3.
+function plan({ price = inputs.price, scale = 1, cac = inputs.cac, churn = inputs.churn,
+  guarantee = false, claims = inputs.claimRate } = {}) {
+  const targets = inputs.targets.map(t => t * scale)
+  const average = inputs.averageCustomers.map(c => c * scale)
   const netNew = targets.map((t, i) => t - (targets[i - 1] ?? 0))
-  const churned = average.map((c) => c * churn * 12)
-  const newCustomers = netNew.map((n, i) => n + churned[i])
-  const perNewCustomer = cac + (guarantee ? guaranteeCost(price) : 0)
-  const variable = revenue.map((r) => r * variableShare)
-  const acquisition = newCustomers.map((n) => n * perNewCustomer)
-  const costs = revenue.map((_, i) => (i === 0 ? year1Cost : teamEur + fixedOther + variable[i] + acquisition[i]))
-  const net = revenue.map((r, i) => r - costs[i])
+  const months = []
   let cash = 0
   let peakCash = 0
-  for (const n of net) peakCash = Math.max(peakCash, -(cash += n))
-  const arr = targets.map((t) => t * 12 * price)
-  return { targets, average, arr, revenue, netNew, churned, newCustomers, variable, acquisition, costs, net, peakCash }
+  let peakMonth = 0
+  let pending = 0
+  for (const [year, target] of targets.entries()) {
+    const start = targets[year - 1] ?? 0
+    const n = year === 0 ? 10 : 12
+    const bend = (average[year] * 12 - n * (start + target) / 2) * 6 / (n * n - 1)
+    for (let m = 1; m <= 12; m++) {
+      const t = Math.max(0, m - (12 - n))
+      const opening = months.at(-1)?.closing ?? 0
+      const closing = start + netNew[year] * t / n + bend * t * (n - t) / n
+      // Reserve eventual claimants until their refund. They cannot also churn.
+      const churned = (opening - pending) * churn
+      const exits = months.at(-inputs.guaranteeMonths)?.reserved ?? 0
+      const gross = closing - opening + churned + exits
+      const reserved = year === 0 || guarantee ? gross * claims : 0
+      pending += reserved - exits
+      const refunds = exits * price * inputs.guaranteeMonths
+      const revenue = (opening + closing) / 2 * price
+      const acquisition = gross * cac
+      const variable = year === 0 ? 0 : revenue * variableShare
+      const fixed = teamEur + fixedOther + (year === 0 ? inputs.year1.pilot : 0)
+      const costs = fixed / 12 + variable + acquisition + refunds
+      cash += revenue - costs
+      months.push({ closing, reserved, exits, churned, gross, refunds, acquisition, revenue, variable, costs })
+      if (-cash > peakCash) {
+        peakCash = -cash
+        peakMonth = months.length - 1
+      }
+    }
+  }
+  const annual = key => targets.map((_, i) => sum(months.slice(i * 12, i * 12 + 12).map(m => m[key])))
+  const costs = annual('costs')
+  const revenue = annual('revenue')
+  return { targets, average, netNew, costs, revenue, peakCash, peakMonth, months,
+    arr: targets.map(t => t * 12 * price), net: revenue.map((r, i) => r - costs[i]),
+    churned: annual('churned'), newCustomers: annual('gross'), variable: annual('variable'),
+    acquisition: annual('acquisition'), refunds: annual('refunds'), exits: annual('exits') }
 }
 
 const base = plan()
-const best = plan({ scale: 1 + inputs.bestCustomerUplift })
+const best = plan({ scale: 1 + inputs.bestCustomerUplift, claims: inputs.bestClaimRate })
 const highChurn = Math.round(1000 / inputs.lifetimeMonths) / 1000 // the LTV's churn, as shown: 4.2%
 const sensitivity = {
   highCac: plan({ cac: inputs.highCac }),
@@ -105,9 +130,9 @@ const sensitivity = {
 // costs, the variable share of N's revenue, and the CAC of the month's net new customers and of those replacing churn.
 const netNewPerMonth = base.netNew[2] / 12
 const breakEven =
-  ((teamEur + fixedOther) / 12 + inputs.cac * netNewPerMonth) /
+  ((teamEur + fixedOther) / 12 + inputs.cac * netNewPerMonth * (1 - inputs.churn / 2)) /
   (inputs.price * inputs.grossMargin - inputs.cac * inputs.churn)
-const breakEvenMonthIndex = Math.ceil((breakEven - base.targets[1]) / netNewPerMonth) - 1
+const breakEvenMonthIndex = Math.ceil((breakEven - base.targets[1]) / netNewPerMonth + 0.5) - 1
 // The deck says "{{break_even_month}} 2029", so a break-even outside 2029 must not print a month.
 if (breakEvenMonthIndex < 0 || breakEvenMonthIndex > 11) throw new Error('The monthly break-even is no longer in 2029: reword the deck and the report')
 const breakEvenMonth = new Date(Date.UTC(2029, breakEvenMonthIndex)).toLocaleString('en-US', { month: 'long', timeZone: 'UTC' })
@@ -126,12 +151,68 @@ const ltv = margin * inputs.lifetimeMonths
 const guaranteeRefund = inputs.guaranteeMonths * inputs.price
 const guaranteeCostPerCustomer = guaranteeCost(inputs.price)
 const guaranteeCac = Math.floor(inputs.cac - guaranteeCostPerCustomer)
-const pilotRefunds = base.targets[0] * guaranteeCostPerCustomer
+const pilotRefunds = base.newCustomers[0] * guaranteeCostPerCustomer
 
 const unicornArr = inputs.unicornValuation / inputs.revenueMultiple
 const unicornCustomers = roundTo(unicornArr / priceYear, 1e4)
 
+// Worked Porto cohort. Compute the blend from receipts, independently of the target.
+const example = inputs.example
+const offers = example.introductions * inputs.offerRate
+const paid = offers * inputs.paymentRate
+const spend = example.directSpend + example.firmSpend
+const retained = paid * (1 - inputs.claimRate)
+const [direct, firms] = inputs.channelShares[0].map(share => share * paid)
+
+const quarter = base.months.slice(21, 24)
+const quarterSpend = sum(quarter.map(m => m.acquisition))
+const quarterGross = sum(quarter.map(m => m.gross))
+const peakDate = new Date(Date.UTC(2027, base.peakMonth)).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+
 export const figures = {
+  peak_date: peakDate,
+  best_cost_y1_eur_k: eurK(best.costs[0]),
+  pilot_gross: plain(Math.round(base.newCustomers[0])),
+  pilot_mix: inputs.channelShares[0].map(x => pct(x)).join(' / '),
+  scale_mix: inputs.channelShares[1].map(x => pct(x)).join(' / '),
+  final_mix: inputs.channelShares[2].map(x => pct(x)).join(' / '),
+  pilot_acquisition: eurK(base.acquisition[0], 1),
+  refunds_y1: eurK(base.refunds[0], 1),
+  refunds_y2: eurK(base.refunds[1], 1),
+  exits_y2: plain(Math.round(base.exits[1])),
+  quarter_spend: eur(quarterSpend),
+  quarter_gross: plain(quarterGross),
+  quarter_cac: eur(quarterSpend / quarterGross),
+  annual_spend: eur(base.acquisition[1]),
+  annual_gross: plain(base.newCustomers[1]),
+  annual_cac: eur(base.acquisition[1] / base.newCustomers[1]),
+  best_claim: pct(inputs.bestClaimRate),
+  adverse_claim: pct(inputs.adverseClaimRate),
+  stress_claim: pct(inputs.stressClaimRate),
+  adverse_peak: eurK(plan({ claims: inputs.adverseClaimRate }).peakCash),
+  stress_peak: eurK(plan({ claims: inputs.stressClaimRate }).peakCash),
+  example_intro: plain(example.introductions),
+  example_offers: plain(offers),
+  example_paid: plain(paid),
+  example_retained: plain(retained),
+  example_direct: plain(direct),
+  example_firms: plain(firms),
+  example_direct_cost: eur(example.directSpend),
+  example_firm_cost: eur(example.firmSpend),
+  example_direct_cac: eur(example.directSpend / direct),
+  example_firm_cac: eur(example.firmSpend / firms),
+  example_spend: eur(spend),
+  example_cac: eur(spend / paid),
+  example_staff: eur(example.staff),
+  example_loaded: eur((spend + example.staff) / paid),
+  example_retained_cac: eur(spend / retained),
+  example_refunds: eur((paid - retained) * guaranteeRefund),
+  offer_rate: pct(inputs.offerRate),
+  payment_rate: pct(inputs.paymentRate),
+  review_rate: pct(inputs.reviewRate),
+  minimum_offers: plain(inputs.minimumOffers),
+  payment_days: plain(inputs.paymentDays),
+  attribution_days: plain(inputs.attributionDays),
   price_eur: eur(inputs.price),
   price_euros: euros(inputs.price),
   price: plain(inputs.price),
@@ -179,7 +260,7 @@ export const figures = {
   cloud_eur_k: eurK(inputs.year1.cloud),
   legal_specialist_eur_k: eurK(inputs.year1.legalSpecialist),
   pilot_eur_k: eurK(inputs.year1.pilot),
-  year1_other_eur_k: eurK(year1Cost - teamEur),
+  year1_other_eur_k: eurK(base.costs[0] - teamEur),
 
   // The yearly table, base case
   target_y1: plain(base.targets[0]),
@@ -329,4 +410,12 @@ export function fill(text) {
     if (!Object.hasOwn(figures, name)) throw new Error(`Unknown figure placeholder {{${name}}}: add it to model/figures.mjs`)
     return figures[name]
   })
+}
+
+// #138 D12. Only unique offers with closed payment windows enter this decision.
+export function offerDecision(completed, payments) {
+  if (completed < inputs.minimumOffers) return 'pending'
+  const rate = payments / completed
+  if (rate < inputs.reviewRate) return 'reconsider'
+  return rate < inputs.paymentRate ? 'investigate' : 'continue'
 }

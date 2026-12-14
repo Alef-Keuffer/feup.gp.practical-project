@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { inputs } from './inputs.mjs'
-import { eur, fill, figures } from './figures.mjs'
+import { eur, fill, figures, offerDecision } from './figures.mjs'
 
 test('the price input is 19 euros a month', () => {
   assert.equal(inputs.price, 19)
@@ -61,15 +61,15 @@ test('the base-case yearly table', pinned({
   revenue_y2_eur_k: '€262k',
   revenue_y3_eur_m: '€1.14 M',
   revenue_total_eur_m: '€1.43 M',
-  cost_y1_eur_k: '€325k',
-  cost_y2_eur_k: '€489k',
-  cost_y3_eur_m: '€1.01 M',
-  cost_total_eur_m: '€1.82 M',
-  net_y1_eur_k: '−€298k',
-  net_y2_eur_k: '−€227k',
-  net_y3_eur_k: '+€134k',
-  net_total_eur_k: '−€391k',
-  year1_other_eur_k: '€45k',
+  cost_y1_eur_k: '€339k',
+  cost_y2_eur_k: '€490k',
+  cost_y3_eur_m: '€1.00 M',
+  cost_total_eur_m: '€1.83 M',
+  net_y1_eur_k: '−€312k',
+  net_y2_eur_k: '−€228k',
+  net_y3_eur_k: '+€139k',
+  net_total_eur_k: '−€400k',
+  year1_other_eur_k: '€59k',
 }))
 
 test('the Year 2 and Year 3 cost drivers', pinned({
@@ -80,18 +80,18 @@ test('the Year 2 and Year 3 cost drivers', pinned({
   variable_y3_eur_k: '€228k',
   net_new_y2: '1,700',
   net_new_y3: '6,000',
-  churned_y2: '414',
-  churned_y3: '1,800',
-  new_customers_y2: '2,114',
-  new_customers_y3: '7,800',
-  acquisition_y2_eur_k: '€127k',
-  acquisition_y3_eur_k: '€468k',
+  churned_y2: '387',
+  churned_y3: '1,710',
+  new_customers_y2: '2,107',
+  new_customers_y3: '7,710',
+  acquisition_y2_eur_k: '€126k',
+  acquisition_y3_eur_k: '€463k',
 }))
 
 test('peak cash and the monthly break-even', pinned({
-  peak_cash_eur_k: '€525k',
+  peak_cash_eur_k: '€600k',
   net_new_per_month: '500',
-  monthly_break_even: '4,170',
+  monthly_break_even: '4,130',
   break_even_month: 'May',
   team_break_even: '1,230',
 }))
@@ -117,29 +117,29 @@ test('the scenarios and sensitivity table', pinned({
   best_target_y1: '375',
   best_target_y2: '2,500',
   best_target_y3: '10,000',
-  best_net_y3_eur_k: '+€245k',
-  best_peak_cash_eur_k: '€497k',
+  best_net_y3_eur_k: '+€252k',
+  best_peak_cash_eur_k: '€563k',
   best_arr_y3_eur_m: '€2.28 M',
-  net_y3_eur_k: '+€134k',
-  peak_cash_eur_k: '€525k',
-  cost_y1_eur_k: '€325k',
+  net_y3_eur_k: '+€139k',
+  peak_cash_eur_k: '€600k',
+  cost_y1_eur_k: '€339k',
   high_cac_eur: '€90',
-  high_cac_net_y3_eur_k: '−€100k',
-  high_cac_peak_cash_eur_k: '€688k',
+  high_cac_net_y3_eur_k: '−€92k',
+  high_cac_peak_cash_eur_k: '€777k',
   high_churn: '4.2%',
-  high_churn_net_y3_eur_k: '+€91k',
-  high_churn_peak_cash_eur_k: '€535k',
+  high_churn_net_y3_eur_k: '+€98k',
+  high_churn_peak_cash_eur_k: '€620k',
   rejected_price_eur: '€15',
-  rejected_price_net_y3_eur_k: '−€58k',
-  rejected_price_peak_cash_eur_k: '€633k',
+  rejected_price_net_y3_eur_k: '−€53k',
+  rejected_price_peak_cash_eur_k: '€709k',
   rejected_price_arr_y3_eur_m: '€1.44 M',
-  claim_rate: '50%',
-  guarantee_net_y3_eur_k: '−€88k',
-  guarantee_peak_cash_eur_k: '€673k',
+  claim_rate: '15%',
+  guarantee_net_y3_eur_k: '+€25k',
+  guarantee_peak_cash_eur_k: '€659k',
 }))
 
 test('the CAC contingency', pinned({
-  break_even_cac_eur: '€77',
+  break_even_cac_eur: '€78',
   cac_slowdown_eur: '€75',
 }))
 
@@ -151,8 +151,8 @@ test('the report calculations', pinned({
   avg_customers_y1: '120',
   avg_customers_y2: '1,150',
   avg_customers_y3: '5,000',
-  net_y2_term_eur_k: '− €227k',
-  cash_y2_eur_k: '−€525k',
+  net_y2_term_eur_k: '− €228k',
+  cash_y2_eur_k: '−€540k',
   team_break_even_exact: '1,228',
   best_avg_customers_y1: '150',
   best_avg_customers_y2: '1,438',
@@ -195,9 +195,9 @@ test('the outcome data: thin in 2027, growing from 2028', pinned({
 test('the satisfaction guarantee: pilot refunds and the CAC it must reach', pinned({
   guarantee_refund_eur: '€57',
   guarantee_refund_euros: '57 euros',
-  guarantee_cost_per_customer_eur: '€28.50',
-  guarantee_cac_eur: '€31',
-  pilot_refunds_eur_k: '€8.6k',
+  guarantee_cost_per_customer_eur: '€8.55',
+  guarantee_cac_eur: '€51',
+  pilot_refunds_eur_k: '€3.2k',
 }))
 
 // Grilling record 2026-12-13-issue-63, decision 7: the Year-1 Go/Kill gate thresholds.
@@ -205,3 +205,21 @@ test('the Year-1 Go/Kill gate thresholds', pinned({
   gate_customers: '150',
   gate_charging_share: '30%',
 }))
+
+test('Porto example counts first payments once and keeps refunds out of acquisition spend', pinned({
+  example_offers: '240', example_paid: '60', example_retained: '51',
+  example_direct_cost: '€2,160', example_firm_cost: '€1,440',
+  example_spend: '€3,600', example_retained_cac: '€70.59', example_refunds: '€513',
+}))
+
+test('Porto refunds cross year-end and the Q4 calculation uses only October to December', pinned({
+  pilot_gross: '370', pilot_acquisition: '€22.2k', refunds_y1: '€2.0k', refunds_y2: '€1.2k',
+  quarter_spend: '€34,770', quarter_gross: '579.5', quarter_cac: '€60',
+  annual_spend: '€126,447.06', annual_gross: '2,107.45', annual_cac: '€60', peak_date: 'April 2029',
+}))
+
+test('offer decisions wait for complete windows and include both boundaries', () => {
+  assert.equal(offerDecision(39, 10), 'pending')
+  assert.deepEqual([3, 4, 9, 10].map(n => offerDecision(40, n)),
+    ['reconsider', 'investigate', 'investigate', 'continue'])
+})

@@ -246,13 +246,13 @@ footer: "Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_e
 | Cost category | Year 1 detail | Annual cost |
 |---|---|---|
 | **Core product team ({{team_size}} FTEs)** | 1 PM ({{pm_usd_k}}), {{engineers}} Engineers ({{engineers_usd_k}}), 1 Architect ({{architect_usd_k}}), 1 QA ({{qa_usd_k}}) | **{{team_usd_k}} (≈ {{team_eur_k}})** |
-| **Non-headcount operating costs** | Cloud & data APIs ({{cloud_eur_k}}), retained legal specialist ({{legal_specialist_eur_k}}), Porto pilot & accountant GTM ({{pilot_eur_k}}) | **≈ {{year1_other_eur_k}}** |
+| **Non-headcount operating costs** | Cloud & data APIs ({{cloud_eur_k}}), retained legal specialist ({{legal_specialist_eur_k}}), pilot admin {{pilot_eur_k}}, acquisition {{pilot_acquisition}}, refunds {{refunds_y1}} | **≈ {{year1_other_eur_k}}** |
 | **Total Year 1 budget** | | **≈ {{cost_y1_eur_k}}** |
 
 **Year 1 capacity: ~35% Now · ~45% Next · ~20% Later (roadmap in part D)**
 
 <!--
-The assignment fixes the Year 1 technical team at {{team_size}} people costing {{team_usd_k}} (≈ {{team_eur_k}}). None of the {{team_size}} is a lawyer, and we add no legal person to the team. Instead we budget {{legal_specialist_eur_k}} for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). This sits alongside {{cloud_eur_k}} for cloud/APIs and {{pilot_eur_k}} for the Porto pilot—bringing total Year 1 spend to {{cost_y1_eur_k}}. For the PM hire we prefer someone with a background in Portuguese commercial law. Years 2 and 3 ({{cost_y2_eur_k}} and {{cost_y3_eur_m}}) keep the same {{team_size}}-person team and the legal specialist and base cloud ({{fixed_other_eur_k}}); the rest grows with customers: {{variable_cost_share}} of revenue for hosting, APIs and support, and {{cac_euros}} to acquire each new customer. The driver table is on the scenarios backup.
+The assignment fixes the Year 1 technical team at {{team_size}} people costing {{team_usd_k}} (≈ {{team_eur_k}}). None of the {{team_size}} is a lawyer, and we add no legal person to the team. Instead we budget {{legal_specialist_eur_k}} for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). This sits alongside {{cloud_eur_k}} for cloud/APIs and {{pilot_eur_k}} for pilot administration, {{pilot_acquisition}} for acquisition and {{refunds_y1}} for refunds—bringing total Year 1 spend to {{cost_y1_eur_k}}. For the PM hire we prefer someone with a background in Portuguese commercial law. Years 2 and 3 ({{cost_y2_eur_k}} and {{cost_y3_eur_m}}) keep the same {{team_size}}-person team and the legal specialist and base cloud ({{fixed_other_eur_k}}); the rest grows with customers: {{variable_cost_share}} of revenue for hosting, APIs and support, and {{cac_euros}} to acquire each new customer. The driver table is on the scenarios backup.
 
 The capacity split follows Part D's Now–Next–Later roadmap.
 -->
@@ -342,11 +342,11 @@ footer: "Business case, scenarios and explicit assumptions after Kittlaus & Fric
 <!--
 Following Kittlaus & Fricker, a credible business case compares costs against benefits with explicit assumptions and scenarios.
 
-In our base case—matching the Strategy targets of {{target_y1}}, {{target_y2}}, and {{target_y3}} customers at {{price_eur}}/month—cash revenue lags ending ARR as customers ramp during each year. Year 1 is the {{cost_y1_eur_k}} budget. Years 2 and 3 are built from drivers, not estimated top-down: the same {{team_size}}-person team ({{team_eur_k}}), {{fixed_other_eur_k}} for the legal specialist and base cloud, {{variable_cost_share}} of revenue for hosting, APIs and support (the {{gross_margin}} gross margin), and {{cac_euros}} for each new customer, including those replacing a {{churn}} monthly churn. So 2028 costs {{cost_y2_eur_k}} and 2029 {{cost_y3_eur_m}}; the driver table is on the scenarios backup. Cumulative peak cash need is {{peak_cash_eur_k}}, at the end of 2028. In 2029, adding {{net_new_per_month}} customers a month, revenue covers the month's costs from about {{monthly_break_even}} customers, around {{break_even_month}}. We turn cash-flow positive in 2029 ({{net_y3_eur_k}}) and exit at {{arr_y3_eur_m}} ARR. The {{team_break_even}} on the Strategy backup covers only the year-1 team's cost, not the whole business.
+In our base case—matching the Strategy targets of {{target_y1}}, {{target_y2}}, and {{target_y3}} customers at {{price_eur}}/month—cash revenue lags ending ARR as customers ramp during each year. Year 1 is the {{cost_y1_eur_k}} budget. Years 2 and 3 are built from drivers, not estimated top-down: the same {{team_size}}-person team ({{team_eur_k}}), {{fixed_other_eur_k}} for the legal specialist and base cloud, {{variable_cost_share}} of revenue for hosting, APIs and support (the {{gross_margin}} gross margin), and {{cac_euros}} for each new customer, including those replacing a {{churn}} monthly churn. So 2028 costs {{cost_y2_eur_k}} and 2029 {{cost_y3_eur_m}}; the driver table is on the scenarios backup. Cumulative peak cash need is {{peak_cash_eur_k}}, in {{peak_date}}. In 2029, adding {{net_new_per_month}} customers a month, revenue covers the month's costs from about {{monthly_break_even}} customers, around {{break_even_month}}. We turn cash-flow positive in 2029 ({{net_y3_eur_k}}) and exit at {{arr_y3_eur_m}} ARR. The {{team_break_even}} on the Strategy backup covers only the year-1 team's cost, not the whole business.
 
 Our recommendation is a Conditional GO: approve Year 1 ({{cost_y1_eur_k}}) to validate our riskiest assumption—that Portuguese small businesses will actually chase clients and charge interest when friction is removed. If we miss the Year 1 gate, we stop before committing Year 2–3 scale spend. The gate is a floor, not the target: the Strategy target is 50% or more charging interest.
 
-The satisfaction guarantee runs only in the 2027 Porto pilot. Refunded customers don't count toward the {{gate_customers}} paying customers at the gate; customers still inside their {{guarantee_months}}-month window do. At the Q4 2027 gate the guarantee continues into 2028 only if the pilot shows it lowers CAC by more than the refunds cost. At a {{claim_rate}} claim rate the refunds cost {{guarantee_cost_per_customer_eur}} per new customer, so CAC must fall from {{cac_eur}} to about {{guarantee_cac_eur}}. In the pilot that is about {{pilot_refunds_eur_k}} of refunds, paid from the {{pilot_eur_k}} Porto pilot and accountant GTM line. The claim rate is a signal for keeping the guarantee, not a kill condition. The base case carries no guarantee after 2027.
+The satisfaction guarantee runs only in the 2027 Porto pilot. Refunded customers don't count toward the {{gate_customers}} paying customers at the gate; customers still inside their {{guarantee_months}}-month window do. At the Q4 2027 gate the guarantee continues into 2028 only if the pilot shows it lowers CAC by more than the refunds cost. At a {{claim_rate}} claim rate the refunds cost {{guarantee_cost_per_customer_eur}} per new customer, so CAC must fall from {{cac_eur}} to about {{guarantee_cac_eur}}. Pilot refunds total about {{pilot_refunds_eur_k}}, split between {{refunds_y1}} in 2027 and {{refunds_y2}} in 2028. A full refund ends service. A return at standard price has no second guarantee or acquisition. The claim rate is a signal for keeping the guarantee, not a kill condition. The base case carries no guarantee after 2027.
 
 If asked why {{price_euros}} (ADR-0005), go to the rejected-price row of the scenarios backup. If asked about Best/Worst cases or sensitivity, go to the "3-year scenarios and sensitivity" backup slide.
 -->
@@ -436,7 +436,7 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
     <div class="next-grid">
     <div class="card"><div class="tags"><span class="tag g3">G3</span></div><b>Firms can't see a client's risk before the deal.</b><i>Risk check · Phase 1: public insolvency notices (Citius), <i>sociedades</i> only.</i><div class="metric">≥ 30% of new <i>sociedade</i> clients risk-checked before the first invoice: half of the 2029 key result</div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span><span class="tag g2">G2</span></div><b>Bringing invoice history in is a chore.</b><i>SAF-T PT import.</i><div class="metric">≥ 70% import their history → <b>paid ≥ 30% sooner</b> · <b>≥ 70% retained at 6 months</b></div></div>
-    <div class="card"><div class="tags"><span class="tag g2">G2</span></div><b>Owners like Ana are hard to reach one by one.</b><i>Accountant partner portal, first 20 Porto firms.</i><div class="metric">20 firms active → <b>{{target_y1}} paying customers</b></div></div>
+    <div class="card"><div class="tags"><span class="tag g2">G2</span></div><b>Owners like Ana are hard to reach one by one.</b><i>Accountant partner portal, first 20 Porto firms.</i><div class="metric">20 firms active → <b>accountant referrals</b></div></div>
     <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Generic reminders may not get clients to pay.</b><i>AI adapts the tone; the customer approves every message.</i><div class="metric">A/B test: % of invoices paid within 14 days, AI vs template</div></div>
     </div>
   </div>
@@ -952,7 +952,7 @@ footer: "Backup · DL 269/98 · Court fees: RCP Tabela II (OCC Guia Prático 202
 
 **Unit economics (why the accountant channel is required)**
 - Paid ads CAC ({{paid_cac_low_eur}}–{{paid_cac_high_eur}}) pays back only in {{paid_payback_low}}–{{paid_payback_high}} months on a {{price_eur}}/mo product; 2029 turns negative above a ≈ {{break_even_cac_eur}} CAC.
-- Accountant / invoicing-partner channel target CAC: **≈ {{cac_eur}}** → **~{{cac_payback_months}}-month payback** at {{gross_margin}} gross margin.
+- Blended incremental CAC target per first payment: **≈ {{cac_eur}}** → **~{{cac_payback_months}}-month payback** at {{gross_margin}} gross margin.
 - At a conservative {{lifetime_months}}-month average lifetime (≈ {{lifetime_churn}} monthly churn): **LTV ≈ {{ltv_eur}}**, **LTV:CAC ≈ {{ltv_cac}}**.
 
 **Filing the court claim (*injunção*)**
@@ -962,9 +962,61 @@ footer: "Backup · DL 269/98 · Court fees: RCP Tabela II (OCC Guia Prático 202
 <!--
 Only for Q&A, if challenged on how a {{price_eur}}/month product can make money, or on what the court claim pack costs Ana. Whether {{price_euros}} pays for itself for her is the other backup, "Backup: does {{price_eur}} a month pay for itself for Ana?".
 
-First, unit economics explain why ADR-0003 and the accountant channel are financially mandatory: {{price_eur}}/month cannot support paid-ad CAC at scale, so distribution through accountants and invoicing tools keeps LTV:CAC above 3× and payback under 12 months. {{lifetime_months}} months is a conservative lifetime on purpose: the base case assumes {{churn}} monthly churn, which would give a longer one. The scenarios backup shows {{high_churn}} churn.
+First, unit economics explain why ADR-0003 and the accountant channel are financially mandatory: {{price_eur}}/month cannot support paid-ad CAC at scale, so we need to test whether distribution through accountants and invoicing tools can keep LTV:CAC above 3× and payback under 12 months. {{lifetime_months}} months is a conservative lifetime on purpose: the base case assumes {{churn}} monthly churn, which would give a longer one. The scenarios backup shows {{high_churn}} churn.
 
 Second, the injunção pack in the price works because Ana needs no lawyer to file an injunção up to 15,000 euros (DL 269/98). The court fee is 51 euros up to 5,000 and 102 above; it is recoverable if the client pays or is ordered to. A lawyer only becomes necessary if the client contests and the case goes to court. Non-lawyers file on paper at the local court secretariat, which is why our MVP generates a ready-to-print filing pack plus DUC guide.
+-->
+
+---
+class: backup benchmark
+graded: ["Product Investment Case · Market Opportunity"]
+course: []
+footer: "Backup · Porto pilot design and planning assumptions · No observed conversions or partner commitments."
+---
+
+# Porto pilot: what would support {{cac_eur}} per first payment?
+
+**Illustrative cohort** · {{example_intro}} qualified introductions × {{offer_rate}} → {{example_offers}} offers × {{payment_rate}} → {{example_paid}} first payments. The blend assumes low-cost accountant referrals can offset expensive direct sales.
+
+| First qualified channel | Incremental spend | First payments | Gross CAC |
+|---|---:|---:|---:|
+| Direct | {{example_direct_cost}} | {{example_direct}} | {{example_direct_cac}} |
+| Accountant (no referral fee) | {{example_firm_cost}} | {{example_firms}} | {{example_firm_cac}} |
+| Both channels | {{example_spend}} | {{example_paid}} | **{{example_cac}}** |
+
+- **Count once per business.** Credit the earliest qualified contact in the {{attribution_days}} days before first payment. Keep missing sources in the blend as unattributed. Returning subscribers add no acquisition.
+- **Match invoices to cohorts.** Include ads, outreach, partner training and extra sales labour. Split shared spend by logged hours. Add budgeted staff time only for fully loaded CAC ({{example_staff}} extra → {{example_loaded}} gross).
+- **Separate outcomes.** At {{claim_rate}} full refunds, {{example_refunds}} is a separate expense. {{example_retained}} avoid a refund → {{example_retained_cac}} each. Wait {{guarantee_months}} months for this measure. With no conversions show spend and “CAC undefined”.
+- **Test demand.** Wait for {{minimum_offers}} unique eligible offers with {{payment_days}} days to pay. At ≥{{payment_rate}} continue testing. From {{review_rate}} to below {{payment_rate}} investigate price, onboarding and value. Below {{review_rate}} rethink the offer.
+
+<!--
+Offer the {{price_eur}} plan even to owners who prefer friendly reminders. Record qualified introductions, offers, first payments and refunds by business ID. Review paid retention after the guarantee and again at six months. Research recruitment and incentives stay in pilot administration. Use time records at loaded hourly rates, counting shared staff only once. The sample is hypothetical. Compare mature channel cohorts before shifting spend.
+-->
+
+---
+class: backup benchmark
+graded: ["Product Investment Case · Go / No-go recommendation"]
+course: []
+footer: "Backup · Planning assumptions · Gross additions include replacements for churn and full refunds."
+---
+
+# When should we slow acquisition?
+
+**Porto budget.** Across 2027, about {{pilot_gross}} first payments × {{cac_eur}} require {{pilot_acquisition}}. Keep {{pilot_eur_k}} for research and administration separate. Refunds cost {{refunds_y1}} in 2027 and {{refunds_y2}} in 2028.
+
+**Scale assumptions.** Direct / accountant / integration shares of first payments move from {{pilot_mix}} in 2027 to {{scale_mix}} in 2028 and {{final_mix}} in 2029. Validate each channel before relying on that mix.
+
+| Planned period | Acquisition spend | Expected first payments | Incremental CAC |
+|---|---:|---:|---:|
+| October–December 2028 | {{quarter_spend}} | {{quarter_gross}} | {{quarter_cac}} |
+| Full year 2028 | {{annual_spend}} | {{annual_gross}} | {{annual_cac}} |
+
+**Decision.** Divide total spend by total first payments in each period. Above {{cac_eur}}, investigate the channel mix. Above {{cac_slowdown_eur}} in Q4, slow paid growth and require investment review and a corrective plan before expanding.
+
+**Why stop there?** At the planned volume, 2029 breaks even near {{break_even_cac_eur}} per first payment. At {{high_cac_eur}} net cash falls to {{high_cac_net_y3_eur_k}}. Pause uneconomic campaigns and retest lower-cost referrals before scaling.
+
+<!--
+These are expected counts, so fractional customers are possible. The plan applies the target from launch. Only measured spend and first payments can validate it. Report the full year alongside the trailing quarter so an early strong month cannot hide a recent miss. The CAC ceiling is one condition for expansion.
 -->
 
 ---
@@ -978,7 +1030,7 @@ footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022,
 
 | Case | Key assumption | 2029 net | Peak cash need | 2029 ARR |
 |---|---|---|---|---|
-| **Best** | Faster partner attach: +{{best_uplift}} customers ({{best_target_y1}}, {{best_target_y2}}, {{best_target_y3}}) at {{price_eur}}/mo | {{best_net_y3_eur_k}} | {{best_peak_cash_eur_k}} | {{best_arr_y3_eur_m}} |
+| **Best** | Faster partner attach: +{{best_uplift}} customers ({{best_target_y1}}, {{best_target_y2}}, {{best_target_y3}}) at {{price_eur}}/mo, {{best_claim}} refunds | {{best_net_y3_eur_k}} | {{best_peak_cash_eur_k}} | {{best_arr_y3_eur_m}} |
 | **Base** | {{price_eur}}/mo, accountant + 2 invoicing partners | {{net_y3_eur_k}} | {{peak_cash_eur_k}} | {{arr_y3_eur_m}} |
 | **Worst** | Firms fear losing clients; < {{gate_customers}} customers by Q4 2027: killed at the Year-1 gate | — | {{cost_y1_eur_k}} (Y1 cap) | — |
 | CAC {{high_cac_eur}} | Channel CAC above the {{cac_eur}} target | {{high_cac_net_y3_eur_k}} | {{high_cac_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
@@ -992,7 +1044,7 @@ footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022,
 |---|---|---|
 | Team ({{team_size}} people) + other fixed (legal specialist, base cloud) | {{team_eur_k}} + {{fixed_other_eur_k}} | {{team_eur_k}} + {{fixed_other_eur_k}} |
 | {{variable_cost_share}} of cash revenue (the {{gross_margin}} gross margin) | {{variable_y2_eur_k}} | {{variable_y3_eur_k}} |
-| {{cac_eur}} CAC × new customers (net new + {{churn}} monthly churn) | {{acquisition_y2_eur_k}} ({{new_customers_y2}}) | {{acquisition_y3_eur_k}} ({{new_customers_y3}}) |
+| {{cac_eur}} × first payments (net growth + exits) | {{acquisition_y2_eur_k}} ({{new_customers_y2}}) | {{acquisition_y3_eur_k}} ({{new_customers_y3}}) |
 | **Total cost** | **{{cost_y2_eur_k}}** | **{{cost_y3_eur_m}}** |
 
 **Highest-sensitivity variables & contingencies**
@@ -1003,7 +1055,7 @@ footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022,
 <!--
 Only for Q&A. Shows the best, base, and worst scenarios required by Kittlaus & Fricker sec. 3.11.6, and how sensitive 2029 is to each driver.
 
-Years 2 and 3 are built from the deck's own drivers, so anyone can check them: multiply the {{cac_euros}} CAC by the new customers and add the team, the fixed costs and {{variable_cost_share}} of revenue. CAC is the most sensitive: at {{high_cac_euros}} 2029 ends at {{high_cac_net_y3_eur_k}}. At {{rejected_price_euros}}, the price first proposed, 2029 ends at {{rejected_price_net_y3_eur_k}}, which is why the price is {{price_euros}}. Keeping the satisfaction guarantee for every new customer from 2028, with {{claim_rate}} claiming their {{guarantee_refund_euros}} back, would also make 2029 negative ({{guarantee_net_y3_eur_k}}), unless it lowers CAC to about {{guarantee_cac_eur}}. That is why it continues past the 2027 pilot only if it lowers CAC by more than the refunds cost.
+Years 2 and 3 are built from the deck's own drivers, so anyone can check them: multiply the {{cac_euros}} CAC by the new customers and add the team, the fixed costs and {{variable_cost_share}} of revenue. CAC is the most sensitive: at {{high_cac_euros}} 2029 ends at {{high_cac_net_y3_eur_k}}. At {{rejected_price_euros}}, the price first proposed, 2029 ends at {{rejected_price_net_y3_eur_k}}, which is why the price is {{price_euros}}. Keeping the satisfaction guarantee for every new customer from 2028, with {{claim_rate}} claiming their {{guarantee_refund_euros}} back, would leave only {{guarantee_net_y3_eur_k}} in 2029. Include {{refunds_y2}} of late pilot refunds in 2028. That is why it continues past the 2027 pilot only if it lowers CAC by more than the refunds cost.
 
 The biggest risk is behavioral—that small firms refuse to charge interest for fear of losing clients. That is why we cap Year 1 spend at {{cost_y1_eur_k}} and test willingness to charge interest directly in Porto before funding Year 2 scale.
 -->

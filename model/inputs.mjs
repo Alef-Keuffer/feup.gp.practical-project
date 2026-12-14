@@ -16,13 +16,13 @@ export const inputs = {
     qa: { count: 1, usd: 35000 },
   },
   eurPerUsd: 0.93, // ~0.93 EUR/USD, the team's rate in the deck's Budget footer; no dated source
-  // Year-1 cost lines besides the team, €. Team estimates.
-  year1: { cloud: 15000, legalSpecialist: 15000, pilot: 15000 },
+  // Cloud and legal estimates plus non-acquisition pilot administration (#138 D32).
+  year1: { cloud: 15000, legalSpecialist: 15000, pilot: 5000 },
   // 2028 and 2029 cost are built from these drivers in `plan()`, model/figures.mjs (grilling record 2026-12-13, decision 4).
 
   // Unit economics. Common SaaS benchmarks: team assumptions, no source.
   grossMargin: 0.8,
-  cac: 60, // € per customer, accountant / invoicing-partner channel target
+  cac: 60, // € per customer, incremental per first payment across channels (#138 D31)
   paidAdsCac: [150, 300], // € per customer, paid ads
   lifetimeMonths: 24, // conservative average lifetime
   churn: 0.03, // monthly, the target on the Stakeholders slide (< 3%)
@@ -34,7 +34,14 @@ export const inputs = {
   rejectedPrice: 15, // €/month, the price first proposed (ADR-0005)
   // The satisfaction guarantee: the first `guaranteeMonths` are refunded to `claimRate` of new customers. Decisions 8 and 9.
   guaranteeMonths: 3,
-  claimRate: 0.5,
+  // #138 D21, D24, D12, D16 and D4–5. Shares ordered direct, accountant, integration.
+  claimRate: 0.15,
+  bestClaimRate: 0.05, adverseClaimRate: 0.30, stressClaimRate: 0.50,
+  offerRate: 0.75, paymentRate: 0.25, reviewRate: 0.10,
+  minimumOffers: 40, paymentDays: 30, attributionDays: 90,
+  channelShares: [[0.4, 0.6, 0], [0.3, 0.45, 0.25], [0.2, 0.3, 0.5]],
+  // Illustrative mature cohort for #138, hypothetical receipts and time allocation, no pilot data.
+  example: { introductions: 320, directSpend: 2160, firmSpend: 1440, staff: 900 },
 
   // Year-1 Go/Kill gate thresholds (Q4 2027). Go/No-go slide; grilling record docs/grilling/2026-12-13-issue-63.md, decision 7.
   gateCustomers: 150,
