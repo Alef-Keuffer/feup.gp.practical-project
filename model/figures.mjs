@@ -184,6 +184,7 @@ export function plan({
   churn = inputs.churn,
   claimRate = inputs.claimRate,
   guarantee = false,
+  supportContactRate = inputs.support.contactRate,
 } = {}) {
   const targets = inputs.targets.map((t) => t * scale)
   const average = inputs.averageCustomers.map((c) => c * scale)
@@ -230,7 +231,7 @@ export function plan({
     const revenue = active * price
     const fixed = (teamEur + fixedOther + (year === 0 ? pilotAdmin : 0)) / 12
     const variable = revenue * variableShare
-    const sup = supportCapacity(active, revenue)
+    const sup = supportCapacity(active, revenue, { ...inputs.support, contactRate: supportContactRate })
     const acquisition = gross * cac
     const refundCash = refunds * inputs.guaranteeMonths * price
     const cost = fixed + variable + sup.supportExcess + acquisition + refundCash
@@ -251,6 +252,8 @@ export function plan({
       fixed,
       variable,
       supportFundedFte: sup.fundedFte,
+      supportCost: sup.supportCost,
+      supportAllowance: sup.supportAllowance,
       supportExcess: sup.supportExcess,
       acquisition,
       refundCash,
@@ -266,6 +269,8 @@ export function plan({
   const revenue = byYear('revenue')
   const fixed = byYear('fixed')
   const variable = byYear('variable')
+  const supportCost = byYear('supportCost')
+  const supportAllowance = byYear('supportAllowance')
   const supportExcess = byYear('supportExcess')
   const churned = byYear('churned')
   const refunds = byYear('refunds')
@@ -293,6 +298,8 @@ export function plan({
     newCustomers,
     fixed,
     variable,
+    supportCost,
+    supportAllowance,
     supportExcess,
     acquisition,
     refundCash,
@@ -447,6 +454,7 @@ const sensitivity = {
   guarantee: plan({ guarantee: true, claimRate: inputs.claimRate }),
   guaranteeAdverse: plan({ guarantee: true, claimRate: inputs.claimRateAdverse }),
   guaranteeStress: plan({ guarantee: true, claimRate: inputs.claimRateStress }),
+  highSupport: plan({ supportContactRate: inputs.support.contactRate * inputs.support.highDemandMultiplier }),
 }
 
 // Monthly break-even in 2029 on the same 36-month timeline: active customers N where monthly revenue × grossMargin
@@ -455,7 +463,19 @@ const netNewPerMonth = base.netNew[2] / 12
 const breakEven =
   ((teamEur + fixedOther) / 12 + inputs.cac * netNewPerMonth * (1 - inputs.churn / 2)) /
   (inputs.price * inputs.grossMargin - inputs.cac * inputs.churn)
+const highSupportContactRate = inputs.support.contactRate * inputs.support.highDemandMultiplier
 const supportAtY3End = supportCapacity(inputs.targets[2], inputs.targets[2] * inputs.price)
+const supportHighAtY3End = supportCapacity(inputs.targets[2], inputs.targets[2] * inputs.price, {
+  ...inputs.support,
+  contactRate: highSupportContactRate,
+})
+const supportAllowancePerCustomer = inputs.price * inputs.variableAllocation.support
+const supportCostPerContact =
+  (inputs.support.annualCostPerFte / 12 / inputs.support.productiveHoursPerFte) * (inputs.support.minutesPerContact / 60)
+const supportBreakEvenContactRate = supportAllowancePerCustomer / supportCostPerContact
+const supportHoursPerStep = inputs.support.productiveHoursPerFte * inputs.support.fteIncrement
+const supportCustomersPerStep = (supportHoursPerStep / (inputs.support.minutesPerContact / 60)) / inputs.support.contactRate
+const supportBoundaryCustomers = supportCustomersPerStep * 4 // 2.00 FTE exact boundary (7,200 customers at base)
 const breakEvenMonthIndex = base.months.findIndex((m, idx) => idx >= 24 && m.net >= 0) - 24
 // The deck says "{{break_even_month}} 2029", so a break-even outside 2029 must not print a month.
 if (breakEvenMonthIndex < 0 || breakEvenMonthIndex > 11) throw new Error('The monthly break-even is no longer in 2029: reword the deck and the report')
@@ -655,6 +675,49 @@ export const figures = {
   support_allowance_share: pct(inputs.variableAllocation.support),
   support_fte_step: plain(inputs.support.fteIncrement),
   support_fte_y3_end: plain(supportAtY3End.fundedFte),
+  // Operating capacity and support workload (D18, D28, D29, #140)
+  support_contact_rate: pct(inputs.support.contactRate),
+  support_high_contact_rate: pct(highSupportContactRate),
+  support_high_multiplier: times(inputs.support.highDemandMultiplier),
+  support_minutes_per_contact: plain(inputs.support.minutesPerContact),
+  support_hours_per_fte: plain(inputs.support.productiveHoursPerFte),
+  support_fte_annual_eur: eur(inputs.support.annualCostPerFte),
+  support_fte_annual_eur_k: eurK(inputs.support.annualCostPerFte),
+  support_fte_step_eur_k: eurK(inputs.support.annualCostPerFte * inputs.support.fteIncrement, 1),
+  support_fte_step_monthly_eur: eur(Math.round((inputs.support.annualCostPerFte * inputs.support.fteIncrement) / 12)),
+  support_hours_per_step: plain(supportHoursPerStep),
+  support_customers_per_step: plain(supportCustomersPerStep),
+  support_boundary_customers: plain(supportBoundaryCustomers),
+  support_allowance_per_customer_eur: `€${fixed(supportAllowancePerCustomer, 2)}`,
+  support_breakeven_contact_rate: pct(supportBreakEvenContactRate, 1),
+  support_allowance_y2_eur_k: eurK(base.supportAllowance[1]),
+  support_allowance_y3_eur_k: eurK(base.supportAllowance[2]),
+  support_cost_y2_eur_k: eurK(base.supportCost[1]),
+  support_cost_y3_eur_k: eurK(base.supportCost[2]),
+  support_high_cost_y3_eur_k: eurK(sensitivity.highSupport.supportCost[2]),
+  support_high_excess_y1_eur_k: eurK(sensitivity.highSupport.supportExcess[0], 1),
+  support_high_excess_y2_eur_k: eurK(sensitivity.highSupport.supportExcess[1], 1),
+  support_high_excess_y3_eur_k: eurK(sensitivity.highSupport.supportExcess[2]),
+  support_high_excess_y3_eur: eur(Math.round(sensitivity.highSupport.supportExcess[2])),
+  support_peak_allowance_eur_k: eurK(supportAtY3End.supportAllowance, 1),
+  support_peak_funded_ftes: fixed(supportAtY3End.supportAllowance / (inputs.support.annualCostPerFte / 12), 1),
+  support_peak_contacts: plain(Math.round(inputs.targets[2] * inputs.support.contactRate)),
+  support_peak_hours: plain(Math.round(supportAtY3End.requiredHours)),
+  support_peak_raw_fte: fixed(supportAtY3End.requiredFte, 2),
+  support_peak_cost_eur_k: eurK(supportAtY3End.supportCost, 1),
+  support_peak_annual_runrate_eur_k: eurK(supportAtY3End.supportCost * 12, 1),
+  support_peak_excess_eur_k: eurK(supportAtY3End.supportExcess),
+  support_high_peak_contacts: plain(Math.round(inputs.targets[2] * highSupportContactRate)),
+  support_high_peak_hours: plain(Math.round(supportHighAtY3End.requiredHours)),
+  support_high_peak_raw_fte: fixed(supportHighAtY3End.requiredFte, 2),
+  support_high_peak_funded_fte: fixed(supportHighAtY3End.fundedFte, 1),
+  support_high_peak_cost_eur_k: eurK(supportHighAtY3End.supportCost, 1),
+  support_high_peak_annual_runrate_eur_k: eurK(supportHighAtY3End.supportCost * 12, 1),
+  support_high_peak_excess_eur_k: eurK(supportHighAtY3End.supportExcess),
+  high_support_net_y3_eur_k: signedEurK(sensitivity.highSupport.net[2]),
+  high_support_net_total_eur_k: signedEurK(sensitivity.highSupport.cumulativeNet),
+  high_support_peak_cash_eur_k: eurK(sensitivity.highSupport.peakCash),
+  high_support_peak_cash_month: sensitivity.highSupport.peakCashMonthShort,
 
   // The yearly table, base case
   target_y1: plain(base.targets[0]),
