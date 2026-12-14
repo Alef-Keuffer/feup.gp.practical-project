@@ -470,7 +470,7 @@ course: ["Stakeholder management"]
 footer: "Internal stakeholders from outside the technical team, as the course assignment asks · The five roles are the team's choice · Detail: backup \"how we work with the five internal stakeholders\"."
 ---
 
-# Five shared internal stakeholders each become critical at one point; Legal blocks the launch.
+# Five shared internal stakeholders each become critical at one point; Legal & Compliance blocks the launch.
 
 <div class="who">
 <div class="side">
@@ -495,7 +495,7 @@ footer: "Internal stakeholders from outside the technical team, as the course as
 <!--
 Course content: Stakeholder management.
 
-Read the timeline from left to right: each of the five shared stakeholders becomes critical at one point, and under each is the one thing we need from them. Before launch, the Legal & Compliance team: nothing ships without its sign-off, so it is a launch blocker. At the accountant channel, Sales, Marketing & GTM recruits the first {{active_firms_y1}} Porto accounting firms; that is planned, none is signed yet. At the SAF-T import, DevOps / Security runs the encrypted SAF-T PT ingestion, the audit trails for sent notices and the public-register data pipelines. At the court claim, Operations & Customer Support guides the paper injunção filing: the DUC payment and the competent first-instance court secretariat; it also handles client disputes and data corrections. At the Q4 2027 and Q4 2028 gates, Finance & Executive Leadership approves the {{cost_y1_eur_k}} Year 1 gross ({{y1_net_cash_used_eur_k}} net), manages the {{peak_cash_eur_k}} peak funding envelope ({{peak_cash_month}}) and tracks unit economics. The detail is on the backup "how we work with the five internal stakeholders".
+Read the timeline from left to right: each of the five shared stakeholders becomes critical at one point, and under each is the one thing we need from them. Before launch, the Legal & Compliance team: nothing ships without its sign-off, so it is a launch blocker. At the accountant channel, Sales, Marketing & GTM recruits the first {{active_firms_y1}} Porto accounting firms; that is planned, none is signed yet. At the SAF-T import, DevOps / Security runs the encrypted import and its audit trails. At the court claim, Operations & Customer Support guides the paper injunção filing. At the Q4 2027 and Q4 2028 gates, Finance & Executive Leadership approves the {{cost_y1_eur_k}} for Year 1 and rules on each gate. What each one does in full is on the backup "how we work with the five internal stakeholders".
 
 These are shared resources outside our {{team_size}}-person product and engineering team.
 
