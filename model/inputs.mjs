@@ -36,9 +36,28 @@ export const inputs = {
   guaranteeMonths: 3,
   claimRate: 0.5,
 
-  // Year-1 Go/Kill gate thresholds (Q4 2027). Go/No-go slide; grilling record docs/grilling/2026-12-13-issue-63.md, decision 7.
+  // Q1 2027 pre-build discovery (issue #124, decisions D1, D2, D11, D15).
+  discoveryOwners: 10, // eligible owners observed, one real overdue invoice decision each (D1)
+  discoveryInterestSendsMin: 4, // actual sends with interest to advance recovery (D1)
+  discoveryTotalSendsMin: 6, // total actual sends to prioritize relationship-friendly reminders when interest < 4 (D1)
+  discoveryWeeks: 2, // initial Q1 discovery time box (D2)
+  discoveryExtensionWeeks: 1, // max extra recruitment week if < 10 eligible owners observed (D11)
+  discoveryEngineers: 1, // engineer paired with the PM during discovery (D2)
+  prospectOverdueWindowDays: 90, // overdue-invoice lookback for a qualified pilot prospect (D15)
+
+  // Year-1 Go/Kill gate thresholds (Q4 2027) and Strategy aspiration.
+  // Go/No-go slide; grilling record docs/grilling/2026-12-13-issue-63.md, decision 7; issue #124 (D13, D26, D27, D35, D36, D37).
   gateCustomers: 150,
   gateChargingShare: 0.3,
+  gateSpeedImprovement: 0.3, // median customer-level reduction in days late (D13, D27)
+  gateMinEligibleCustomers: 30, // min distinct paying customers with >= 1 eligible overdue invoice (D36)
+  gateMinComparableCustomers: 30, // min comparable customers for the payment-speed route (D27)
+  gateHistoricalMonths: 6, // historical baseline window (D26, D35)
+  gatePostAdoptionMonths: 6, // standard post-adoption window (D35)
+  gateEarlyPostAdoptionMonths: 3, // earliest permitted post-adoption assessment window (D26, D35)
+  gateMinLateInvoicesPerPeriod: 5, // min comparable late invoices in each period (D26, D35)
+  gateUnpaidSafeguardDays: 30, // overdue invoices still unpaid after N days safeguard (D37)
+  strategyChargingTarget: 0.5, // 2027 Strategy aspiration, kept separate from the 30% gate floor (D13)
 
   // Firms in Portugal. INE, Empresas em Portugal 2024, p. 3.
   sociedades: 532174,
