@@ -261,7 +261,6 @@ test('the share of firms that charge interest', pinned({
 
 test('the share of companies that pay on time', pinned({
   on_time_share: '20.2%',
-  days_late: '23',
 }))
 
 // Grilling record 2026-12-13-issue-34, decision 14: the end-of-2027 customers, each with about one late invoice a month

@@ -31,8 +31,8 @@ const LINE_Y = 46
     <slot name="above" />
     <svg width="100%" height="96" role="img" aria-label="Invoice timeline: deal, invoice, due, paid">
       <defs>
-        <pattern v-for="tone of ['stop', 'go', 'ours', 'ink'] as Tone[]" :id="hatchId(tone)" :key="tone" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="12" :style="{ stroke: colour(tone) }" stroke-width="4" opacity="0.45" />
+        <pattern v-for="tone of Object.keys(COLOUR) as Tone[]" :id="hatchId(tone)" :key="tone" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="12" :style="{ stroke: colour(tone) }" stroke-width="4" opacity="0.7" />
         </pattern>
       </defs>
       <rect v-for="(r, i) of ranges" :key="`r${i}`" :x="pc(x(r.from))" :y="LINE_Y - 14" :width="pc(x(r.to) - x(r.from))" height="28"

@@ -19,7 +19,7 @@ footer: "* Estimate · Backups: \"the problem statement\", \"where the euro figu
 <InvoiceTimeline :ranges="[{ from: 'due', to: 'paid', tone: 'stop', hatch: true }]">
 <template #above>
 <div class="halves">
-<div><p class="row-name">Affects</p><p class="affects">Small firms that sell to other firms on 30–60 day terms</p></div>
+<div><p class="row-name">Affects</p><p class="affects">Small firms that sell to other firms on payment terms</p></div>
 <div><p class="row-name">The problem: credit given blind, remedies unused</p><p class="late">Paid {{days_late}} days late, on average</p></div>
 </div>
 </template>
@@ -33,15 +33,15 @@ footer: "* Estimate · Backups: \"the problem statement\", \"where the euro figu
 </div>
 <p class="row-name solution-name">A solution would</p>
 <div class="halves solution">
-<div><p><b>Before the deal</b><br>show who will pay late and which terms protect you.</p></div>
-<div><p><b>After the due date</b><br>recover the money plus interest, without losing the client.</p></div>
+<div><p><b>Before the deal</b><br>spot late payers and set safer terms.</p></div>
+<div><p><b>After the due date</b><br>recover money plus interest, keep the client.</p></div>
 </div>
 </InvoiceTimeline>
 
 <!--
 Course content: Personas, segments and benchmark.
 
-Read the headline, then follow the invoice from left to right. This is Kittlaus & Fricker's problem statement, with its four rows placed on the invoice: who it affects, at the start; the problem, in the hatched gap after the due date; its impact, under the gap; and what a solution would do, at before the deal and after the due date. It describes the problem without the solution, so the slide shows no product.
+Read the headline, then follow the invoice from left to right. This is Kittlaus & Fricker's problem statement, with its four rows placed on the invoice: who it affects, at the start; the problem, in the hatched gap after the due date; its impact, under the gap; and what a solution would do, at before the deal and after the due date. It describes the problem without the solution, so the slide shows no product. A solution would show before the deal who will pay late and which terms protect against it, and after the due date recover the money plus interest without losing the client.
 
 Who: small businesses, sole traders and small sociedades, that sell to other businesses on payment terms. The persona is not on this slide on purpose: the Positioning slide narrows this group to the persona, so the Problem slide stays one level broader and the two don't contradict each other. Accountants are a channel, not the ones who suffer the problem.
 

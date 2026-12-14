@@ -164,4 +164,4 @@ footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 .slidev-layout.problem .impact .figure { font-family: 'IBM Plex Mono', monospace; font-size: 48px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
 .slidev-layout.problem .solution-name { margin-top: 26px; }
 .slidev-layout.problem .solution { align-items: start; }
-.slidev-layout.problem .solution p { color: var(--ours); font-size: 22px; border-left: 3px solid var(--ours); padding-left: 14px; margin-right: 32px; }
+.slidev-layout.problem .solution p { color: var(--ours); font-size: 24px; border-left: 3px solid var(--ours); padding-left: 14px; margin-right: 32px; }
