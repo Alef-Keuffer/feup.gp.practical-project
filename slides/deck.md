@@ -176,7 +176,7 @@ Course content: Personas, segments and benchmark.
 
 Walk top to bottom: size of the prize first, then how we monetize it.
 
-TAM and SAM are upper bounds, not the market we expect to win. TAM is all {{enterprises_million}} Portuguese non-financial enterprises from INE 2024 at {{price_year_eur}} a year. SAM is all {{sociedades_thousand}} sociedades, nationally, because from 2028 we sell to that kind of firm across Portugal; sole traders can still be customers, so they are upside. Both include firms that sell only to consumers: the share that sells to other businesses on payment terms is unknown, and the Porto interviews are the first step to measure it. Don't confuse these with the {{late_interest_eur_m}} on the Problem slide: that is the cost of late payment, not our market. SOM matches our 2029 Strategy target: {{target_y3}} paying customers, about {{target_y3_share}} of sociedades, or {{arr_y3_eur_m}} ARR.
+TAM and SAM are upper bounds, not the market we expect to win. TAM is all {{enterprises_million}} Portuguese non-financial enterprises from INE 2024 at {{price_year_eur}} a year. SAM is all {{sociedades_thousand}} sociedades, nationally, because from 2028 we sell to that kind of firm across Portugal; sole traders can still be customers, so they are upside. Both include firms that sell only to consumers: the share that sells to other businesses on payment terms is unknown. If asked how we would narrow the SAM to those firms, go to the backup "Backup: narrowing the SAM to firms that sell on credit". Don't confuse these with the {{late_interest_eur_m}} on the Problem slide: that is the cost of late payment, not our market. SOM matches our 2029 Strategy target: {{target_y3}} paying customers, about {{target_y3_share}} of sociedades, or {{arr_y3_eur_m}} ARR.
 
 On monetization: we never take a share of the money recovered, because that would be third-party collection under Lei 10/2024 (ADR-0001). One price, {{price_euros}} a month, billed monthly ({{price_year}} a year), with the court claim pack included. We are not the cheapest: invoicing tools cost 3 to 8.33 euros a month and an Odoo module does the interest for about 89 euros once. Price is not our differentiator. Ana pays us on top of her invoicing tool. InvoiceXpress charges 29 euros a month for reminders alone, and {{fees_per_year}} {{late_fee}}-euro fees on late invoices cover the year. {{never_charge_share}} of firms never charge that fee, so the other half of the value is cash: late invoices paid sooner.
 
@@ -674,6 +674,35 @@ Only for Q&A. The first question an executive asks when they see {{price_euros}}
 Ana keeps Moloni: we are a layer on top of it. The nearest Portuguese price for reminders alone is InvoiceXpress's 29-euro plan, which has no interest, no {{late_fee_euros}} and no court claim. She has two or three clients who always pay late, so one {{late_fee}}-euro fee a month is realistic.
 
 Don't rest the case on the {{late_fee_euros}} alone: {{never_charge_share}} of firms never charge it. The cash-flow benefit, invoices paid sooner, is the 2027 key result on the Strategy slide.
+-->
+
+---
+class: backup
+graded: ["Product Investment Case · Market Opportunity"]
+course: ["Personas, segments and benchmark"]
+footer: "Backup · INE, Empresas em Portugal 2024, p. 3 · DL 62/2013 covers transactions between businesses, not with consumers."
+---
+
+# Backup: narrowing the SAM to firms that sell on credit
+
+**Take out** firms that sell only to consumers (no business client, so no statutory interest or {{late_fee_eur}} fee) and firms paid at once (cash, card, on delivery: no payment terms, so nothing falls late).
+
+**Narrowed SAM** = {{sociedades}} × *q* × {{price_year_eur}} = *q* × {{sam_eur_m}}, where *q* is the share left. Each 10 points of *q* is {{sam_per_10pts_eur_m}} a year. We don't guess *q*; until it is measured, the SAM stays an upper bound.
+
+**What would measure *q*:** a random sample of *sociedades* from a national register, stratified by sector and size: do you invoice other businesses, and on payment terms? Weighted to INE's mix, the yes-to-both share estimates *q* with a margin of error.
+
+**Why not the Porto interviews:** 5–10 firms, in one city, chosen rather than drawn, and chosen because they sell on credit. They test the problem, not how common it is.
+
+<!--
+Course content: Personas, segments and benchmark.
+
+Only for Q&A. The SAM on the Market Opportunity slide counts every sociedade, so it is an upper bound. Here is how we would narrow it.
+
+Two kinds of firm don't have our problem. A firm that sells only to consumers has no business client, and the late-payment law, DL 62/2013, covers transactions with businesses and public bodies, not with consumers. A firm paid at once, in cash, by card or on delivery, gives no payment terms, so no invoice falls late. Take both out and a share q of the {{sociedades_thousand}} sociedades is left. The narrowed SAM is q times {{sam_eur_m}}: every 10 points of q is {{sam_per_10pts_eur_m}} a year. We give no value for q, because we have not measured it, and any number we put on the slide now would be invented.
+
+What would measure it: a random sample of sociedades drawn from a national register, stratified by sector and size, with two screening questions: do you invoice other businesses, and do you give them payment terms? Weight the answers to INE's sector and size mix, and the share that says yes to both estimates q, with a margin of error we can state.
+
+Why not use the Porto interviews: they are 5 to 10 firms we choose, not a random draw, all in one city, and we choose them because they already sell to businesses on credit. So by design nearly all of them qualify. They test whether the problem hurts; they cannot tell us what share of Portuguese firms have it.
 -->
 
 ---
