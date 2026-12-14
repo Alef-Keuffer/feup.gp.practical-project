@@ -29,7 +29,7 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 | {{team_eur_k}}, the year-1 team's cost | Backup, notes | The team's capacity plan (grilling record, decision 21), not a source |
 | ≈ {{team_break_even}} customers to break even; ≈ {{target_y3_share}} of *sociedades* | Backup, notes | Calculated below |
 | {{target_y1}}, {{target_y2}} and {{target_y3}} paying customers; ≥ {{strategy_charging_target}}, ≥ {{gate_speed_improvement}}, ≥ 60% and ≥ 40% targets; more than 30 days late; 2 or more invoicing tools (no deal signed); {{days_late_target}} or fewer days late | Slide | The team's targets (grilling record, decision 20), not a source; the {{strategy_charging_target}} charging aspiration is kept separate from the {{gate_charging_share}} Q4 2027 gate floor (issue #124, D13) |
-| Retention ≥ 70% at 6 months; CAC payback < 12 months; monthly churn < 3% | Slide, backup | Common SaaS benchmarks, team assumptions with no source (grilling record, decision 21) |
+| Retention ≥ 70% at 6 months; CAC payback < {{cac_payback_target_months}} months; monthly churn < {{gate_y2_max_churn}} | Slide, backup | Common SaaS benchmarks, team assumptions with no source (grilling record, decision 21) |
 | ≥ {{gate_y1_min_partner_interest}} written expressions of interest; {{commission_15_rate}} first-year share | Notes | Planning decisions (ADR-0008, #155 decisions 11 and 16): negotiation hypotheses, not agreed terms |
 
 ## Invoicing distribution in the 2028 stage

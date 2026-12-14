@@ -464,24 +464,40 @@ If asked how we scored, go to the backup slide "How we scored the initiatives". 
 -->
 
 ---
+class: stakeholders
 graded: ["Stakeholders needed · Internal stakeholders needed"]
 course: ["Stakeholder management"]
-footer: "Internal stakeholders from outside the technical team, as the course assignment asks · The five roles are the team's choice."
+footer: "Internal stakeholders from outside the technical team, as the course assignment asks · The five roles are the team's choice · Detail: backup \"how we work with the five internal stakeholders\"."
 ---
 
-# Five shared internal stakeholders are critical to ship legally and scale through accountants.
+# Five shared internal stakeholders each become critical at one point; Legal blocks the launch.
 
-- **Legal & Compliance team:** approves launch; keeps us a software tool that never does third-party collection; keeps recommended actions, and from 2029 risk levels, for *sociedades* only; signs partner-lawyer agreements.
-  - Its Q1 sign-off includes permission to reuse Citius insolvency notices: a launch dependency.
-- **Sales, Marketing & GTM:** Recruits the first {{active_firms_y1}} Porto accounting firms (planned; none signed yet), manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
-- **Operations & Customer Support:** Guides paper *injunção* filing (DUC payment + competent first-instance court secretariat); handles client disputes and data corrections.
-- **DevOps / Security:** Runs encrypted SAF-T PT ingestion, audit trails for sent notices, and public-register data pipelines.
-- **Finance & Executive Leadership:** Tracks unit economics (CAC payback < 12 mo, churn < 3%), manages the **{{peak_cash_eur_k}}** peak funding envelope ({{peak_cash_month}}), and governs staged approvals (**{{cost_y1_eur_k}}** Y1 gross / **{{y1_net_cash_used_eur_k}}** net, then Q4 2027 & Q4 2028 gates).
+<div class="who">
+<div class="side">
+<p class="when">Before launch</p>
+<Stamp tone="stop">Launch blocker</Stamp>
+</div>
+<InvoiceTimeline :marks="[{ at: 'deal', tone: 'ours', label: 'Accountants' }, { at: 'invoice', tone: 'ours', label: 'SAF-T import' }, { at: 71, tone: 'ours', label: 'Court claim' }]" />
+<div class="side">
+<p class="when">Q4 gates</p>
+<p class="gates">2027 · 2028</p>
+</div>
+</div>
+
+<div class="needs">
+<div class="need"><p class="role">Legal &amp; Compliance</p><p>Sign off the product, Citius reuse and lawyer partners in Q1.</p></div>
+<div class="need"><p class="role">Sales &amp; GTM</p><p class="at">At the accountant channel</p><p>Recruit the first {{active_firms_y1}} Porto accounting firms.</p></div>
+<div class="need"><p class="role">DevOps / Security</p><p class="at">At the SAF-T import</p><p>Run the encrypted import and audit trails.</p></div>
+<div class="need"><p class="role">Operations &amp; Support</p><p class="at">At the court claim</p><p>Guide customers through the paper <em>injunção</em>.</p></div>
+<div class="need"><p class="role">Finance &amp; Leadership</p><p>Approve {{cost_y1_eur_k}} for Year 1; rule at each gate.</p></div>
+</div>
 
 <!--
 Course content: Stakeholder management.
 
-These are shared resources outside our 7-person product and engineering team.
+Read the timeline from left to right: each of the five shared stakeholders becomes critical at one point, and under each is the one thing we need from them. Before launch, the Legal & Compliance team: nothing ships without its sign-off, so it is a launch blocker. At the accountant channel, Sales, Marketing & GTM recruits the first {{active_firms_y1}} Porto accounting firms; that is planned, none is signed yet. At the SAF-T import, DevOps / Security runs the encrypted SAF-T PT ingestion, the audit trails for sent notices and the public-register data pipelines. At the court claim, Operations & Customer Support guides the paper injunção filing: the DUC payment and the competent first-instance court secretariat; it also handles client disputes and data corrections. At the Q4 2027 and Q4 2028 gates, Finance & Executive Leadership approves the {{cost_y1_eur_k}} Year 1 gross ({{y1_net_cash_used_eur_k}} net), manages the {{peak_cash_eur_k}} peak funding envelope ({{peak_cash_month}}) and tracks unit economics. The detail is on the backup "how we work with the five internal stakeholders".
+
+These are shared resources outside our {{team_size}}-person product and engineering team.
 
 The Legal & Compliance team is the company's shared internal legal team. In Year 1 it gives us about 2 days a month, plus a sign-off sprint in Q1 before the Porto launch; that is a team estimate. It approves the product before launch, reviews the GDPR side of the risk check, which gives recommended actions, and from 2029 risk levels, to sociedades only (ADR-0002), and signs the partner-lawyer agreements. The Lei 10/2024 and injunção detail comes from the retained legal specialist on the Budget slide.
 
@@ -948,7 +964,7 @@ footer: "Backup · Stages after Cagan 2017, p. 124 · Lifecycle stages: Melegati
 <div class="stage"><div class="stage-h">2028 · Distribution · Growth</div><p class="stage-o">Getting paid is built into the tools small businesses already use</p><p class="stage-c">Growth hypothesis; integrations with 2 or more invoicing tools (no deal signed) or accountant-led growth, national reach</p><ul>
 <li>{{target_y2}} paying customers</li>
 <li>≥ {{gate_y2_partner_share}} of new customers come through partners or accountants</li>
-<li>CAC payback &lt; 12 months, monthly churn &lt; {{gate_y2_max_churn}}</li>
+<li>CAC payback &lt; {{cac_payback_target_months}} months, monthly churn &lt; {{gate_y2_max_churn}}</li>
 </ul></div>
 <div class="stage"><div class="stage-h">2029 · Prevention · Growth</div><p class="stage-o">Safer terms before the deal, learned from outcome data</p><p class="stage-c">Risk check Phase 2: a risk level and a recommended action learned from outcome data, for <em>sociedades</em> only</p><ul>
 <li>{{target_y3}} paying customers</li>
@@ -1186,7 +1202,7 @@ footer: "Backup · DL 269/98 · Court fees: RCP Tabela II (OCC Guia Prático 202
 <!--
 Only for Q&A, if challenged on how a {{price_eur}}/month product can make money, or on what the court claim pack costs Ana. Whether {{price_euros}} pays for itself for her is the other backup, "Backup: does {{price_eur}} a month pay for itself for Ana?".
 
-First, unit economics explain why ADR-0003 and the accountant channel are financially mandatory: {{price_eur}}/month cannot support paid-ad CAC at scale, so distribution through accountants and invoicing tools keeps LTV:CAC above 3× and payback under 12 months. {{lifetime_months}} months is a conservative lifetime on purpose: the base case assumes {{churn}} monthly churn, which would give a longer one. The scenarios backup shows {{high_churn}} churn.
+First, unit economics explain why ADR-0003 and the accountant channel are financially mandatory: {{price_eur}}/month cannot support paid-ad CAC at scale, so distribution through accountants and invoicing tools keeps LTV:CAC above 3× and payback under {{cac_payback_target_months}} months. {{lifetime_months}} months is a conservative lifetime on purpose: the base case assumes {{churn}} monthly churn, which would give a longer one. The scenarios backup shows {{high_churn}} churn.
 
 Second, the injunção pack in the price works because Ana needs no lawyer to file an injunção up to 15,000 euros (DL 269/98). The court fee is {{duc_fee_low_euros}} up to 5,000 euros and {{duc_fee_mid_euros}} up to 15,000 and {{duc_fee_high_euros}} above; it is recoverable if the client pays or is ordered to. A lawyer only becomes necessary if the client contests and the case goes to court. Non-lawyers file on paper at the competent first-instance court secretariat, which is why our MVP prints a data sheet that follows the official form, and Q1 turns it into a filled form plus a DUC guide (court claim backup).
 -->
@@ -1406,15 +1422,18 @@ footer: "Backup · Influence × interest map after Melegati & Neves 2026, Lectur
 | **High influence** | **Keep satisfied:** Finance & Executive Leadership (viability) | **Manage closely:** Legal & Compliance team (viability) · Sales, Marketing & GTM (value) · DevOps / Security (feasibility) |
 | **Low influence** | **Monitor:** none | **Keep informed:** Operations & Customer Support (usability) |
 
-- **Keep satisfied:** Finance & Executive Leadership governs the Year 1 gate.
-- **Manage closely:** at the quarterly roadmap reviews. The Legal & Compliance team approves the launch and signs the partner-lawyer agreements that the court claim's Phase 2 depends on; Sales, Marketing & GTM recruits the first {{active_firms_y1}} Porto accounting firms (planned); DevOps / Security runs the SAF-T PT ingestion and audit trails.
-- **Keep informed:** Operations & Customer Support guides customers through the paper *injunção* filing.
+- **Legal & Compliance team:** approves launch; keeps us a software tool that never does third-party collection; keeps recommended actions, and from 2029 risk levels, for *sociedades* only; signs the partner-lawyer agreements that the court claim's Phase 2 depends on. Its Q1 sign-off includes permission to reuse Citius insolvency notices: a launch dependency.
+- **Sales, Marketing & GTM:** recruits the first {{active_firms_y1}} Porto accounting firms (planned; none signed yet), manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
+- **DevOps / Security:** runs encrypted SAF-T PT ingestion, audit trails for sent notices, and public-register data pipelines.
+- **Operations & Customer Support:** guides paper *injunção* filing (DUC payment + competent first-instance court secretariat); handles client disputes and data corrections.
+- **Finance & Executive Leadership:** tracks unit economics (CAC payback < {{cac_payback_target_months}} months, churn < {{gate_y2_max_churn}}), manages the **{{peak_cash_eur_k}}** peak funding envelope ({{peak_cash_month}}), and governs staged approvals (**{{cost_y1_eur_k}}** Y1 gross / **{{y1_net_cash_used_eur_k}}** net, then the Q4 2027 and Q4 2028 gates).
+- We manage the high-interest, high-influence three closely at the quarterly roadmap reviews.
 - In brackets, the product risk each one helps cover. The retained legal specialist is an outside paid specialist, not an internal stakeholder, so is not on the map.
 
 <!--
 Course content: Stakeholder management.
 
-Use only if asked about stakeholders. The five roles and what each does are the ones on the Stakeholders slide. The map's axes come from the Lecture 8 slides; the quadrant for each role and the risk in brackets are the team's choice.
+Use only if asked about stakeholders. The five roles are the ones on the Stakeholders slide; what each does, in full, is here. The map's axes come from the Lecture 8 slides; the quadrant for each role and the risk in brackets are the team's choice.
 -->
 
 ---

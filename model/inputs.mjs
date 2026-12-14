@@ -42,6 +42,7 @@ export const inputs = {
   cac: 60, // € per gross acquisition (incremental CAC target, D16/D31)
   paidAdsCac: [150, 300], // € per customer, paid ads
   lifetimeMonths: 24, // conservative average lifetime
+  cacPaybackTargetMonths: 12, // 2028 key result: CAC payback under this; a common SaaS benchmark, team assumption (grilling record 2026-11-30, decision 21)
   churn: 0.03, // monthly, applied to opening customers not exiting via refund (D17, D22)
 
   // The best case: faster partner attach, at the same price. Team assumption.
