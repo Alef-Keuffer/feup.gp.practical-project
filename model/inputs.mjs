@@ -28,6 +28,7 @@ export const inputs = {
   // Shared support capacity model (D18, D29): 0.5 FTE increments rounded upwards; only cost above 10% allowance is charged.
   support: {
     contactRate: 0.1,
+    highDemandMultiplier: 2, // D18 higher-demand test: twice the monthly contact frequency
     minutesPerContact: 20,
     productiveHoursPerFte: 120,
     annualCostPerFte: 35000,

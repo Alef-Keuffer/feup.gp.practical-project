@@ -784,3 +784,87 @@ test('annual fee collections: zero, partial (one fewer), and break-even', () => 
   assert.equal(figures.fees_below_break_even_net_eur, '−€28')
   assert.equal(figures.fees_zero_net_eur, '−€228')
 })
+
+// Issue #140 (D7, D9, D18, D28, D29, D40): operating capacity, peak vs annual support workload, 0.5-FTE trigger
+// boundaries, both sides of the 10% allowance ceiling, and reconciliation against the #137 36-month cash schedule.
+test('issue #140: operating capacity and support workload figures at 8,000 customers', pinned({
+  support_contact_rate: '10%',
+  support_high_contact_rate: '20%',
+  support_high_multiplier: '2×',
+  support_minutes_per_contact: '20',
+  support_hours_per_fte: '120',
+  support_fte_annual_eur: '€35,000',
+  support_fte_annual_eur_k: '€35k',
+  support_fte_step: '0.5',
+  support_fte_step_eur_k: '€17.5k',
+  support_fte_step_monthly_eur: '€1,458',
+  support_hours_per_step: '60',
+  support_customers_per_step: '1,800',
+  support_boundary_customers: '7,200',
+  support_allowance_per_customer_eur: '€1.90',
+  support_breakeven_contact_rate: '23.5%',
+  support_allowance_y2_eur_k: '€26k',
+  support_allowance_y3_eur_k: '€114k',
+  support_cost_y2_eur_k: '€19k',
+  support_cost_y3_eur_k: '€58k',
+  support_high_cost_y3_eur_k: '€106k',
+  support_high_excess_y1_eur_k: '€11.8k',
+  support_high_excess_y2_eur_k: '€5.1k',
+  support_high_excess_y3_eur_k: '€1k',
+  support_high_excess_y3_eur: '€875',
+  support_peak_allowance_eur_k: '€15.2k',
+  support_peak_funded_ftes: '5.2',
+  support_peak_contacts: '800',
+  support_peak_hours: '267',
+  support_peak_raw_fte: '2.22',
+  support_fte_y3_end: '2.5',
+  support_peak_cost_eur_k: '€7.3k',
+  support_peak_annual_runrate_eur_k: '€87.5k',
+  support_peak_excess_eur_k: '€0k',
+  support_high_peak_contacts: '1,600',
+  support_high_peak_hours: '533',
+  support_high_peak_raw_fte: '4.44',
+  support_high_peak_funded_fte: '4.5',
+  support_high_peak_cost_eur_k: '€13.1k',
+  support_high_peak_annual_runrate_eur_k: '€157.5k',
+  support_high_peak_excess_eur_k: '€0k',
+  high_support_net_y3_eur_k: '+€139k',
+  high_support_net_total_eur_k: '−€424k',
+  high_support_peak_cash_eur_k: '€624k',
+  high_support_peak_cash_month: 'Apr 2029',
+}))
+
+test('issue #140: both sides of the support allowance trigger and 36-month cash schedule reconciliation', () => {
+  // Exact 0.5-FTE step boundaries (1,800 and 7,200 customers at 10% contact rate) vs just above.
+  assert.equal(supportCapacity(1800, 1800 * inputs.price).fundedFte, 0.5)
+  assert.equal(supportCapacity(1801, 1801 * inputs.price).fundedFte, 1.0)
+  assert.equal(supportCapacity(7200, 7200 * inputs.price).fundedFte, 2.0)
+  assert.equal(supportCapacity(7201, 7201 * inputs.price).fundedFte, 2.5)
+
+  // Both sides of the 10% support allowance at 8,000 customers (€15,200/mo):
+  // 20% (2× demand) stays inside the allowance (€13,125 <= €15,200 -> €0 excess).
+  const doublePeak = supportCapacity(8000, 8000 * inputs.price, { ...inputs.support, contactRate: 0.2 })
+  assert.equal(doublePeak.fundedFte, 4.5)
+  assert.equal(doublePeak.supportExcess, 0)
+
+  // 25% (above the 23.5% break-even contact rate) exceeds the allowance: 6.0 FTE (€17,500) - €15,200 = €2,300 excess.
+  const overPeak = supportCapacity(8000, 8000 * inputs.price, { ...inputs.support, contactRate: 0.25 })
+  assert.equal(overPeak.fundedFte, 6.0)
+  assert.equal(Math.round(overPeak.supportCost), 17500)
+  assert.equal(Math.round(overPeak.supportAllowance), 15200)
+  assert.equal(Math.round(overPeak.supportExcess), 2300)
+
+  // Reconcile against the #137 36-month cash schedule: only excess above the 10% allowance reduces net cash flow.
+  const basePlan = plan()
+  const highPlan = plan({ supportContactRate: 0.2 })
+  const overPlan = plan({ supportContactRate: 0.25 })
+  for (let y = 0; y < 3; y++) {
+    assert.ok(Math.abs(basePlan.supportAllowance[y] - basePlan.revenue[y] * inputs.variableAllocation.support) < 1e-6)
+    const highDiff = basePlan.net[y] - highPlan.net[y]
+    const highExcessDiff = highPlan.supportExcess[y] - basePlan.supportExcess[y]
+    assert.ok(Math.abs(highDiff - highExcessDiff) < 1e-6, `year ${y} 2x support excess-only cash impact`)
+    const overDiff = basePlan.net[y] - overPlan.net[y]
+    const overExcessDiff = overPlan.supportExcess[y] - basePlan.supportExcess[y]
+    assert.ok(Math.abs(overDiff - overExcessDiff) < 1e-6, `year ${y} 25% support excess-only cash impact`)
+  }
+})
