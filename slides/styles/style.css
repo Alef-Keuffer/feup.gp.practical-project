@@ -21,8 +21,9 @@
   --ours: #0072b2; /* blue: our product, our ask */
   --muted: #5f5f5f; /* ink, lighter: captions and secondary text */
   --rule: #c8c6bf; /* hairlines */
-  --backup-paper: #ecebe6;
-  --slidev-theme-primary: var(--ink);
+  --tint: #f1efe9; /* a quiet fill on main slides */
+  --backup-paper: #e6e4dd; /* backup slides only */
+  --slidev-theme-primary: var(--ink); /* Slidev's own accent, e.g. link hover */
 }
 
 .slidev-layout { font-size: 26px; background: var(--paper); color: var(--ink); font-family: 'Ledger Figures', 'IBM Plex Sans', sans-serif; }
@@ -33,7 +34,6 @@
 .slidev-layout tr { border-bottom: 1px solid var(--rule); }
 .slidev-layout th { font-weight: 600; border-bottom: 1px solid var(--ink); }
 .slidev-layout a { color: var(--ours); }
-.slidev-layout, .slidev-layout * { }
 /* Backup slides: grey paper and a muted title, so they never pass for main slides. */
 .slidev-layout.backup { background: var(--backup-paper); }
 .slidev-layout.backup h1 { color: var(--muted); border-bottom-style: dashed; }
@@ -51,22 +51,21 @@
 /* Plex Sans sets wider than the old serif, so the densest backup lists need tighter leading to fit. */
 .slidev-layout.benchmark li { line-height: 1.4; }
 /* Persona slide: a client file card for Ana; the "Uses it" and "Pays for it" tags carry the lecture's user-versus-buyer point. */
-.slidev-layout.persona { --tint: var(--backup-paper); }
 .slidev-layout.persona .persona-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 44px; margin-top: 22px; align-items: start; }
 .slidev-layout.persona p { margin: 0; }
 .slidev-layout.persona .persona-card { border: 1px solid var(--rule); padding: 22px 24px; background: var(--paper); }
 .slidev-layout.persona .persona-head { display: flex; gap: 16px; align-items: center; }
-.slidev-layout.persona .monogram { flex: none; width: 78px; height: 78px; background: var(--slidev-theme-primary); color: var(--paper); font-size: 42px; font-weight: 700; display: grid; place-items: center; }
+.slidev-layout.persona .monogram { flex: none; width: 78px; height: 78px; background: var(--ink); color: var(--paper); font-size: 42px; font-weight: 700; display: grid; place-items: center; }
 .slidev-layout.persona .persona-name { font-size: 34px; font-weight: 700; line-height: 1.15; color: var(--ink); }
 .slidev-layout.persona .persona-role { font-size: 20px; line-height: 1.35; color: var(--muted); }
 .slidev-layout.persona .persona-fact { font-size: 21px; margin-top: 18px; color: var(--ink); }
 .slidev-layout.persona .persona-tags { margin-top: 14px; display: flex; gap: 8px; }
-.slidev-layout.persona .persona-tags span { font-size: 18px; padding: 3px 14px; background: var(--tint); color: var(--slidev-theme-primary); font-weight: 700; border: 1px solid var(--rule); }
+.slidev-layout.persona .persona-tags span { font-size: 18px; padding: 3px 14px; background: var(--tint); color: var(--ink); font-weight: 700; border: 1px solid var(--rule); }
 .slidev-layout.persona .persona-link { font-size: 17px; font-style: italic; color: var(--muted); margin: 0 0 0 38px; padding: 10px 0 10px 16px; border-left: 2px dashed var(--rule); }
 .slidev-layout.persona .channel-card { background: var(--tint); padding: 16px 24px; font-size: 20px; line-height: 1.4; color: var(--ink); }
 .slidev-layout.persona .persona-right { font-size: 22px; line-height: 1.45; color: var(--ink); }
 .slidev-layout.persona .persona-right p + .persona-label { margin-top: 22px; }
-.slidev-layout.persona .persona-label { font-weight: 700; color: var(--slidev-theme-primary); margin-bottom: 2px; }
+.slidev-layout.persona .persona-label { font-weight: 700; color: var(--ink); margin-bottom: 2px; }
 .slidev-layout.persona .persona-note { margin-top: 26px; font-size: 18px; color: var(--muted); }
 /* Roadmap slides (Part D): every initiative is our product, so blue; the goal shows as fill (G1 solid, G2 hatched, G3 outline), not as a colour (ADR-0009). Now/Next/Later are ink, named by their headers; gates are vermilion (stop). */
 .slidev-layout.roadmap { --g2-fill: repeating-linear-gradient(135deg, var(--ours) 0 6px, color-mix(in srgb, var(--ours) 70%, var(--ink)) 6px 10px); font-size: 16px; padding-top: 26px; padding-bottom: 56px; color: var(--ink); }
@@ -92,7 +91,7 @@
 .slidev-layout.roadmap .bar.phase { font-weight: 700; }
 .slidev-layout.roadmap .ms { font-size: 15px; color: var(--muted); display: flex; align-items: center; justify-content: center; }
 .slidev-layout.roadmap .ms.gate { color: var(--late); font-weight: 700; }
-.slidev-layout.roadmap .cap { font-size: 15px; font-weight: 700; color: var(--muted); background: var(--backup-paper); display: flex; align-items: center; justify-content: center; }
+.slidev-layout.roadmap .cap { font-size: 15px; font-weight: 700; color: var(--muted); background: var(--tint); display: flex; align-items: center; justify-content: center; }
 
 /* Slide 2: Now-Next-Later board */
 .slidev-layout.roadmap .nnl { display: grid; grid-template-columns: 0.95fr 1.7fr 0.85fr; gap: 14px; }
@@ -111,12 +110,11 @@
 .slidev-layout.roadmap .ns { background: var(--ink); color: var(--paper); padding: 12px 14px; text-align: center; font-size: 21px; }
 .slidev-layout.roadmap .branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; position: relative; }
 .slidev-layout.roadmap .branches::before { content: ""; position: absolute; top: -24px; left: 16%; right: 16%; height: 12px; border: 2px solid var(--rule); border-bottom: none; }
-.slidev-layout.roadmap .goal { border: 2px solid; padding: 12px 14px; font-size: 17px; line-height: 1.4; }
-.slidev-layout.roadmap .goal { border-color: var(--ink); }
+.slidev-layout.roadmap .goal { border: 2px solid var(--ink); padding: 12px 14px; font-size: 17px; line-height: 1.4; }
 .slidev-layout.roadmap .goal.g3 { border-style: dashed; }
 .slidev-layout.roadmap .goal-h { font-weight: 700; font-size: 19px; margin-bottom: 3px; }
 .slidev-layout.roadmap .chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px; }
-.slidev-layout.roadmap .chips span { font-size: 14px; background: var(--backup-paper); padding: 1px 8px; }
+.slidev-layout.roadmap .chips span { font-size: 14px; background: var(--tint); padding: 1px 8px; }
 .slidev-layout.roadmap .ice-h { font-weight: 700; font-size: 18px; margin-bottom: 10px; }
 .slidev-layout.roadmap .ice-row { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 8px; margin-bottom: 9px; font-size: 16px; }
 .slidev-layout.roadmap .ice-bar { color: var(--paper); font-size: 14px; font-weight: 700; padding: 3px 7px; text-align: right; min-width: 32px; }
@@ -129,18 +127,18 @@
 .slidev-layout.roadmap .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 /* Strategy slide: the three stages as columns, 2027 / 2028 / 2029. */
 .slidev-layout.strategy p.stage-now { font-size: 16px; color: var(--muted); margin: 4px 0 8px; }
-.slidev-layout.strategy p.stage-now strong { color: var(--slidev-theme-primary); }
+.slidev-layout.strategy p.stage-now strong { color: var(--ink); }
 .slidev-layout.strategy .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 8px; font-size: 19px; }
-.slidev-layout.strategy .stage { border-top: 4px solid var(--slidev-theme-primary); padding-top: 8px; }
-.slidev-layout.strategy .stage-h { font-size: 18px; font-weight: 700; color: var(--slidev-theme-primary); line-height: 1.25; }
+.slidev-layout.strategy .stage { border-top: 4px solid var(--ink); padding-top: 8px; }
+.slidev-layout.strategy .stage-h { font-size: 18px; font-weight: 700; color: var(--ink); line-height: 1.25; }
 .slidev-layout.strategy .stage p.stage-o { font-weight: 700; margin: 4px 0 2px; }
 .slidev-layout.strategy .stage p.stage-c { font-size: 14px; font-style: italic; color: var(--muted); margin: 0 0 6px; min-height: 3.2em; }
 .slidev-layout.strategy .stage ul { padding-left: 1.1em; }
 .slidev-layout.strategy .stage li { margin: 0.3em 0; line-height: 1.35; }
-/* The graded item above each slide's title, drawn by slides/slide-top.vue: small, in the accent colour, so the title still leads. */
-.eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+/* The graded item above each slide's title, drawn by slides/slide-top.vue: small, muted mono capitals, so the title still leads. */
+.eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 /* Citation footer and page number, drawn by slides/slide-bottom.vue, under a hairline like a ledger's foot. */
-.slide-foot { color: var(--muted); }
+.slide-foot { color: var(--muted); font-family: 'Ledger Figures', 'IBM Plex Sans', sans-serif; }
 footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 /* A status stamp (slides/components/Stamp.vue): square, boxed and tilted, coloured by meaning. */
 .stamp { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; line-height: 1; padding: 0.3em 0.55em; border: 3px double currentColor; transform: rotate(-4deg); color: var(--ink); }
