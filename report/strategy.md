@@ -30,7 +30,7 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 | {{price_eur}} a month per customer | Backup, notes | The group's price (ADR-0005): proposed at {{rejected_price_eur}}, raised to {{price_eur}} after the cost check; the Market Opportunity slide's price, not a source |
 | {{team_eur_k}}, the year-1 team's cost | Backup, notes | The team's capacity plan (grilling record, decision 21), not a source |
 | ≈ {{team_break_even}} customers to break even; ≈ {{target_y3_share}} of *sociedades* | Backup, notes | Calculated below |
-| {{target_y1}}, {{target_y2}} and {{target_y3}} paying customers; ≥ 50%, ≥ 30%, ≥ 60% and ≥ 40% targets; more than 30 days late; 2 or more invoicing tools; 10 or fewer days late | Slide | The team's targets (grilling record, decision 20), not a source |
+| {{target_y1}}, {{target_y2}} and {{target_y3}} paying customers; ≥ {{strategy_charging_target}}, ≥ {{gate_speed_improvement}}, ≥ 60% and ≥ 40% targets; more than 30 days late; 2 or more invoicing tools; 10 or fewer days late | Slide | The team's targets (grilling record, decision 20), not a source; the {{strategy_charging_target}} charging aspiration is kept separate from the {{gate_charging_share}} Q4 2027 gate floor (issue #124, D13) |
 | Retention ≥ 70% at 6 months; CAC payback < 12 months; monthly churn < 3% | Slide, backup | Common SaaS benchmarks, team assumptions with no source (grilling record, decision 21) |
 
 ## Calculations
@@ -46,7 +46,7 @@ All customer targets depend on the {{price_eur}} price. If the price changes, th
 - The break-even counts only the year-1 team's cost; it leaves out other costs and later hires.
 - {{target_y3}} customers are compared with *sociedades* only, while customers also include sole traders, so {{target_y3_share}} is a rough share, not a market share.
 - Retention, churn and CAC payback have no source: they are the team's reading of common SaaS benchmarks.
-- No source shows that charging interest changes how clients pay, so the 2029 target on average days late is an ambition the 2027 and 2028 results will test.
+- No source shows that charging interest changes how clients pay, so the 2029 target on average days late is an ambition the 2027 and 2028 results will test. The 2027 stage begins with a {{discovery_weeks}}-week pre-build behavioral observation ({{discovery_owners}} eligible owners) and closes with the two-route Q4 2027 value gate (≥ {{gate_customers}} paying customers AND either ≥ {{gate_charging_share}} of ≥ {{gate_min_eligible_customers}} eligible paying customers charging statutory interest or ≥ {{gate_speed_improvement}} median days-late reduction across ≥ {{gate_min_comparable_customers}} comparable customers with a flat or improved {{gate_unpaid_days}}-day unpaid rate), followed by the Q4 2028 scalable-growth review before Year 3 (`report/roadmap.md`, `report/market-and-business-case.md`).
 
 ## The control for the ≥ 40% key result
 

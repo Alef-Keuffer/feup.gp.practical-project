@@ -8,7 +8,7 @@ The persona slide's footer reads "Audience and persona after Melegati & Neves 20
 
 The slides follow the course's lecture on positioning, which the evaluators taught. It asks to tell the people who use a product from those who buy it or only influence the purchase [@melegati2026, slide 8]^["Users can also be buyers or not, and that will certainly have impact on your strategy, as sometimes users will need a tool, but will just be influencers and not the buyers."]. In a firm of six, the managing partner both uses and buys the product, and the accountant is an influencer and a channel.
 
-The persona has a name, goals, needs, behaviours and frustrations, as the lecture defines one [@melegati2026, slide 11]^["A product persona is a research-based, fictional profile representing a typical person who uses—or might use—a product. It summarizes relevant traits such as their goals, needs, behaviors, and frustrations, helping a product team make design and feature decisions with that user in mind."]. The same slide warns that "A useful persona is grounded in research, not just guesswork.". No one has been interviewed yet, so the slide labels Ana a proto-persona, ties her frustrations to published surveys, and names the interviews that would validate her.
+The persona has a name, goals, needs, behaviours and frustrations, as the lecture defines one [@melegati2026, slide 11]^["A product persona is a research-based, fictional profile representing a typical person who uses—or might use—a product. It summarizes relevant traits such as their goals, needs, behaviors, and frustrations, helping a product team make design and feature decisions with that user in mind."]. The same slide warns that "A useful persona is grounded in research, not just guesswork.". No one has been observed yet, so the slide labels Ana a proto-persona, ties her frustrations to published surveys, and names the {{discovery_owners}}-owner real-invoice discovery in Porto that would validate her.
 
 The slide shows one persona [@cagan2017, ch. 26]^["Focus on one target market or persona at a time." (p. 133)]. The accountant appears only as the channel.
 
@@ -47,7 +47,7 @@ Every number on the six slides and in their speaker notes, with its source. Pric
 | {{statutory_rate}} a year, statutory commercial late interest, 2H 2026 | {{price_eur}} backup | Aviso n.º 16623/2026/2, DR 3 Jul 2026 (research §3) |
 | Late invoices paid ≥ 30% sooner than in the customer's own history | {{price_eur}} backup | The 2027 key result on the Strategy slide, a team target |
 | Blue Screen LMS: legal case-management software, sold per user; price not found | Benchmark | `docs/product.md`, competitor 3 |
-| Ana: 38, 6 people, 30–60 day terms, 20–60 invoices a month, Moloni | Persona slide, notes | Assumptions of the proto-persona, to test in interviews |
+| Ana: 38, 6 people, 30–60 day terms, 20–60 invoices a month, Moloni | Persona slide, notes | Assumptions of the proto-persona, to validate in Q1 {{discovery_owners}}-owner discovery |
 | About {{outcomes_y1}} outcomes a year by the end of 2027 ({{target_y1}} customers × {{late_invoices_per_month}} late invoice a month × 12); about {{outcomes_y2}} by the end of 2028 ({{target_y2}} customers) | Moloni backup notes | Calculated from the Strategy slide's targets and the {{price_eur}} backup's "one {{late_fee_eur}} fee a month": a team assumption about the persona, not a source (grilling record `docs/grilling/2026-12-13-issue-34.md`, decision 14) |
 
 ## What the benchmark changes
@@ -59,7 +59,7 @@ Every number on the six slides and in their speaker notes, with its source. Pric
 
 ## Caveats
 
-- Ana is a proto-persona: her age, firm size, terms, invoice volume and tool are assumptions until the interviews.
+- Ana is a proto-persona: her age, firm size, terms, invoice volume and tool are assumptions until the Q1 {{discovery_owners}}-owner discovery.
 - Not found: TOConline's reminder and interest features, Blue Screen LMS's prices or any SME plan, and Intrum Portugal's fees.
 - Sage 50 PT's price comes from a search snippet only, because its price page refused the request, so the benchmark says "not checked".
 - Atradius's fee model is from its UK FAQ, not a Portuguese page.
