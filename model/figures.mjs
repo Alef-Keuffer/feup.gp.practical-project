@@ -146,6 +146,8 @@ export const figures = {
   sole_traders: plain(inputs.soleTraders),
   tam_eur_m: eurM(tam, 0),
   sam_eur_m: eurM(sam, 0),
+  // The SAM narrowed to firms that sell to businesses on credit is that share × SAM; per 10 points of share:
+  sam_per_tenth_eur_m: eurM(sam / 10, 0),
   target_y3_share: pct(inputs.targets[2] / inputs.sociedades, 1),
   late_fee_eur: eur(inputs.lateFee),
   late_fee: plain(inputs.lateFee),

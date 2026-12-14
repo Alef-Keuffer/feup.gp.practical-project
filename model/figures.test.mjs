@@ -37,6 +37,7 @@ const pinned = (expected) => () => {
 test('market sizing: TAM, SAM, SOM and the late-payment cost', pinned({
   tam_eur_m: '€359 M',
   sam_eur_m: '€121 M',
+  sam_per_tenth_eur_m: '€12 M',
   enterprises: '1,576,606',
   enterprises_million: '1.58 million',
   sociedades: '532,174',

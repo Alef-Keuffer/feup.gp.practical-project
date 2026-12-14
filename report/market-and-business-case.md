@@ -1,6 +1,6 @@
 # Market opportunity, budget and business case
 
-The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and Go/No-go slides, plus their two Q&A backup slides, in `slides/deck.md`. All figures match the {{price_eur}}/month price ({{price_year_eur}} a year, billed monthly; ADR-0005) and the 2027–2029 customer targets in `report/strategy.md` and the legal constraints in `docs/adr/0001-self-service-only.md` through `0003-integrate-with-invoicing-tools.md`.
+The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and Go/No-go slides, plus their Q&A backup slides, in `slides/deck.md`. All figures match the {{price_eur}}/month price ({{price_year_eur}} a year, billed monthly; ADR-0005) and the 2027–2029 customer targets in `report/strategy.md` and the legal constraints in `docs/adr/0001-self-service-only.md` through `0003-integrate-with-invoicing-tools.md`.
 
 ## Book references
 
@@ -27,6 +27,7 @@ The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and
 
 - **TAM:** {{enterprises}} × {{price_year_eur}} = {{tam_eur}} ≈ **{{tam_eur_m}}/year**.
 - **SAM (*sociedades* only):** {{sociedades}} × {{price_year_eur}} = {{sam_eur}} ≈ **{{sam_eur_m}}/year**.
+- **SAM narrowed to firms that sell to businesses on credit (backup):** *q* × {{sam_eur_m}}, where *q* is the unmeasured share of *sociedades* that invoice other businesses on payment terms; each 10 points of *q* is {{sam_per_tenth_eur_m}}/year.
 - **SOM (2029):** {{target_y3}} × {{price_year_eur}} = **{{arr_y3_eur_m}} ARR** ({{target_y3}} ÷ {{sociedades}} ≈ **{{target_y3_share}}** of *sociedades*).
 - **Base-case cash revenue** (using average active customers per year rather than ending ARR):
   - 2027 (0 → {{target_y1}}, avg ~{{avg_customers_y1}}): {{avg_customers_y1}} × {{price_year_eur}} ≈ **{{revenue_y1_eur_k}}** (Ending ARR: {{arr_y1_eur_k}}).
@@ -71,5 +72,5 @@ The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and
 
 - **Paper filing constraint:** Per the OCC *Guia Prático* (pp. 26–27, 48–49), non-lawyers cannot submit *injunção* forms electronically via CITIUS; they must deliver the paper form with the DUC and proof of payment to the local court secretariat. No lawyer is needed to file at any value up to €15,000 (DL 269/98). If the client contests (*oposição*), the case goes to court, where a lawyer can become mandatory; that is the Phase 2 hand-off to a partner lawyer or *solicitador*, paid by the customer directly.
 - **Price sensitivity:** every TAM/SAM/SOM and ARR figure rescales linearly with the price; the costs do not, so the net cash flow and break-even move faster (see the {{rejected_price_eur}} row above).
-- **TAM and SAM are upper bounds:** INE counts every enterprise, including those that sell only to consumers. The share that sells to other businesses on payment terms is unknown.
+- **TAM and SAM are upper bounds:** INE counts every enterprise, including those that sell only to consumers. The share that sells to other businesses on payment terms is unknown. Measuring it needs a random sample of *sociedades* from a national register, stratified by sector and size; the 5–10 Porto interviews are chosen, not drawn at random, and chosen because they already sell on credit, so they cannot estimate a national share.
 - **Unverified costs:** Non-headcount Year 1 operating costs ({{year1_other_eur_k}}), the Year 2–3 drivers ({{fixed_other_eur_k}} other fixed costs, {{churn}} monthly churn, the average customers each year), and accountant-channel CAC ({{cac_eur}}) are team estimates to validate during the Porto pilot.
