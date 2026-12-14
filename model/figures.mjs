@@ -856,6 +856,51 @@ export function trackGuaranteeLifecycle(events) {
   return { status, guaranteeUsed, guaranteeEligible, grossAcquisitions, refundExits, ordinaryChurnExits }
 }
 
+/**
+ * Commission owed to an invoicing distribution partner for one customer, month by month (#155, D11, D13, D14).
+ * - `introductions`: qualified introductions by platform, `{ partner, daysBeforeFirstPayment }`. The earliest one in
+ *   the attribution window before first payment is credited; on a same-day tie, the first listed.
+ * - `paidMonths`: months with a subscription payment, counted from first payment (1 = the first payment's month).
+ *   Cancellation is a gap; resubscription resumes the original count, so it does not restart the window.
+ * - `refundedMonths`: paid months later refunded. They earn nothing.
+ * - `guarantee`: the satisfaction guarantee applies, so commission accrued in its months is held and released in the
+ *   month after its window closes.
+ * An existing subscription connected through a platform earns nothing.
+ */
+export function partnerCommission({
+  introductions = [],
+  existingSubscription = false,
+  paidMonths = [],
+  refundedMonths = [],
+  guarantee = false,
+  rate = inputs.invoicingCommission.rate,
+  price = inputs.price,
+}) {
+  const { months: window, attributionDays } = inputs.invoicingCommission
+  const credited = existingSubscription
+    ? undefined
+    : introductions
+        .filter((i) => i.daysBeforeFirstPayment >= 0 && i.daysBeforeFirstPayment <= attributionDays)
+        .reduce((first, i) => (!first || i.daysBeforeFirstPayment > first.daysBeforeFirstPayment ? i : first), undefined)
+  const partner = credited?.partner ?? null
+  const release = inputs.guaranteeMonths + 1
+  const length = guarantee ? Math.max(window, release) : window
+  // Cents, so twelve payments sum exactly.
+  const perPayment = Math.round(price * rate * 100)
+  const accruedCents = Array.from({ length }, (_, i) => {
+    const month = i + 1
+    const earns = partner && month <= window && paidMonths.includes(month) && !refundedMonths.includes(month)
+    return earns ? perPayment : 0
+  })
+  const held = guarantee ? sum(accruedCents.slice(0, inputs.guaranteeMonths)) : 0
+  const months = accruedCents.map((cents, i) => {
+    const month = i + 1
+    const payoutCents = guarantee && month <= inputs.guaranteeMonths ? 0 : cents + (guarantee && month === release ? held : 0)
+    return { month, accrued: cents / 100, payout: payoutCents / 100 }
+  })
+  return { partner, months, total: sum(accruedCents) / 100 }
+}
+
 /** D24: divide gross acquisition requirements by intro-to-offer and offer-to-paid only (apply refunds once in cohort model). */
 export function requiredQualifiedIntroductions(grossAcquisitions) {
   return grossAcquisitions / introToPaidRate
@@ -869,6 +914,13 @@ export function passesPaymentSpeedRoute({ comparableCustomers, medianImprovement
     postUnpaid30d <= baselineUnpaid30d
   )
 }
+
+// #162: one customer paying every month of the commission window, at the base rate.
+const fullYearMonths = Array.from({ length: inputs.invoicingCommission.months }, (_, i) => i + 1)
+const commissionYear = partnerCommission({
+  introductions: [{ partner: 'platform', daysBeforeFirstPayment: 0 }],
+  paidMonths: fullYearMonths,
+}).total
 
 const unicornArr = inputs.unicornValuation / inputs.revenueMultiple
 const unicornCustomers = roundTo(unicornArr / priceYear, 1e4)
@@ -1288,6 +1340,7 @@ export const figures = {
   combined_yield: pct(combinedYield, 4),
   combined_yield_2dp: pct(combinedYield, 2),
   retained_cac_eur: eur(Math.round(retainedCac)),
+  commission_year_eur: `€${fixed(commissionYear, 2)}`,
   retained_cac_exact_eur: `€${fixed(retainedCac, 2)}`,
   outcome_history_months: plain(inputs.outcomeHistoryMonths),
   outcome_post_months: plain(inputs.outcomePostMonths),
