@@ -943,12 +943,12 @@ footer: "Backup · Stages after Cagan 2017, p. 124 · Lifecycle stages: Melegati
 <li>{{target_y1}} paying customers</li>
 <li>≥ {{strategy_charging_target}} of customers charge statutory interest on at least one late invoice (nationally only {{ever_charge_share}} ever do)</li>
 <li>Customers' late invoices paid ≥ {{gate_speed_improvement}} sooner than in their own history</li>
-<li>6-month retention ≥ 70%</li>
+<li>6-month retention ≥ {{retention_target_6m}}</li>
 </ul></div>
 <div class="stage"><div class="stage-h">2028 · Distribution · Growth</div><p class="stage-o">Getting paid is built into the tools small businesses already use</p><p class="stage-c">Growth hypothesis; integrations with 2 or more invoicing tools (no deal signed) or accountant-led growth, national reach</p><ul>
 <li>{{target_y2}} paying customers</li>
-<li>≥ 50% of new customers come through partners or accountants</li>
-<li>CAC payback &lt; 12 months, monthly churn &lt; 3%</li>
+<li>≥ {{gate_y2_partner_share}} of new customers come through partners or accountants</li>
+<li>CAC payback &lt; 12 months, monthly churn &lt; {{gate_y2_max_churn}}</li>
 </ul></div>
 <div class="stage"><div class="stage-h">2029 · Prevention · Growth</div><p class="stage-o">Safer terms before the deal, learned from outcome data</p><p class="stage-c">Risk check Phase 2: a risk level and a recommended action learned from outcome data, for <em>sociedades</em> only</p><ul>
 <li>{{target_y3}} paying customers</li>
