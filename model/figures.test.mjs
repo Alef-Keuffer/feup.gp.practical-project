@@ -1,7 +1,19 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { inputs } from './inputs.mjs'
-import { buildFunnel, customerAccount, eur, evaluatePilotOfferGate, fill, figures, plan } from './figures.mjs'
+import {
+  buildFunnel,
+  classifyPaidConversion,
+  customerAccount,
+  eur,
+  evaluatePilotOfferGate,
+  fill,
+  figures,
+  passesPaymentSpeedRoute,
+  plan,
+  requiredQualifiedIntroductions,
+  trackGuaranteeLifecycle,
+} from './figures.mjs'
 
 test('the price input is 19 euros a month', () => {
   assert.equal(inputs.price, 19)
@@ -150,6 +162,9 @@ test('the scenarios and sensitivity table', pinned({
   rejected_price_peak_cash_eur_k: '€713k',
   rejected_price_arr_y3_eur_m: '€1.44 M',
   claim_rate: '15%',
+  claim_rate_best: '5%',
+  claim_rate_adverse: '30%',
+  claim_rate_stress: '50%',
   refund_best: '5%',
   refund_adverse: '30%',
   refund_stress: '50%',
@@ -222,16 +237,88 @@ test('the outcome data: thin in 2027, growing from 2028', pinned({
   outcomes_y2: '24,000',
 }))
 
-// Satisfaction guarantee (D21, D22, D31): 15% base refund rate, in-year + Q1 2028 cross-year refunds.
+// D21, D22, D31: the satisfaction guarantee in the 2027 pilot (5% best, 15% base, 30% adverse, 50% stress),
+// including in-year + Q1 2028 cross-year refunds, and the CAC it must reach to continue into 2028.
 test('the satisfaction guarantee: pilot refunds and the CAC it must reach', pinned({
   guarantee_refund_eur: '€57',
   guarantee_refund_euros: '57 euros',
+  guarantee_cost_best_eur: '€2.85',
   guarantee_cost_per_customer_eur: '€8.55',
+  guarantee_cost_adverse_eur: '€17.10',
+  guarantee_cost_stress_eur: '€28.50',
+  guarantee_cac_best_eur: '€57',
   guarantee_cac_eur: '€51',
+  guarantee_cac_adverse_eur: '€42',
+  guarantee_cac_stress_eur: '€31',
   pilot_refunds_y1_eur_k: '€2.0k',
   pilot_refunds_cross_year_eur_k: '€1.2k',
   pilot_refunds_eur_k: '€3.2k',
 }))
+
+// D12 (14 Dec 2026): paid conversion within 30 days of a qualified offer, waiting for >=40 completed windows.
+test('D12 paid conversion test at 40 offers: 3, 4, 9 and 10 payments', () => {
+  assert.equal(classifyPaidConversion(10, 39), 'insufficient')
+  assert.equal(classifyPaidConversion(3, 40), 'reconsider')
+  assert.equal(classifyPaidConversion(4, 40), 'investigate')
+  assert.equal(classifyPaidConversion(9, 40), 'investigate')
+  assert.equal(classifyPaidConversion(10, 40), 'continue')
+  assert.equal(figures.pilot_min_offers, '40')
+  assert.equal(figures.pilot_offer_window_days, '30')
+  assert.equal(figures.pilot_continue_conversion, '25%')
+  assert.equal(figures.pilot_investigate_conversion, '10%')
+  assert.equal(figures.pilot_continue_payments, '10')
+  assert.equal(figures.pilot_investigate_payments, '4')
+  assert.equal(figures.pilot_investigate_max_payments, '9')
+})
+
+// D16 & D24 (14 Dec 2026): funnel yield, gross acquisition divisor and dual CAC denominators.
+test('D16 and D24 funnel yield and dual CAC denominators', () => {
+  assert.equal(figures.intro_to_offer_rate, '75%')
+  assert.equal(figures.non_refund_rate, '85%')
+  assert.equal(figures.intro_to_paid_rate, '18.75%')
+  assert.equal(figures.combined_yield, '15.9375%')
+  assert.equal(figures.combined_yield_2dp, '15.94%')
+  assert.equal(figures.cac_eur, '€60')
+  assert.equal(figures.retained_cac_eur, '€71')
+  assert.equal(figures.retained_cac_exact_eur, '€70.59')
+  // Gross acquisition requirements divide by intro-to-offer (75%) and offer-to-paid (25%) only.
+  assert.equal(requiredQualifiedIntroductions(300), 1600)
+})
+
+// D22 (14 Dec 2026): full refund ends the subscription, separate from ordinary churn; return has no second guarantee or gross acquisition.
+test('D22 one-time guarantee eligibility, separate refund exit, and no second gross acquisition on return', () => {
+  const refunded = trackGuaranteeLifecycle(['first_payment', 'full_refund', 'ordinary_churn'])
+  assert.equal(refunded.status, 'refunded')
+  assert.equal(refunded.grossAcquisitions, 1)
+  assert.equal(refunded.refundExits, 1)
+  assert.equal(refunded.ordinaryChurnExits, 0)
+  assert.equal(refunded.guaranteeUsed, true)
+  assert.equal(refunded.guaranteeEligible, false)
+
+  const returned = trackGuaranteeLifecycle(['first_payment', 'full_refund', 'resubscribe'])
+  assert.equal(returned.status, 'active')
+  assert.equal(returned.grossAcquisitions, 1)
+  assert.equal(returned.refundExits, 1)
+  assert.equal(returned.guaranteeEligible, false)
+
+  assert.throws(() => trackGuaranteeLifecycle(['first_payment', 'full_refund', 'resubscribe', 'full_refund']))
+})
+
+// D37 (14 Dec 2026): payment-speed route fails if the 30-day unpaid rate worsens, even with faster settled invoices.
+test('D37 payment-speed route rejects a faster settled cohort with a worse 30-day unpaid rate', () => {
+  assert.equal(
+    passesPaymentSpeedRoute({ comparableCustomers: 30, medianImprovement: 0.35, baselineUnpaid30d: 0.2, postUnpaid30d: 0.25 }),
+    false,
+  )
+  assert.equal(
+    passesPaymentSpeedRoute({ comparableCustomers: 30, medianImprovement: 0.3, baselineUnpaid30d: 0.2, postUnpaid30d: 0.2 }),
+    true,
+  )
+  assert.equal(
+    passesPaymentSpeedRoute({ comparableCustomers: 29, medianImprovement: 0.35, baselineUnpaid30d: 0.2, postUnpaid30d: 0.15 }),
+    false,
+  )
+})
 
 // Year-1 Go/Kill gate (Q4 2027) and Year-2 expansion gate (Q4 2028, D19).
 test('the Year-1 and Year-2 gate thresholds', pinned({

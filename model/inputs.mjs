@@ -36,8 +36,27 @@ export const inputs = {
   // Satisfaction guarantee (D21, D22): 2027 Porto pilot only in base case; one-time full refund of `guaranteeMonths`
   // recognized after 3 months (including year-crossing cohorts). Planning assumptions: 5% best, 15% base, 30% adverse, 50% stress.
   guaranteeMonths: 3,
+  claimRateBest: 0.05,
   claimRate: 0.15,
+  claimRateAdverse: 0.3,
+  claimRateStress: 0.5,
   refundRates: { best: 0.05, base: 0.15, adverse: 0.3, stress: 0.5 },
+
+  // Porto pilot willingness-to-pay test and funnel rules (14 Dec 2026: D3, D12, D15, D16, D24, D35, D37).
+  // Planning decisions, not observed results.
+  retentionTarget6m: 0.7, // 6-month retention target (Strategy slide, D3)
+  pilotOfferWindowDays: 30, // D12: measure first payment within 30 days of a qualified offer
+  pilotMinOffers: 40, // D12: minimum unique eligible offers with completed windows
+  pilotContinueConversion: 0.25, // D12: >= 25% continue validation (also D24 offer-to-paid assumption)
+  pilotInvestigateConversion: 0.1, // D12: >= 10% and < 25% investigate; < 10% reconsider proposition
+  qualificationOverdueDays: 90, // D15: >= 1 overdue invoice in last 90 days; D16: 90-day attribution window
+  introToOfferRate: 0.75, // D24: 75% of qualified introductions reach an offer
+  outcomeHistoryMonths: 6, // D35: 6 historical months baseline
+  outcomePostMonths: 6, // D35: 6-month post-adoption window
+  outcomeEarlyPostMonths: 3, // D35: earliest permitted assessment window
+  outcomeMinLateInvoices: 5, // D35: minimum comparable late invoices in each period
+  speedGateMinCustomers: 30, // D27/D37: minimum comparable customers for payment-speed route
+  speedGateImprovement: 0.3, // D27/D37: >= 30% median customer-level improvement
 
   // Acquisition funnel planning assumptions (issue #132: D4–D5, D12, D14, D23–D25, D33–D34; not observed results).
   funnel: {
