@@ -175,6 +175,8 @@ export const figures = {
   qa_usd_k: usdK(inputs.team.qa.usd),
   engineers: plain(inputs.team.engineer.count),
   discovery_weeks_word: word(inputs.discoveryWeeks),
+  discovery_extension_weeks_word: word(inputs.discoveryExtensionWeeks),
+  discovery_remaining_engineers: plain(inputs.team.engineer.count - inputs.discoveryEngineers),
   discovery_engineers_word: word(inputs.discoveryEngineers),
   capacity_now: pct(inputs.capacityNow),
   capacity_next: pct(inputs.capacityNext),

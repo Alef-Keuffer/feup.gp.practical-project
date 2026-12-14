@@ -10,6 +10,7 @@ export const inputs = {
 
   // Discovery staffing and initial time box (#124 and #139, D2).
   discoveryWeeks: 2,
+  discoveryExtensionWeeks: 1, // maximum recruitment extension (#139, D11)
   discoveryEngineers: 1,
   // Annual effort shares, docs/grilling/2026-12-12-capacity-roadmap-overlap.md. Later gets the balance.
   capacityNow: 0.35,

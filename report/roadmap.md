@@ -6,9 +6,9 @@ The three Roadmap slides (the 1-year roadmap, the Now–Next–Later board and h
 
 The shares describe annual effort across initiatives. Now (~{{capacity_now}}) includes the first {{discovery_weeks_word}} weeks of discovery. The PM and {{discovery_engineers_word}} engineer observe owners deciding whether to send a real reminder. The other engineers test feasibility with disposable prototypes, the architect checks data access and QA identifies compliance dependencies with Legal. Substantial production work waits for the readout.
 
-If owners use interest, engineers build the recovery workflow and QA tests interest calculations. Frequent sends without much interest narrow the scope to relationship-friendly reminders. Next (~{{capacity_next}}), the architect maps SAF-T records to invoices, engineers build the importer and QA tests duplicate handling. Later (~{{capacity_later}}), engineers record outcomes and QA reconciles them against payments.
+If actual sends with interest meet the recovery threshold, engineers build the recovery workflow and QA tests interest calculations. If only the total sends threshold is met, narrow the scope to relationship-friendly reminders. Next (~{{capacity_next}}), the architect maps SAF-T records to invoices, engineers build the importer and QA tests duplicate handling. Later (~{{capacity_later}}), engineers record outcomes and QA reconciles them against payments.
 
-If sends are scarce, reassign the team to test prevention before building it. If the sample remains short after the extra recruitment week, investigate recruitment first. In either case hold the build and revisit the remaining allocation before resuming.
+If sends are scarce, reassign the team to test prevention before building it. If the sample remains short after {{discovery_extension_weeks_word}} extra week of recruitment, investigate recruitment first. In either case hold the build and revisit the remaining allocation before resuming.
 
 ## Course references
 

@@ -248,18 +248,20 @@ footer: "Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_e
 | Assigned team | PM ({{pm_usd_k}}), {{engineers}} engineers ({{engineers_usd_k}}), architect ({{architect_usd_k}}), QA ({{qa_usd_k}}) | ≈ {{team_eur_k}} |
 | Operating costs | Cloud & APIs ({{cloud_eur_k}}), legal specialist ({{legal_specialist_eur_k}}), Porto pilot ({{pilot_eur_k}}) | {{year1_other_eur_k}} |
 
-**Now (~{{capacity_now}}).** For the first {{discovery_weeks_word}} weeks, the PM and {{discovery_engineers_word}} engineer observe owners’ reminder decisions. Other engineers prototype, the architect checks data access and QA checks compliance requirements.
+**Now (~{{capacity_now}}).** For the first {{discovery_weeks_word}} weeks, the PM and {{discovery_engineers_word}} engineer observe owners’ reminder decisions. The other {{discovery_remaining_engineers}} engineers prototype, the architect checks data access and QA checks compliance requirements.
 
-**Only after a pass** do engineers build the MVP. **Next (~{{capacity_next}})** the architect designs SAF-T imports and engineers implement them. **Later (~{{capacity_later}})** QA verifies payment outcomes against invoice records.
+**After the readout**, engineers build recovery if interest-bearing sends meet the threshold. If only total sends qualify, focus on relationship-friendly reminders.
 
-**If owners rarely send**, pause the build and redirect the team to prevention research. Defer uncommitted acquisition spend. Salaries remain committed.
+**Next (~{{capacity_next}}).** The architect designs SAF-T imports and engineers implement them. **Later (~{{capacity_later}}).** QA verifies payment outcomes against invoice records.
+
+**If neither threshold is met**, pause the build and investigate prevention. If evidence is inconclusive, revisit recruitment. Reallocate effort and defer uncommitted acquisition spend. Salaries remain committed.
 
 <!--
 The assignment fixes the Year 1 technical team at {{team_size}} people costing {{team_usd_k}} (≈ {{team_eur_k}}). None of the {{team_size}} is a lawyer, and we add no legal person to the team. Instead we budget {{legal_specialist_eur_k}} for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). This sits alongside {{cloud_eur_k}} for cloud/APIs and {{pilot_eur_k}} for the Porto pilot—bringing total Year 1 spend to {{cost_y1_eur_k}}. For the PM hire we prefer someone with a background in Portuguese commercial law. Years 2 and 3 ({{cost_y2_eur_k}} and {{cost_y3_eur_m}}) keep the same {{team_size}}-person team and the legal specialist and base cloud ({{fixed_other_eur_k}}); the rest grows with customers: {{variable_cost_share}} of revenue for hosting, APIs and support, and {{cac_euros}} to acquire each new customer. The driver table is on the scenarios backup.
 
 The shares allocate annual team effort. Discovery comes out of Now. The PM and {{discovery_engineers_word}} engineer can run the test themselves. The others check feasibility with disposable prototypes, review data permissions and identify compliance dependencies with Legal. We hold substantial development until the readout.
 
-If owners send with interest often enough, build recovery. If sends are common but interest is rare, narrow the MVP to relationship-friendly reminders. If sends are scarce, test prevention before committing to a new build. If the sample is short, use the extra recruitment week, then investigate recruitment if still short. Keep production on hold in either case and revisit Next and Later. Only uncommitted expenditure can be avoided.
+If owners send with interest often enough, build recovery. If sends are common but interest is rare, narrow the MVP to relationship-friendly reminders. If sends are scarce, test prevention before committing to a new build. If the sample is short, allow {{discovery_extension_weeks_word}} extra week for recruitment, then investigate recruitment if still short. Keep production on hold in either case and revisit Next and Later. Only uncommitted expenditure can be avoided.
 -->
 
 ---
