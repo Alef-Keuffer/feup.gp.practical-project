@@ -127,7 +127,13 @@ export const inputs = {
   gate2028PartnerShare: 0.5,
   gate2028MaxCac: 75,
   gate2028MaxChurn: 0.03,
-  gate2028MinIntegrations: 1,
+  // Q4 2028 distribution routes (#155 decisions 23, 27; ADR-0008). Route A: live commercial invoicing partnerships, with
+  // trailing 3-month throughput supporting the expansion forecast. Route B (accountant-led) has no numeric floor here:
+  // observed first payments per active firm-month and credible recruitment capacity must support the forecast.
+  gate2028MinLivePartnerships: 1,
+  // Q4 2027 partner trigger (#155 decisions 16, 25, 26): fewer credible written expressions of interest activates
+  // contingency planning, an acquisition reforecast and a review of integration spending before the 2028 budget.
+  gate2027MinPartnerInterest: 2,
 
   // Delayed-failure scenario assumptions (issue #141: D10, D20, D25, D30, D34, D38, D39; planning assumptions).
   delayedFailure: {
