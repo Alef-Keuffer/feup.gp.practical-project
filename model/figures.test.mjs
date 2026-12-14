@@ -880,3 +880,10 @@ test('Q4 CAC uses October to December only and excludes pilot refunds and staff 
   annual_spend: '€126,447.06', annual_gross: '2,107.45', annual_cac: '€60',
   retained_parity_cac: '€42.45', example_loaded: '€75',
 }))
+
+test('discovery sits inside the annual allocation and leaves the assigned team intact', () => {
+  assert.equal(fill('{{discovery_weeks_word}} weeks, PM and {{discovery_engineers_word}} engineer'), 'two weeks, PM and one engineer')
+  assert.equal(fill('{{capacity_now}} / {{capacity_next}} / {{capacity_later}}'), '35% / 45% / 20%')
+  assert.equal(fill('{{discovery_remaining_engineers}} other engineers, {{discovery_extension_weeks_word}} extra week'), '3 other engineers, one extra week')
+  assert.equal(figures.team_size, '7')
+})

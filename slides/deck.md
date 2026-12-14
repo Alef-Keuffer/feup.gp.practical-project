@@ -241,17 +241,19 @@ course: []
 footer: "Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_eur_k}} at ~{{eur_per_usd}} EUR/USD) · Non-headcount costs: team estimates · Retained legal specialist: Cagan 2017, ch. 10, p. 46; Kittlaus & Fricker 2022, sec. 3.13.1, p. 117."
 ---
 
-# Year 1 requires {{cost_y1_eur_k}} gross authorization ({{y1_net_cash_used_eur_k}} net cash), with 7 FTEs focused on MVP and Porto pilot.
+# Year 1 approval ≈ {{cost_y1_eur_k}} · The course assigns {{team_size}} FTEs for the year
 
 | Cost category | Year 1 detail (monthly model) | Annual cost |
 |---|---|---|
-| **Core product team ({{team_size}} FTEs)** | 1 PM ({{pm_usd_k}}), {{engineers}} Engineers ({{engineers_usd_k}}), 1 Architect ({{architect_usd_k}}), 1 QA ({{qa_usd_k}}) | **{{team_usd_k}} (≈ {{team_eur_k}})** |
-| **Non-headcount operating costs** | Cloud & APIs ({{cloud_eur_k}}), legal specialist ({{legal_specialist_eur_k}}), pilot admin ({{pilot_admin_eur_k}}), {{variable_cost_share}} variable ({{variable_y1_eur_k}}), excess {{support_fte_step}} FTE support ({{support_excess_y1_eur_k}}), acquisition ({{acquisition_y1_eur_k}}), Y1 refunds ({{pilot_refunds_y1_eur_k}}) | **≈ {{year1_other_eur_k}}** |
-| **Total Year 1 gross authorization** | Net cash consumed: **{{y1_net_cash_used_eur_k}}** after {{revenue_y1_eur_k}} revenue (+ {{pilot_refunds_cross_year_eur_k}} Q4-cohort refunds in Q1 2028) | **≈ {{cost_y1_eur_k}}** |
+| **Assigned team** | PM ({{pm_usd_k}}), {{engineers}} engineers ({{engineers_usd_k}}), architect ({{architect_usd_k}}), QA ({{qa_usd_k}}) | **{{team_usd_k}} (≈ {{team_eur_k}})** |
+| **Operations** | Cloud & APIs ({{cloud_eur_k}}), legal specialist ({{legal_specialist_eur_k}}), pilot admin ({{pilot_admin_eur_k}}), {{variable_cost_share}} variable ({{variable_y1_eur_k}}), excess {{support_fte_step}} FTE support ({{support_excess_y1_eur_k}}), acquisition ({{acquisition_y1_eur_k}}), Y1 refunds ({{pilot_refunds_y1_eur_k}}) | **≈ {{year1_other_eur_k}}** |
+| **Gross authorization** | Net cash consumed: **{{y1_net_cash_used_eur_k}}** after {{revenue_y1_eur_k}} revenue (+ {{pilot_refunds_cross_year_eur_k}} Q4-cohort refunds in Q1 2028) | **≈ {{cost_y1_eur_k}}** |
 
-**Year 1 capacity: ~35% Now (Weeks 1–{{discovery_weeks}} pre-build discovery → core MVP) · ~45% Next · ~20% Later**
+**Now (~{{capacity_now}}).** The PM and {{discovery_engineers_word}} engineer observe reminder decisions for {{discovery_weeks_word}} weeks. The other {{discovery_remaining_engineers}} engineers prototype, the architect checks data access and QA checks compliance with Legal.
 
-*Committed annual capacity ({{team_eur_k}} team + initial legal) is fixed by the course; production build, discretionary {{pilot_admin_eur_k}} pilot admin / {{acquisition_y1_eur_k}} acquisition spend and Year 2–3 scale spend are avoidable until gates pass.*
+**After the readout**, engineers build recovery or friendly reminders if supported. **Next (~{{capacity_next}})** the architect designs SAF-T imports and engineers implement them. **Later (~{{capacity_later}})** QA verifies payment records.
+
+**If neither threshold is met**, pause the build and test prevention. If evidence is inconclusive, revisit recruitment. Defer discretionary pilot and acquisition spend. Salaries remain committed.
 
 <!--
 The assignment fixes the Year 1 technical team at {{team_size}} people costing {{team_usd_k}} (≈ {{team_eur_k}}). None of the {{team_size}} is a lawyer, and we add no legal person to the team. Instead we budget {{legal_specialist_eur_k}} for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). Alongside {{cloud_eur_k}} for cloud/APIs, we separate pilot administration ({{pilot_admin_eur_k}}) from {{variable_cost_share}} variable ops ({{variable_y1_eur_k}}, split {{hosting_allowance_share}} hosting, {{apis_allowance_share}} APIs and {{support_allowance_share}} support), excess shared support in {{support_fte_step}} FTE increments above the {{support_allowance_share}} allowance ({{support_excess_y1_eur_k}} during the low-volume ramp), incremental acquisition at {{cac_euros}} per gross addition ({{acquisition_y1_eur_k}} for {{new_customers_y1}} additions) and in-year pilot refunds ({{pilot_refunds_y1_eur_k}}, with {{pilot_refunds_cross_year_eur_k}} of Oct–Dec 2027 cohort refunds maturing in Q1 2028)—bringing total Year 1 gross authorization to {{cost_y1_eur_k}} ({{y1_net_cash_used_eur_k}} net cash consumed after {{revenue_y1_eur_k}} revenue). For the PM hire we prefer someone with a background in Portuguese commercial law.
@@ -260,7 +262,7 @@ Annual technical capacity is preserved, but discovery precedes the build: we res
 
 Years 2 and 3 ({{cost_y2_eur_k}} and {{cost_y3_eur_m}}) keep the same {{team_size}}-person team and the legal specialist and base cloud ({{fixed_other_eur_k}}); the rest grows with customers: {{variable_cost_share}} of revenue for hosting, APIs and support, and {{cac_euros}} to acquire each new customer. The driver table is on the scenarios backup.
 
-The capacity split follows Part D's Now–Next–Later roadmap.
+The shares allocate annual effort, including discovery in Now. If interest-bearing sends meet the threshold, build recovery. If only total sends qualify, focus on relationship-friendly reminders. Otherwise test prevention. If recruitment falls short even after the extension, investigate recruitment first. In both cases hold production and revisit Next and Later. Reassigning staff leaves payroll unchanged. Later years require separate approval.
 -->
 
 ---
@@ -403,9 +405,9 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
   <div class="ms gate" style="grid-column: 5; grid-row: 7">◆ Q4 Value gate</div>
 
   <div class="tl-lane" style="grid-row: 8">Capacity</div>
-  <div class="cap" style="grid-column: 2; grid-row: 8">~35%</div>
-  <div class="cap" style="grid-column: 3 / 5; grid-row: 8">~45%</div>
-  <div class="cap" style="grid-column: 5; grid-row: 8">~20%</div>
+  <div class="cap" style="grid-column: 2; grid-row: 8">~{{capacity_now}}</div>
+  <div class="cap" style="grid-column: 3 / 5; grid-row: 8">~{{capacity_next}}</div>
+  <div class="cap" style="grid-column: 5; grid-row: 8">~{{capacity_later}}</div>
 </div>
 
 <div class="legend"><span class="tag g1">G1 Value</span><span class="tag g2">G2 Adoption</span><span class="tag g3">G3 Prevention groundwork (2029)</span><span class="legend-note">Dashed: experiment · ⟶ phased initiatives</span></div>
@@ -413,7 +415,7 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
 <!--
 Course content: Vision, strategy and roadmap logic.
 
-This is our first year on one page. It turns the 2027 stage of the Strategy into product initiatives, and it fits the capacity split on the Budget slide: about 35% on Now, 45% on Next, 20% on Later.
+This is our first year on one page. It turns the 2027 stage of the Strategy into product initiatives, and it fits the capacity split on the Budget slide: about {{capacity_now}} on Now, {{capacity_next}} on Next, {{capacity_later}} on Later.
 
 In the first quarter, discovery precedes the build. We reserve the first {{discovery_weeks}} weeks (with at most {{discovery_extension_weeks}} extra recruitment week if fewer than {{discovery_owners}} eligible owners are observed) for the PM and {{discovery_engineers}} engineer to observe {{discovery_owners}} eligible Porto business owners making one real overdue-invoice reminder decision each, while the other {{discovery_remaining_engineers}} engineers, architect and QA investigate feasibility, Citius/SAF-T data access, compliance dependencies and prototypes. Substantial production development and the discretionary {{pilot_admin_eur_k}} pilot admin and {{acquisition_y1_eur_k}} acquisition rollout wait for the readout, preserving annual technical capacity while keeping avoidable spend gated. Only after the readout passes do we build and launch the core recovery MVP (reminders, statutory interest and Phase 1 paper court claim) in Porto. The same sessions validate Ana, who is still a proto-persona.
 

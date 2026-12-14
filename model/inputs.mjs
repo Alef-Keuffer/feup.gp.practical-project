@@ -8,6 +8,9 @@ export const inputs = {
   // Average paying customers during each year, as customers ramp. Team estimates (report, market and business case).
   averageCustomers: [120, 1150, 5000],
 
+  // Annual effort shares, docs/grilling/2026-12-12-capacity-roadmap-overlap.md. Later gets the balance.
+  capacityNow: 0.35,
+  capacityNext: 0.45,
   // Year-1 team: people and average cost a year, $. Course assignment (docs/assignment.md, "Annual budget").
   team: {
     productManager: { count: 1, usd: 45000 },
