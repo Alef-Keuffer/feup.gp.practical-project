@@ -64,22 +64,29 @@ const year1Cost = teamEur + sum(Object.values(inputs.year1))
 const fixedOther = inputs.year1.cloud + inputs.year1.legalSpecialist
 const variableShare = 1 - inputs.grossMargin
 
-// The satisfaction guarantee's expected refunds per new customer: the claim rate of the first months' price (decision 9).
-const guaranteeCost = (price) => inputs.claimRate * inputs.guaranteeMonths * price
+// The satisfaction guarantee's expected refunds per new customer: the claim rate of the first months' price (D21).
+const guaranteeCost = (price, claimRate = inputs.claimRate) => claimRate * inputs.guaranteeMonths * price
 
 /**
  * The 3-year plan. Year 1 costs its budget; Years 2 and 3 cost the team, the other fixed costs, the variable share of
- * revenue, and the CAC of each new customer (grilling record 2026-12-13, decision 4). `guarantee` adds the outcome
- * guarantee's refunds to each new customer from 2028; the 2027 pilot pays its own from the Year 1 budget (decision 9).
+ * revenue, and the CAC of each new customer (grilling record 2026-12-13, decision 4). `guarantee` adds the satisfaction
+ * guarantee's refunds to each new customer from 2028; the 2027 pilot pays its own from the Year 1 budget (D21).
  */
-function plan({ price = inputs.price, scale = 1, cac = inputs.cac, churn = inputs.churn, guarantee = false } = {}) {
+function plan({
+  price = inputs.price,
+  scale = 1,
+  cac = inputs.cac,
+  churn = inputs.churn,
+  guarantee = false,
+  claimRate = inputs.claimRate,
+} = {}) {
   const targets = inputs.targets.map((t) => t * scale)
   const average = inputs.averageCustomers.map((c) => c * scale)
   const revenue = average.map((c) => c * 12 * price)
   const netNew = targets.map((t, i) => t - (targets[i - 1] ?? 0))
   const churned = average.map((c) => c * churn * 12)
   const newCustomers = netNew.map((n, i) => n + churned[i])
-  const perNewCustomer = cac + (guarantee ? guaranteeCost(price) : 0)
+  const perNewCustomer = cac + (guarantee ? guaranteeCost(price, claimRate) : 0)
   const variable = revenue.map((r) => r * variableShare)
   const acquisition = newCustomers.map((n) => n * perNewCustomer)
   const costs = revenue.map((_, i) => (i === 0 ? year1Cost : teamEur + fixedOther + variable[i] + acquisition[i]))
@@ -98,7 +105,10 @@ const sensitivity = {
   highCac: plan({ cac: inputs.highCac }),
   highChurn: plan({ churn: highChurn }),
   rejectedPrice: plan({ price: inputs.rejectedPrice }),
-  guarantee: plan({ guarantee: true }),
+  guaranteeBest: plan({ guarantee: true, claimRate: inputs.claimRateBest }),
+  guarantee: plan({ guarantee: true, claimRate: inputs.claimRate }),
+  guaranteeAdverse: plan({ guarantee: true, claimRate: inputs.claimRateAdverse }),
+  guaranteeStress: plan({ guarantee: true, claimRate: inputs.claimRateStress }),
 }
 
 // Monthly break-even in 2029, growing by the same net new customers each month: price × N covers the monthly fixed
@@ -121,12 +131,95 @@ const lateInterest = (lateCash * inputs.statutoryRate * inputs.averageDaysLate) 
 const margin = inputs.price * inputs.grossMargin
 const ltv = margin * inputs.lifetimeMonths
 
-// The satisfaction guarantee (decision 9): the refund, its expected cost per new customer, the CAC it must bring the channel
+// The satisfaction guarantee (D21): the refund, its expected cost per new customer, the CAC it must bring the channel
 // CAC below to pay for itself (rounded down, so "about" never overstates it), and its cost in the 2027 pilot.
 const guaranteeRefund = inputs.guaranteeMonths * inputs.price
-const guaranteeCostPerCustomer = guaranteeCost(inputs.price)
-const guaranteeCac = Math.floor(inputs.cac - guaranteeCostPerCustomer)
-const pilotRefunds = base.targets[0] * guaranteeCostPerCustomer
+const guaranteeMetrics = (claimRate) => {
+  const costPerCustomer = guaranteeCost(inputs.price, claimRate)
+  return {
+    costPerCustomer,
+    cacBreakEven: Math.floor(inputs.cac - costPerCustomer),
+    pilotRefunds: base.targets[0] * costPerCustomer,
+  }
+}
+const guaranteeBest = guaranteeMetrics(inputs.claimRateBest)
+const guaranteeBase = guaranteeMetrics(inputs.claimRate)
+const guaranteeAdverse = guaranteeMetrics(inputs.claimRateAdverse)
+const guaranteeStress = guaranteeMetrics(inputs.claimRateStress)
+
+// Porto pilot willingness-to-pay & funnel (D12, D16, D24).
+const nonRefundRate = 1 - inputs.claimRate
+const retainedCac = inputs.cac / nonRefundRate
+const introToPaidRate = inputs.introToOfferRate * inputs.pilotContinueConversion
+const combinedYield = introToPaidRate * nonRefundRate
+const pilotContinuePayments = Math.ceil(inputs.pilotMinOffers * inputs.pilotContinueConversion)
+const pilotInvestigatePayments = Math.ceil(inputs.pilotMinOffers * inputs.pilotInvestigateConversion)
+
+/** D12: classify paid conversion within 30 days once at least `pilotMinOffers` completed windows exist. */
+export function classifyPaidConversion(paid, offers) {
+  if (offers < inputs.pilotMinOffers) return 'insufficient'
+  const rate = paid / offers
+  if (rate >= inputs.pilotContinueConversion) return 'continue'
+  if (rate >= inputs.pilotInvestigateConversion) return 'investigate'
+  return 'reconsider'
+}
+
+/**
+ * D22: a full refund ends the subscription and is separated from ordinary churn; resubscription is allowed at standard
+ * price without a second guarantee and without counting a second gross acquisition.
+ */
+export function trackGuaranteeLifecycle(events) {
+  let status = 'none'
+  let guaranteeUsed = false
+  let guaranteeEligible = false
+  let grossAcquisitions = 0
+  let refundExits = 0
+  let ordinaryChurnExits = 0
+
+  for (const event of events) {
+    if (event === 'first_payment') {
+      if (grossAcquisitions === 0) {
+        grossAcquisitions = 1
+        guaranteeEligible = !guaranteeUsed
+      }
+      status = 'active'
+    } else if (event === 'full_refund') {
+      if (status !== 'active' || !guaranteeEligible) {
+        throw new Error('Full refund is only available once to an active customer eligible for the guarantee')
+      }
+      status = 'refunded'
+      guaranteeUsed = true
+      guaranteeEligible = false
+      refundExits += 1
+    } else if (event === 'ordinary_churn') {
+      if (status !== 'active') continue
+      status = 'churned'
+      guaranteeEligible = false
+      ordinaryChurnExits += 1
+    } else if (event === 'resubscribe') {
+      status = 'active'
+      guaranteeEligible = false
+    } else {
+      throw new Error(`Unknown lifecycle event: ${event}`)
+    }
+  }
+
+  return { status, guaranteeUsed, guaranteeEligible, grossAcquisitions, refundExits, ordinaryChurnExits }
+}
+
+/** D24: divide gross acquisition requirements by intro-to-offer and offer-to-paid only (apply refunds once in cohort model). */
+export function requiredQualifiedIntroductions(grossAcquisitions) {
+  return grossAcquisitions / introToPaidRate
+}
+
+/** D37: payment-speed route requires >=30 comparable customers, >=30% median improvement, and flat/improved 30-day unpaid rate. */
+export function passesPaymentSpeedRoute({ comparableCustomers, medianImprovement, baselineUnpaid30d, postUnpaid30d }) {
+  return (
+    comparableCustomers >= inputs.speedGateMinCustomers &&
+    medianImprovement >= inputs.speedGateImprovement &&
+    postUnpaid30d <= baselineUnpaid30d
+  )
+}
 
 const unicornArr = inputs.unicornValuation / inputs.revenueMultiple
 const unicornCustomers = roundTo(unicornArr / priceYear, 1e4)
@@ -276,15 +369,55 @@ export const figures = {
   rejected_price_net_y3_eur_k: signedEurK(sensitivity.rejectedPrice.net[2]),
   rejected_price_peak_cash_eur_k: eurK(sensitivity.rejectedPrice.peakCash),
   rejected_price_arr_y3_eur_m: eurM(sensitivity.rejectedPrice.arr[2]),
+  claim_rate_best: pct(inputs.claimRateBest),
   claim_rate: pct(inputs.claimRate),
+  claim_rate_adverse: pct(inputs.claimRateAdverse),
+  claim_rate_stress: pct(inputs.claimRateStress),
   guarantee_months: plain(inputs.guaranteeMonths),
   guarantee_refund_eur: eur(guaranteeRefund),
   guarantee_refund_euros: euros(guaranteeRefund),
-  guarantee_cost_per_customer_eur: `€${fixed(guaranteeCostPerCustomer, 2)}`,
-  guarantee_cac_eur: eur(guaranteeCac),
-  pilot_refunds_eur_k: eurK(pilotRefunds, 1),
+  guarantee_cost_best_eur: `€${fixed(guaranteeBest.costPerCustomer, 2)}`,
+  guarantee_cost_per_customer_eur: `€${fixed(guaranteeBase.costPerCustomer, 2)}`,
+  guarantee_cost_adverse_eur: `€${fixed(guaranteeAdverse.costPerCustomer, 2)}`,
+  guarantee_cost_stress_eur: `€${fixed(guaranteeStress.costPerCustomer, 2)}`,
+  guarantee_cac_best_eur: eur(guaranteeBest.cacBreakEven),
+  guarantee_cac_eur: eur(guaranteeBase.cacBreakEven),
+  guarantee_cac_adverse_eur: eur(guaranteeAdverse.cacBreakEven),
+  guarantee_cac_stress_eur: eur(guaranteeStress.cacBreakEven),
+  pilot_refunds_best_eur_k: eurK(guaranteeBest.pilotRefunds, 1),
+  pilot_refunds_eur_k: eurK(guaranteeBase.pilotRefunds, 1),
+  pilot_refunds_adverse_eur_k: eurK(guaranteeAdverse.pilotRefunds, 1),
+  pilot_refunds_stress_eur_k: eurK(guaranteeStress.pilotRefunds, 1),
+  guarantee_best_net_y3_eur_k: signedEurK(sensitivity.guaranteeBest.net[2]),
+  guarantee_best_peak_cash_eur_k: eurK(sensitivity.guaranteeBest.peakCash),
   guarantee_net_y3_eur_k: signedEurK(sensitivity.guarantee.net[2]),
   guarantee_peak_cash_eur_k: eurK(sensitivity.guarantee.peakCash),
+  guarantee_adverse_net_y3_eur_k: signedEurK(sensitivity.guaranteeAdverse.net[2]),
+  guarantee_adverse_peak_cash_eur_k: eurK(sensitivity.guaranteeAdverse.peakCash),
+  guarantee_stress_net_y3_eur_k: signedEurK(sensitivity.guaranteeStress.net[2]),
+  guarantee_stress_peak_cash_eur_k: eurK(sensitivity.guaranteeStress.peakCash),
+
+  // Porto pilot willingness-to-pay test & funnel (D3, D12, D15, D16, D24, D35)
+  retention_target_6m: pct(inputs.retentionTarget6m),
+  pilot_offer_window_days: plain(inputs.pilotOfferWindowDays),
+  pilot_min_offers: plain(inputs.pilotMinOffers),
+  pilot_continue_conversion: pct(inputs.pilotContinueConversion),
+  pilot_investigate_conversion: pct(inputs.pilotInvestigateConversion),
+  pilot_continue_payments: plain(pilotContinuePayments),
+  pilot_investigate_payments: plain(pilotInvestigatePayments),
+  pilot_investigate_max_payments: plain(pilotContinuePayments - 1),
+  qualification_overdue_days: plain(inputs.qualificationOverdueDays),
+  intro_to_offer_rate: pct(inputs.introToOfferRate),
+  non_refund_rate: pct(nonRefundRate),
+  intro_to_paid_rate: pct(introToPaidRate, 2),
+  combined_yield: pct(combinedYield, 4),
+  combined_yield_2dp: pct(combinedYield, 2),
+  retained_cac_eur: eur(Math.round(retainedCac)),
+  retained_cac_exact_eur: `€${fixed(retainedCac, 2)}`,
+  outcome_history_months: plain(inputs.outcomeHistoryMonths),
+  outcome_post_months: plain(inputs.outcomePostMonths),
+  outcome_early_post_months: plain(inputs.outcomeEarlyPostMonths),
+  outcome_min_late_invoices: plain(inputs.outcomeMinLateInvoices),
 
   // Q1 2027 pre-build discovery (D1, D2, D11, D15)
   discovery_owners: plain(inputs.discoveryOwners),

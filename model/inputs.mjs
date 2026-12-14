@@ -32,9 +32,29 @@ export const inputs = {
   // Sensitivity rows on the scenarios backup. Grilling record 2026-12-13, decision 6. The churn row is the LTV's lifetime.
   highCac: 90, // € per customer
   rejectedPrice: 15, // €/month, the price first proposed (ADR-0005)
-  // The satisfaction guarantee: the first `guaranteeMonths` are refunded to `claimRate` of new customers. Decisions 8 and 9.
+  // The satisfaction guarantee: the first `guaranteeMonths` are refunded to `claimRate` of new customers.
+  // D21 (14 Dec 2026): 5% best, 15% base, 30% adverse, 50% stress (replaces the earlier 50% base assumption).
   guaranteeMonths: 3,
-  claimRate: 0.5,
+  claimRateBest: 0.05,
+  claimRate: 0.15,
+  claimRateAdverse: 0.3,
+  claimRateStress: 0.5,
+
+  // Porto pilot willingness-to-pay test and funnel rules (14 Dec 2026: D3, D12, D15, D16, D24, D35, D37).
+  // Planning decisions, not observed results.
+  retentionTarget6m: 0.7, // 6-month retention target (Strategy slide, D3)
+  pilotOfferWindowDays: 30, // D12: measure first payment within 30 days of a qualified offer
+  pilotMinOffers: 40, // D12: minimum unique eligible offers with completed windows
+  pilotContinueConversion: 0.25, // D12: >= 25% continue validation (also D24 offer-to-paid assumption)
+  pilotInvestigateConversion: 0.1, // D12: >= 10% and < 25% investigate; < 10% reconsider proposition
+  qualificationOverdueDays: 90, // D15: >= 1 overdue invoice in last 90 days; D16: 90-day attribution window
+  introToOfferRate: 0.75, // D24: 75% of qualified introductions reach an offer
+  outcomeHistoryMonths: 6, // D35: 6 historical months baseline
+  outcomePostMonths: 6, // D35: 6-month post-adoption window
+  outcomeEarlyPostMonths: 3, // D35: earliest permitted assessment window
+  outcomeMinLateInvoices: 5, // D35: minimum comparable late invoices in each period
+  speedGateMinCustomers: 30, // D27/D37: minimum comparable customers for payment-speed route
+  speedGateImprovement: 0.3, // D27/D37: >= 30% median customer-level improvement
 
   // Q1 2027 pre-build discovery (issue #124, decisions D1, D2, D11, D15).
   discoveryOwners: 10, // eligible owners observed, one real overdue invoice decision each (D1)
