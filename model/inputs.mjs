@@ -212,4 +212,16 @@ export const inputs = {
   // Unicorn backup. A $1 B valuation at about 10× revenue: a rule of thumb, no source; $1 ≈ €1.
   unicornValuation: 1e9,
   revenueMultiple: 10,
+
+  // ICE prioritisation scores (Impact, Confidence, Ease, 1–10 each) for 2027 initiatives: team estimates (ICE slide and
+  // backup "how we scored the initiatives"; ADR-0006).
+  ice: {
+    reminders: { impact: 9, confidence: 7, ease: 8 },
+    court_claim_1: { impact: 7, confidence: 7, ease: 7 },
+    risk_check: { impact: 6, confidence: 6, ease: 7 },
+    saft: { impact: 7, confidence: 6, ease: 5 },
+    accountants: { impact: 8, confidence: 5, ease: 4 },
+    ai_reminders: { impact: 6, confidence: 4, ease: 6 },
+    phase_2: { impact: 6, confidence: 3, ease: 3 },
+  },
 }

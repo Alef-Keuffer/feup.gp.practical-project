@@ -62,7 +62,7 @@
 .slidev-layout.persona .persona-fact { font-size: 21px; margin-top: 18px; color: var(--ink); }
 .slidev-layout.persona .persona-tags { margin-top: 14px; display: flex; gap: 8px; }
 .slidev-layout.persona .persona-tags span { font-size: 18px; padding: 3px 14px; background: var(--tint); color: var(--ink); font-weight: 700; border: 1px solid var(--rule); }
-.slidev-layout.persona .persona-link { font-size: 17px; font-style: italic; color: var(--muted); margin: 0 0 0 38px; padding: 10px 0 10px 16px; border-left: 2px dashed var(--rule); }
+.slidev-layout.persona .persona-link { font-size: 18px; font-style: italic; color: var(--muted); margin: 0 0 0 38px; padding: 10px 0 10px 16px; border-left: 2px dashed var(--rule); }
 .slidev-layout.persona .channel-card { background: var(--tint); padding: 16px 24px; font-size: 20px; line-height: 1.4; color: var(--ink); }
 .slidev-layout.persona .persona-right { font-size: 22px; line-height: 1.45; color: var(--ink); }
 .slidev-layout.persona .persona-right p + .persona-label { margin-top: 22px; }
@@ -112,25 +112,22 @@
 .slidev-layout.roadmap .card .metric::before { content: "Metric · "; font-weight: 700; color: var(--muted); }
 .slidev-layout.roadmap .exp-badge { font-size: 12.5px; line-height: 1.3; border: 2px dashed var(--ours); color: var(--ours); padding: 4px 9px; }
 
-/* Slide 3: metric tree and ICE */
-.slidev-layout.roadmap .measure { display: grid; grid-template-columns: 1.35fr 1fr; gap: 26px; }
-.slidev-layout.roadmap .ns { background: var(--ink); color: var(--paper); padding: 12px 14px; text-align: center; font-size: 21px; }
+/* Slide 3: metric tree and ICE (all labels >= 18px, ADR-0009). */
+.slidev-layout.roadmap .measure { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; margin-top: 12px; }
+.slidev-layout.roadmap .ns { background: var(--ink); color: var(--paper); padding: 12px 16px; text-align: center; font-size: 20px; }
 .slidev-layout.roadmap .branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; position: relative; }
 .slidev-layout.roadmap .branches::before { content: ""; position: absolute; top: -24px; left: 16%; right: 16%; height: 12px; border: 2px solid var(--rule); border-bottom: none; }
-.slidev-layout.roadmap .goal { border: 2px solid var(--ink); padding: 12px 14px; font-size: 17px; line-height: 1.4; }
+.slidev-layout.roadmap .goal { border: 2px solid var(--ink); padding: 12px 14px; font-size: 18px; line-height: 1.4; }
 .slidev-layout.roadmap .goal.g3 { border-style: dashed; }
-.slidev-layout.roadmap .goal-h { font-weight: 700; font-size: 19px; margin-bottom: 3px; }
-.slidev-layout.roadmap .chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px; }
-.slidev-layout.roadmap .chips span { font-size: 14px; background: var(--tint); padding: 1px 8px; }
-.slidev-layout.roadmap .ice-h { font-weight: 700; font-size: 18px; margin-bottom: 10px; }
-.slidev-layout.roadmap .ice-row { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 8px; margin-bottom: 9px; font-size: 16px; }
-.slidev-layout.roadmap .ice-bar { color: var(--paper); font-size: 14px; font-weight: 700; padding: 3px 7px; text-align: right; min-width: 32px; }
+.slidev-layout.roadmap .goal-h { font-weight: 700; font-size: 20px; margin-bottom: 6px; }
+.slidev-layout.roadmap .ice-h { font-weight: 700; font-size: 20px; margin-bottom: 10px; }
+.slidev-layout.roadmap .ice-row { display: grid; grid-template-columns: 172px 1fr; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 18px; }
+.slidev-layout.roadmap .ice-bar { color: var(--paper); font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 700; padding: 2px 8px; text-align: right; min-width: 44px; }
 .slidev-layout.roadmap .ice-bar.now { background: var(--ink); }
 .slidev-layout.roadmap .ice-bar.next { background: var(--muted); }
 .slidev-layout.roadmap .ice-bar.later { background: var(--rule); color: var(--ink); }
-.slidev-layout.roadmap .ice-note { font-size: 15px; font-style: italic; color: var(--muted); margin-top: 6px; }
-.slidev-layout.roadmap .gate-box { margin-top: 22px; border: 2.5px solid var(--late); color: var(--late); padding: 12px 16px; font-size: 17px; line-height: 1.35; transform: rotate(-1.5deg); }
-.slidev-layout.roadmap .tree-note { margin-top: 22px; font-size: 16px; font-style: italic; color: var(--muted); line-height: 1.45; }
+.slidev-layout.roadmap .ice-note { font-size: 18px; font-style: italic; color: var(--muted); margin-top: 8px; }
+.slidev-layout.roadmap .gate-box { margin-top: 16px; border: 2.5px solid var(--late); color: var(--late); padding: 10px 14px; font-size: 18px; line-height: 1.35; transform: rotate(-1.5deg); }
 .slidev-layout.roadmap .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 /* Key results backup of the Strategy slide: the three stages as columns, 2027 / 2028 / 2029. */
 .slidev-layout.strategy p.stage-now { font-size: 16px; color: var(--muted); margin: 4px 0 8px; }
@@ -308,3 +305,21 @@ footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 /* The gate-rules backup also carries "why stage funding" from the Go/No-go slide, so it sets a little tighter. */
 .slidev-layout.gate-rules { font-size: 16px; line-height: 1.4; }
 .slidev-layout.gate-rules p, .slidev-layout.gate-rules ul { margin-top: 0.35em; margin-bottom: 0.35em; }
+/* Vision slide: Pichler's vision box in the ledger identity (no bullet list; body at 24px, labels >= 18px, ADR-0009). */
+.slidev-layout.vision p { margin: 0; line-height: 1.35; }
+.slidev-layout.vision .vision-box { border: 2px solid var(--ink); background: var(--paper); padding: 20px 30px; margin-top: 26px; }
+.slidev-layout.vision .vision-head { font-family: 'IBM Plex Mono', monospace; font-size: 18px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.slidev-layout.vision .vision-row { display: grid; grid-template-columns: 270px 1fr; gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 24px; }
+.slidev-layout.vision .vision-row:last-child { border-bottom: none; padding-bottom: 4px; }
+.slidev-layout.vision .vision-label { font-weight: 700; color: var(--ink); }
+.slidev-layout.vision .vision-ambition { margin-top: 22px; font-size: 24px; color: var(--muted); }
+/* MVP + demo slide: screenshot beside the live link and two short ledger items (no bullet list; all >= 18px, ADR-0009). */
+.slidev-layout.mvp p { margin: 0; line-height: 1.35; }
+.slidev-layout.mvp .mvp-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 36px; align-items: center; margin-top: 22px; }
+.slidev-layout.mvp .mvp-shot { border: 1px solid var(--rule); }
+.slidev-layout.mvp .mvp-side { display: flex; flex-direction: column; gap: 20px; font-size: 22px; }
+.slidev-layout.mvp .mvp-live { border-left: 3px solid var(--ours); padding-left: 16px; }
+.slidev-layout.mvp .mvp-label { font-family: 'IBM Plex Mono', monospace; font-size: 18px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+.slidev-layout.mvp .mvp-link { font-size: 24px; font-weight: 600; }
+.slidev-layout.mvp .mvp-item { border-top: 1px solid var(--rule); padding-top: 14px; }
+.slidev-layout.mvp code { font-size: 18px; }

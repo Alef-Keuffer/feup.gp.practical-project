@@ -56,7 +56,7 @@ Every number on the six slides and in their speaker notes, with its source.
 | % of invoices paid within {{ab_paid_within_days}} days, AI vs template | 1-year slide, board | Part D's choice of A/B window |
 | Court claim packs: % paid within {{court_claim_paid_within_days}} days, target set from the Q1 baseline | 1-year slide, board | Part D's choice of window; no target until a baseline exists |
 | 7-person team (ICE Ease is the inverse of its effort) | ICE backup notes | Budget slide (the assignment's Year 1 technical team) |
-| ICE scores (504, 343, 252, 210, 160, 144, 54) | Third slide, ICE backup | Team estimates, 1–10 each, with the reason on the backup slide |
+| ICE scores ({{ice_reminders}}, {{ice_court_claim_1}}, {{ice_risk_check}}, {{ice_saft}}, {{ice_accountants}}, {{ice_ai_reminders}}, {{ice_phase_2}}) | Third slide, ICE backup | Team estimates, 1–10 each, with the reason on the backup slide |
 
 ## Product facts
 

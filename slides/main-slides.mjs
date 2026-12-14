@@ -13,12 +13,7 @@ export const LABEL_PX = 18 // chart labels and captions
 
 // Main slides that may still break both checks, by their headline as written in deck.md. Each slide ticket
 // removes its own headline once its slide passes; the ticket "Remove the exempt list" deletes the list.
-export const EXEMPT = [
-  'Every small business in Portugal gets paid on time, for every job.', // Vision
-  'Our 2027 beachhead customer: Ana, who runs a small B2B services firm, uses the product and pays for it.', // Ana
-  'The MVP runs the whole flow today: risk check, overdue invoice, reminder and court-claim sheet.', // MVP
-  'ICE sets the order; the 2027 goals and the Q4 gate tell us whether to go on.', // ICE
-]
+export const EXEMPT = []
 
 const VOID = new Set(['area', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'])
 
