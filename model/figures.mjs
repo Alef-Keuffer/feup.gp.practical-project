@@ -1272,6 +1272,10 @@ export const figures = {
   fixed_y2_eur_k: eurK(base.fixed[1]),
   fixed_y3_eur_k: eurK(base.fixed[2]),
   year1_other_eur_k: eurK(base.costs[0] - teamEur),
+  // The Budget invoice's last line: every cost that grows with customers (variable ops, excess support, acquisition,
+  // refunds, commission). One line holds all the fractional euros, so the rounded lines add up to the rounded total.
+  y1_customer_costs_eur_k: eurK(base.costs[0] - base.fixed[0]),
+  y1_team_share: pct(teamEur / base.costs[0]),
   y1_net_cash_used_eur_k: eurK(-base.net[0]),
   variable_y1_eur_k: eurK(base.variable[0], 1),
   support_excess_y1_eur_k: eurK(base.supportExcess[0], 1),

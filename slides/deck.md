@@ -313,7 +313,7 @@ In every stage the customer decides, approves and sends each message. If asked w
 class: roadmap roadmap-year
 graded: ["Annual roadmap (Now-Next-Later) · Continuous roadmap"]
 course: ["Vision, strategy and roadmap logic"]
-footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27 · Capacity split: Budget slide · Phased initiatives: course assignment · Problems: backup \"the success metrics, initiative by initiative\" · Court claim Ph. 2: its backup."
+footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27 · Capacity split: team estimate · Phased initiatives: course assignment · Problems: backup \"the success metrics, initiative by initiative\" · Court claim Ph. 2: its backup."
 ---
 
 # In 2027 we prove the value in Porto, then remove friction, then lay the groundwork for prevention.
@@ -357,7 +357,7 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
 <!--
 Course content: Vision, strategy and roadmap logic.
 
-This is our first year on one page. It turns the 2027 stage of the Strategy into product initiatives, and it fits the capacity split on the Budget slide: about {{capacity_now}} on Now, {{capacity_next}} on Next, {{capacity_later}} on Later.
+This is our first year on one page. It turns the 2027 stage of the Strategy into product initiatives, and its Capacity row is how the team splits its year: about {{capacity_now}} on Now, {{capacity_next}} on Next, {{capacity_later}} on Later.
 
 Each bar's second line is how we will know it worked: its metric and its target, the same ones as on the next slide and, for the court claim's Phase 2, on its backup. Where we have no baseline yet, the court claim and the outcome data, the target is set from the first results instead of guessed. The AI-adapted reminders are an experiment: they ship only if the A/B test shows more invoices paid within {{ab_paid_within_days}} days than with our templates.
 
@@ -459,7 +459,7 @@ footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE s
 <!--
 Course content: Vision, strategy and roadmap logic; Requirements and product scope.
 
-Why this order? We scored each initiative with ICE: impact, confidence and ease. The class slides call it the quicker method for early-stage ideas, which suits a product with no usage data yet. The ranking matches the capacity split on the Budget slide.
+Why this order? We scored each initiative with ICE: impact, confidence and ease. The class slides call it the quicker method for early-stage ideas, which suits a product with no usage data yet. The ranking matches the capacity split on the Roadmap.
 
 The one exception is our riskiest behavioral assumption, which we test before committing production engineering: the {{discovery_weeks}}-week, {{discovery_owners}}-owner real-invoice discovery runs first in Q1, before the ICE-ranked build begins.
 
@@ -518,34 +518,37 @@ If asked who supports {{target_y3}} customers while the {{team_size}}-person tec
 -->
 
 ---
-class: strategy
+class: budget
 graded: ["Capacity plan"]
 course: []
-footer: "Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_eur_k}} at ~{{eur_per_usd}} EUR/USD) · Non-headcount costs: team estimates · Retained legal specialist: Cagan 2017, ch. 10, p. 46; Kittlaus & Fricker 2022, sec. 3.13.1, p. 117."
+footer: "Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_eur_k}} at ~{{eur_per_usd}} EUR/USD) · Other costs: team estimates · Retained legal specialist: Cagan 2017, ch. 10, p. 46; Kittlaus & Fricker 2022, sec. 3.13.1, p. 117 · Each line in detail: backup \"the Year 1 budget, line by line\"."
 ---
 
-# Year 1 approval ≈ {{cost_y1_eur_k}} · The course assigns {{team_size}} FTEs for the year
+# We ask {{cost_y1_eur_k}} for Year 1, and {{y1_team_share}} of it is the team the course assigns.
 
-| Cost category | Year 1 detail (monthly model) | Annual cost |
-|---|---|---|
-| **Assigned team** | PM ({{pm_usd_k}}), {{engineers}} engineers ({{engineers_usd_k}}), architect ({{architect_usd_k}}), QA ({{qa_usd_k}}) | **{{team_usd_k}} (≈ {{team_eur_k}})** |
-| **Operations** | Cloud & APIs ({{cloud_eur_k}}), legal specialist ({{legal_specialist_eur_k}}), pilot admin ({{pilot_admin_eur_k}}), {{variable_cost_share}} variable ({{variable_y1_eur_k}}), excess {{support_fte_step}} FTE support ({{support_excess_y1_eur_k}}), acquisition ({{acquisition_y1_eur_k}}), Y1 refunds ({{pilot_refunds_y1_eur_k}}) | **≈ {{year1_other_eur_k}}** |
-| **Gross authorization** | Net cash consumed: **{{y1_net_cash_used_eur_k}}** after {{revenue_y1_eur_k}} revenue (+ {{pilot_refunds_cross_year_eur_k}} Q4-cohort refunds in Q1 2028) | **≈ {{cost_y1_eur_k}}** |
-
-**Now (~{{capacity_now}}).** The PM and {{discovery_engineers_word}} engineer observe reminder decisions for {{discovery_weeks_word}} weeks. The other {{discovery_remaining_engineers}} engineers prototype, the architect checks data access and QA checks compliance with Legal.
-
-**After the readout**, engineers build recovery or friendly reminders if supported. **Next (~{{capacity_next}})** the architect designs SAF-T imports and engineers implement them. **Later (~{{capacity_later}})** QA verifies payment records.
-
-**If neither threshold is met**, pause the build and test prevention. If evidence is inconclusive, revisit recruitment. Defer discretionary pilot and acquisition spend. Salaries remain committed.
+<div class="invoice">
+<div class="inv-head"><p>Invoice · Year 1, 2027</p><p>To: the executive team</p></div>
+<div class="line"><p>Assigned team: {{team_size}} FTEs <span class="sub">{{y1_team_share}} of the total</span></p><p class="amount">{{team_eur_k}}</p></div>
+<div class="line"><p>Retained legal specialist</p><p class="amount">{{legal_specialist_eur_k}}</p></div>
+<div class="line"><p>Cloud and APIs</p><p class="amount">{{cloud_eur_k}}</p></div>
+<div class="line"><p>Porto pilot administration</p><p class="amount">{{pilot_admin_eur_k}}</p></div>
+<div class="line"><p>Grows with customers <span class="sub">ops, support, acquisition, refunds</span></p><p class="amount">{{y1_customer_costs_eur_k}}</p></div>
+<div class="line total"><p>Gross total, to approve now <Stamp tone="ours">Ask</Stamp></p><p class="amount">{{cost_y1_eur_k}}</p></div>
+<div class="line net"><p>Net cash consumed, after Year 1 revenue</p><p class="amount">{{y1_net_cash_used_eur_k}}</p></div>
+</div>
 
 <!--
-The assignment fixes the Year 1 technical team at {{team_size}} people costing {{team_usd_k}} (≈ {{team_eur_k}}). None of the {{team_size}} is a lawyer, and we add no legal person to the team. Instead we budget {{legal_specialist_eur_k}} for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). Alongside {{cloud_eur_k}} for cloud/APIs, we separate pilot administration ({{pilot_admin_eur_k}}) from {{variable_cost_share}} variable ops ({{variable_y1_eur_k}}, split {{hosting_allowance_share}} hosting, {{apis_allowance_share}} APIs and {{support_allowance_share}} support), excess shared support in {{support_fte_step}} FTE increments above the {{support_allowance_share}} allowance ({{support_excess_y1_eur_k}} during the low-volume ramp), incremental acquisition at {{cac_euros}} per gross addition ({{acquisition_y1_eur_k}} for {{new_customers_y1}} additions) and in-year pilot refunds ({{pilot_refunds_y1_eur_k}}, with {{pilot_refunds_cross_year_eur_k}} of Oct–Dec 2027 cohort refunds maturing in Q1 2028)—bringing total Year 1 gross authorization to {{cost_y1_eur_k}} ({{y1_net_cash_used_eur_k}} net cash consumed after {{revenue_y1_eur_k}} revenue). For the PM hire we prefer someone with a background in Portuguese commercial law.
+Read the invoice from top to bottom: this is what Year 1 costs the company, line by line, and the total is what we ask the executive team to approve today. The assigned team is {{y1_team_share}} of it. The last line before the total is everything that grows with customers: {{variable_cost_share}} variable ops ({{variable_y1_eur_k}}), excess support ({{support_excess_y1_eur_k}}), acquisition ({{acquisition_y1_eur_k}} for {{new_customers_y1}} additions at {{cac_euros}} each) and in-year pilot refunds ({{pilot_refunds_y1_eur_k}}). Under the total, the net cash consumed: {{y1_net_cash_used_eur_k}} once the {{revenue_y1_eur_k}} of Year 1 revenue comes in. Every line in detail is on the backup "the Year 1 budget, line by line". How the team's time splits across Now, Next and Later is on the Roadmap.
+
+The assignment fixes the Year 1 technical team at {{team_size}} people costing {{team_usd_k}} (≈ {{team_eur_k}}). None of the {{team_size}} is a lawyer, and we add no legal person to the team. Instead we budget {{legal_specialist_eur_k}} for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). Pilot administration ({{pilot_admin_eur_k}}) is separate from the variable ops ({{variable_cost_share}} of revenue: {{hosting_allowance_share}} hosting, {{apis_allowance_share}} APIs and {{support_allowance_share}} support), and excess shared support comes in {{support_fte_step}} FTE increments above the {{support_allowance_share}} allowance. {{pilot_refunds_cross_year_eur_k}} of Oct–Dec 2027 cohort refunds mature in Q1 2028, outside Year 1. For the PM hire we prefer someone with a background in Portuguese commercial law.
 
 Annual technical capacity is preserved, but discovery precedes the build: we reserve the first {{discovery_weeks}} weeks of Q1 (plus up to {{discovery_extension_weeks}} extra recruitment week if needed) for the PM and {{discovery_engineers}} engineer to run {{discovery_owners}} real-invoice owner observations, while the other {{discovery_remaining_engineers}} engineers, architect and QA work on feasibility, data access, compliance dependencies and prototypes. Substantial production development and the discretionary {{pilot_admin_eur_k}} pilot admin and {{acquisition_y1_eur_k}} acquisition rollout wait for the readout. That separates committed annual team capacity from avoidable expenditure.
 
 Years 2 and 3 ({{cost_y2_eur_k}} and {{cost_y3_eur_m}}) keep the same {{team_size}}-person team and the legal specialist and base cloud ({{fixed_other_eur_k}}); the rest grows with customers: {{variable_cost_share}} of revenue for hosting, APIs and support, and {{cac_euros}} to acquire each new customer. The driver table is on the scenarios backup.
 
 The shares allocate annual effort, including discovery in Now. If interest-bearing sends meet the threshold, build recovery. If only total sends qualify, focus on relationship-friendly reminders. Otherwise test prevention. If recruitment falls short even after the extension, investigate recruitment first. In both cases hold production and revisit Next and Later. Reassigning staff leaves payroll unchanged. Later years require separate approval.
+
+How the team splits its year, which the Roadmap's Capacity row shows. Now (~{{capacity_now}}). The PM and {{discovery_engineers_word}} engineer observe reminder decisions for {{discovery_weeks_word}} weeks. The other {{discovery_remaining_engineers}} engineers prototype, the architect checks data access and QA checks compliance with Legal. After the readout, engineers build recovery or friendly reminders if supported. Next (~{{capacity_next}}) the architect designs SAF-T imports and engineers implement them. Later (~{{capacity_later}}) QA verifies payment records. If neither threshold is met, pause the build and test prevention. If evidence is inconclusive, revisit recruitment. Defer discretionary pilot and acquisition spend. Salaries remain committed.
 -->
 
 ---
@@ -1324,6 +1327,30 @@ footer: "Backup · Planning assumptions · Gross additions include replacements 
 Use the last three months for partner share and average the three monthly churn rates. These are expected counts, so fractional customers are possible. The plan applies the target from launch. Only measured spend and first payments can validate it. Report the full year alongside the trailing quarter so an early strong month cannot hide a recent miss. The CAC ceiling, {{gate_y2_max_cac_eur}}, is the slow-paid-growth threshold above: it applies to incremental CAC before commission, because the {{break_even_cac_eur}} break-even it comes from already pays the platforms' commission. It is one condition for expansion.
 
 Neither route requires a live integration. Route A needs at least {{gate_y2_min_partnerships}} live commercial invoicing partnership whose throughput over the last three months supports the expansion forecast. Route B needs observed first payments per active accounting firm-month over the same months, plus credible recruitment capacity, supporting that forecast. The customer, CAC, churn and partner-share criteria apply to both routes. A miss pauses expansion for review; we wind down only without a credible corrective plan. The Q4 2027 trigger comes first: fewer than {{gate_y1_min_partner_interest}} credible written expressions of interest start contingency planning, an acquisition reforecast and a review of integration spending before the 2028 budget.
+-->
+
+---
+class: backup positioning
+graded: ["Capacity plan"]
+course: []
+footer: "Backup · Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_eur_k}} at ~{{eur_per_usd}} EUR/USD) · Other costs: team estimates · Monthly model: backup \"3-year scenarios and sensitivity\"."
+---
+
+# Backup: the Year 1 budget, line by line
+
+| Line on the invoice | Year 1 detail (monthly model) | Annual cost |
+|---|---|---|
+| **Assigned team** | PM ({{pm_usd_k}}), {{engineers}} engineers ({{engineers_usd_k}}), architect ({{architect_usd_k}}), QA ({{qa_usd_k}}): {{team_usd_k}} | **{{team_eur_k}}** |
+| **Retained legal specialist** | An outside Portuguese *solicitador* or lawyer for Lei 10/2024 and the *injunção* | **{{legal_specialist_eur_k}}** |
+| **Cloud and APIs** | Base cloud, kept in Years 2 and 3 | **{{cloud_eur_k}}** |
+| **Porto pilot administration** | Year 1 only; waits for the Q1 discovery readout | **{{pilot_admin_eur_k}}** |
+| **Grows with customers** | {{variable_cost_share}} variable ops ({{variable_y1_eur_k}}), excess {{support_fte_step}} FTE support ({{support_excess_y1_eur_k}}), acquisition ({{acquisition_y1_eur_k}}: {{new_customers_y1}} additions at {{cac_eur}}), in-year refunds ({{pilot_refunds_y1_eur_k}}) | **{{y1_customer_costs_eur_k}}** |
+| **Gross total** | Net cash consumed: **{{y1_net_cash_used_eur_k}}** after {{revenue_y1_eur_k}} revenue (+ {{pilot_refunds_cross_year_eur_k}} Q4-cohort refunds in Q1 2028) | **{{cost_y1_eur_k}}** |
+
+**If the Q1 discovery check meets neither threshold**, we pause the build and test prevention; if its evidence is inconclusive, we revisit recruitment. Pilot administration and acquisition wait; salaries stay committed.
+
+<!--
+Only for Q&A. The rows are the lines of the Budget slide's invoice; the gross total is the Year 1 approval. Salaries are the course assignment, in dollars, converted at about {{eur_per_usd}} EUR/USD and rounded to {{team_eur_k}}. The rest comes from the same 36-month monthly model as the scenarios backup.
 -->
 
 ---

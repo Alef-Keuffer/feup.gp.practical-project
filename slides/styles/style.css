@@ -261,3 +261,16 @@ footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 .metric-tree .late { color: var(--late); }
 /* The target in ink, as on the Strategy slide: a target of days late is still late. */
 .metric-tree .target { color: var(--ink); }
+/* Budget slide: Year 1 as an invoice to the executive team. Every line is ink; only the gross total, our ask, is blue,
+   with the "Ask" stamp as its second cue (ADR-0009). Every label is at least 20px; no letterhead, no small print. */
+.slidev-layout.budget { padding-top: 30px; }
+.slidev-layout.budget p { margin: 0; }
+.slidev-layout.budget .invoice { max-width: 860px; margin: 26px auto 0; border: 1px solid var(--ink); background: var(--paper); padding: 16px 32px 18px; font-size: 24px; }
+.slidev-layout.budget .inv-head { display: flex; justify-content: space-between; font-size: 20px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 4px; }
+.slidev-layout.budget .line { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 7px 0; border-bottom: 1px solid var(--rule); }
+.slidev-layout.budget .sub { font-size: 20px; color: var(--muted); margin-left: 10px; }
+.slidev-layout.budget .amount { font-family: 'IBM Plex Mono', monospace; font-weight: 700; }
+.slidev-layout.budget .total { border-top: 2px solid var(--ink); border-bottom: 3px double var(--ink); margin-top: 4px; padding: 12px 0; font-size: 30px; font-weight: 700; color: var(--ours); align-items: center; }
+.slidev-layout.budget .total .stamp { font-size: 20px; margin-left: 14px; vertical-align: middle; }
+.slidev-layout.budget .net { border-bottom: none; padding-top: 10px; }
+.slidev-layout.budget .line:has(+ .total) { border-bottom: none; }
