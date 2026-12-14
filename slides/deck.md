@@ -552,15 +552,41 @@ How the team splits its year, which the Roadmap's Capacity row shows. Now (~{{ca
 -->
 
 ---
+class: gates
 graded: ["Product Investment Case · Go / No-go recommendation"]
 course: []
-footer: "Placeholder · To be filled by the Gates decision tree ticket."
+footer: "Proposed gates, not observed results · Sample minima and measurement rules: backup \"Q1 discovery protocol and Q4 2027 gate rules\" · Failing Q4 2028: backup \"3-year scenarios and sensitivity\"."
 ---
 
 # Two gates cap the downside before Year 2 and Year 3 scale spend.
 
+<div class="tree">
+<div class="gate">
+<div class="criteria"><p class="gate-name">Gate 1 · Q4 2027 · Value</p><p><b>≥ {{gate_customers}} paying customers</b>, and either <b>≥ {{gate_charging_share}}</b> charge interest or invoices paid <b>≥ {{gate_speed_improvement}}</b> sooner</p></div>
+<div class="outcomes">
+<div class="outcome"><Stamp tone="go">Go</Stamp><p>Fund 2028: distribution through invoicing tools <span class="sub">contingency plan if fewer than {{gate_y1_min_partner_interest}} platforms show interest</span></p></div>
+<div class="outcome"><Stamp tone="stop">Stop</Stamp><p>Lose the Year 1 net, <b class="lost">{{y1_net_cash_used_eur_k}}</b></p></div>
+</div>
+</div>
+<p class="then">Go leads to</p>
+<div class="gate">
+<div class="criteria"><p class="gate-name">Gate 2 · Q4 2028 · Scale</p><p><b>≥ {{gate_y2_customers}}</b> customers, CAC <b>≤ {{gate_y2_max_cac_eur}}</b>, churn <b>≤ {{gate_y2_max_churn}}</b>, <b>≥ {{gate_y2_partner_share}}</b> from partners</p></div>
+<div class="outcomes">
+<div class="outcome"><Stamp tone="go">Go</Stamp><p>Fund 2029: prevention, {{target_y3}} customers</p></div>
+<div class="outcome"><Stamp>Pivot</Stamp><p>Pause expansion for a corrective plan <span class="sub">no credible plan: {{df_wind_down_months}}-month wind-down, lose at most <b class="lost">{{df_peak_cash_eur_k}}</b></span></p></div>
+</div>
+</div>
+<p class="next">What each gate caps on the cash curve: Go/No-go, next.</p>
+</div>
+
 <!--
-Placeholder for the Gates decision tree (Q4 2027 value gate and Q4 2028 scale review). Points forward to the Go/No-go slide next.
+Read the tree from top to bottom: we ask for Year 1 only, and two gates decide whether the next tranche is released.
+
+Gate 1, in Q4 2027, tests value. The floor is {{gate_customers}} paying customers, and on top of it one of two routes: at least {{gate_charging_share}} of eligible customers charge statutory interest, or their invoices are paid at least {{gate_speed_improvement}} sooner, with the {{gate_unpaid_days}}-day unpaid rate flat or better. Pass, and we fund 2028, distribution through the invoicing tools. If fewer than {{gate_y1_min_partner_interest}} invoicing platforms have given credible written interest by then, we plan a contingency, reforecasting acquisition and reviewing integration spend, before committing the 2028 budget. Fail, and we stop: the loss is the Year 1 net cash, {{y1_net_cash_used_eur_k}}.
+
+Gate 2, in Q4 2028, tests scale, and Finance & Executive Leadership owns it: at least {{gate_y2_customers}} paying customers, a Q4 CAC of at most {{gate_y2_max_cac_eur}}, mean monthly churn of at most {{gate_y2_max_churn}}, at least {{gate_y2_partner_share}} of new customers from partners, and either distribution route supporting the forecast (A, at least {{gate_y2_min_partnerships}} live invoicing partnership; B, accountant-led capacity). Pass, and we fund 2029, prevention, toward {{target_y3}} customers. Any miss pauses expansion for a corrective plan; only with no credible plan do we run a {{df_wind_down_months}}-month wind-down, which caps the delayed-failure loss at {{df_peak_cash_eur_k}}.
+
+The sample minima and measurement rules for Gate 1 are on the backup "Q1 discovery protocol and Q4 2027 gate rules"; failing Gate 2 is on the backup "3-year scenarios and sensitivity". The next slide, Go/No-go, puts both gates on the cash curve.
 -->
 
 ---
