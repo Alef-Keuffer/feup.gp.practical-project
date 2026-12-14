@@ -565,18 +565,18 @@ footer: "Proposed gates, not observed results · Sample minima and measurement r
 <div class="criteria"><p class="gate-name">Gate 1 · Q4 2027 · Value</p><p><b>≥ {{gate_customers}} paying customers</b>, and either <b>≥ {{gate_charging_share}}</b> charge interest or invoices paid <b>≥ {{gate_speed_improvement}}</b> sooner</p></div>
 <div class="outcomes">
 <div class="outcome"><Stamp tone="go">Go</Stamp><p>Fund 2028: distribution through invoicing tools <span class="sub">contingency plan if fewer than {{gate_y1_min_partner_interest}} platforms show interest</span></p></div>
-<div class="outcome"><Stamp tone="stop">Stop</Stamp><p>Lose the Year 1 net, <b class="lost">{{y1_net_cash_used_eur_k}}</b></p></div>
+<div class="outcome"><Stamp tone="stop">Stop</Stamp><p>Lose the Year 1 net, <b class="late">{{y1_net_cash_used_eur_k}}</b></p></div>
 </div>
 </div>
-<p class="then">Go leads to</p>
+<p class="go-link">Go leads to</p>
 <div class="gate">
 <div class="criteria"><p class="gate-name">Gate 2 · Q4 2028 · Scale</p><p><b>≥ {{gate_y2_customers}}</b> customers, CAC <b>≤ {{gate_y2_max_cac_eur}}</b>, churn <b>≤ {{gate_y2_max_churn}}</b>, <b>≥ {{gate_y2_partner_share}}</b> from partners</p></div>
 <div class="outcomes">
 <div class="outcome"><Stamp tone="go">Go</Stamp><p>Fund 2029: prevention, {{target_y3}} customers</p></div>
-<div class="outcome"><Stamp>Pivot</Stamp><p>Pause expansion for a corrective plan <span class="sub">no credible plan: {{df_wind_down_months}}-month wind-down, lose at most <b class="lost">{{df_peak_cash_eur_k}}</b></span></p></div>
+<div class="outcome"><Stamp>Pivot</Stamp><p>Pause expansion for a corrective plan <span class="sub">no credible plan: {{df_wind_down_months}}-month wind-down, lose at most <b class="late">{{df_peak_cash_eur_k}}</b></span></p></div>
 </div>
 </div>
-<p class="next">What each gate caps on the cash curve: Go/No-go, next.</p>
+<p class="next-slide">What each gate caps on the cash curve: Go/No-go, next.</p>
 </div>
 
 <!--

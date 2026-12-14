@@ -275,19 +275,20 @@ footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 .slidev-layout.budget .net { border-bottom: none; padding-top: 10px; }
 .slidev-layout.budget .line:has(+ .total) { border-bottom: none; }
 /* Gates (ADR-0009): a decision tree. Each gate's criteria box forks to its two outcomes, each with a stamp; Gate 1's GO leads down to Gate 2. */
+.slidev-layout.gates { --box: 520px; --stem: 36px; } /* the criteria box's width, and each half of the fork's horizontal reach */
 .slidev-layout.gates p { margin: 0; }
 .slidev-layout.gates .tree { margin-top: 22px; }
-.slidev-layout.gates .gate { display: grid; grid-template-columns: 520px 1fr; column-gap: 72px; align-items: center; }
+.slidev-layout.gates .gate { display: grid; grid-template-columns: var(--box) 1fr; column-gap: calc(2 * var(--stem)); align-items: center; }
 .slidev-layout.gates .criteria { border: 2px solid var(--ink); background: var(--paper); padding: 14px 20px; font-size: 24px; line-height: 1.35; position: relative; }
-.slidev-layout.gates .criteria::after { content: ""; position: absolute; left: 100%; top: 50%; width: 36px; border-top: 2px solid var(--ink); } /* the stem out of the box */
+.slidev-layout.gates .criteria::after { content: ""; position: absolute; left: 100%; top: 50%; width: var(--stem); border-top: 2px solid var(--ink); } /* the stem out of the box */
 .slidev-layout.gates .gate-name { font-family: 'IBM Plex Mono', monospace; font-size: 18px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
 .slidev-layout.gates .criteria b { font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
-.slidev-layout.gates .outcomes { display: flex; flex-direction: column; gap: 14px; border-left: 2px solid var(--ink); margin-left: -36px; padding-left: 36px; }
-.slidev-layout.gates .outcome { display: flex; align-items: baseline; gap: 18px; font-size: 22px; line-height: 1.3; position: relative; }
-.slidev-layout.gates .outcome::before { content: ""; position: absolute; left: -36px; top: 0.75em; width: 28px; border-top: 2px solid var(--ink); } /* each branch */
+.slidev-layout.gates .outcomes { display: flex; flex-direction: column; gap: 14px; border-left: 2px solid var(--ink); margin-left: calc(-1 * var(--stem)); padding-left: var(--stem); }
+.slidev-layout.gates .outcome { display: flex; align-items: baseline; gap: 18px; font-size: 24px; line-height: 1.3; position: relative; }
+.slidev-layout.gates .outcome::before { content: ""; position: absolute; left: calc(-1 * var(--stem)); top: 0.75em; width: calc(var(--stem) - 8px); border-top: 2px solid var(--ink); } /* each branch */
 .slidev-layout.gates .outcome .stamp { flex: none; width: 104px; text-align: center; font-size: 22px; }
-.slidev-layout.gates .sub { display: block; font-size: 19px; color: var(--muted); }
-.slidev-layout.gates .lost { font-family: 'IBM Plex Mono', monospace; color: var(--late); }
-.slidev-layout.gates .then { width: 520px; text-align: center; font-size: 18px; color: var(--muted); padding: 6px 0 10px; position: relative; }
-.slidev-layout.gates .then::before { content: "↓"; display: block; font-size: 24px; line-height: 1; color: var(--paid); }
-.slidev-layout.gates .next { margin-top: 18px; font-size: 20px; color: var(--muted); text-align: right; }
+.slidev-layout.gates .sub { display: block; font-size: 20px; color: var(--muted); }
+.slidev-layout.gates .late { font-family: 'IBM Plex Mono', monospace; color: var(--late); }
+.slidev-layout.gates .go-link { width: var(--box); text-align: center; font-size: 18px; color: var(--muted); padding: 6px 0 10px; }
+.slidev-layout.gates .go-link::before { content: "↓"; display: block; font-size: 24px; line-height: 1; color: var(--paid); }
+.slidev-layout.gates .next-slide { margin-top: 18px; font-size: 20px; color: var(--muted); text-align: right; }
