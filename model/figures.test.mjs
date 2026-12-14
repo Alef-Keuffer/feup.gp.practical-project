@@ -1075,6 +1075,8 @@ test('a full uninterrupted year at 15% earns the partner €34.20', () => {
   assert.equal(result.total, 34.2)
   assert.deepEqual(result.months.map((m) => m.payout), Array(12).fill(2.85))
   assert.equal(fill('{{commission_year_eur}}'), '€34.20')
+  assert.equal(fill('{{commission_month_eur}}'), '€2.85')
+  assert.equal(fill('{{commission_month_kept_eur}}'), '€16.15')
 })
 
 test('the sensitivity rates scale a full year of commission', () => {
