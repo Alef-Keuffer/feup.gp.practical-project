@@ -474,28 +474,30 @@ footer: "Internal stakeholders from outside the technical team, as the course as
 
 <div class="who">
 <div class="side">
-<p class="when">Before launch</p>
-<Stamp tone="stop">Launch blocker</Stamp>
-</div>
-<InvoiceTimeline :marks="[{ at: 'deal', tone: 'ours', label: 'Accountants' }, { at: 'invoice', tone: 'ours', label: 'SAF-T import' }, { at: 71, tone: 'ours', label: 'Court claim' }]" />
-<div class="side">
-<p class="when">Q4 gates</p>
-<p class="gates">2027 · 2028</p>
-</div>
-</div>
-
-<div class="needs">
+<div class="top"><p class="when">Before launch</p><Stamp tone="stop">Launch blocker</Stamp></div>
 <div class="need"><p class="role">Legal &amp; Compliance</p><p>Sign off the product, Citius reuse and lawyer partners in Q1.</p></div>
+</div>
+<InvoiceTimeline :marks="[{ at: 'invoice', tone: 'ours', label: 'Accountants · SAF-T' }, { at: 71, tone: 'ours', label: 'Court claim' }]">
+<div class="hang">
+<div class="group" style="left: var(--invoice)">
 <div class="need"><p class="role">Sales &amp; GTM</p><p class="at">At the accountant channel</p><p>Recruit the first {{active_firms_y1}} Porto accounting firms.</p></div>
 <div class="need"><p class="role">DevOps / Security</p><p class="at">At the SAF-T import</p><p>Run the encrypted import and audit trails.</p></div>
+</div>
+<div class="group" style="left: 71%">
 <div class="need"><p class="role">Operations &amp; Support</p><p class="at">At the court claim</p><p>Guide customers through the paper <em>injunção</em>.</p></div>
+</div>
+</div>
+</InvoiceTimeline>
+<div class="side">
+<div class="top"><p class="when">Q4 gates</p><p class="gates">2027 · 2028</p></div>
 <div class="need"><p class="role">Finance &amp; Leadership</p><p>Approve {{cost_y1_eur_k}} for Year 1; rule at each gate.</p></div>
+</div>
 </div>
 
 <!--
 Course content: Stakeholder management.
 
-Read the timeline from left to right: each of the five shared stakeholders becomes critical at one point, and under each is the one thing we need from them. Before launch, the Legal & Compliance team: nothing ships without its sign-off, so it is a launch blocker. At the accountant channel, Sales, Marketing & GTM recruits the first {{active_firms_y1}} Porto accounting firms; that is planned, none is signed yet. At the SAF-T import, DevOps / Security runs the encrypted import and its audit trails. At the court claim, Operations & Customer Support guides the paper injunção filing. At the Q4 2027 and Q4 2028 gates, Finance & Executive Leadership approves the {{cost_y1_eur_k}} for Year 1 and rules on each gate. What each one does in full is on the backup "how we work with the five internal stakeholders".
+Read the timeline from left to right: each of the five shared stakeholders becomes critical at one point, and under each is the one thing we need from them. Before launch, the Legal & Compliance team: nothing ships without its sign-off, so it is a launch blocker. At the invoice, two of them: the accountant keeps the customer's books and hands over the SAF-T file, so Sales, Marketing & GTM recruits the first {{active_firms_y1}} Porto accounting firms (planned, none signed yet), and DevOps / Security runs the encrypted import of that file and its audit trails. At the court claim, Operations & Customer Support guides the paper injunção filing. At the Q4 2027 and Q4 2028 gates, Finance & Executive Leadership approves the {{cost_y1_eur_k}} for Year 1 and rules on each gate. What each one does in full is on the backup "how we work with the five internal stakeholders".
 
 These are shared resources outside our {{team_size}}-person product and engineering team.
 
