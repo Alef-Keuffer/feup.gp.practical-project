@@ -62,6 +62,13 @@ export const inputs = {
   // Porto pilot willingness-to-pay test and funnel rules (14 Dec 2026: D3, D12, D15, D16, D24, D35, D37).
   // Planning decisions, not observed results.
   retentionTarget6m: 0.7, // 6-month retention target (Strategy slide, D3)
+  // Initiative metric targets on the Success metrics and Roadmap slides (#185): Part D's choices, with their reasons in
+  // report/roadmap.md; not observed results.
+  firstReminderShare: 0.6, // new customers who send a first reminder within firstReminderDays
+  firstReminderDays: 7,
+  riskCheckShare2029: 0.6, // 2029 key result: new sociedade clients risk-checked before the first invoice (Strategy backup)
+  abPaidWithinDays: 14, // A/B test of AI vs template reminders: share of invoices paid within this many days
+  courtClaimPaidWithinDays: 30, // court claim packs: share paid within this many days
   pilotOfferWindowDays: 30, // D12: measure first payment within 30 days of a qualified offer
   pilotMinOffers: 40, // D12: minimum unique eligible offers with completed windows
   pilotContinueConversion: 0.25, // D12: >= 25% continue validation (also D24 offer-to-paid assumption)

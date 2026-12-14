@@ -310,10 +310,10 @@ In every stage the customer decides, approves and sends each message. If asked w
 -->
 
 ---
-class: roadmap
+class: roadmap roadmap-year
 graded: ["Annual roadmap (Now-Next-Later) · Continuous roadmap"]
 course: ["Vision, strategy and roadmap logic"]
-footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27 · Capacity split: Budget slide · Phased initiatives: course assignment."
+footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27 · Capacity split: Budget slide · Phased initiatives: course assignment · Each metric with its problem: Success metrics slide; court claim Ph. 2: backup \"the court claim, in two phases\"."
 ---
 
 # In 2027 we prove the value in Porto, then remove friction, then lay the groundwork for prevention.
@@ -326,39 +326,40 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
   <div class="tl-q later">Q4 · Later</div>
 
   <div class="tl-lane" style="grid-row: 2 / 5">Product</div>
-  <div class="bar g1" style="grid-column: 2; grid-row: 2"><span>Post-readout MVP: reminders + {{statutory_rate}} + {{late_fee_eur}}</span></div>
-  <div class="bar g1 phase" style="grid-column: 2; grid-row: 3"><span>Post-readout court claim (<i>injunção</i>) · Phase 1: paper form ⟶</span></div>
-  <div class="bar g3 phase" style="grid-column: 3 / 5; grid-row: 4"><span>Risk check · Phase 1: Citius insolvency notices, <i>sociedades</i> only ⟶</span></div>
-  <div class="bar g1g2" style="grid-column: 3 / 5; grid-row: 2"><span>SAF-T PT import: invoice history in</span></div>
-  <div class="bar g1" style="grid-column: 3 / 5; grid-row: 3"><span>AI-adapted reminders, customer approves</span></div>
-  <div class="bar g1 phase" style="grid-column: 5; grid-row: 3"><span>⟶ Court claim · Phase 2: escalation to a partner lawyer or <i>solicitador</i> (e-filing, contested claims)</span></div>
-  <div class="bar g3 phase" style="grid-column: 5; grid-row: 4"><span>⟶ Risk check · Phase 2: outcome data</span></div>
+  <div class="bar g1" style="grid-column: 2; grid-row: 2"><span>Reminders + {{statutory_rate}} + {{late_fee_eur}}</span><span class="kpi">≥ {{strategy_charging_target}} charge interest</span></div>
+  <div class="bar g1g2" style="grid-column: 3 / 5; grid-row: 2"><span>SAF-T PT import: invoice history in</span><span class="kpi">≥ {{import_history_share}} import their history</span></div>
+  <div class="bar g1" style="grid-column: 2; grid-row: 3"><span>Court claim Ph. 1: paper ⟶</span><span class="kpi">% paid in {{court_claim_paid_within_days}} d · target after Q1</span></div>
+  <div class="bar g1" style="grid-column: 5; grid-row: 3"><span>⟶ Court claim Ph. 2: lawyer</span><span class="kpi">% of escalations paid · target from baseline</span></div>
+  <div class="bar g3" style="grid-column: 3 / 5; grid-row: 4"><span>Risk check Ph. 1: Citius insolvency notices ⟶</span><span class="kpi">≥ {{risk_check_share_y1}} of new <i>sociedade</i> clients checked before invoicing</span></div>
+  <div class="bar g3" style="grid-column: 5; grid-row: 4"><span>⟶ Risk check Ph. 2: outcomes</span><span class="kpi">% closed cases recorded · target from baseline</span></div>
 
   <div class="tl-lane" style="grid-row: 5">Learning</div>
-  <div class="bar g1 exp" style="grid-column: 2; grid-row: 5"><span><b>Wks 1–{{discovery_weeks}} (pre-build):</b> {{discovery_owners}} Porto owners, real-invoice send test + validate Ana</span></div>
-  <div class="bar g1 exp" style="grid-column: 3 / 5; grid-row: 5"><span>A/B test: AI vs template reminders</span></div>
+  <div class="bar g1 exp" style="grid-column: 2; grid-row: 5"><span>Discovery: {{discovery_owners}} owners</span><span class="kpi">≥ {{discovery_interest_sends}} send with interest</span></div>
+  <div class="bar g1 exp" style="grid-column: 3 / 5; grid-row: 5"><span>AI-adapted reminders: A/B test vs templates</span><span class="kpi">more invoices paid in {{ab_paid_within_days}} d than templates</span></div>
 
   <div class="tl-lane" style="grid-row: 6">Go-to-market</div>
-  <div class="bar g2" style="grid-column: 3 / 5; grid-row: 6"><span>Accountant partner portal, first {{active_firms_y1}} Porto firms</span></div>
+  <div class="bar g2" style="grid-column: 3 / 5; grid-row: 6"><span>Accountant partner portal, Porto</span><span class="kpi">{{active_firms_y1}} active firms → {{target_y1}} paying customers</span></div>
 
   <div class="tl-lane" style="grid-row: 7">Checkpoints</div>
-  <div class="ms gate" style="grid-column: 2; grid-row: 7">◆ Wk {{discovery_weeks}} readout (build gate)</div>
+  <div class="ms gate" style="grid-column: 2; grid-row: 7">◆ Wk {{discovery_weeks}} build gate</div>
   <div class="ms" style="grid-column: 3; grid-row: 7">◆ Review</div>
   <div class="ms" style="grid-column: 4; grid-row: 7">◆ Review</div>
-  <div class="ms gate" style="grid-column: 5; grid-row: 7">◆ Q4 Value gate</div>
+  <div class="ms gate" style="grid-column: 5; grid-row: 7">◆ Q4 value gate</div>
 
   <div class="tl-lane" style="grid-row: 8">Capacity</div>
   <div class="cap" style="grid-column: 2; grid-row: 8">~{{capacity_now}}</div>
   <div class="cap" style="grid-column: 3 / 5; grid-row: 8">~{{capacity_next}}</div>
   <div class="cap" style="grid-column: 5; grid-row: 8">~{{capacity_later}}</div>
-</div>
 
-<div class="legend"><span class="tag g1">G1 Value</span><span class="tag g2">G2 Adoption</span><span class="tag g3">G3 Prevention groundwork (2029)</span><span class="legend-note">Dashed: experiment · ⟶ phased initiatives</span></div>
+  <div class="legend" style="grid-column: 5; grid-row: 5 / 7"><span class="tag g1">G1 Value</span><span class="tag g2">G2 Adoption</span><span class="tag g3">G3 Prevention</span><span class="legend-note">Dashed: experiment<br>⟶ phased<br>Under the line: metric, target</span></div>
+</div>
 
 <!--
 Course content: Vision, strategy and roadmap logic.
 
 This is our first year on one page. It turns the 2027 stage of the Strategy into product initiatives, and it fits the capacity split on the Budget slide: about {{capacity_now}} on Now, {{capacity_next}} on Next, {{capacity_later}} on Later.
+
+Each bar's second line is how we will know it worked: its metric and its target, the same ones as on the next slide and, for the court claim's Phase 2, on its backup. Where we have no baseline yet, the court claim and the outcome data, the target is set from the first results instead of guessed. The AI-adapted reminders are an experiment: they ship only if the A/B test shows more invoices paid within {{ab_paid_within_days}} days than with our templates.
 
 In the first quarter, discovery precedes the build. We reserve the first {{discovery_weeks}} weeks (with at most {{discovery_extension_weeks}} extra recruitment week if fewer than {{discovery_owners}} eligible owners are observed) for the PM and {{discovery_engineers}} engineer to observe {{discovery_owners}} eligible Porto business owners making one real overdue-invoice reminder decision each, while the other {{discovery_remaining_engineers}} engineers, architect and QA investigate feasibility, Citius/SAF-T data access, compliance dependencies and prototypes. Substantial production development and the discretionary {{pilot_admin_eur_k}} pilot admin and {{acquisition_y1_eur_k}} acquisition rollout wait for the readout, preserving annual technical capacity while keeping avoidable spend gated. Only after the readout passes do we build and launch the core recovery MVP (reminders, statutory interest and Phase 1 paper court claim) in Porto. The same sessions validate Ana, who is still a proto-persona.
 
@@ -366,9 +367,9 @@ In the middle of the year we make it easy to bring invoices in from SAF-T, we re
 
 In the last quarter we start recording what happens to every late invoice. That is the groundwork for preventing late payments in 2029.
 
-Two initiatives are phased, and the risk check is the one to lead with. Its Phase 2 cannot exist without Phase 1: Phase 2 learns from outcome data, and that data comes only from running recovery and the basic risk check first. The data is our moat, and Phase 2's outcome-trained recommended action is behind the 2029 key result. Phase 1 uses the public insolvency notices on Citius, the courts' portal, where the law requires them to be published (CIRE, art. 37.º). Anyone can search the notices free, with no login, by NIF, name or date, and the results come back as structured pages a program can read. There is no API and no licence for reuse, so we read those pages and must get permission to reuse them before launch. We checked the other public sources on company data: they are paid per company, closed to programs, or give only totals, so Phase 1 uses only Citius.
+Two initiatives are phased, and the risk check is the one to lead with. Its Phase 2 cannot exist without Phase 1: Phase 2 learns from outcome data, and that data comes only from running recovery and the basic risk check first. The data is our moat, and Phase 2's outcome-trained recommended action is behind the 2029 key result. Phase 1 uses the public insolvency notices on Citius, the courts' portal, where the law requires them to be published (CIRE, art. 37.º). Anyone can search the notices free, with no login, by NIF, name or date, and the results come back as structured pages a program can read. There is no API and no licence for reuse, so we read those pages and must get permission to reuse them before launch. We checked the other public sources on company data: they are paid per company, closed to programs, or give only totals, so Phase 1 uses only Citius, and it covers only sociedades, the companies those notices name.
 
-The second phased initiative is the court claim: in Phase 1 the customer files a prefilled paper form; Phase 2 starts where the law needs a lawyer or solicitador: the customer escalates the case to a partner, who files electronically for customers who don't want the paper route, and represents the customer if the client contests. The customer pays the partner directly; we never collect for anyone. Electronic filing waits for Phase 2 because it is a paid hand-off to a partner, not a free feature, and Phase 1 first tests whether the paper step makes customers drop off.
+The second phased initiative is the court claim: in Phase 1 the customer files a prefilled paper form, the injunção; Phase 2 starts where the law needs a lawyer or solicitador: the customer escalates the case to a partner, who files electronically for customers who don't want the paper route, and represents the customer if the client contests. The customer pays the partner directly; we never collect for anyone. Electronic filing waits for Phase 2 because it is a paid hand-off to a partner, not a free feature, and Phase 1 first tests whether the paper step makes customers drop off.
 
 We review the roadmap every quarter, and the year ends with the two-route Q4 2027 value gate from the Go/No-go slide (requiring at least {{gate_customers}} paying customers AND either the interest route or the payment-speed route), followed by the Q4 2028 scalable-growth review before Year 3.
 -->
@@ -386,16 +387,16 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
   <div class="col">
     <div class="col-h now">NOW <span>≈ Q1 · specific, our MVP</span></div>
     <div class="exp-badge"><b>Pre-build discovery (Wks 1–{{discovery_weeks}}, PM + {{discovery_engineers}} eng):</b> {{discovery_owners}} eligible Porto owners, 1 real overdue invoice each (owner sends/edits/declines). <b>≥ {{discovery_interest_sends}}</b> w/ interest → build recovery; else <b>≥ {{discovery_total_sends}}</b> total sends → relationship reminders; else test prevention. &lt; {{discovery_owners}} (+{{discovery_extension_weeks}} wk) → inconclusive. <i>Validates Ana.</i></div>
-    <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Small firms don't chase late invoices.</b><i>Post-readout: reminders from templates + automatic {{statutory_rate}} interest + {{late_fee_eur}}.</i><div class="metric">≥ 60% send a 1st reminder within 7 days → <b>≥ {{strategy_charging_target}} charge interest</b> (vs {{ever_charge_share}})</div></div>
-    <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>The court claim is too hard to prepare.</b><i>Prefilled paper <i>injunção</i> · Phase 1.</i><div class="metric">Court claim packs a month → % paid within 30 days (target set from Q1 baseline)</div></div>
+    <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Small firms don't chase late invoices.</b><i>Post-readout: reminders from templates + automatic {{statutory_rate}} interest + {{late_fee_eur}}.</i><div class="metric">≥ {{first_reminder_share}} send a 1st reminder within {{first_reminder_days}} days → <b>≥ {{strategy_charging_target}} charge interest</b> (vs {{ever_charge_share}})</div></div>
+    <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>The court claim is too hard to prepare.</b><i>Prefilled paper <i>injunção</i> · Phase 1.</i><div class="metric">Court claim packs a month → % paid within {{court_claim_paid_within_days}} days (target set from Q1 baseline)</div></div>
   </div>
   <div class="col">
     <div class="col-h next">NEXT <span>≈ Q2–Q3 · broader, needs discovery</span></div>
     <div class="next-grid">
-    <div class="card"><div class="tags"><span class="tag g3">G3</span></div><b>Firms can't see a client's risk before the deal.</b><i>Risk check · Phase 1: public insolvency notices (Citius), <i>sociedades</i> only.</i><div class="metric">≥ 30% of new <i>sociedade</i> clients risk-checked before the first invoice: half of the 2029 key result</div></div>
-    <div class="card"><div class="tags"><span class="tag g1">G1</span><span class="tag g2">G2</span></div><b>Bringing invoice history in is a chore.</b><i>SAF-T PT import.</i><div class="metric">≥ 70% import their history → <b>paid ≥ 30% sooner</b> · <b>≥ 70% retained at 6 months</b></div></div>
+    <div class="card"><div class="tags"><span class="tag g3">G3</span></div><b>Firms can't see a client's risk before the deal.</b><i>Risk check · Phase 1: public insolvency notices (Citius), <i>sociedades</i> only.</i><div class="metric">≥ {{risk_check_share_y1}} of new <i>sociedade</i> clients risk-checked before the first invoice: half of the 2029 key result</div></div>
+    <div class="card"><div class="tags"><span class="tag g1">G1</span><span class="tag g2">G2</span></div><b>Bringing invoice history in is a chore.</b><i>SAF-T PT import.</i><div class="metric">≥ {{import_history_share}} import their history → <b>paid ≥ {{gate_speed_improvement}} sooner</b> · <b>≥ {{retention_target_6m}} retained at 6 months</b></div></div>
     <div class="card"><div class="tags"><span class="tag g2">G2</span></div><b>Owners like Ana are hard to reach one by one.</b><i>Accountant partner portal, first {{firms_y1}} Porto firms (planned; unpaid referrals).</i><div class="metric">{{firms_y1}} active firms ({{mix_acc_y1}} of Y1 gross; {{mix_direct_y1}} direct) → <b>{{target_y1}} paying customers</b></div></div>
-    <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Generic reminders may not get clients to pay.</b><i>AI adapts the tone; the customer approves every message.</i><div class="metric">A/B test: % of invoices paid within 14 days, AI vs template</div></div>
+    <div class="card"><div class="tags"><span class="tag g1">G1</span></div><b>Generic reminders may not get clients to pay.</b><i>AI adapts the tone; the customer approves every message.</i><div class="metric">A/B test: % of invoices paid within {{ab_paid_within_days}} days, AI vs template</div></div>
     </div>
   </div>
   <div class="col">
@@ -404,14 +405,14 @@ footer: "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lectu
   </div>
 </div>
 
-<div class="legend"><span class="tag g1">G1 Value: ≥ {{strategy_charging_target}} charge interest, paid ≥ {{gate_speed_improvement}} sooner</span><span class="tag g2">G2 Adoption: {{target_y1}} paying, ≥ 70% retained</span><span class="tag g3">G3 Prevention groundwork (2029)</span></div>
+<div class="legend"><span class="tag g1">G1 Value: ≥ {{strategy_charging_target}} charge interest, paid ≥ {{gate_speed_improvement}} sooner</span><span class="tag g2">G2 Adoption: {{target_y1}} paying, ≥ {{retention_target_6m}} retained</span><span class="tag g3">G3 Prevention groundwork (2029)</span></div>
 
 <!--
 Course content: Metrics and KPIs.
 
 Here is the same year as a Now-Next-Later board. Each card is a product initiative, written as a problem to solve, not a feature promise, and tagged with the 2027 goal it serves. The goals are the 2027 key results on the backup "the strategy's key results".
 
-Each card has two metrics: a leading one we see within weeks, and a lagging one that proves the outcome. For example, if at least 60% of new customers send their first reminder within a week, we expect at least half of all customers to charge interest, against {{ever_charge_share}} of Portuguese firms today. Where we have no baseline yet, like the court claim, we set the target after the first quarter instead of guessing.
+Each card has two metrics: a leading one we see within weeks, and a lagging one that proves the outcome. For example, if at least {{first_reminder_share}} of new customers send their first reminder within {{first_reminder_days}} days, we expect at least {{strategy_charging_target}} of all customers to charge interest, against {{ever_charge_share}} of Portuguese firms today. Where we have no baseline yet, like the court claim, we set the target after the first quarter instead of guessing.
 
 Now is specific and tests only the value hypothesis: charging interest and getting paid sooner. Next is broader: SAF-T import, accountants to reach customers like Ana, the basic risk check, and AI. The {{firms_y1}} active Porto accounting firms are planned for {{mix_acc_y1}} of 2027 gross additions alongside {{mix_direct_y1}} direct sales (with zero API distribution in 2027)—not every Year 1 customer—and we reforecast productivity once the first {{reforecast_firms}} firms activate before expanding (see the acquisition funnel and accountant referral backups). The risk check has no 2027 key result, so it comes after the value test, still within 2027. The demo shows the Now column, plus a first look at the risk check. AI comes once we have a baseline from the templates, so we can prove it really helps. Later is deliberately open, so it has a metric but no target yet.
 
@@ -434,7 +435,7 @@ footer: "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24 · ICE s
     <div class="ns"><b>Overall metric:</b> average days late, {{days_late}} → ≤ {{days_late_target}} by 2029</div>
     <div class="branches">
       <div class="goal g1"><div class="goal-h">G1 Value</div>≥ {{strategy_charging_target}} charge interest<br>paid ≥ {{gate_speed_improvement}} sooner<div class="chips"><span>Reminders</span><span>Court claim Ph. 1</span><span>SAF-T</span><span>AI reminders</span></div></div>
-      <div class="goal g2"><div class="goal-h">G2 Adoption</div>{{target_y1}} paying customers<br>≥ 70% retained at 6 months<div class="chips"><span>SAF-T</span><span>Accountants</span></div></div>
+      <div class="goal g2"><div class="goal-h">G2 Adoption</div>{{target_y1}} paying customers<br>≥ {{retention_target_6m}} retained at 6 months<div class="chips"><span>SAF-T</span><span>Accountants</span></div></div>
       <div class="goal g3 dashed"><div class="goal-h">G3 Prevention groundwork</div>for 2029: risk checks run and outcomes recorded<div class="chips"><span>Risk check</span><span>Outcome data</span></div></div>
     </div>
     <div class="tree-note">Each goal is a 2027 key result on the strategy's key results backup. "Paid sooner" is measured against each customer's own invoice history, so the baseline is real.</div>
@@ -998,7 +999,7 @@ footer: "Backup · Stages after Cagan 2017, p. 124 · Lifecycle stages: Melegati
 </ul></div>
 <div class="stage"><div class="stage-h">2029 · Prevention · Growth</div><p class="stage-o">Safer terms before the deal, learned from outcome data</p><p class="stage-c">Risk check Phase 2: a risk level and a recommended action learned from outcome data, for <em>sociedades</em> only</p><ul>
 <li>{{target_y3}} paying customers</li>
-<li>≥ 60% of new <em>sociedade</em> clients risk-checked before the first invoice</li>
+<li>≥ {{risk_check_share_y3}} of new <em>sociedade</em> clients risk-checked before the first invoice</li>
 <li>Invoices where the recommended action was followed are ≥ 40% less likely to go more than 30 days late</li>
 <li>Average days late ≤ {{days_late_target}}</li>
 </ul></div>
