@@ -376,7 +376,7 @@ test('the Year-1 and Year-2 gate thresholds', pinned({
   gate_charging_share: '30%',
   gate_y2_customers: '1,500',
   gate_y2_partner_share: '50%',
-  gate_y2_max_cac_eur: '€75',
+  gate_y2_max_cac_eur: '€65',
   gate_y2_max_churn: '3%',
   gate_y2_min_partnerships: '1',
   gate_y1_min_partner_interest: '2',
@@ -936,10 +936,16 @@ const routeB = { firmProductivitySupportsForecast: true, credibleRecruitmentCapa
 const passing = {
   yearEndCustomers: 1500,
   routeA,
-  trailingCac: 75,
+  trailingCac: 65,
   trailingMonthlyChurnRates: [0.028, 0.03, 0.032], // arithmetic mean = 0.03
   trailingPartnerShare: 0.5,
 }
+
+test('issue #161: the Q4 2028 CAC ceiling is the slow-growth threshold, below break-even CAC', () => {
+  assert.equal(figures.gate_y2_max_cac_eur, figures.cac_slowdown_eur)
+  assert.ok(Number(figures.gate_y2_max_cac_eur.slice(1)) <= Number(figures.break_even_cac_eur.slice(1)))
+  assert.equal(evaluateQ42028Gate({ ...passing, trailingCac: Number(figures.break_even_cac_eur.slice(1)) }).checks.cac, false)
+})
 
 test('issue #141 (D19, D38, D39): Q4 2028 gate tests all-pass, one miss with corrective review, and wind-down', () => {
   // All-pass at exact thresholds (exact 3% passes gate while missing stricter < 3% strategy target)
@@ -993,7 +999,7 @@ test('issue #158: each route needs all its evidence; a live integration alone is
 test('issue #158: each failed common criterion fails under either route, with and without a credible plan', () => {
   const misses = {
     customers: { yearEndCustomers: 1499 },
-    cac: { trailingCac: 75.01 },
+    cac: { trailingCac: 65.01 },
     churn: { trailingMonthlyChurnRates: [0.03, 0.03, 0.031] },
     partnerShare: { trailingPartnerShare: 0.49 },
   }

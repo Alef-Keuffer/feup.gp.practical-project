@@ -125,7 +125,6 @@ export const inputs = {
   strategyChargingTarget: 0.5, // 2027 Strategy aspiration, kept separate from the 30% gate floor (D13)
   gate2028Customers: 1500,
   gate2028PartnerShare: 0.5,
-  gate2028MaxCac: 75,
   gate2028MaxChurn: 0.03,
   // Q4 2028 distribution routes (#155 decisions 23, 27; ADR-0008). Route A: live commercial invoicing partnerships, with
   // trailing 3-month throughput supporting the expansion forecast. Route B (accountant-led) has no numeric floor here:
