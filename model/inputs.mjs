@@ -139,6 +139,15 @@ export const inputs = {
     windDownMonths: 3, // Jan–Mar 2029 managed wind-down after failed Q4 2028 review with no credible plan (D30, D39)
   },
 
+  // Invoicing distribution partner commission (#155, decisions 11, 13 and 14; ADR-0008). Negotiation hypotheses: no
+  // platform has accepted them.
+  invoicingCommission: {
+    rate: 0.15, // D11: base-case share of subscription payments
+    sensitivityRates: [0.1, 0.25], // D11: rates tested against the base case
+    months: 12, // D11: commission runs for the first twelve months from first payment
+    attributionDays: 90, // D13: first qualified introduction in the 90 days before first payment is credited
+  },
+
   // Accountant referral channel & throughput assumptions (Issue #134; 14 Dec 2026 decisions D4–D6, D14, D23, D33).
   // Reuses D12/D15/D16/D21/D24 pilot rules above. Planning assumptions only — not observed results; no signed partnerships.
   channelMix: {

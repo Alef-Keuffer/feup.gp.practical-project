@@ -16,6 +16,7 @@ import {
   feeBreakEvenCount,
   fill,
   figures,
+  partnerCommission,
   passesPaymentSpeedRoute,
   peakDeficit,
   plan,
@@ -1010,4 +1011,80 @@ test('issue #141 (D20, D22, D25, D30, D34, D38): delayed partner activation, ann
     assert.equal(df.months[i].cost, 0)
   }
   assert.equal(df.peakCashMonthIndex, 26) // March 2029 (0-based index 26)
+})
+
+// #162 (#155, D11, D13, D14): commission owed to an invoicing distribution partner for one customer.
+const year = Array.from({ length: 12 }, (_, i) => i + 1)
+const moloni = [{ partner: 'Moloni', daysBeforeFirstPayment: 10 }]
+
+test('a full uninterrupted year at 15% earns the partner €34.20', () => {
+  const result = partnerCommission({ introductions: moloni, paidMonths: year })
+  assert.equal(result.partner, 'Moloni')
+  assert.equal(result.total, 34.2)
+  assert.deepEqual(result.months.map((m) => m.payout), Array(12).fill(2.85))
+  assert.equal(fill('{{commission_year_eur}}'), '€34.20')
+})
+
+test('the sensitivity rates scale a full year of commission', () => {
+  const [low, high] = inputs.invoicingCommission.sensitivityRates
+  assert.equal(partnerCommission({ introductions: moloni, paidMonths: year, rate: low }).total, 22.8)
+  assert.equal(partnerCommission({ introductions: moloni, paidMonths: year, rate: high }).total, 57)
+})
+
+test('the earliest qualified introduction in the 90-day window wins a collision between platforms', () => {
+  const both = [
+    { partner: 'InvoiceXpress', daysBeforeFirstPayment: 20 },
+    { partner: 'Moloni', daysBeforeFirstPayment: 60 },
+  ]
+  assert.equal(partnerCommission({ introductions: both, paidMonths: year }).partner, 'Moloni')
+  const stale = [
+    { partner: 'Moloni', daysBeforeFirstPayment: 91 },
+    { partner: 'InvoiceXpress', daysBeforeFirstPayment: 20 },
+  ]
+  assert.equal(partnerCommission({ introductions: stale, paidMonths: year }).partner, 'InvoiceXpress')
+  const edge = [{ partner: 'Moloni', daysBeforeFirstPayment: 90 }]
+  assert.equal(partnerCommission({ introductions: edge, paidMonths: year }).partner, 'Moloni')
+  const none = partnerCommission({ introductions: [{ partner: 'Moloni', daysBeforeFirstPayment: 91 }], paidMonths: year })
+  assert.equal(none.partner, null)
+  assert.equal(none.total, 0)
+})
+
+test('connecting an existing subscription earns no commission', () => {
+  const result = partnerCommission({ introductions: moloni, existingSubscription: true, paidMonths: year })
+  assert.equal(result.partner, null)
+  assert.equal(result.total, 0)
+})
+
+test('a refund inside the guarantee window earns nothing for the refunded months', () => {
+  const result = partnerCommission({
+    introductions: moloni,
+    paidMonths: [1, 2, 3],
+    refundedMonths: [1, 2, 3],
+    guarantee: true,
+  })
+  assert.equal(result.total, 0)
+  assert.ok(result.months.every((m) => m.payout === 0))
+})
+
+test('commission accrued under the guarantee is released after the refund window', () => {
+  const result = partnerCommission({ introductions: moloni, paidMonths: year, guarantee: true })
+  const payouts = result.months.map((m) => m.payout)
+  assert.deepEqual(payouts.slice(0, 3), [0, 0, 0])
+  assert.equal(payouts[3], 11.4) // months 1–3 released with month 4's own 2.85
+  assert.equal(result.total, 34.2)
+  assert.equal(Math.round(payouts.reduce((a, b) => a + b, 0) * 100), 3420)
+})
+
+test('cancellation stops accrual and resubscription does not restart the twelve-month window', () => {
+  const cancelled = partnerCommission({ introductions: moloni, paidMonths: [1, 2, 3, 4, 5] })
+  assert.equal(cancelled.total, 14.25)
+  assert.ok(cancelled.months.slice(5).every((m) => m.accrued === 0))
+  const back = partnerCommission({ introductions: moloni, paidMonths: [1, 2, 3, 4, 5, 10, 11, 12, 13, 14] })
+  assert.equal(back.total, 22.8) // months 13 and 14 fall outside the original window
+})
+
+test('commission stops after month 12', () => {
+  const result = partnerCommission({ introductions: moloni, paidMonths: [...year, 13, 14, 24] })
+  assert.equal(result.total, 34.2)
+  assert.equal(result.months.length, 12)
 })
