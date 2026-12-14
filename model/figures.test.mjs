@@ -6,10 +6,12 @@ import {
   buildFunnel,
   classifyPaidConversion,
   customerAccount,
+  delayedFailurePlan,
   eur,
   eurK,
   evaluateDiscoveryGate,
   evaluatePilotOfferGate,
+  evaluateQ42028Gate,
   evaluateQ4Gate,
   feeBreakEvenCount,
   fill,
@@ -886,4 +888,126 @@ test('discovery sits inside the annual allocation and leaves the assigned team i
   assert.equal(fill('{{capacity_now}} / {{capacity_next}} / {{capacity_later}}'), '35% / 45% / 20%')
   assert.equal(fill('{{discovery_remaining_engineers}} other engineers, {{discovery_extension_weeks_word}} extra week'), '3 other engineers, one extra week')
   assert.equal(figures.team_size, '7')
+})
+
+// Issue #141: delayed-failure scenario and Q4 2028 stage-gate tests (D10, D13, D19, D20, D25, D30, D34, D38, D39).
+test('issue #141: delayed-failure pinned figures', pinned({
+  df_y1_customers: '150',
+  df_y1_revenue_eur_k: '€14k',
+  df_y1_cost_eur_k: '€343k',
+  df_y1_net_eur_k: '−€329k',
+  df_y1_cash_diff_eur: '€195',
+  df_y2_customers: '1,089',
+  df_y2_gross_add: '1,212',
+  df_y2_direct: '632',
+  df_y2_accountants: '474',
+  df_y2_integrations: '105',
+  df_y2_live_integrations: '1',
+  df_y2_live_int_months: '3',
+  df_y2_partner_share_full: '47.8%',
+  df_y2_partner_share_q4: '64.2%',
+  df_y2_revenue_eur_k: '€128k',
+  df_y2_cost_eur_k: '€451k',
+  df_y2_net_eur_k: '−€323k',
+  df_gate_cash_eur_k: '€652k',
+  df_gate_cum_net_eur_k: '−€652k',
+  df_wind_down_months: '3',
+  df_wind_down_rev_eur_k: '€58k',
+  df_wind_down_fixed_eur_k: '€78k',
+  df_wind_down_cost_eur_k: '€89k',
+  df_wind_down_net_eur_k: '−€31k',
+  df_peak_cash_eur_k: '€683k',
+  df_cum_loss_eur_k: '−€683k',
+  df_peak_date: 'March 2029',
+  df_peak_short_date: 'Mar 2029',
+  df_spend_avoided_eur_k: '€911k',
+}))
+
+test('issue #141 (D19, D38, D39): Q4 2028 gate tests all-pass, one miss with corrective review, and wind-down', () => {
+  // All-pass at exact thresholds (exact 3% passes gate while missing stricter < 3% strategy target)
+  const allPass = evaluateQ42028Gate({
+    yearEndCustomers: 1500,
+    liveIntegrations: 1,
+    trailingCac: 75,
+    trailingMonthlyChurnRates: [0.028, 0.03, 0.032], // arithmetic mean = 0.03
+    trailingPartnerShare: 0.5,
+    hasCrediblePlan: false,
+  })
+  assert.equal(allPass.allPass, true)
+  assert.equal(allPass.decision, 'release-expansion')
+  assert.equal(allPass.meetsStrictChurnTarget, false)
+
+  // One miss with credible corrective plan -> suspend expansion and review (recoverable miss)
+  const oneMissReview = evaluateQ42028Gate({
+    yearEndCustomers: 1499,
+    liveIntegrations: 1,
+    trailingCac: 75,
+    trailingMonthlyChurnRates: [0.025, 0.025, 0.025],
+    trailingPartnerShare: 0.55,
+    hasCrediblePlan: true,
+  })
+  assert.equal(oneMissReview.allPass, false)
+  assert.deepEqual(oneMissReview.failedCriteria, ['customers'])
+  assert.equal(oneMissReview.decision, 'suspend-and-review')
+
+  // One miss without credible corrective plan -> D30 managed wind-down
+  const noCrediblePlan = evaluateQ42028Gate({
+    yearEndCustomers: 1499,
+    liveIntegrations: 1,
+    trailingCac: 75,
+    trailingMonthlyChurnRates: [0.025, 0.025, 0.025],
+    trailingPartnerShare: 0.55,
+    hasCrediblePlan: false,
+  })
+  assert.equal(noCrediblePlan.decision, 'wind-down')
+})
+
+test('issue #141 (D20, D22, D25, D30, D34, D38): delayed partner activation, annual vs gate window, and no unapproved post-gate spend', () => {
+  const base = plan()
+  const funnel = buildFunnel(base)
+  const df = delayedFailurePlan(base, funnel)
+
+  // Narrow pass start (150 customers at end-2027) and single-count conservation in every active month
+  assert.ok(Math.abs(df.targets[0] - 150) < 1e-6)
+  for (let i = 0; i < 27; i++) {
+    const m = df.months[i]
+    assert.ok(Math.abs(m.open + m.gross - m.churned - m.refunds - m.close) < 1e-6, `month ${i + 1} conservation`)
+  }
+
+  // Delayed partner activation: 0 integration acquisitions in Jan–Sep 2028 (M13–M21), activates in Oct 2028 (M22–M24)
+  for (let i = 12; i < 21; i++) {
+    assert.equal(df.months[i].invoicing, 0, `month ${i + 1} should have 0 integration acquisitions`)
+  }
+  for (let i = 21; i < 24; i++) {
+    assert.ok(df.months[i].invoicing > 0, `month ${i + 1} should have active integration 1`)
+  }
+  assert.equal(df.liveIntMonths2028, 3)
+  assert.equal(df.liveIntegrationsEnd2028, 1)
+
+  // No compression or channel redirection: direct stays at base planned volume; accountants stay at 50% (applied once)
+  assert.ok(Math.abs(df.direct2028 - funnel.years[1].directGross) < 1e-6)
+  assert.ok(Math.abs(df.accountant2028 - funnel.years[1].accountantGross * 0.5) < 1e-6)
+
+  // Difference between annual and gate windows (D38): full-year partner share < 50% while Q4 trailing-3-month >= 50%
+  assert.ok(df.fullYear2028PartnerShare < 0.5)
+  assert.ok(df.trailingPartnerShare >= 0.5)
+  assert.equal(df.gate2028.decision, 'wind-down')
+  assert.deepEqual(df.gate2028.failedCriteria.sort(), ['cac', 'churn', 'customers'])
+
+  // No unapproved spending after Q4 2028 gate: zero gross additions & €0 acquisition spend in Months 25–36
+  for (let i = 24; i < 36; i++) {
+    assert.equal(df.months[i].gross, 0, `month ${i + 1} must have 0 gross additions`)
+    assert.equal(df.months[i].acquisition, 0, `month ${i + 1} must have €0 acquisition spend`)
+  }
+  // 3-month managed wind-down (Jan–Mar 2029) incurs committed costs, then Apr–Dec 2029 are fully closed (€0)
+  for (let i = 24; i < 27; i++) {
+    assert.ok(df.months[i].fixed > 0)
+    assert.ok(df.months[i].revenue > 0)
+  }
+  for (let i = 27; i < 36; i++) {
+    assert.equal(df.months[i].close, 0)
+    assert.equal(df.months[i].revenue, 0)
+    assert.equal(df.months[i].cost, 0)
+  }
+  assert.equal(df.peakCashMonthIndex, 26) // March 2029 (0-based index 26)
 })
