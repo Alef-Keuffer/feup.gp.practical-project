@@ -1491,6 +1491,7 @@ export const figures = {
   gross_margin: pct(inputs.grossMargin),
   margin_eur: `€${fixed(margin, 2)}`,
   cac_payback_months: plain(Math.round(inputs.cac / margin)),
+  cac_payback_target_months: plain(inputs.cacPaybackTargetMonths),
   lifetime_months: plain(inputs.lifetimeMonths),
   lifetime_churn: pct(1 / inputs.lifetimeMonths, 1),
   ltv_eur: eur(Math.round(ltv)),

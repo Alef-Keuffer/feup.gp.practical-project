@@ -22,7 +22,6 @@ export const EXEMPT = [
   'In 2027 we prove the value in Porto, then remove friction, then lay the groundwork for prevention.', // Roadmap
   'Every initiative solves a problem and carries a metric tied to a 2027 goal.', // Success metrics
   'ICE sets the order; the 2027 goals and the Q4 gate tell us whether to go on.', // ICE
-  'Five shared internal stakeholders are critical to ship legally and scale through accountants.', // Stakeholders
   'Year 1 approval ≈ {{cost_y1_eur_k}} · The course assigns {{team_size}} FTEs for the year', // Budget
   'Two gates cap the downside before Year 2 and Year 3 scale spend.', // Gates
   'Recommendation: **Conditional GO** — {{peak_cash_eur_k}} peak deficit ({{peak_cash_month}}), {{net_total_eur_k}} 3-year cash, {{arr_y3_eur_m}} exit ARR.', // Go/No-go
