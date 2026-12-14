@@ -5,11 +5,13 @@
 import { spawn } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { stripVTControlCharacters } from 'node:util'
-import { PDFDocument } from 'pdf-lib'
+import { checkSlideText } from './check-slide-text.mjs'
 import { chromium } from 'playwright-chromium'
 
 const [deckPdf, output] = process.argv.slice(2)
 if (!deckPdf || !output) throw new Error('usage: node slides/export-handout.mjs <deck.pdf> <deck-handout.pdf>')
+
+const deckSlides = await checkSlideText(await readFile(deckPdf))
 
 // The CLI, not Slidev's Node API: only the CLI loads `setup/preparser.ts`, which fills the figures.
 // Its own process group: on Linux `npx` leaves Slidev as a grandchild, which outlives a plain kill and keeps this script running.
@@ -31,7 +33,6 @@ try {
   await page.goto(`${url}handout`, { waitUntil: 'networkidle', timeout: 60_000 })
   await page.emulateMedia({ media: 'screen' })
   const handoutSlides = await page.locator('.handout-slide .print-slide-container').count()
-  const deckSlides = (await PDFDocument.load(await readFile(deckPdf))).getPageCount()
   if (handoutSlides !== deckSlides) throw new Error(`the handout has ${handoutSlides} slides, ${deckPdf} has ${deckSlides}`)
   await page.pdf({ path: output, printBackground: true, preferCSSPageSize: true })
   console.log(`exported ${handoutSlides} slides to ${output}`)
