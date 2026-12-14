@@ -23,6 +23,7 @@
   --rule: #c8c6bf; /* hairlines */
   --tint: #f1efe9; /* a quiet fill on main slides */
   --backup-paper: #e6e4dd; /* backup slides only */
+  --g2-fill: repeating-linear-gradient(135deg, var(--ours) 0 6px, color-mix(in srgb, var(--ours) 70%, var(--ink)) 6px 10px); /* G2's hatch, the second cue that tells it from G1's solid blue */
   --slidev-theme-primary: var(--ink); /* Slidev's own accent, e.g. link hover */
 }
 
@@ -68,7 +69,7 @@
 .slidev-layout.persona .persona-label { font-weight: 700; color: var(--ink); margin-bottom: 2px; }
 .slidev-layout.persona .persona-note { margin-top: 26px; font-size: 18px; color: var(--muted); }
 /* Roadmap slides (Part D): every initiative is our product, so blue; the goal shows as fill (G1 solid, G2 hatched, G3 outline), not as a colour (ADR-0009). Now/Next/Later are ink, named by their headers; gates are vermilion (stop). */
-.slidev-layout.roadmap { --g2-fill: repeating-linear-gradient(135deg, var(--ours) 0 6px, color-mix(in srgb, var(--ours) 70%, var(--ink)) 6px 10px); font-size: 16px; padding-top: 26px; padding-bottom: 56px; color: var(--ink); }
+.slidev-layout.roadmap { font-size: 16px; padding-top: 26px; padding-bottom: 56px; color: var(--ink); }
 .slidev-layout.roadmap h1 { font-size: 27px; margin-bottom: 0.45em; }
 .slidev-layout.roadmap p { margin: 0; }
 .slidev-layout.roadmap .tag { display: inline-block; font-size: 13px; font-weight: 700; color: var(--paper); padding: 1px 9px; margin-right: 5px; line-height: 1.5; }
@@ -238,3 +239,27 @@ footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 .slidev-layout.positioning .card { border-top: 3px solid var(--ours); padding-top: 10px; font-size: 24px; }
 .slidev-layout.positioning .card p { margin: 0; line-height: 1.35; }
 .slidev-layout.positioning .card .name { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+/* Metric tree slide (slides/components/MetricTree.vue): initiative metrics → 2027 goals → the overall metric. The goal
+   tags look like their Roadmap bars; every label is at the 18px tier (ADR-0009). */
+.slidev-layout.metrics { padding-top: 30px; }
+.slidev-layout.metrics h1 { margin-bottom: 22px; }
+.slidev-layout.metrics p { margin: 0; }
+.metric-tree { position: relative; font-size: 18px; line-height: 1.2; }
+.metric-tree svg { position: absolute; top: 0; left: 0; }
+.metric-tree .link { fill: none; stroke: var(--muted); stroke-width: 2; }
+.metric-tree .initiative { position: absolute; left: 0; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid var(--rule); }
+.metric-tree .initiative b { font-weight: 600; }
+.metric-tree .initiative span { color: var(--muted); }
+.metric-tree .goal { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 12px; border: 2px solid var(--ink); background: var(--paper); }
+.metric-tree .goal.dashed { border-style: dashed; }
+.metric-tree .tag { align-self: flex-start; font-weight: 700; color: var(--paper); padding: 1px 9px; margin-bottom: 2px; }
+.metric-tree .tag.g1 { background: var(--ours); }
+.metric-tree .tag.g2 { background: var(--g2-fill); }
+.metric-tree .tag.g3 { background: var(--paper); color: var(--ours); box-shadow: inset 0 0 0 2px var(--ours); }
+.metric-tree .overall { position: absolute; right: 0; transform: translateY(-50%); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 12px 0; font-size: 20px; }
+.metric-tree .overall-name { font-weight: 700; }
+.metric-tree .overall-figures { font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 700; margin-top: 10px !important; display: flex; justify-content: space-between; }
+.metric-tree .overall-when { display: flex; justify-content: space-between; color: var(--muted); }
+.metric-tree .late { color: var(--late); }
+/* The target in ink, as on the Strategy slide: 10 days late is still late. */
+.metric-tree .target { color: var(--ink); }

@@ -17,7 +17,6 @@ export const EXEMPT = [
   'Every small business in Portugal gets paid on time, for every job.', // Vision
   'Our 2027 beachhead customer: Ana, who runs a small B2B services firm, uses the product and pays for it.', // Ana
   'The MVP runs the whole flow today: risk check, overdue invoice, reminder and court-claim sheet.', // MVP
-  'Every initiative solves a problem and carries a metric tied to a 2027 goal.', // Success metrics
   'ICE sets the order; the 2027 goals and the Q4 gate tell us whether to go on.', // ICE
   'Year 1 approval ≈ {{cost_y1_eur_k}} · The course assigns {{team_size}} FTEs for the year', // Budget
   'Two gates cap the downside before Year 2 and Year 3 scale spend.', // Gates
