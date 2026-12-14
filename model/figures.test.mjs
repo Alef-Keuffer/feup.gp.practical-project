@@ -1,7 +1,27 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { inputs } from './inputs.mjs'
-import { eur, fill, figures } from './figures.mjs'
+import {
+  annualFeeBalance,
+  buildFunnel,
+  classifyPaidConversion,
+  customerAccount,
+  eur,
+  eurK,
+  evaluateDiscoveryGate,
+  evaluatePilotOfferGate,
+  evaluateQ4Gate,
+  feeBreakEvenCount,
+  fill,
+  figures,
+  passesPaymentSpeedRoute,
+  peakDeficit,
+  plan,
+  requiredQualifiedIntroductions,
+  signedEurK,
+  supportCapacity,
+  trackGuaranteeLifecycle,
+} from './figures.mjs'
 
 test('the price input is 19 euros a month', () => {
   assert.equal(inputs.price, 19)
@@ -61,37 +81,58 @@ test('the base-case yearly table', pinned({
   revenue_y2_eur_k: '€262k',
   revenue_y3_eur_m: '€1.14 M',
   revenue_total_eur_m: '€1.43 M',
-  cost_y1_eur_k: '€325k',
-  cost_y2_eur_k: '€489k',
-  cost_y3_eur_m: '€1.01 M',
-  cost_total_eur_m: '€1.82 M',
-  net_y1_eur_k: '−€298k',
-  net_y2_eur_k: '−€227k',
-  net_y3_eur_k: '+€134k',
-  net_total_eur_k: '−€391k',
-  year1_other_eur_k: '€45k',
+  cost_y1_eur_k: '€357k',
+  cost_y2_eur_k: '€491k',
+  cost_y3_eur_m: '€1.00 M',
+  cost_total_eur_m: '€1.85 M',
+  net_y1_eur_k: '−€329k',
+  net_y2_eur_k: '−€229k',
+  net_y3_eur_k: '+€139k',
+  net_total_eur_k: '−€419k',
+  net_total_abs_eur_k: '€419k',
+  year1_other_eur_k: '€77k',
+  y1_net_cash_used_eur_k: '€329k',
+  pilot_admin_eur_k: '€5k',
+  support_excess_y1_eur_k: '€11.8k',
+  support_excess_y2_eur_k: '€1.5k',
+  support_excess_y3_eur_k: '€0k',
 }))
 
-test('the Year 2 and Year 3 cost drivers', pinned({
+test('the 2027–2029 cohort and cost drivers', pinned({
   fixed_other_eur_k: '€30k',
   variable_cost_share: '20%',
   churn: '3%',
+  variable_y1_eur_k: '€5.5k',
   variable_y2_eur_k: '€52k',
   variable_y3_eur_k: '€228k',
+  net_new_y1: '300',
   net_new_y2: '1,700',
   net_new_y3: '6,000',
-  churned_y2: '414',
-  churned_y3: '1,800',
-  new_customers_y2: '2,114',
-  new_customers_y3: '7,800',
-  acquisition_y2_eur_k: '€127k',
-  acquisition_y3_eur_k: '€468k',
+  churned_y1: '35',
+  churned_y2: '387',
+  churned_y3: '1,710',
+  refunded_y1: '35',
+  refunded_y2: '20',
+  refunded_y3: '0',
+  refunded_y1_cohort_total: '56',
+  losses_y1: '70',
+  losses_y2: '407',
+  losses_y3: '1,710',
+  new_customers_y1: '370',
+  new_customers_y2: '2,107',
+  new_customers_y3: '7,710',
+  acquisition_y1_eur_k: '€22k',
+  acquisition_y2_eur_k: '€126k',
+  acquisition_y3_eur_k: '€463k',
 }))
 
 test('peak cash and the monthly break-even', pinned({
-  peak_cash_eur_k: '€525k',
+  peak_cash_eur_k: '€619k',
+  peak_cash_month: 'April 2029',
+  peak_cash_month_short: 'Apr 2029',
+  y3_early_burn_eur_k: '€61k',
   net_new_per_month: '500',
-  monthly_break_even: '4,170',
+  monthly_break_even: '4,130',
   break_even_month: 'May',
   team_break_even: '1,230',
 }))
@@ -103,6 +144,7 @@ test('unit economics', pinned({
   paid_payback_low: '10',
   paid_payback_high: '20',
   lifetime_churn: '4.2%',
+  cac_retained_y1_eur: '€71',
 }))
 
 test('the unicorn backup', pinned({
@@ -117,29 +159,46 @@ test('the scenarios and sensitivity table', pinned({
   best_target_y1: '375',
   best_target_y2: '2,500',
   best_target_y3: '10,000',
-  best_net_y3_eur_k: '+€245k',
-  best_peak_cash_eur_k: '€497k',
+  best_net_y3_eur_k: '+€252k',
+  best_peak_cash_eur_k: '€587k',
+  best_peak_cash_month: 'March 2029',
+  best_peak_cash_month_short: 'Mar 2029',
   best_arr_y3_eur_m: '€2.28 M',
-  net_y3_eur_k: '+€134k',
-  peak_cash_eur_k: '€525k',
-  cost_y1_eur_k: '€325k',
+  net_y3_eur_k: '+€139k',
+  peak_cash_eur_k: '€619k',
+  cost_y1_eur_k: '€357k',
   high_cac_eur: '€90',
-  high_cac_net_y3_eur_k: '−€100k',
-  high_cac_peak_cash_eur_k: '€688k',
+  high_cac_net_y3_eur_k: '−€92k',
+  high_cac_peak_cash_eur_k: '€796k',
+  high_cac_peak_cash_month: 'Jul 2029',
   high_churn: '4.2%',
-  high_churn_net_y3_eur_k: '+€91k',
-  high_churn_peak_cash_eur_k: '€535k',
+  high_churn_net_y3_eur_k: '+€98k',
+  high_churn_peak_cash_eur_k: '€639k',
+  high_churn_peak_cash_month: 'May 2029',
   rejected_price_eur: '€15',
-  rejected_price_net_y3_eur_k: '−€58k',
-  rejected_price_peak_cash_eur_k: '€633k',
+  rejected_price_net_y3_eur_k: '−€53k',
+  rejected_price_peak_cash_eur_k: '€728k',
+  rejected_price_peak_cash_month: 'Jul 2029',
   rejected_price_arr_y3_eur_m: '€1.44 M',
-  claim_rate: '50%',
-  guarantee_net_y3_eur_k: '−€88k',
-  guarantee_peak_cash_eur_k: '€673k',
+  claim_rate: '15%',
+  claim_rate_best: '5%',
+  claim_rate_adverse: '30%',
+  claim_rate_stress: '50%',
+  refund_best: '5%',
+  refund_adverse: '30%',
+  refund_stress: '50%',
+  guarantee_net_y3_eur_k: '+€25k',
+  guarantee_peak_cash_eur_k: '€678k',
+  guarantee_peak_cash_month: 'Jun 2029',
+  guarantee_adverse_peak_cash_eur_k: '€784k',
+  guarantee_adverse_peak_cash_month: 'Aug 2029',
+  guarantee_stress_net_y3_eur_k: '−€374k',
+  guarantee_stress_peak_cash_eur_k: '€1,072k',
+  guarantee_stress_peak_cash_month: 'Dec 2029',
 }))
 
 test('the CAC contingency', pinned({
-  break_even_cac_eur: '€77',
+  break_even_cac_eur: '€78',
   cac_slowdown_eur: '€75',
 }))
 
@@ -151,12 +210,23 @@ test('the report calculations', pinned({
   avg_customers_y1: '120',
   avg_customers_y2: '1,150',
   avg_customers_y3: '5,000',
-  net_y2_term_eur_k: '− €227k',
-  cash_y2_eur_k: '−€525k',
+  net_y2_term_eur_k: '− €229k',
+  cash_y2_eur_k: '−€558k',
   team_break_even_exact: '1,228',
   best_avg_customers_y1: '150',
   best_avg_customers_y2: '1,438',
   best_avg_customers_y3: '6,250',
+  best_revenue_y1_eur_k: '€34k',
+  best_revenue_y2_eur_k: '€328k',
+  best_revenue_y3_eur_m: '€1.43 M',
+  best_cost_y1_eur_k: '€363k',
+  best_cost_y2_eur_k: '€536k',
+  best_cost_y3_eur_m: '€1.17 M',
+  best_net_y1_eur_k: '−€329k',
+  best_net_y2_eur_k: '−€208k',
+  best_cash_y2_eur_k: '−€537k',
+  best_new_customers_y2: '2,634',
+  best_new_customers_y3: '9,638',
   unicorn_arr_usd_m: '$100 M',
   unicorn_customers_nearest_100: '438,600',
   unicorn_customers: '440,000',
@@ -190,20 +260,625 @@ test('the outcome data: thin in 2027, growing from 2028', pinned({
   outcomes_y2: '24,000',
 }))
 
-// Grilling record 2026-12-13-issue-63, decision 9: the satisfaction guarantee in the 2027 pilot, and the CAC it must reach
-// to continue into 2028.
+// D21, D22, D31: the satisfaction guarantee in the 2027 pilot (5% best, 15% base, 30% adverse, 50% stress),
+// including in-year + Q1 2028 cross-year refunds, and the CAC it must reach to continue into 2028.
 test('the satisfaction guarantee: pilot refunds and the CAC it must reach', pinned({
   guarantee_refund_eur: '€57',
   guarantee_refund_euros: '57 euros',
-  guarantee_cost_per_customer_eur: '€28.50',
-  guarantee_cac_eur: '€31',
-  pilot_refunds_eur_k: '€8.6k',
+  guarantee_cost_best_eur: '€2.85',
+  guarantee_cost_per_customer_eur: '€8.55',
+  guarantee_cost_adverse_eur: '€17.10',
+  guarantee_cost_stress_eur: '€28.50',
+  guarantee_cac_best_eur: '€57',
+  guarantee_cac_eur: '€51',
+  guarantee_cac_adverse_eur: '€42',
+  guarantee_cac_stress_eur: '€31',
+  pilot_refunds_y1_eur_k: '€2.0k',
+  pilot_refunds_cross_year_eur_k: '€1.2k',
+  pilot_refunds_eur_k: '€3.2k',
 }))
 
-// Grilling record 2026-12-13-issue-63, decision 7: the Year-1 Go/Kill gate thresholds.
-test('the Year-1 Go/Kill gate thresholds', pinned({
+// D12 (14 Dec 2026): paid conversion within 30 days of a qualified offer, waiting for >=40 completed windows.
+test('D12 paid conversion test at 40 offers: 3, 4, 9 and 10 payments', () => {
+  assert.equal(classifyPaidConversion(10, 39), 'insufficient')
+  assert.equal(classifyPaidConversion(3, 40), 'reconsider')
+  assert.equal(classifyPaidConversion(4, 40), 'investigate')
+  assert.equal(classifyPaidConversion(9, 40), 'investigate')
+  assert.equal(classifyPaidConversion(10, 40), 'continue')
+  assert.equal(figures.pilot_min_offers, '40')
+  assert.equal(figures.pilot_offer_window_days, '30')
+  assert.equal(figures.pilot_continue_conversion, '25%')
+  assert.equal(figures.pilot_investigate_conversion, '10%')
+  assert.equal(figures.pilot_continue_payments, '10')
+  assert.equal(figures.pilot_investigate_payments, '4')
+  assert.equal(figures.pilot_investigate_max_payments, '9')
+})
+
+// Issue #136: annual cash flows sum to the cumulative figure before rounding, and cumulative cash remains unrecovered.
+test('annual cash flows sum to cumulative cash flow before rounding', () => {
+  for (const scenario of [
+    plan(),
+    plan({ scale: 1 + inputs.bestCustomerUplift }),
+    plan({ cac: inputs.highCac }),
+    plan({ price: inputs.rejectedPrice }),
+    plan({ guarantee: true }),
+  ]) {
+    const unroundedSum = scenario.net.reduce((a, b) => a + b, 0)
+    assert.equal(scenario.cumulativeNet, unroundedSum)
+  }
+
+  const base = plan()
+  assert.ok(base.net[2] > 0, '2029 annual cash flow is positive in the base case')
+  assert.ok(base.cumulativeNet < 0, 'cumulative 3-year cash remains unrecovered in the base case')
+  assert.equal(signedEurK(base.cumulativeNet), figures.net_total_eur_k)
+  assert.equal(eurK(Math.abs(base.cumulativeNet)), figures.net_total_abs_eur_k)
+})
+
+// D16 & D24 (14 Dec 2026): funnel yield, gross acquisition divisor and dual CAC denominators.
+test('D16 and D24 funnel yield and dual CAC denominators', () => {
+  assert.equal(figures.intro_to_offer_rate, '75%')
+  assert.equal(figures.non_refund_rate, '85%')
+  assert.equal(figures.intro_to_paid_rate, '18.75%')
+  assert.equal(figures.combined_yield, '15.9375%')
+  assert.equal(figures.combined_yield_2dp, '15.94%')
+  assert.equal(figures.cac_eur, '€60')
+  assert.equal(figures.retained_cac_eur, '€71')
+  assert.equal(figures.retained_cac_exact_eur, '€70.59')
+  // Gross acquisition requirements divide by intro-to-offer (75%) and offer-to-paid (25%) only.
+  assert.equal(requiredQualifiedIntroductions(300), 1600)
+})
+
+// D22 (14 Dec 2026): full refund ends the subscription, separate from ordinary churn; return has no second guarantee or gross acquisition.
+test('D22 one-time guarantee eligibility, separate refund exit, and no second gross acquisition on return', () => {
+  const refunded = trackGuaranteeLifecycle(['first_payment', 'full_refund', 'ordinary_churn'])
+  assert.equal(refunded.status, 'refunded')
+  assert.equal(refunded.grossAcquisitions, 1)
+  assert.equal(refunded.refundExits, 1)
+  assert.equal(refunded.ordinaryChurnExits, 0)
+  assert.equal(refunded.guaranteeUsed, true)
+  assert.equal(refunded.guaranteeEligible, false)
+
+  const returned = trackGuaranteeLifecycle(['first_payment', 'full_refund', 'resubscribe'])
+  assert.equal(returned.status, 'active')
+  assert.equal(returned.grossAcquisitions, 1)
+  assert.equal(returned.refundExits, 1)
+  assert.equal(returned.guaranteeEligible, false)
+
+  assert.throws(() => trackGuaranteeLifecycle(['first_payment', 'full_refund', 'resubscribe', 'full_refund']))
+})
+
+// D37 (14 Dec 2026): payment-speed route fails if the 30-day unpaid rate worsens, even with faster settled invoices.
+test('D37 payment-speed route rejects a faster settled cohort with a worse 30-day unpaid rate', () => {
+  assert.equal(
+    passesPaymentSpeedRoute({ comparableCustomers: 30, medianImprovement: 0.35, baselineUnpaid30d: 0.2, postUnpaid30d: 0.25 }),
+    false,
+  )
+  assert.equal(
+    passesPaymentSpeedRoute({ comparableCustomers: 30, medianImprovement: 0.3, baselineUnpaid30d: 0.2, postUnpaid30d: 0.2 }),
+    true,
+  )
+  assert.equal(
+    passesPaymentSpeedRoute({ comparableCustomers: 29, medianImprovement: 0.35, baselineUnpaid30d: 0.2, postUnpaid30d: 0.15 }),
+    false,
+  )
+})
+
+// Year-1 Go/Kill gate (Q4 2027) and Year-2 expansion gate (Q4 2028, D19).
+test('the Year-1 and Year-2 gate thresholds', pinned({
   gate_customers: '150',
   gate_charging_share: '30%',
+  gate_y2_customers: '1,500',
+  gate_y2_partner_share: '50%',
+  gate_y2_max_cac_eur: '€75',
+  gate_y2_max_churn: '3%',
+  gate_y2_min_integrations: '1',
+}))
+
+test('36-month cohort reconciliation preserves targets, averages and cross-year refunds (D8, D17, D22)', () => {
+  const p = plan()
+  assert.equal(p.months.length, 36)
+  // No paying customers in months 1–2 of 2027.
+  assert.equal(p.months[0].close, 0)
+  assert.equal(p.months[1].close, 0)
+  assert.equal(p.months[0].gross, 0)
+  assert.equal(p.months[1].gross, 0)
+
+  // Every month satisfies open + gross - churn - refunds = close.
+  for (const m of p.months) {
+    assert.ok(Math.abs(m.open + m.gross - m.churned - m.refunds - m.close) < 1e-9, `month ${m.month}`)
+  }
+  // Every year satisfies opening + unique gross additions - losses = closing, and preserves annual averages.
+  for (let y = 0; y < 3; y++) {
+    const avgActive = p.months.slice(y * 12, (y + 1) * 12).reduce((s, m) => s + m.active, 0) / 12
+    assert.ok(Math.abs(avgActive - inputs.averageCustomers[y]) < 1e-9, `year ${2027 + y} average`)
+    assert.ok(Math.abs(p.opening[y] + p.newCustomers[y] - p.losses[y] - p.targets[y]) < 1e-9, `year ${2027 + y} reconciliation`)
+  }
+  // Total 2027 cohort refunds (in-year + Q1 2028 cross-year) equal 15% of 2027 gross additions, and 2029 has 0 refunds.
+  const total2027Refunds = p.refunds[0] + p.refunds[1]
+  assert.ok(Math.abs(total2027Refunds - p.newCustomers[0] * inputs.claimRate) < 1e-9)
+  assert.equal(p.refunds[2], 0)
+})
+
+test('D22 one-time refund eligibility ends subscription and counts no second gross acquisition on return', () => {
+  const acct = customerAccount()
+  const first = acct.firstPayment()
+  assert.equal(first.grossAcquisitions, 1)
+  assert.equal(first.guaranteeEligible, true)
+
+  const refund1 = acct.claimFullRefund()
+  assert.equal(refund1.granted, true)
+  assert.equal(refund1.active, false)
+
+  const returned = acct.resubscribe()
+  assert.equal(returned.active, true)
+  assert.equal(returned.grossAcquisitions, 1)
+  assert.equal(returned.guaranteeEligible, false)
+
+  const refund2 = acct.claimFullRefund()
+  assert.equal(refund2.granted, false)
+  assert.equal(acct.state().grossAcquisitions, 1)
+})
+
+test('D12 pilot offer-to-payment gate boundaries at 40 completed offers', () => {
+  assert.equal(evaluatePilotOfferGate(10, 39).status, 'wait')
+  assert.equal(evaluatePilotOfferGate(3, 40).status, 'reconsider')
+  assert.equal(evaluatePilotOfferGate(4, 40).status, 'investigate')
+  assert.equal(evaluatePilotOfferGate(9, 40).status, 'investigate')
+  assert.equal(evaluatePilotOfferGate(10, 40).status, 'continue')
+})
+
+test('acquisition funnel throughput, channel mix and 2028 downside without backfill (D4–D5, D23–D25, D33–D34)', () => {
+  const basePlan = plan()
+  const f = buildFunnel(basePlan)
+
+  // D24: combined intro->paid is 75% * 25% = 18.75%; retained yield after 15% refund is 15.9375%.
+  assert.ok(Math.abs(f.introToPaidRate - 0.1875) < 1e-12)
+  assert.ok(Math.abs(f.introToRetainedRate - 0.159375) < 1e-12)
+  // Required intros divide gross additions by introToPaidRate only (not by 1 - refundRate).
+  assert.ok(Math.abs(f.years[0].introsTotal - basePlan.newCustomers[0] / 0.1875) < 1e-9)
+
+  // No API distribution in 2027.
+  assert.equal(f.years[0].invoicingGross, 0)
+  assert.equal(f.years[0].integrationMonths, 0)
+
+  // Active firm-months and live integration-months.
+  assert.equal(f.years[0].firmMonths, 150)
+  assert.equal(f.years[1].firmMonths, 720)
+  assert.equal(f.years[2].firmMonths, 2100)
+  assert.equal(f.years[1].integrationMonths, 15)
+  assert.equal(f.years[2].integrationMonths, 24)
+
+  // D34: 6-month delay removes 12 of 15 live integration-months with no backfill; adding 50% accountant shock misses 50% partner share and 1,500 floor.
+  assert.equal(f.downside2028.integrationDelayOnly.unavailableMonths, 12)
+  assert.ok(f.downside2028.integrationDelayOnly.grossShortfall > 400)
+  assert.ok(f.downside2028.delayAndAccountantShock.partnerShare < inputs.gate2028PartnerShare)
+  assert.ok(f.downside2028.delayAndAccountantShock.closing < inputs.gate2028Customers)
+})
+
+test('acquisition funnel pinned figures', pinned({
+  mix_direct_y1: '40%',
+  mix_acc_y1: '60%',
+  mix_inv_y1: '0%',
+  mix_direct_y2: '30%',
+  mix_acc_y2: '45%',
+  mix_inv_y2: '25%',
+  mix_partner_y2: '70%',
+  mix_direct_y3: '20%',
+  mix_acc_y3: '30%',
+  mix_inv_y3: '50%',
+  mix_partner_y3: '80%',
+  gross_direct_y1: '148',
+  gross_acc_y1: '222',
+  gross_inv_y1: '0',
+  gross_direct_y2: '632',
+  gross_acc_y2: '948',
+  gross_inv_y2: '527',
+  gross_direct_y3: '1,542',
+  gross_acc_y3: '2,313',
+  gross_inv_y3: '3,855',
+  intro_to_offer_rate: '75%',
+  offer_to_paid_rate: '25%',
+  intro_to_paid_rate: '18.75%',
+  intro_to_retained_rate: '15.94%',
+  firms_y1: '20',
+  firms_y2: '100',
+  firms_y3: '250',
+  firm_months_y1: '150',
+  firm_months_y2: '720',
+  firm_months_y3: '2,100',
+  acc_intros_per_firm_mo_y1: '7.9',
+  acc_intros_per_firm_mo_y2: '7.0',
+  acc_intros_per_firm_mo_y3: '5.9',
+  inv_months_y2: '15',
+  inv_months_y3: '24',
+  inv_intros_per_mo_y2: '187',
+  inv_intros_per_mo_y3: '857',
+  delay_inv_months_y2: '3',
+  delay_inv_unavail_months_y2: '12',
+  delay_inv_gross_y2: '105',
+  delay_gross_shortfall_y2: '421',
+  delay_close_y2: '1,626',
+  delay_close_shortfall_y2: '374',
+  delay_partner_share_y2: '62.5%',
+  downside_gross_y2: '1,212',
+  downside_gross_shortfall_y2: '896',
+  downside_close_y2: '1,206',
+  downside_close_shortfall_y2: '794',
+  downside_partner_share_y2: '47.8%',
+}))
+
+// Grilling record 2026-12-13-issue-63, decision 7, and issue #124 (D1, D2, D10, D11, D13, D15, D26, D27, D35, D36, D37).
+test('Q1 discovery and Q4 2027 gate figures', pinned({
+  discovery_owners: '10',
+  discovery_owners_word: 'ten',
+  discovery_interest_sends: '4',
+  discovery_interest_sends_word: 'four',
+  discovery_interest_share: '40%',
+  discovery_total_sends: '6',
+  discovery_total_sends_word: 'six',
+  discovery_weeks: '2',
+  discovery_weeks_word: 'two',
+  discovery_extension_weeks: '1',
+  discovery_extension_weeks_word: 'one',
+  discovery_max_weeks: '3',
+  discovery_engineers: '1',
+  discovery_remaining_engineers: '3',
+  prospect_overdue_window_days: '90',
+  gate_customers: '150',
+  gate_charging_share: '30%',
+  gate_speed_improvement: '30%',
+  gate_min_eligible_customers: '30',
+  gate_min_comparable_customers: '30',
+  gate_historical_months: '6',
+  gate_post_adoption_months: '6',
+  gate_early_post_adoption_months: '3',
+  gate_min_late_invoices: '5',
+  gate_unpaid_days: '30',
+  strategy_charging_target: '50%',
+  cost_y1_y2_eur_k: '€848k',
+  stop_y2_base_cash_eur_k: '€558k',
+  stop_y2_high_cac_cash_eur_k: '€633k',
+}))
+
+test('issue #137: peakDeficit handles intra-year trough followed by annual profit and no-deficit series', () => {
+  const troughSeries = [-25, -20, -15, -10, 20, 20, 20, 20, 20, 20, 20, 20]
+  assert.ok(troughSeries.reduce((a, b) => a + b, 0) > 0)
+  assert.deepEqual(peakDeficit(troughSeries), { peakCash: 70, peakMonthIndex: 3 })
+  assert.deepEqual(peakDeficit([100, -40, 20, -50, 10]), { peakCash: 0, peakMonthIndex: null })
+})
+
+test('issue #137 & #136: annual cash flows sum to cumulativeNet before rounding and old €15k pilot allowance is gone', () => {
+  assert.equal(Object.hasOwn(inputs.year1, 'pilot'), false)
+  assert.equal(Object.hasOwn(figures, 'pilot_eur_k'), false)
+  const base = plan()
+  const rawSum = base.net[0] + base.net[1] + base.net[2]
+  assert.ok(Math.abs(rawSum - base.cumulativeNet) < 1e-6)
+  assert.equal(signedEurK(base.cumulativeNet), figures.net_total_eur_k)
+  // Intra-year trough in April 2029 is deeper than end-2028 even though 2029 is annual cash-flow positive.
+  assert.ok(base.net[2] > 0)
+  assert.equal(base.peakCashMonthIndex, 27)
+  assert.equal(base.peakCashMonth, 'April 2029')
+  assert.ok(base.peakCash > -(base.net[0] + base.net[1]))
+})
+
+test('issue #137 (D28, D29): shared support rounds up in 0.5 FTE increments at boundary and just above, charging only excess above 10% allowance', () => {
+  const atBoundary = supportCapacity(1800, 1800 * inputs.price)
+  assert.equal(atBoundary.requiredFte, 0.5)
+  assert.equal(atBoundary.fundedFte, 0.5)
+  assert.equal(atBoundary.supportExcess, 0)
+
+  const aboveBoundary = supportCapacity(1801, 1801 * inputs.price)
+  assert.ok(aboveBoundary.requiredFte > 0.5)
+  assert.equal(aboveBoundary.fundedFte, 1.0)
+  assert.equal(aboveBoundary.supportExcess, 0)
+
+  const atY3End = supportCapacity(8000, 8000 * inputs.price)
+  assert.equal(atY3End.fundedFte, 2.5)
+  assert.equal(atY3End.supportExcess, 0)
+
+  const lowVolume = supportCapacity(100, 100 * inputs.price)
+  assert.equal(lowVolume.fundedFte, 0.5)
+  assert.ok(Math.abs(lowVolume.supportExcess - ((0.5 * 35000) / 12 - 100 * inputs.price * 0.1)) < 1e-6)
+})
+
+test('Q1 discovery decision rules (D1 and D11)', () => {
+  // Fewer than 10 eligible owners is inconclusive
+  assert.equal(evaluateDiscoveryGate({ eligibleOwners: 9, sentWithInterest: 5, sentWithoutInterest: 2 }).outcome, 'inconclusive')
+  // >= 4 actual sends with interest advances recovery
+  const advance = evaluateDiscoveryGate({ eligibleOwners: 10, sentWithInterest: 4, sentWithoutInterest: 0 })
+  assert.equal(advance.outcome, 'advance_recovery')
+  assert.equal(advance.interestRate, 0.4)
+  // < 4 with interest, >= 6 total sends prioritizes relationship-friendly reminders
+  const reminders = evaluateDiscoveryGate({ eligibleOwners: 10, sentWithInterest: 3, sentWithoutInterest: 3 })
+  assert.equal(reminders.outcome, 'relationship_reminders')
+  assert.equal(reminders.totalSendRate, 0.6)
+  // < 4 with interest and < 6 total sends investigates prevention before further development
+  const prevention = evaluateDiscoveryGate({ eligibleOwners: 10, sentWithInterest: 2, sentWithoutInterest: 3 })
+  assert.equal(prevention.outcome, 'investigate_prevention')
+  assert.equal(prevention.totalSendRate, 0.5)
+})
+
+test('Q4 2027 gate: 150-customer floor is mandatory independently of both value routes (D13, D27, D36)', () => {
+  // 149 paying customers fails even when both value routes pass
+  const belowFloor = evaluateQ4Gate({
+    payingCustomers: 149,
+    eligibleInterestCustomers: 80,
+    interestChargingCustomers: 30,
+    comparableSpeedCustomers: 40,
+    medianSpeedImprovement: 0.35,
+    preUnpaid30dRate: 0.2,
+    postUnpaid30dRate: 0.15,
+  })
+  assert.equal(belowFloor.floorPassed, false)
+  assert.equal(belowFloor.valuePassed, true)
+  assert.equal(belowFloor.pass, false)
+
+  // 150 paying customers with neither value route passing fails
+  const atFloorNoValue = evaluateQ4Gate({
+    payingCustomers: 150,
+    eligibleInterestCustomers: 80,
+    interestChargingCustomers: 20,
+    comparableSpeedCustomers: 40,
+    medianSpeedImprovement: 0.25,
+    preUnpaid30dRate: 0.2,
+    postUnpaid30dRate: 0.2,
+  })
+  assert.equal(atFloorNoValue.floorPassed, true)
+  assert.equal(atFloorNoValue.valuePassed, false)
+  assert.equal(atFloorNoValue.pass, false)
+})
+
+test('Q4 2027 gate: interest route sample minimum and D36 example (25 of 80 eligible among 150 paying)', () => {
+  // D36 example: 25 of 80 eligible among 150 paying passes at 31.25%
+  const example = evaluateQ4Gate({
+    payingCustomers: 150,
+    eligibleInterestCustomers: 80,
+    interestChargingCustomers: 25,
+    comparableSpeedCustomers: 20,
+    medianSpeedImprovement: 0.1,
+  })
+  assert.equal(example.interestRoute.status, 'pass')
+  assert.equal(example.interestRoute.share, 0.3125)
+  assert.equal(example.speedRoute.status, 'inconclusive')
+  assert.equal(example.pass, true)
+
+  // Fewer than 30 eligible customers is inconclusive, leaving the speed route available
+  const smallEligible = evaluateQ4Gate({
+    payingCustomers: 150,
+    eligibleInterestCustomers: 29,
+    interestChargingCustomers: 15,
+    comparableSpeedCustomers: 30,
+    medianSpeedImprovement: 0.3,
+    preUnpaid30dRate: 0.2,
+    postUnpaid30dRate: 0.2,
+  })
+  assert.equal(smallEligible.interestRoute.status, 'inconclusive')
+  assert.equal(smallEligible.speedRoute.status, 'pass')
+  assert.equal(smallEligible.pass, true)
+})
+
+test('Q4 2027 gate: payment-speed route tests 29 vs 30 customers, 30% equality, and D37 unpaid-rate safeguard', () => {
+  // 29 comparable customers is inconclusive even at >= 30% improvement
+  const n29 = evaluateQ4Gate({
+    payingCustomers: 150,
+    eligibleInterestCustomers: 20,
+    interestChargingCustomers: 10,
+    comparableSpeedCustomers: 29,
+    medianSpeedImprovement: 0.35,
+    preUnpaid30dRate: 0.2,
+    postUnpaid30dRate: 0.15,
+  })
+  assert.equal(n29.speedRoute.status, 'inconclusive')
+  assert.equal(n29.pass, false)
+
+  // 30 comparable customers at exact 30% equality with flat 30-day unpaid rate passes
+  const n30Exact = evaluateQ4Gate({
+    payingCustomers: 150,
+    eligibleInterestCustomers: 20,
+    interestChargingCustomers: 10,
+    comparableSpeedCustomers: 30,
+    medianSpeedImprovement: 0.3,
+    preUnpaid30dRate: 0.2,
+    postUnpaid30dRate: 0.2,
+  })
+  assert.equal(n30Exact.speedRoute.status, 'pass')
+  assert.equal(n30Exact.speedRoute.unpaidSafeguardPassed, true)
+  assert.equal(n30Exact.pass, true)
+
+  // Below 30% improvement fails even with 30 customers
+  const belowThreshold = evaluateQ4Gate({
+    payingCustomers: 150,
+    eligibleInterestCustomers: 20,
+    interestChargingCustomers: 10,
+    comparableSpeedCustomers: 30,
+    medianSpeedImprovement: 0.299,
+    preUnpaid30dRate: 0.2,
+    postUnpaid30dRate: 0.15,
+  })
+  assert.equal(belowThreshold.speedRoute.status, 'fail')
+  assert.equal(belowThreshold.pass, false)
+
+  // D37: a faster settled cohort with a worse 30-day unpaid rate MUST fail the speed route
+  const worseUnpaid = evaluateQ4Gate({
+    payingCustomers: 150,
+    eligibleInterestCustomers: 50,
+    interestChargingCustomers: 10, // interest route fails (20%)
+    comparableSpeedCustomers: 35,
+    medianSpeedImprovement: 0.4, // faster settled invoices
+    preUnpaid30dRate: 0.15,
+    postUnpaid30dRate: 0.18, // worse 30-day unpaid rate
+  })
+  assert.equal(worseUnpaid.speedRoute.unpaidSafeguardPassed, false)
+  assert.equal(worseUnpaid.speedRoute.status, 'fail')
+  assert.equal(worseUnpaid.pass, false)
+})
+
+// Issue #134 (14 Dec 2026 decisions D4–D6, D12, D14–D16, D23–D24, D33): unpaid accountant referral throughput.
+test('accountant referral channel mix, active firm-months and required throughput', pinned({
+  new_customers_y1: '370',
+  churned_y1: '35',
+  direct_share_y1: '40%',
+  direct_share_y2: '30%',
+  direct_share_y3: '20%',
+  acct_share_y1: '60%',
+  acct_share_y2: '45%',
+  acct_share_y3: '30%',
+  invoicing_share_y1: '0%',
+  invoicing_share_y2: '25%',
+  invoicing_share_y3: '50%',
+  active_firms_y1: '20',
+  active_firms_y2: '100',
+  active_firms_y3: '250',
+  reforecast_firms: '10',
+  reforecast_firms_word: 'ten',
+  active_firm_months_y1: '150',
+  active_firm_months_y2: '720',
+  active_firm_months_y3: '2,100',
+  acct_gross_y1: '222',
+  acct_gross_y2: '948',
+  acct_gross_y3: '2,313',
+  acct_intros_y1: '1,185',
+  acct_intros_y2: '5,058',
+  acct_intros_y3: '12,336',
+  acct_paid_per_fm_y1: '1.5',
+  acct_paid_per_fm_y2: '1.3',
+  acct_paid_per_fm_y3: '1.1',
+  acct_intros_per_fm_y1: '7.9',
+  acct_intros_per_fm_y2: '7.0',
+  acct_intros_per_fm_y3: '5.9',
+  reforecast_share: '50%',
+  reforecast_paid_per_fm_y1: '0.7',
+  reforecast_intros_per_fm_y1: '3.9',
+  reforecast_acct_gross_y1: '111',
+  reforecast_shortfall_y1: '111',
+}))
+
+// Issue #133: annual €40 fee collections against the €228/year subscription — zero, one fewer than break-even, and
+// break-even.
+test('annual fee collections: zero, partial (one fewer), and break-even', () => {
+  const n = feeBreakEvenCount()
+  assert.equal(n, 6)
+
+  const zero = annualFeeBalance(0)
+  assert.equal(zero.received, 0)
+  assert.equal(zero.net, -228)
+  assert.equal(zero.coversYear, false)
+
+  const oneFewer = annualFeeBalance(n - 1)
+  assert.equal(oneFewer.received, 200)
+  assert.equal(oneFewer.net, -28)
+  assert.equal(oneFewer.coversYear, false)
+
+  const breakEven = annualFeeBalance(n)
+  assert.equal(breakEven.received, 240)
+  assert.equal(breakEven.net, 12)
+  assert.equal(breakEven.coversYear, true)
+
+  assert.equal(figures.fees_per_year, 'six')
+  assert.equal(figures.fees_break_even, '6')
+  assert.equal(figures.fees_break_even_eur, '€240')
+  assert.equal(figures.fees_break_even_net_eur, '+€12')
+  assert.equal(figures.fees_below_break_even, '5')
+  assert.equal(figures.fees_below_break_even_word, 'five')
+  assert.equal(figures.fees_below_break_even_eur, '€200')
+  assert.equal(figures.fees_below_break_even_net_eur, '−€28')
+  assert.equal(figures.fees_zero_net_eur, '−€228')
+})
+
+// Issue #140 (D7, D9, D18, D28, D29, D40): operating capacity, peak vs annual support workload, 0.5-FTE trigger
+// boundaries, both sides of the 10% allowance ceiling, and reconciliation against the #137 36-month cash schedule.
+test('issue #140: operating capacity and support workload figures at 8,000 customers', pinned({
+  support_contact_rate: '10%',
+  support_high_contact_rate: '20%',
+  support_high_multiplier: '2×',
+  support_minutes_per_contact: '20',
+  support_hours_per_fte: '120',
+  support_fte_annual_eur: '€35,000',
+  support_fte_annual_eur_k: '€35k',
+  support_fte_step: '0.5',
+  support_fte_step_eur_k: '€17.5k',
+  support_fte_step_monthly_eur: '€1,458',
+  support_hours_per_step: '60',
+  support_customers_per_step: '1,800',
+  support_boundary_customers: '7,200',
+  support_allowance_per_customer_eur: '€1.90',
+  support_breakeven_contact_rate: '23.5%',
+  support_allowance_y2_eur_k: '€26k',
+  support_allowance_y3_eur_k: '€114k',
+  support_cost_y2_eur_k: '€19k',
+  support_cost_y3_eur_k: '€58k',
+  support_high_cost_y3_eur_k: '€106k',
+  support_high_excess_y1_eur_k: '€11.8k',
+  support_high_excess_y2_eur_k: '€5.1k',
+  support_high_excess_y3_eur_k: '€1k',
+  support_high_excess_y3_eur: '€875',
+  support_peak_allowance_eur_k: '€15.2k',
+  support_peak_funded_ftes: '5.2',
+  support_peak_contacts: '800',
+  support_peak_hours: '267',
+  support_peak_raw_fte: '2.22',
+  support_fte_y3_end: '2.5',
+  support_peak_cost_eur_k: '€7.3k',
+  support_peak_annual_runrate_eur_k: '€87.5k',
+  support_peak_excess_eur_k: '€0k',
+  support_high_peak_contacts: '1,600',
+  support_high_peak_hours: '533',
+  support_high_peak_raw_fte: '4.44',
+  support_high_peak_funded_fte: '4.5',
+  support_high_peak_cost_eur_k: '€13.1k',
+  support_high_peak_annual_runrate_eur_k: '€157.5k',
+  support_high_peak_excess_eur_k: '€0k',
+  high_support_net_y3_eur_k: '+€139k',
+  high_support_net_total_eur_k: '−€424k',
+  high_support_peak_cash_eur_k: '€624k',
+  high_support_peak_cash_month: 'Apr 2029',
+}))
+
+test('issue #140: both sides of the support allowance trigger and 36-month cash schedule reconciliation', () => {
+  // Exact 0.5-FTE step boundaries (1,800 and 7,200 customers at 10% contact rate) vs just above.
+  assert.equal(supportCapacity(1800, 1800 * inputs.price).fundedFte, 0.5)
+  assert.equal(supportCapacity(1801, 1801 * inputs.price).fundedFte, 1.0)
+  assert.equal(supportCapacity(7200, 7200 * inputs.price).fundedFte, 2.0)
+  assert.equal(supportCapacity(7201, 7201 * inputs.price).fundedFte, 2.5)
+
+  // Both sides of the 10% support allowance at 8,000 customers (€15,200/mo):
+  // 20% (2× demand) stays inside the allowance (€13,125 <= €15,200 -> €0 excess).
+  const doublePeak = supportCapacity(8000, 8000 * inputs.price, { ...inputs.support, contactRate: 0.2 })
+  assert.equal(doublePeak.fundedFte, 4.5)
+  assert.equal(doublePeak.supportExcess, 0)
+
+  // 25% (above the 23.5% break-even contact rate) exceeds the allowance: 6.0 FTE (€17,500) - €15,200 = €2,300 excess.
+  const overPeak = supportCapacity(8000, 8000 * inputs.price, { ...inputs.support, contactRate: 0.25 })
+  assert.equal(overPeak.fundedFte, 6.0)
+  assert.equal(Math.round(overPeak.supportCost), 17500)
+  assert.equal(Math.round(overPeak.supportAllowance), 15200)
+  assert.equal(Math.round(overPeak.supportExcess), 2300)
+
+  // Reconcile against the #137 36-month cash schedule: only excess above the 10% allowance reduces net cash flow.
+  const basePlan = plan()
+  const highPlan = plan({ supportContactRate: 0.2 })
+  const overPlan = plan({ supportContactRate: 0.25 })
+  for (let y = 0; y < 3; y++) {
+    assert.ok(Math.abs(basePlan.supportAllowance[y] - basePlan.revenue[y] * inputs.variableAllocation.support) < 1e-6)
+    const highDiff = basePlan.net[y] - highPlan.net[y]
+    const highExcessDiff = highPlan.supportExcess[y] - basePlan.supportExcess[y]
+    assert.ok(Math.abs(highDiff - highExcessDiff) < 1e-6, `year ${y} 2x support excess-only cash impact`)
+    const overDiff = basePlan.net[y] - overPlan.net[y]
+    const overExcessDiff = overPlan.supportExcess[y] - basePlan.supportExcess[y]
+    assert.ok(Math.abs(overDiff - overExcessDiff) < 1e-6, `year ${y} 25% support excess-only cash impact`)
+  }
+})
+
+test('Porto example counts first payments once and keeps refunds out of acquisition spend', pinned({
+  example_offers: '240', example_paid: '60', example_retained: '51',
+  example_direct_cost: '€2,160', example_firm_cost: '€1,440',
+  example_spend: '€3,600', example_retained_cac: '€70.59', example_refunds: '€513',
+}))
+
+test('Q4 CAC uses October to December only and excludes pilot refunds and staff allocations', pinned({
+  quarter_spend: '€34,770', quarter_gross: '579.5', quarter_cac: '€60',
+  annual_spend: '€126,447.06', annual_gross: '2,107.45', annual_cac: '€60',
+  retained_parity_cac: '€42.45', example_loaded: '€75',
 }))
 
 test('discovery sits inside the annual allocation and leaves the assigned team intact', () => {
