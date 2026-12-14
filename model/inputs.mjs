@@ -187,6 +187,7 @@ export const inputs = {
   statutoryRate: 0.104,
   lateRevenueShare: 0.1027, // of revenue received late: Intrum 2026, via DN/Lusa
   averageDaysLate: 23, // Informa D&B 2026
+  daysLateTarget: 10, // our 2029 target for average days late on our customers' invoices: team decision, no source
   onTimeShare: 0.202, // of Portuguese companies that pay within terms, second-to-last of 37 countries: Informa D&B / CRIBIS 2026
   // Share of firms that never charge late-payment interest (Iberinform, Jun 2026). Measures interest only, not the €40
   // fee or any fee collection rate.

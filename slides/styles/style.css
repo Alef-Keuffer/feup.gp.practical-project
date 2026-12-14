@@ -165,3 +165,21 @@ footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 .slidev-layout.problem .solution-name { margin-top: 26px; }
 .slidev-layout.problem .solution { align-items: start; }
 .slidev-layout.problem .solution p { color: var(--ours); font-size: 24px; border-left: 3px solid var(--ours); padding-left: 14px; margin-right: 32px; }
+/* Strategy slide: one invoice timeline per year, the blue bar the part of the invoice our product covers. Columns: the
+   year, the timeline, the paying customers; the first row carries the stop names above its line. */
+.slidev-layout.act-earlier p { margin: 0; line-height: 1.25; }
+.slidev-layout.act-earlier .years { margin-top: 20px; }
+.slidev-layout.act-earlier .year { display: grid; grid-template-columns: 200px 1fr 200px; gap: 28px; align-items: start; margin-bottom: 30px; }
+.slidev-layout.act-earlier .year-name { font-size: 20px; color: var(--muted); margin-top: 14px; }
+.slidev-layout.act-earlier .year-name b { font-size: 26px; color: var(--ink); }
+.slidev-layout.act-earlier .year.first .year-name { margin-top: 44px; }
+.slidev-layout.act-earlier .covers { color: var(--ours); font-size: 20px; margin-top: -4px; }
+.slidev-layout.act-earlier .customers { text-align: right; }
+.slidev-layout.act-earlier .customers .col-name { font-size: 20px; color: var(--muted); }
+.slidev-layout.act-earlier .customers .figure { font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 700; margin-top: 22px; }
+.slidev-layout.act-earlier .year.first .customers .figure { margin-top: 27px; }
+.slidev-layout.act-earlier .metric { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--ink); padding-top: 12px; margin-top: 10px; font-size: 22px; }
+.slidev-layout.act-earlier .metric-figures { font-family: 'IBM Plex Mono', monospace; color: var(--muted); }
+.slidev-layout.act-earlier .metric-figures span { font-size: 36px; font-weight: 700; }
+.slidev-layout.act-earlier .late { color: var(--late); }
+.slidev-layout.act-earlier .paid { color: var(--paid); }
