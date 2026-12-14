@@ -19,6 +19,7 @@ import {
   feeBreakEvenCount,
   fill,
   figures,
+  gate1StopPlan,
   partnerCommission,
   passesPaymentSpeedRoute,
   peakDeficit,
@@ -1333,17 +1334,61 @@ test('the Budget invoice: its line items add up to the gross total it shows (#18
   assert.equal(figures.y1_team_share, '79%')
 })
 
-// #189: the Go/No-go slide's cash curve, its delayed-failure curve and both stop paths, as [month, cumulative cash].
+// #189, #207: Gate 1 stop runs the same 3-month managed wind-down as Gate 2, plus Q4-cohort refunds.
+test('issue #207: Gate 1 stop runs a 3-month managed wind-down from Jan 2028 and pays Q4-cohort refunds', () => {
+  const base = plan()
+  const g1 = gate1StopPlan(base)
+
+  // Months 1–12 match the base plan.
+  for (let i = 0; i < 12; i++) {
+    assert.equal(g1.months[i].cumulativeCash, base.months[i].cumulativeCash, `month ${i + 1}`)
+  }
+  // Months 13–15 (Jan–Mar 2028): fixed costs continue, €0 acquisition, base churn, due 2027 refunds paid.
+  let crossYearRefundCash = 0
+  for (let i = 12; i < 15; i++) {
+    const m = g1.months[i]
+    assert.equal(m.gross, 0, `month ${i + 1} gross`)
+    assert.equal(m.acquisition, 0, `month ${i + 1} acquisition`)
+    assert.equal(m.churnRate, inputs.churn, `month ${i + 1} churnRate`)
+    assert.ok(m.fixed > 0 && m.revenue > 0 && m.refundCash > 0, `month ${i + 1} wind-down activity`)
+    assert.ok(Math.abs(m.open - m.churned - m.refunds - m.close) < 1e-9, `month ${i + 1} conservation`)
+    crossYearRefundCash += m.refundCash
+  }
+  assert.ok(Math.abs(crossYearRefundCash - base.refundCash[1]) < 1e-9, 'pays all Q4-2027 cross-year refunds')
+  // Months 16–36: closed (€0 spend and revenue, flat cumulative cash).
+  for (let i = 15; i < 36; i++) {
+    const m = g1.months[i]
+    assert.equal(m.close, 0, `month ${i + 1} close`)
+    assert.equal(m.revenue, 0, `month ${i + 1} revenue`)
+    assert.equal(m.cost, 0, `month ${i + 1} cost`)
+    assert.equal(m.cumulativeCash, g1.months[14].cumulativeCash, `month ${i + 1} cumulativeCash`)
+  }
+  assert.equal(g1.peakCashMonthIndex, 14) // March 2028
+  assert.equal(g1.peakCash, g1.cumulativeLoss)
+  assert.equal(figures.gate1_stop_loss_eur_k, '€398k')
+  assert.equal(figures.gate1_stop_wind_down_rev_eur_k, '€16k')
+  assert.equal(figures.gate1_stop_wind_down_cost_eur_k, '€85k')
+  assert.equal(figures.gate1_stop_wind_down_net_eur_k, '−€69k')
+  assert.equal(figures.gate1_stop_peak_date, 'March 2028')
+  assert.equal(figures.gate1_stop_peak_short_date, 'Mar 2028')
+  // y1_net_cash_used_eur_k keeps its meaning: Budget's net cash consumed in Year 1.
+  assert.equal(figures.y1_net_cash_used_eur_k, '€329k')
+})
+
+// #189, #207: the Go/No-go slide's cash curve, its delayed-failure curve and both stop paths, as [month, cumulative cash].
 test('the Go/No-go chart: both curves and both stop paths', () => {
   const base = plan()
+  const g1 = gate1StopPlan(base)
   const delayed = delayedFailurePlan()
   const at = (path, month) => path.find(([m]) => m === month)[1]
   assert.deepEqual(cashPaths.base[0], [0, 0])
   assert.equal(cashPaths.base.length, 37)
   assert.equal(at(cashPaths.base, 36), base.months[35].cumulativeCash)
-  // Stopping at Gate 1 starts from the base curve and loses the Year 1 net.
+  // Stopping at Gate 1 starts from the base curve and runs through its 3-month wind-down to the capped loss.
   assert.deepEqual(cashPaths.gate1Stop[0], [12, base.months[11].cumulativeCash])
-  assert.equal(cashPaths.gate1Stop.at(-1)[1], base.net[0])
+  assert.equal(Math.min(...cashPaths.gate1Stop.map(([, c]) => c)), -g1.peakCash)
+  assert.equal(cashPaths.gate1Stop.at(-1)[1], -g1.cumulativeLoss)
+  assert.equal(cashPaths.gate1Stop.at(-1)[0], 36)
   // The delayed-failure curve splits off at Gate 1 and runs to Gate 2.
   assert.deepEqual(cashPaths.delayed.map(([m]) => m), [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24])
   assert.ok(at(cashPaths.delayed, 24) < at(cashPaths.base, 24), 'reaches Gate 2 deeper than the base curve')
