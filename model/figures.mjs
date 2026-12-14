@@ -72,7 +72,7 @@ const guaranteeCost = (price) => inputs.claimRate * inputs.guaranteeMonths * pri
  * revenue, and the CAC of each new customer (grilling record 2026-12-13, decision 4). `guarantee` adds the outcome
  * guarantee's refunds to each new customer from 2028; the 2027 pilot pays its own from the Year 1 budget (decision 9).
  */
-function plan({ price = inputs.price, scale = 1, cac = inputs.cac, churn = inputs.churn, guarantee = false } = {}) {
+export function plan({ price = inputs.price, scale = 1, cac = inputs.cac, churn = inputs.churn, guarantee = false } = {}) {
   const targets = inputs.targets.map((t) => t * scale)
   const average = inputs.averageCustomers.map((c) => c * scale)
   const revenue = average.map((c) => c * 12 * price)
@@ -84,11 +84,12 @@ function plan({ price = inputs.price, scale = 1, cac = inputs.cac, churn = input
   const acquisition = newCustomers.map((n) => n * perNewCustomer)
   const costs = revenue.map((_, i) => (i === 0 ? year1Cost : teamEur + fixedOther + variable[i] + acquisition[i]))
   const net = revenue.map((r, i) => r - costs[i])
+  const cumulativeNet = sum(net)
   let cash = 0
   let peakCash = 0
   for (const n of net) peakCash = Math.max(peakCash, -(cash += n))
   const arr = targets.map((t) => t * 12 * price)
-  return { targets, average, arr, revenue, netNew, churned, newCustomers, variable, acquisition, costs, net, peakCash }
+  return { targets, average, arr, revenue, netNew, churned, newCustomers, variable, acquisition, costs, net, cumulativeNet, peakCash }
 }
 
 const base = plan()
@@ -199,7 +200,8 @@ export const figures = {
   net_y1_eur_k: signedEurK(base.net[0]),
   net_y2_eur_k: signedEurK(base.net[1]),
   net_y3_eur_k: signedEurK(base.net[2]),
-  net_total_eur_k: signedEurK(sum(base.net)),
+  net_total_eur_k: signedEurK(base.cumulativeNet),
+  net_total_abs_eur_k: eurK(Math.abs(base.cumulativeNet)),
 
   // The Year 2 and Year 3 cost drivers
   fixed_other_eur_k: eurK(fixedOther),
@@ -286,9 +288,16 @@ export const figures = {
   guarantee_net_y3_eur_k: signedEurK(sensitivity.guarantee.net[2]),
   guarantee_peak_cash_eur_k: eurK(sensitivity.guarantee.peakCash),
 
-  // Year-1 Go/Kill gate (Q4 2027)
+  // Stage-gate thresholds: Q4 2027 (D13, D27, D36) and Q4 2028 (D19, D38)
   gate_customers: plain(inputs.gateCustomers),
   gate_charging_share: pct(inputs.gateChargingShare),
+  gate_speed_improvement: pct(inputs.gateSpeedImprovement),
+  gate_min_sample: plain(inputs.gateMinSample),
+  gate_y2_customers: plain(inputs.gateY2Customers),
+  gate_y2_cac_eur: eur(inputs.gateY2Cac),
+  gate_y2_churn: pct(inputs.gateY2Churn),
+  gate_y2_partner_share: pct(inputs.gateY2PartnerShare),
+  gate_y2_integrations: plain(inputs.gateY2Integrations),
 
   // The report's worked calculations: unrounded steps and the best case year by year
   tam_eur: eur(tam),

@@ -36,9 +36,16 @@ export const inputs = {
   guaranteeMonths: 3,
   claimRate: 0.5,
 
-  // Year-1 Go/Kill gate thresholds (Q4 2027). Go/No-go slide; grilling record docs/grilling/2026-12-13-issue-63.md, decision 7.
+  // Stage-gate thresholds: Q4 2027 (D13, D27, D36) and Q4 2028 (D19, D38). Go/No-go slide and report.
   gateCustomers: 150,
   gateChargingShare: 0.3,
+  gateSpeedImprovement: 0.3,
+  gateMinSample: 30,
+  gateY2Customers: 1500,
+  gateY2Cac: 75,
+  gateY2Churn: 0.03,
+  gateY2PartnerShare: 0.5,
+  gateY2Integrations: 1,
 
   // Firms in Portugal. INE, Empresas em Portugal 2024, p. 3.
   sociedades: 532174,

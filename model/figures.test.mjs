@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { inputs } from './inputs.mjs'
-import { eur, fill, figures } from './figures.mjs'
+import { eur, eurK, fill, figures, plan, signedEurK } from './figures.mjs'
 
 test('the price input is 19 euros a month', () => {
   assert.equal(inputs.price, 19)
@@ -69,6 +69,7 @@ test('the base-case yearly table', pinned({
   net_y2_eur_k: '−€227k',
   net_y3_eur_k: '+€134k',
   net_total_eur_k: '−€391k',
+  net_total_abs_eur_k: '€391k',
   year1_other_eur_k: '€45k',
 }))
 
@@ -200,8 +201,35 @@ test('the satisfaction guarantee: pilot refunds and the CAC it must reach', pinn
   pilot_refunds_eur_k: '€8.6k',
 }))
 
-// Grilling record 2026-12-13-issue-63, decision 7: the Year-1 Go/Kill gate thresholds.
-test('the Year-1 Go/Kill gate thresholds', pinned({
+// Stage-gate thresholds: Q4 2027 (D13, D27, D36) and Q4 2028 (D19, D38).
+test('the stage-gate thresholds', pinned({
   gate_customers: '150',
   gate_charging_share: '30%',
+  gate_speed_improvement: '30%',
+  gate_min_sample: '30',
+  gate_y2_customers: '1,500',
+  gate_y2_cac_eur: '€75',
+  gate_y2_churn: '3%',
+  gate_y2_partner_share: '50%',
+  gate_y2_integrations: '1',
 }))
+
+// Issue #136: annual cash flows sum to the cumulative figure before rounding, and cumulative cash remains unrecovered.
+test('annual cash flows sum to cumulative cash flow before rounding', () => {
+  for (const scenario of [
+    plan(),
+    plan({ scale: 1 + inputs.bestCustomerUplift }),
+    plan({ cac: inputs.highCac }),
+    plan({ price: inputs.rejectedPrice }),
+    plan({ guarantee: true }),
+  ]) {
+    const unroundedSum = scenario.net.reduce((a, b) => a + b, 0)
+    assert.equal(scenario.cumulativeNet, unroundedSum)
+  }
+
+  const base = plan()
+  assert.ok(base.net[2] > 0, '2029 annual cash flow is positive in the base case')
+  assert.ok(base.cumulativeNet < 0, 'cumulative 3-year cash remains unrecovered in the base case')
+  assert.equal(signedEurK(base.cumulativeNet), figures.net_total_eur_k)
+  assert.equal(eurK(Math.abs(base.cumulativeNet)), figures.net_total_abs_eur_k)
+})

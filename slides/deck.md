@@ -326,29 +326,34 @@ course: []
 footer: "Business case, scenarios and explicit assumptions after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110."
 ---
 
-# Recommendation: **Conditional GO** — {{peak_cash_eur_k}} peak cash need, monthly break-even by {{break_even_month}} 2029, {{arr_y3_eur_m}} ARR by 2029.
+# Recommendation: **Conditional GO** — {{peak_cash_eur_k}} peak funding, {{net_total_eur_k}} 3-year cumulative cash, {{arr_y3_eur_m}} exit ARR.
 
-| Metric (Base Case, {{price_eur}}/mo) | 2027 (Y1) | 2028 (Y2) | 2029 (Y3) | 3-Year Total |
+| Metric (Base Case, {{price_eur}}/mo) | 2027 (Y1) | 2028 (Y2) | 2029 (Y3) | 3-Year Cumulative |
 |---|---|---|---|---|
 | Ending paying customers | {{target_y1}} | {{target_y2}} | {{target_y3}} | — |
-| Ending ARR / Cash revenue | {{arr_y1_eur_k}} / {{revenue_y1_eur_k}} | {{arr_y2_eur_k}} / {{revenue_y2_eur_k}} | {{arr_y3_eur_m}} / {{revenue_y3_eur_m}} | {{revenue_total_eur_m}} cash |
+| Ending ARR (run rate) / Cash revenue | {{arr_y1_eur_k}} / {{revenue_y1_eur_k}} | {{arr_y2_eur_k}} / {{revenue_y2_eur_k}} | {{arr_y3_eur_m}} / {{revenue_y3_eur_m}} | {{revenue_total_eur_m}} cash |
 | Total cost (team + ops/GTM) | {{cost_y1_eur_k}} | {{cost_y2_eur_k}} | {{cost_y3_eur_m}} | {{cost_total_eur_m}} |
 | **Net cash flow** | **{{net_y1_eur_k}}** | **{{net_y2_eur_k}}** | **{{net_y3_eur_k}}** | **{{net_total_eur_k}}** |
 
-**Why Conditional GO (not unconditional)**
-- **Strong upside:** monthly break-even at **≈ {{monthly_break_even}} customers** (around {{break_even_month}} 2029), cash-positive in 2029 ({{net_y3_eur_k}}), and acquisition value in outcome data + distribution to small businesses.
-- **Downside capped via Stage-Gate:** Commit **{{cost_y1_eur_k}} for Year 1 only**. Kill or pivot if the Porto pilot fails our value hypothesis (< {{gate_customers}} paying customers or < {{gate_charging_share}} charging statutory interest by Q4 2027).
+**Why invest despite an unrecovered 3-year deficit**
+- **Four distinct metrics (no payback date promised):** Monthly operating break-even is reached at **≈ {{monthly_break_even}} customers** ({{break_even_month}} 2029) and annual cash flow turns positive in 2029 (**{{net_y3_eur_k}}**), while **{{arr_y3_eur_m}} exit ARR** is an annualized run rate—not cash or profit. Cumulative investment remains **{{net_total_abs_eur_k}} unrecovered** (**{{net_total_eur_k}}**) at end-2029; cumulative payback depends on unmodeled post-2029 performance.
+- **Staged funding caps downside while buying evidence:** Approve **{{cost_y1_eur_k}} for Year 1 only** (vs. **{{peak_cash_eur_k}}** peak cumulative funding across the plan). Scale capital is released only after proving willingness to act and unit economics that support future cash generation, outcome data, and accountant distribution.
+- **Continue or stop:** Validate behavior in **Q1 2027** before build. **Q4 2027 gate:** ≥ {{gate_customers}} paying customers AND (≥ {{gate_charging_share}} of eligible charging interest OR ≥ {{gate_speed_improvement}} faster late-invoice payment), else stop at Year 1. **Q4 2028 review:** ≥ {{gate_y2_customers}} customers, CAC ≤ {{gate_y2_cac_eur}}, churn ≤ {{gate_y2_churn}}, ≥ {{gate_y2_partner_share}} partner share, ≥ {{gate_y2_integrations}} live integration—any miss suspends expansion for a corrective plan, or triggers managed wind-down.
 
 <!--
 Following Kittlaus & Fricker, a credible business case compares costs against benefits with explicit assumptions and scenarios.
 
-In our base case—matching the Strategy targets of {{target_y1}}, {{target_y2}}, and {{target_y3}} customers at {{price_eur}}/month—cash revenue lags ending ARR as customers ramp during each year. Year 1 is the {{cost_y1_eur_k}} budget. Years 2 and 3 are built from drivers, not estimated top-down: the same {{team_size}}-person team ({{team_eur_k}}), {{fixed_other_eur_k}} for the legal specialist and base cloud, {{variable_cost_share}} of revenue for hosting, APIs and support (the {{gross_margin}} gross margin), and {{cac_euros}} for each new customer, including those replacing a {{churn}} monthly churn. So 2028 costs {{cost_y2_eur_k}} and 2029 {{cost_y3_eur_m}}; the driver table is on the scenarios backup. Cumulative peak cash need is {{peak_cash_eur_k}}, at the end of 2028. In 2029, adding {{net_new_per_month}} customers a month, revenue covers the month's costs from about {{monthly_break_even}} customers, around {{break_even_month}}. We turn cash-flow positive in 2029 ({{net_y3_eur_k}}) and exit at {{arr_y3_eur_m}} ARR. The {{team_break_even}} on the Strategy backup covers only the year-1 team's cost, not the whole business.
+In our proposed base case—matching the Strategy targets of {{target_y1}}, {{target_y2}}, and {{target_y3}} customers at {{price_eur}}/month—cash revenue lags ending ARR as customers ramp during each year. Year 1 is the {{cost_y1_eur_k}} budget. Years 2 and 3 are built from drivers, not estimated top-down: the same {{team_size}}-person team ({{team_eur_k}}), {{fixed_other_eur_k}} for the legal specialist and base cloud, {{variable_cost_share}} of revenue for hosting, APIs and support (the {{gross_margin}} gross margin), and {{cac_euros}} for each new customer, including those replacing a {{churn}} monthly churn. So 2028 costs {{cost_y2_eur_k}} and 2029 {{cost_y3_eur_m}}; the driver table is on the scenarios backup.
 
-Our recommendation is a Conditional GO: approve Year 1 ({{cost_y1_eur_k}}) to validate our riskiest assumption—that Portuguese small businesses will actually chase clients and charge interest when friction is removed. If we miss the Year 1 gate, we stop before committing Year 2–3 scale spend. The gate is a floor, not the target: the Strategy target is 50% or more charging interest.
+It is important to be plain about the cash position: cumulative investment remains unrecovered at the end of the 3-year plan. The three annual cash flows ({{net_y1_eur_k}}, {{net_y2_eur_k}}, and {{net_y3_eur_k}}) sum before rounding to {{net_total_eur_k}}, leaving {{net_total_abs_eur_k}} unrecovered at end-2029. Four metrics are distinct and should not be conflated: first, monthly operating break-even is reached at about {{monthly_break_even}} customers around {{break_even_month}} 2029, when monthly subscription revenue covers that month's fixed, variable, and growth acquisition costs (the {{team_break_even}} on the Strategy backup covers only the Year 1 team). Second, annual cash flow turns positive in 2029 at {{net_y3_eur_k}}. Third, peak cumulative funding reaches {{peak_cash_eur_k}} and cumulative 3-year cash remains {{net_total_eur_k}}—we do not promise a payback date without modeled post-2029 retention, growth, and cost assumptions. Fourth, {{arr_y3_eur_m}} exit ARR is an annualized revenue run rate, not cash collected and not profit.
 
-The satisfaction guarantee runs only in the 2027 Porto pilot. Refunded customers don't count toward the {{gate_customers}} paying customers at the gate; customers still inside their {{guarantee_months}}-month window do. At the Q4 2027 gate the guarantee continues into 2028 only if the pilot shows it lowers CAC by more than the refunds cost. At a {{claim_rate}} claim rate the refunds cost {{guarantee_cost_per_customer_eur}} per new customer, so CAC must fall from {{cac_eur}} to about {{guarantee_cac_eur}}. In the pilot that is about {{pilot_refunds_eur_k}} of refunds, paid from the {{pilot_eur_k}} Porto pilot and accountant GTM line. The claim rate is a signal for keeping the guarantee, not a kill condition. The base case carries no guarantee after 2027.
+Why still recommend a Conditional GO? Because funding is staged to cap downside while buying evidence before scaling. We ask only to authorize Year 1 ({{cost_y1_eur_k}}) now—not the full {{peak_cash_eur_k}} peak cumulative funding—to test whether Portuguese small businesses will act on overdue invoices when friction is removed. If the evidence holds, we fund expansion toward positive cash generation, outcome data, and accountant distribution. If recalculated economics weaken, we reassess the recommendation rather than tuning assumptions to keep a Conditional GO.
 
-If asked why {{price_euros}} (ADR-0005), go to the rejected-price row of the scenarios backup. If asked about Best/Worst cases or sensitivity, go to the "3-year scenarios and sensitivity" backup slide.
+Continuation depends on three staged checks, all proposed pilot targets rather than observed results: Q1 2027 validates behavior before full build. Q4 2027 requires at least {{gate_customers}} paying customers AND either at least {{gate_charging_share}} of eligible customers charging statutory interest (with at least {{gate_min_sample}} eligible) or late invoices paid at least {{gate_speed_improvement}} sooner across at least {{gate_min_sample}} comparable customers with the 30-day unpaid rate flat or improved; otherwise we stop or pivot at the Year 1 cap. The 50% charging figure on Strategy remains an aspiration, not the gate floor. Q4 2028 releases expansion funding only if all five criteria pass: at least {{gate_y2_customers}} paying customers, trailing 3-month incremental CAC at most {{gate_y2_cac_eur}}, mean monthly churn at most {{gate_y2_churn}}, at least {{gate_y2_partner_share}} of new customers from partners or accountants, and at least {{gate_y2_integrations}} live invoicing integration. Any miss suspends expansion and requires a review and corrective plan; only the absence of a credible corrective plan triggers a managed wind-down.
+
+The satisfaction guarantee runs only in the proposed 2027 Porto pilot. Refunded customers don't count toward the {{gate_customers}} paying customers at the gate; customers still inside their {{guarantee_months}}-month window do. At the Q4 2027 gate the guarantee continues into 2028 only if the pilot shows it lowers CAC by more than the refunds cost. At a {{claim_rate}} claim rate the refunds cost {{guarantee_cost_per_customer_eur}} per new customer, so CAC must fall from {{cac_eur}} to about {{guarantee_cac_eur}}. In the pilot that is about {{pilot_refunds_eur_k}} of refunds, paid from the {{pilot_eur_k}} Porto pilot and accountant GTM line. The claim rate is a signal for keeping the guarantee, not a kill condition. The base case carries no guarantee after 2027.
+
+If asked why {{price_euros}} (ADR-0005), go to the rejected-price row of the scenarios backup. If asked about Best/Worst cases, sensitivity, or why invest with an unrecovered 3-year deficit, go to the "3-year scenarios and sensitivity" backup slide.
 -->
 
 ---
@@ -976,11 +981,11 @@ footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022,
 
 # Backup: 3-year scenarios and sensitivity
 
-| Case | Key assumption | 2029 net | Peak cash need | 2029 ARR |
+| Case | Key assumption | 2029 net | Peak funding | 2029 ARR |
 |---|---|---|---|---|
 | **Best** | Faster partner attach: +{{best_uplift}} customers ({{best_target_y1}}, {{best_target_y2}}, {{best_target_y3}}) at {{price_eur}}/mo | {{best_net_y3_eur_k}} | {{best_peak_cash_eur_k}} | {{best_arr_y3_eur_m}} |
-| **Base** | {{price_eur}}/mo, accountant + 2 invoicing partners | {{net_y3_eur_k}} | {{peak_cash_eur_k}} | {{arr_y3_eur_m}} |
-| **Worst** | Firms fear losing clients; < {{gate_customers}} customers by Q4 2027: killed at the Year-1 gate | — | {{cost_y1_eur_k}} (Y1 cap) | — |
+| **Base** | {{price_eur}}/mo, accountant + 2 invoicing partners (3-yr cumulative: **{{net_total_eur_k}}**) | {{net_y3_eur_k}} | {{peak_cash_eur_k}} | {{arr_y3_eur_m}} |
+| **Worst (early stop)** | Misses Q4 2027 gate (< {{gate_customers}} paying or fails interest/speed value routes): stopped at Year 1 | — | {{cost_y1_eur_k}} (Y1 auth.) | — |
 | CAC {{high_cac_eur}} | Channel CAC above the {{cac_eur}} target | {{high_cac_net_y3_eur_k}} | {{high_cac_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
 | Churn {{high_churn}} | The LTV's {{lifetime_months}}-month lifetime, not {{churn}} | {{high_churn_net_y3_eur_k}} | {{high_churn_peak_cash_eur_k}} | {{arr_y3_eur_m}} |
 | Price {{rejected_price_eur}} (rejected) | The price first proposed | {{rejected_price_net_y3_eur_k}} | {{rejected_price_peak_cash_eur_k}} | {{rejected_price_arr_y3_eur_m}} |
@@ -995,17 +1000,19 @@ footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022,
 | {{cac_eur}} CAC × new customers (net new + {{churn}} monthly churn) | {{acquisition_y2_eur_k}} ({{new_customers_y2}}) | {{acquisition_y3_eur_k}} ({{new_customers_y3}}) |
 | **Total cost** | **{{cost_y2_eur_k}}** | **{{cost_y3_eur_m}}** |
 
-**Highest-sensitivity variables & contingencies**
-- **Channel CAC:** 2029 turns negative once CAC passes ≈ {{break_even_cac_eur}}. Above ≈ {{cac_slowdown_eur}}, slow paid growth and lean on accountants.
-- **Episodic churn:** mitigated by pre-deal risk checks creating a monthly habit.
-- **Partner integration delay (ADR-0003):** Mitigated in Year 1 by SAF-T PT file import (no partner API required).
+**Cash metrics & contingencies**
+- **Investment stays unrecovered in 2027–2029:** Monthly break-even ≈ {{monthly_break_even}} customers ({{break_even_month}} 2029); 2029 net {{net_y3_eur_k}}; cumulative cash **{{net_total_eur_k}}** (no post-2029 payback date promised); {{arr_y3_eur_m}} exit ARR is a run rate.
+- **Channel CAC & Q4 2028 review:** 2029 turns negative above ≈ {{break_even_cac_eur}} CAC (slow paid growth above ≈ {{cac_slowdown_eur}}). Any Q4 2028 gate miss suspends expansion for review/corrective plan; only no credible plan triggers managed wind-down.
+- **Episodic churn & partner delay:** Pre-deal risk checks build monthly habit; SAF-T PT file import mitigates Year 1 integration delay (ADR-0003).
 
 <!--
-Only for Q&A. Shows the best, base, and worst scenarios required by Kittlaus & Fricker sec. 3.11.6, and how sensitive 2029 is to each driver.
+Only for Q&A. Shows the best, base, and worst scenarios required by Kittlaus & Fricker sec. 3.11.6, how sensitive 2029 is to each driver, and how the four cash metrics differ.
+
+In the base case, annual cash flows ({{net_y1_eur_k}}, {{net_y2_eur_k}}, {{net_y3_eur_k}}) sum before rounding to {{net_total_eur_k}}: the investment remains {{net_total_abs_eur_k}} unrecovered at end-2029. Monthly operating break-even is reached at about {{monthly_break_even}} customers around {{break_even_month}} 2029, 2029 annual cash flow is {{net_y3_eur_k}}, peak cumulative funding is {{peak_cash_eur_k}}, and {{arr_y3_eur_m}} exit ARR is an annualized run rate rather than cash or profit. We do not promise a payback date without modeled post-2029 assumptions.
 
 Years 2 and 3 are built from the deck's own drivers, so anyone can check them: multiply the {{cac_euros}} CAC by the new customers and add the team, the fixed costs and {{variable_cost_share}} of revenue. CAC is the most sensitive: at {{high_cac_euros}} 2029 ends at {{high_cac_net_y3_eur_k}}. At {{rejected_price_euros}}, the price first proposed, 2029 ends at {{rejected_price_net_y3_eur_k}}, which is why the price is {{price_euros}}. Keeping the satisfaction guarantee for every new customer from 2028, with {{claim_rate}} claiming their {{guarantee_refund_euros}} back, would also make 2029 negative ({{guarantee_net_y3_eur_k}}), unless it lowers CAC to about {{guarantee_cac_eur}}. That is why it continues past the 2027 pilot only if it lowers CAC by more than the refunds cost.
 
-The biggest risk is behavioral—that small firms refuse to charge interest for fear of losing clients. That is why we cap Year 1 spend at {{cost_y1_eur_k}} and test willingness to charge interest directly in Porto before funding Year 2 scale.
+Staged funding caps downside while buying evidence: Year 1 authorization is {{cost_y1_eur_k}} to test the riskiest behavioral assumption in the proposed Porto pilot before funding Year 2 scale. If the pilot passes Q4 2027 (≥ {{gate_customers}} paying customers and either the interest or payment-speed value route) but misses any Q4 2028 expansion criterion (≥ {{gate_y2_customers}} customers, CAC ≤ {{gate_y2_cac_eur}}, churn ≤ {{gate_y2_churn}}, ≥ {{gate_y2_partner_share}} partner share, ≥ {{gate_y2_integrations}} live integration), expansion funding is suspended pending a review and corrective plan, and only the absence of a credible plan triggers a managed wind-down.
 -->
 
 ---
