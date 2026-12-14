@@ -34,6 +34,8 @@ export const inputs = {
     annualCostPerFte: 35000,
     fteIncrement: 0.5,
   },
+  // #138 illustrative mature cohort, hypothetical receipts and budgeted staff time.
+  example: { introductions: 320, directSpend: 2160, firmSpend: 1440, staff: 900 },
   cac: 60, // € per gross acquisition (incremental CAC target, D16/D31)
   paidAdsCac: [150, 300], // € per customer, paid ads
   lifetimeMonths: 24, // conservative average lifetime

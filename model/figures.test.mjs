@@ -868,3 +868,15 @@ test('issue #140: both sides of the support allowance trigger and 36-month cash 
     assert.ok(Math.abs(overDiff - overExcessDiff) < 1e-6, `year ${y} 25% support excess-only cash impact`)
   }
 })
+
+test('Porto example counts first payments once and keeps refunds out of acquisition spend', pinned({
+  example_offers: '240', example_paid: '60', example_retained: '51',
+  example_direct_cost: '€2,160', example_firm_cost: '€1,440',
+  example_spend: '€3,600', example_retained_cac: '€70.59', example_refunds: '€513',
+}))
+
+test('Q4 CAC uses October to December only and excludes pilot refunds and staff allocations', pinned({
+  quarter_spend: '€34,770', quarter_gross: '579.5', quarter_cac: '€60',
+  annual_spend: '€126,447.06', annual_gross: '2,107.45', annual_cac: '€60',
+  retained_parity_cac: '€42.45', example_loaded: '€75',
+}))

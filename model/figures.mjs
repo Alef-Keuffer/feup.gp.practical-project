@@ -605,7 +605,42 @@ const reforecastIntrosPerFirmMonthY1 = acctIntrosPerFirmMonth[0] * inputs.refore
 const reforecastAcctGrossY1 = acctGross[0] * inputs.reforecastSensitivityShare
 const reforecastShortfallY1 = acctGross[0] - reforecastAcctGrossY1
 
+// #138. Compute the example from hypothetical receipts independently of the cash-plan target.
+const example = inputs.example
+const offers = example.introductions * funnel.introToOfferRate
+const paid = offers * funnel.offerToPaidRate
+const spend = example.directSpend + example.firmSpend
+const retained = paid * (1 - inputs.claimRate)
+const direct = inputs.funnel.mix[0].direct * paid
+const firms = inputs.funnel.mix[0].accountant * paid
+const quarter = base.months.filter(m => m.year === 2028).slice(-3)
+const quarterSpend = sum(quarter.map(m => m.acquisition))
+const quarterGross = sum(quarter.map(m => m.gross))
+
 export const figures = {
+  quarter_spend: eur(quarterSpend),
+  quarter_gross: plain(quarterGross),
+  quarter_cac: eur(quarterSpend / quarterGross),
+  annual_spend: eur(base.acquisition[1]),
+  annual_gross: plain(base.newCustomers[1]),
+  annual_cac: eur(base.acquisition[1] / base.newCustomers[1]),
+  example_intro: plain(example.introductions),
+  example_offers: plain(offers),
+  example_paid: plain(paid),
+  example_retained: plain(retained),
+  example_direct: plain(direct),
+  example_firms: plain(firms),
+  example_direct_cost: eur(example.directSpend),
+  example_firm_cost: eur(example.firmSpend),
+  example_direct_cac: eur(example.directSpend / direct),
+  example_firm_cac: eur(example.firmSpend / firms),
+  example_spend: eur(spend),
+  example_cac: eur(spend / paid),
+  example_staff: eur(example.staff),
+  example_loaded: eur((spend + example.staff) / paid),
+  example_retained_cac: eur(spend / retained),
+  example_refunds: eur((paid - retained) * guaranteeRefund),
+  retained_parity_cac: eur(inputs.cac * (1 - inputs.claimRate) - guaranteeBase.costPerCustomer),
   price_eur: eur(inputs.price),
   price_euros: euros(inputs.price),
   price: plain(inputs.price),

@@ -1059,7 +1059,7 @@ footer: "Backup · DL 269/98 · Court fees: RCP Tabela II (OCC Guia Prático 202
 
 **Unit economics (why the accountant channel is required)**
 - Paid ads CAC ({{paid_cac_low_eur}}–{{paid_cac_high_eur}}) pays back only in {{paid_payback_low}}–{{paid_payback_high}} months on a {{price_eur}}/mo product; 2029 turns negative above a ≈ {{break_even_cac_eur}} CAC.
-- Accountant / invoicing-partner channel target CAC: **≈ {{cac_eur}}** → **~{{cac_payback_months}}-month payback** at {{gross_margin}} gross margin.
+- Blended incremental CAC target per first payment: **≈ {{cac_eur}}** → **~{{cac_payback_months}}-month payback** at {{gross_margin}} gross margin.
 - At a conservative {{lifetime_months}}-month average lifetime (≈ {{lifetime_churn}} monthly churn): **LTV ≈ {{ltv_eur}}**, **LTV:CAC ≈ {{ltv_cac}}**.
 
 **Filing the court claim (*injunção*)**
@@ -1072,6 +1072,60 @@ Only for Q&A, if challenged on how a {{price_eur}}/month product can make money,
 First, unit economics explain why ADR-0003 and the accountant channel are financially mandatory: {{price_eur}}/month cannot support paid-ad CAC at scale, so distribution through accountants and invoicing tools keeps LTV:CAC above 3× and payback under 12 months. {{lifetime_months}} months is a conservative lifetime on purpose: the base case assumes {{churn}} monthly churn, which would give a longer one. The scenarios backup shows {{high_churn}} churn.
 
 Second, the injunção pack in the price works because Ana needs no lawyer to file an injunção up to 15,000 euros (DL 269/98). The court fee is 51 euros up to 5,000 and 102 above; it is recoverable if the client pays or is ordered to. A lawyer only becomes necessary if the client contests and the case goes to court. Non-lawyers file on paper at the local court secretariat, which is why our MVP generates a ready-to-print filing pack plus DUC guide.
+-->
+
+---
+class: backup benchmark
+graded: ["Product Investment Case · Market Opportunity"]
+course: []
+footer: "Backup · Porto pilot design and planning assumptions · No observed conversions or partner commitments."
+---
+
+# Porto pilot: what would support {{cac_eur}} per first payment?
+
+**Illustrative cohort** · {{example_intro}} qualified introductions × {{intro_to_offer_rate}} → {{example_offers}} offers × {{offer_to_paid_rate}} → {{example_paid}} first payments. The blend assumes low-cost accountant referrals can offset expensive direct sales.
+
+| First qualified channel | Incremental spend | First payments | Gross CAC |
+|---|---:|---:|---:|
+| Direct | {{example_direct_cost}} | {{example_direct}} | {{example_direct_cac}} |
+| Accountant (no referral fee) | {{example_firm_cost}} | {{example_firms}} | {{example_firm_cac}} |
+| Both channels | {{example_spend}} | {{example_paid}} | **{{example_cac}}** |
+
+- **Count once per business.** Credit the earliest qualified contact in the {{qualification_overdue_days}} days before first payment. Keep missing sources in the blend as unattributed. Returning subscribers add no acquisition.
+- **Match invoices to cohorts.** Include ads, outreach, partner training and extra sales labour. Split shared spend by logged hours. Add budgeted staff time only for fully loaded CAC ({{example_staff}} extra → {{example_loaded}} gross).
+- **Separate outcomes.** At {{claim_rate}} full refunds, {{example_refunds}} is a separate expense. {{example_retained}} avoid a refund → {{example_retained_cac}} each. To match {{cac_eur}} per non-refunded customer including refunds, gross CAC must fall to {{retained_parity_cac}}. Wait {{guarantee_months}} months for this measure. With no conversions show spend and “CAC undefined”.
+- **Test demand.** Wait for {{pilot_min_offers}} unique eligible offers with {{pilot_offer_window_days}} days to pay. At ≥{{offer_to_paid_rate}} continue testing. From {{pilot_investigate_rate}} to below {{offer_to_paid_rate}} investigate price, onboarding and value. Below {{pilot_investigate_rate}} rethink the offer.
+
+<!--
+Offer the {{price_eur}} plan even to owners who prefer friendly reminders. Record qualified introductions, offers, first payments and refunds by business ID. Review paid retention after the guarantee and again at six months against {{retention_target_6m}}. Research recruitment and incentives stay in pilot administration. Use time records at loaded hourly rates, counting shared staff only once. The sample is hypothetical. Compare mature channel cohorts before shifting spend.
+-->
+
+---
+class: backup benchmark
+graded: ["Product Investment Case · Go / No-go recommendation"]
+course: []
+footer: "Backup · Planning assumptions · Gross additions include replacements for churn and full refunds."
+---
+
+# When should we slow acquisition?
+
+**Porto budget.** Across 2027, about {{new_customers_y1}} first payments × {{cac_eur}} require {{acquisition_y1_eur_k}}. Keep {{pilot_admin_eur_k}} for research and administration separate. Refunds cost {{pilot_refunds_y1_eur_k}} in 2027 and {{pilot_refunds_cross_year_eur_k}} in 2028.
+
+**Scale assumptions.** Direct / accountant / integration shares of first payments move from {{mix_direct_y1}} / {{mix_acc_y1}} / {{mix_inv_y1}} in 2027 to {{mix_direct_y2}} / {{mix_acc_y2}} / {{mix_inv_y2}} in 2028 and {{mix_direct_y3}} / {{mix_acc_y3}} / {{mix_inv_y3}} in 2029. Validate each channel before relying on that mix.
+
+| Planned period | Acquisition spend | Expected first payments | Incremental CAC |
+|---|---:|---:|---:|
+| October–December 2028 | {{quarter_spend}} | {{quarter_gross}} | {{quarter_cac}} |
+| Full year 2028 | {{annual_spend}} | {{annual_gross}} | {{annual_cac}} |
+
+**Q4 2028 expansion.** At year-end require ≥{{gate_y2_customers}} paying businesses and ≥{{gate_y2_min_integrations}} live integration (targets {{target_y2}} and two). Require ≥{{gate_y2_partner_share}} partner or accountant share and mean monthly churn ≤{{gate_y2_max_churn}}. Both Q4 and full year assume {{mix_partner_y2}} and {{churn}}. Equality passes the churn gate but misses strategy.
+
+**Decision.** Divide spend by first payments. Above {{cac_eur}}, investigate mix. Above {{cac_slowdown_eur}} in Q4, slow paid growth. Any gate miss requires investment review and a corrective plan before scaling.
+
+**Why stop there?** At the planned volume, 2029 breaks even near {{break_even_cac_eur}} per first payment. At {{high_cac_eur}} net cash falls to {{high_cac_net_y3_eur_k}}. Pause uneconomic campaigns and retest lower-cost referrals before scaling.
+
+<!--
+Use the last three months for partner share and average the three monthly churn rates. These are expected counts, so fractional customers are possible. The plan applies the target from launch. Only measured spend and first payments can validate it. Report the full year alongside the trailing quarter so an early strong month cannot hide a recent miss. The CAC ceiling is one condition for expansion.
 -->
 
 ---
