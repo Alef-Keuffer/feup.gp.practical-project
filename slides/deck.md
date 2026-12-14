@@ -1083,14 +1083,14 @@ footer: "Backup · DL 269/98 · Court fees: RCP Tabela II (OCC Guia Prático 202
 
 **Filing the court claim (*injunção*)**
 - **No lawyer needed to file** for unpaid invoices up to **€15,000** (DL 269/98).
-- **Court fee:** **{{duc_fee_low_eur}}** for claims up to €5,000, **{{duc_fee_mid_eur}}** above, recoverable from the client.
+- **Court fee:** **{{duc_fee_low_eur}}** for claims up to €5,000, **{{duc_fee_mid_eur}}** up to €15,000, **{{duc_fee_high_eur}}** above, recoverable from the client.
 
 <!--
 Only for Q&A, if challenged on how a {{price_eur}}/month product can make money, or on what the court claim pack costs Ana. Whether {{price_euros}} pays for itself for her is the other backup, "Backup: does {{price_eur}} a month pay for itself for Ana?".
 
 First, unit economics explain why ADR-0003 and the accountant channel are financially mandatory: {{price_eur}}/month cannot support paid-ad CAC at scale, so distribution through accountants and invoicing tools keeps LTV:CAC above 3× and payback under 12 months. {{lifetime_months}} months is a conservative lifetime on purpose: the base case assumes {{churn}} monthly churn, which would give a longer one. The scenarios backup shows {{high_churn}} churn.
 
-Second, the injunção pack in the price works because Ana needs no lawyer to file an injunção up to 15,000 euros (DL 269/98). The court fee is {{duc_fee_low_euros}} up to 5,000 euros and {{duc_fee_mid_euros}} above; it is recoverable if the client pays or is ordered to. A lawyer only becomes necessary if the client contests and the case goes to court. Non-lawyers file on paper at the local court secretariat, which is why our MVP generates a ready-to-print filing pack plus DUC guide.
+Second, the injunção pack in the price works because Ana needs no lawyer to file an injunção up to 15,000 euros (DL 269/98). The court fee is {{duc_fee_low_euros}} up to 5,000 euros and {{duc_fee_mid_euros}} up to 15,000 and {{duc_fee_high_euros}} above; it is recoverable if the client pays or is ordered to. A lawyer only becomes necessary if the client contests and the case goes to court. Non-lawyers file on paper at the local court secretariat, which is why our MVP prints a data sheet that follows the official form, and Q1 turns it into a filled form plus a DUC guide (court claim backup).
 -->
 
 ---
@@ -1275,7 +1275,7 @@ footer: "Backup · Initiative brief after Melegati & Neves 2026, Lecture 4, slid
 | | Phase 1 · Now (Q1) | Phase 2 · Later (Q4+) |
 |---|---|---|
 | **Problem** | After the reminders, the client still doesn't pay, and the *injunção* is tedious | The next step needs a lawyer or *solicitador*: electronic filing (Citius), or court if the client contests (*oposição*) |
-| **Idea** | Print, sign, drop off: the official form (Portaria 21/2020) filled as a PDF · the exact court fee (DUC: {{duc_fee_low_eur}} / {{duc_fee_mid_eur}} / {{duc_fee_high_eur}}) + payment guide · the competent court secretariat, its address + what to bring · deadline tracker (5-day notification, 15-day opposition window, then enforceable title or escalation). Q1 closes the gap from today's MVP data sheet | Escalation to a partner lawyer or *solicitador*, paid by the customer directly: files electronically if the customer doesn't want the paper route; represents the customer if the client contests |
+| **Idea** | Print, sign, drop off: the official form (Portaria 21/2020) filled as a PDF · the exact court fee (DUC: {{duc_fee_low_eur}} / {{duc_fee_mid_eur}} / {{duc_fee_high_eur}}) + payment guide · the matched first-instance court secretariat, its address + what to bring · deadline tracker (5-day notification, 15-day opposition window, then enforceable title or escalation). Q1 closes the gap from today's MVP data sheet | Escalation to a partner lawyer or *solicitador*, paid by the customer directly: files electronically if the customer doesn't want the paper route; represents the customer if the client contests |
 | **Metric** | Court claim packs a month → % paid within 30 days (target from Q1 baseline) · packs generated → claims filed (paper drop-off) | Share of escalated cases that end paid (no target: no baseline yet) |
 | **Out of scope** | Electronic filing (Citius is open only to lawyers and *solicitadores*: Phase 2); filing for the customer | Third-party collection (ADR-0001) |
 | **Risk** | Customers drop off at the paper step: packs generated but never filed | Customers won't pay a *solicitador* on top of {{price_eur}}/month: demand unproven until Q1 shows they reach the *injunção* |
