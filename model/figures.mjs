@@ -522,10 +522,16 @@ export function buildFunnel(basePlan) {
 
 const base = plan()
 const funnel = buildFunnel(base)
+// The channel CAC at which 2029 nets zero, and that CAC rounded down to €5, where paid growth slows. The Q4 2028
+// gate's CAC ceiling is the same slow-growth threshold, so the gate and the contingency rule agree at every commission
+// rate (#161: a fixed €75 ceiling would release expansion at a CAC above the €69 break-even with commission).
+const breakEvenCac = inputs.cac + base.net[2] / base.newCustomers[2]
+const cacSlowdown = Math.floor(breakEvenCac / 5) * 5
 
 /**
  * Evaluates the Q4 2028 expansion gate (issue #141: D19, D38, D39; issue #158: #155 decisions 23, 27).
- * Common criteria — year-end paying customers >= 1,500; trailing 3 months (Oct–Dec 2028): incremental CAC <= €75,
+ * Common criteria — year-end paying customers >= 1,500; trailing 3 months (Oct–Dec 2028): incremental CAC <= the
+ * slow-growth threshold (cacSlowdown, €65 at the 15% base commission rate),
  * arithmetic mean monthly churn <= 3% (exact 3% passes the gate while missing the stricter < 3% strategy target),
  * partner/accountant share >= 50%.
  * Distribution — either route passes:
@@ -552,7 +558,7 @@ export function evaluateQ42028Gate({
   const checks = {
     customers: yearEndCustomers >= inputs.gate2028Customers,
     distribution: routes.a || routes.b,
-    cac: trailingCac <= inputs.gate2028MaxCac,
+    cac: trailingCac <= cacSlowdown,
     churn: meanTrailingChurn <= inputs.gate2028MaxChurn,
     partnerShare: trailingPartnerShare >= inputs.gate2028PartnerShare,
   }
@@ -953,8 +959,6 @@ const breakEvenMonthIndex = base.months.findIndex((m, idx) => idx >= 24 && m.net
 // The deck says "{{break_even_month}} 2029", so a break-even outside 2029 must not print a month.
 if (breakEvenMonthIndex < 0 || breakEvenMonthIndex > 11) throw new Error('The monthly break-even is no longer in 2029: reword the deck and the report')
 const breakEvenMonth = new Date(Date.UTC(2029, breakEvenMonthIndex)).toLocaleString('en-US', { month: 'long', timeZone: 'UTC' })
-// The channel CAC at which 2029 nets zero, and that CAC rounded down to €5, where paid growth slows.
-const breakEvenCac = inputs.cac + base.net[2] / base.newCustomers[2]
 
 // Commission rate sensitivities (#157; #155 D11): funding need, profitability and acquisition economics at each rate.
 const commissionRates = [inputs.invoicingCommission.sensitivityRates[0], inputs.invoicingCommission.rate, inputs.invoicingCommission.sensitivityRates[1]]
@@ -980,7 +984,6 @@ const commissionFigures = Object.fromEntries(
     ]
   }),
 )
-const cacSlowdown = Math.floor(breakEvenCac / 5) * 5
 
 const lateCash = inputs.sociedadesTurnover * inputs.lateRevenueShare
 const lateInterest = (lateCash * inputs.statutoryRate * inputs.averageDaysLate) / 365
@@ -1607,7 +1610,7 @@ export const figures = {
   strategy_charging_target: pct(inputs.strategyChargingTarget),
   gate_y2_customers: plain(inputs.gate2028Customers),
   gate_y2_partner_share: pct(inputs.gate2028PartnerShare),
-  gate_y2_max_cac_eur: eur(inputs.gate2028MaxCac),
+  gate_y2_max_cac_eur: eur(cacSlowdown),
   gate_y2_max_churn: pct(inputs.gate2028MaxChurn),
   gate_y2_min_partnerships: plain(inputs.gate2028MinLivePartnerships),
   gate_y1_min_partner_interest: plain(inputs.gate2027MinPartnerInterest),

@@ -30,8 +30,18 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 | {{price_eur}} a month per customer | Backup, notes | The group's price (ADR-0005): proposed at {{rejected_price_eur}}, raised to {{price_eur}} after the cost check; the Market Opportunity slide's price, not a source |
 | {{team_eur_k}}, the year-1 team's cost | Backup, notes | The team's capacity plan (grilling record, decision 21), not a source |
 | ≈ {{team_break_even}} customers to break even; ≈ {{target_y3_share}} of *sociedades* | Backup, notes | Calculated below |
-| {{target_y1}}, {{target_y2}} and {{target_y3}} paying customers; ≥ {{strategy_charging_target}}, ≥ {{gate_speed_improvement}}, ≥ 60% and ≥ 40% targets; more than 30 days late; 2 or more invoicing tools; 10 or fewer days late | Slide | The team's targets (grilling record, decision 20), not a source; the {{strategy_charging_target}} charging aspiration is kept separate from the {{gate_charging_share}} Q4 2027 gate floor (issue #124, D13) |
+| {{target_y1}}, {{target_y2}} and {{target_y3}} paying customers; ≥ {{strategy_charging_target}}, ≥ {{gate_speed_improvement}}, ≥ 60% and ≥ 40% targets; more than 30 days late; 2 or more invoicing tools (no deal signed); 10 or fewer days late | Slide | The team's targets (grilling record, decision 20), not a source; the {{strategy_charging_target}} charging aspiration is kept separate from the {{gate_charging_share}} Q4 2027 gate floor (issue #124, D13) |
 | Retention ≥ 70% at 6 months; CAC payback < 12 months; monthly churn < 3% | Slide, backup | Common SaaS benchmarks, team assumptions with no source (grilling record, decision 21) |
+| ≥ {{gate_y1_min_partner_interest}} written expressions of interest; {{commission_15_rate}} first-year share | Notes | Planning decisions (ADR-0008, #155 decisions 11 and 16): negotiation hypotheses, not agreed terms |
+
+## Invoicing distribution in the 2028 stage
+
+The 2028 stage tests the growth hypothesis through two routes, and neither depends on one platform (ADR-0008). No platform has signed, and every term below is an assumption to validate.
+
+- **Offer:** the customer subscribes through the invoicing platform at the same {{price_eur}}/month; we own and support the product. The platform keeps {{commission_15_rate}} of each retained payment for the first year from first payment in exchange for contextual promotion. The economics are in `report/market-and-business-case.md`.
+- **Timeline:** commercial discovery with Moloni, InvoiceXpress, TOConline and Sage runs alongside the 2027 Porto pilot. Fewer than {{gate_y1_min_partner_interest}} credible written expressions of interest at the Q4 2027 review activate contingency planning before the 2028 budget. A limited, non-exclusive pilot comes next, and production integrations come in 2028.
+- **Pilot measures:** qualified introductions, paid conversion, CAC including commission, retention, partner revenue and support workload.
+- **Routes:** Route A is a live commercial invoicing partnership whose throughput supports the forecast; Route B is demonstrated accountant-led capacity. Either passes the Q4 2028 review, with the same customer, CAC, churn and partner-share criteria.
 
 ## Calculations
 
