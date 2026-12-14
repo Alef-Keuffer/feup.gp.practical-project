@@ -7,6 +7,7 @@ import { fill } from '../model/figures.mjs'
 import { eyebrow } from './graded.mjs'
 
 export const WORD_CAP = 30
+const CANVAS_PX = 1280 // the deck's canvasWidth
 export const BODY_PX = 24 // claims and body text
 export const LABEL_PX = 18 // chart labels and captions
 
@@ -86,7 +87,7 @@ export async function checkTypeTiers(bytes, markdown, exempt = EXEMPT) {
     const errors = []
     for (const s of checked(markdown, exempt)) {
       const page = await pdf.getPage(s.no)
-      const pxPerPt = 1280 / page.view[2]
+      const pxPerPt = CANVAS_PX / page.view[2]
       const body = ` ${s.headline} ${s.prose} `
       const furniture = [fill(s.frontmatter.footer ?? ''), eyebrow(s.frontmatter)].map(t => normalize(t).toLowerCase())
       for (const item of (await page.getTextContent()).items) {
@@ -94,6 +95,7 @@ export async function checkTypeTiers(bytes, markdown, exempt = EXEMPT) {
         if (!text || text === String(s.no) || furniture.some(f => f.includes(text.toLowerCase()))) continue
         const size = Math.round(Math.hypot(item.transform[2], item.transform[3]) * pxPerPt * 10) / 10
         // A single word could be a label that also appears in the prose, so only runs of two or more words count as body.
+        // shortcut: a body run the PDF splits to one word, or renders unlike its source, falls to the 18 px tier; tag body text in the DOM if that lets small body text through.
         const tier = text.includes(' ') && body.includes(text) ? BODY_PX : LABEL_PX
         if (size < tier) errors.push(`${name(s)}: "${text}" is ${size} px, below ${tier} px (ADR-0009).`)
       }

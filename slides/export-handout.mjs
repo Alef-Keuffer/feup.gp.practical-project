@@ -15,7 +15,7 @@ if (!deckPdf || !output) throw new Error('usage: node slides/export-handout.mjs 
 const deckBytes = await readFile(deckPdf)
 const deckSlides = await checkSlideText(deckBytes)
 // The type tiers of ADR-0009, read from the same PDF.
-await checkTypeTiers(deckBytes, await readFile('slides/deck.md', 'utf8'))
+await checkTypeTiers(deckBytes, await readFile(new URL('./deck.md', import.meta.url), 'utf8'))
 
 // The CLI, not Slidev's Node API: only the CLI loads `setup/preparser.ts`, which fills the figures.
 // Its own process group: on Linux `npx` leaves Slidev as a grandchild, which outlives a plain kill and keeps this script running.

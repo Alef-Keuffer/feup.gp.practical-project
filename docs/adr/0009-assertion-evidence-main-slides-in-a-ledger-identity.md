@@ -11,7 +11,7 @@ The deck also drops the `seriph` look (serif headings, soft rounded cards, paste
 - **Ledger look:** a paper-white background, ink text, square corners and hairline rules. IBM Plex Sans for text, IBM Plex Mono for every figure, both bundled. Stamps ("CONDITIONAL GO", "STOP", "PAGO") mark statuses.
 - **One motif:** the invoice timeline, deal → invoice → due → paid, split into "before the deal" and "after the due date". Problem, Strategy, Stakeholders and MVP hang their content on it.
 - **One meaning per colour, on every slide:** vermilion is late, lost money or stop; bluish-green is paid or go (the Okabe–Ito pair, safe for red–green colour blindness); blue is our product or our ask; ink is everything else. Colour is never the only cue. Each coloured mark also has a label, a stamp or a hatch, so the handout still reads in greyscale.
-- **Two type tiers:** claims and body text 24px or larger, chart labels and captions 18px or larger, on the 1280px canvas. Footers are exempt.
+- **Two type tiers:** claims and body text 24px or larger, chart labels and captions 18px or larger, on the 1280px canvas. Footers are exempt, and so are the page number and the graded-item eyebrow above the title.
 
 The word cap and the type tiers are checked by the deck build, so later Q&A fixes cannot quietly put the text back.
 
