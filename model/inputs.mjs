@@ -154,6 +154,17 @@ export const inputs = {
     attributionDays: 90, // D13: first qualified introduction in the 90 days before first payment is credited
   },
 
+  // Accountant-led recovery after full commercial rejection (#155 decisions 22, 24, 27; #159). Planning assumptions: the
+  // capacity is unproven. Each extra acquisition also costs the base incremental CAC (`cac`), within acquisition limits.
+  recovery: {
+    // Extra firms refer at this share of the plan's first payments per active firm-month in the same year. Team
+    // assumption: 1 means new firms match the planned firms, with no evidence yet (D22: require evidence first).
+    productivityFactor: 1,
+    // € to recruit, train and activate one extra accounting firm (partner manager time, onboarding). Team assumption,
+    // no source; accountant referrals stay unpaid (ADR-0008).
+    recruitmentCostPerFirm: 500,
+  },
+
   // Accountant referral channel & throughput assumptions (Issue #134; 14 Dec 2026 decisions D4–D6, D14, D23, D33).
   // Reuses D12/D15/D16/D21/D24 pilot rules above. Planning assumptions only — not observed results; no signed partnerships.
   channelMix: {

@@ -22,6 +22,8 @@ import {
   passesPaymentSpeedRoute,
   peakDeficit,
   plan,
+  recoveryRequirements,
+  rejectionPlan,
   requiredQualifiedIntroductions,
   signedEurK,
   supportCapacity,
@@ -1235,3 +1237,57 @@ test('the delay and accountant stress test pays commission on its 2028 platform 
   assert.ok(df.peakCash > noCommission.peakCash)
   assert.equal(noCommission.trailingCac, inputs.delayedFailure.cac2028)
 })
+
+// #159: full commercial rejection (#155 decisions 18, 21, 22, 24) and accountant-led recovery requirements.
+test('rejection removes platform first payments without replacing them or counting a lost cohort twice', () => {
+  const base = plan()
+  const rej = rejectionPlan(base)
+  let lostSurvivors = 0
+  base.months.forEach((b, i) => {
+    const m = rej.months[i]
+    // Direct and accountant first payments are kept; nothing replaces the platform's.
+    assert.ok(Math.abs(m.gross - (b.gross - b.platformGross)) < 1e-9)
+    assert.equal(m.commission, 0)
+    // Each lost cohort stays lost: its survivors churn like everyone else's, so the gap is the lost cohorts'
+    // survivors, no more and no less.
+    lostSurvivors = lostSurvivors * (1 - inputs.churn) + b.platformGross
+    assert.ok(Math.abs(b.close - m.close - lostSurvivors) < 1e-6, `month ${i + 1}`)
+  })
+  assert.ok(Math.abs(total(rej.lostAcquisitions) - total(base.months.map((m) => m.platformGross))) < 1e-9)
+  assert.deepEqual(rej.newCustomers.map((n, y) => Math.round(n + rej.lostAcquisitions[y])), base.newCustomers.map(Math.round))
+  // 2027 has no platform, so Year 1 matches the base plan.
+  assert.equal(rej.net[0], base.net[0])
+  assert.ok(rej.targets[2] < base.targets[2] && rej.net[2] < base.net[2])
+})
+
+test('recovery requirements replace exactly the lost platform first payments', () => {
+  const rej = rejectionPlan()
+  const rec = recoveryRequirements(rej)
+  assert.ok(Math.abs(rec.acquisitions - total(rej.lostAcquisitions)) < 1e-9)
+  assert.ok(Math.abs(rec.spend - (rec.acquisitions * inputs.cac + rec.firmsRecruited * inputs.recovery.recruitmentCostPerFirm)) < 1e-9)
+  // Halving productivity doubles the firms needed.
+  const half = recoveryRequirements(rej, undefined, { ...inputs.recovery, productivityFactor: 0.5 })
+  assert.ok(Math.abs(half.years[1].firmMonths - 2 * rec.years[1].firmMonths) < 1e-9)
+})
+
+test('full commercial rejection and recovery figures', pinned({
+  rej_lost_y2: '527',
+  rej_lost_y3: '3,855',
+  rej_customers_y2: '1,549',
+  rej_customers_y3: '4,381',
+  rej_customer_gap_y3: '3,619',
+  rej_net_y3_eur_k: '−€1k',
+  rej_net_total_eur_k: '−€571k',
+  rej_peak_cash_eur_k: '€626k',
+  rej_peak_cash_month: 'Jun 2029',
+  rej_arr_y3_eur_m: '€1.00 M',
+  rec_intros_y2: '2,810',
+  rec_intros_y3: '20,560',
+  rec_firms_y2: '33',
+  rec_firms_y3: '292',
+  rec_planned_firms_y2: '60',
+  rec_planned_firms_y3: '175',
+  rec_firms_recruited: '292',
+  rec_spend_eur_k: '€409k',
+  rec_cost_per_acquisition_eur: '€93',
+}))
