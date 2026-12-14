@@ -1323,3 +1323,11 @@ test('the injunção court fee (DUC) by claim value', pinned({
   duc_fee_mid_euros: '102 euros',
   duc_fee_high_euros: '153 euros',
 }))
+
+test('the Budget invoice: its line items add up to the gross total it shows (#187)', () => {
+  const items = ['team_eur_k', 'legal_specialist_eur_k', 'cloud_eur_k', 'pilot_admin_eur_k', 'y1_customer_costs_eur_k']
+  const k = (name) => Number(figures[name].replace(/^€|k$/g, ''))
+  assert.equal(items.reduce((s, name) => s + k(name), 0), k('cost_y1_eur_k'))
+  assert.equal(figures.y1_customer_costs_eur_k, '€42k')
+  assert.equal(figures.y1_team_share, '79%')
+})
