@@ -16,7 +16,7 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 
 | Number | Where | Source |
 |---|---|---|
-| 20.2% of Portuguese companies pay within terms | Slide | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 5–6 |
+| 20.2% of Portuguese firms pay within terms | Slide | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 5–6 |
 | Second-to-last of 37 countries (only Bulgaria is worse) | Slide | [Informa D&B blog, Jul 2026](https://blog.informadb.pt/2026/07/empresas-portuguesas-estao-entre-as-que-mais-se-atrasam-nos-pagamentos-em-todo-o-mundo/) |
 | {{never_charge_share}} of firms never charge late-payment interest | Slide, backup | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
 | Two in three firms delay chasing to protect the relationship | Slide | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |

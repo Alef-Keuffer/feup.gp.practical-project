@@ -71,7 +71,7 @@ function CaseBody({ inv, sent, today, onSent }) {
       <div className="card">
         <h2>Next step: injunção</h2>
         <p className="muted">
-          The creditor files the injunção itself, on paper. This prints a sheet with every field prefilled so you can copy it onto the official form.
+          You file the injunção yourself, on paper. This prints a sheet with every field prefilled so you can copy it onto the official form.
         </p>
         <button className="primary" disabled={days < 30} onClick={() => setSheet(true)}>Prepare injunção sheet</button>
         {days < 30 && <span className="muted" style={{ marginLeft: 10 }}>Available once an invoice is 30 days late.</span>}
