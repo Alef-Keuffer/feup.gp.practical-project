@@ -225,3 +225,10 @@ footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 /* Wraps however many stamps fees_break_even gives; six fit three to a row. */
 .slidev-layout.market .fees { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 22px; max-width: 340px; margin: 6px auto 16px; }
 .slidev-layout.market .fees .stamp { font-size: 22px; }
+/* Benchmark slide: the before/after grid, then why Ana picks us as three cards. Blue marks our product; the word "us" is the second cue. */
+.slidev-layout.positioning .us { color: var(--ours); }
+.slidev-layout.positioning .why { font-size: 20px; color: var(--muted); margin: 36px 0 10px; }
+.slidev-layout.positioning .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.slidev-layout.positioning .card { border-top: 3px solid var(--ours); padding-top: 10px; font-size: 21px; }
+.slidev-layout.positioning .card p { margin: 0; line-height: 1.35; }
+.slidev-layout.positioning .card .name { font-size: 24px; font-weight: 700; margin-bottom: 6px; }

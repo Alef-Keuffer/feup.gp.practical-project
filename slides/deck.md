@@ -143,21 +143,22 @@ It is a proto-persona: nobody has been observed yet. The {{discovery_owners}}-ow
 class: positioning
 graded: ["Product Positioning"]
 course: ["Personas, segments and benchmark"]
-footer: "Direct and indirect competition, key strengths, differentiators after Melegati & Neves 2026, Lecture 6, slides 14, 19 and 20 · Products and prices on the backup slide."
+footer: "Direct and indirect competition, key strengths, differentiators after Melegati & Neves 2026, Lecture 6, slides 14, 19 and 20 · Products, prices and what could help us compete over time: backup \"the competitive benchmark\"."
 ---
 
 # None of the products we checked covers both before the deal and after the due date for small businesses.
 
 | | **Before the deal** | **After the due date** | **Both: from the quote to the court** |
 |---|---|---|---|
-| **Small businesses, self-service** | Risk reports | Spreadsheet, email or delay · Invoicing tools | **Us** |
+| **Small businesses, self-service** | Risk reports | Spreadsheet, email or delay · Invoicing tools | <span class="us">**Us**</span> |
 | **Large creditors, quotes and lawyers** | | Dunning software · Collection agencies, law firms | |
 
-| **Differentiators:** why Ana picks us | **What could help us compete over time** |
-|---|---|
-| The whole chain, from her own invoices: risk check, reminders, legal interest and {{late_fee_eur}} fee per late invoice, prefilled court claim (*injunção*) | **Outcome data:** test whether linking actions to payment dates improves recommendations by 2029 |
-| A recommended action (deposit, shorter terms, contract clause), not a bare risk report | **Distribution:** through the accountants Ana already uses (2027); promoted inside invoicing tools for a first-year share (2028; no deal signed) |
-| Built for Portuguese law and Portuguese invoicing tools | **Legal to sell as software:** the customer sends every message (no collection licence); recommended actions and, from 2029, risk levels for companies (*sociedades*) only (no personal credit scores) |
+<p class="why">Why Ana picks <span class="us">us</span></p>
+<div class="cards">
+<div class="card"><p class="name">The whole chain</p><p>Risk check, reminders, interest and the {{late_fee_eur}} fee, prefilled <em>injunção</em>, from her own invoices.</p></div>
+<div class="card"><p class="name">A recommended action, not a risk level</p><p>A deposit, shorter terms or a contract clause.</p></div>
+<div class="card"><p class="name">Portuguese law and invoicing tools</p><p>Portuguese late-payment law built in; her invoices come in as a SAF-T file from her invoicing tool.</p></div>
+</div>
 
 <!--
 Course content: Personas, segments and benchmark.
@@ -168,7 +169,7 @@ Invoicing tools are the biggest competitive threat and a potential distribution 
 
 The differentiators are why Ana picks us: the whole chain in one place, a recommended action rather than a bare report, and Portuguese law built in. Price is not one of them.
 
-These are hypotheses about future advantages. Be honest if asked, and give the stages from the Strategy slide. 2027 ships recovery plus a basic risk check on public data, with recovery first and the check in Q2–Q3; we read each customer's invoice history from a SAF-T import and sell directly and through accountants. Distribution inside the invoicing tools is the 2028 stage: there is no partnership signed yet, and the SAF-T import needs none. The recommended action that learns from outcome data is the 2029 stage: invoices where it was followed are at least 40% less likely to go more than 30 days late. Outcome data is thin at launch. The legal design can be copied by anyone; it is a strength only because it is already built in. The statutes behind it: Lei 10/2024 (debt collection) and the GDPR (ADR-0001 and ADR-0002).
+What could help us compete over time is on the benchmark backup. These are hypotheses about future advantages. Be honest if asked, and give the stages from the Strategy slide. 2027 ships recovery plus a basic risk check on public data, with recovery first and the check in Q2–Q3; we read each customer's invoice history from a SAF-T import and sell directly and through accountants. Distribution inside the invoicing tools is the 2028 stage: there is no partnership signed yet, and the SAF-T import needs none. The recommended action that learns from outcome data is the 2029 stage: invoices where it was followed are at least 40% less likely to go more than 30 days late. Outcome data is thin at launch. The legal design can be copied by anyone; it is a strength only because it is already built in. The statutes behind it: Lei 10/2024 (debt collection) and the GDPR (ADR-0001 and ADR-0002).
 
 If asked about a product we don't show, go to the benchmark backup slide: it also lists an Odoo module that calculates the interest and free injunção templates. Each covers one piece of the chain. If asked whether Moloni will copy us, go to the backup "Backup: why would invoicing platforms partner with us?". If asked why not just buy a 30-euro risk report, go to that backup slide.
 -->
@@ -747,6 +748,8 @@ footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15�
 | Blue Screen LMS, case software for lawyers | – | ✓ | – | ✓, for lawyers | – | per user, not found |
 | Free injunção templates | – | – | – | blank form | – | €0 |
 | **Us** | **recommended action from red flags** | **✓, the customer sends** | **✓** | **prefilled form** | **SAF-T, then APIs** | **{{price_eur}}/month** |
+
+**What could help us compete over time** (hypotheses) · **Outcome data:** test whether linking actions to payment dates improves recommendations by 2029 · **Distribution:** through the accountants Ana already uses (2027); promoted inside invoicing tools for a first-year share (2028; no deal signed) · **Legal to sell as software:** the customer sends every message (no collection licence); recommended actions and, from 2029, risk levels for companies (*sociedades*) only (no personal credit scores)
 
 <!--
 Course content: Personas, segments and benchmark.
