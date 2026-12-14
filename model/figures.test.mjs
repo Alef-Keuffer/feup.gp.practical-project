@@ -14,6 +14,7 @@ import {
   evaluateQ42028Gate,
   evaluateQ42027PartnerTrigger,
   evaluateQ4Gate,
+  expectedCommission,
   feeBreakEvenCount,
   fill,
   figures,
@@ -86,14 +87,14 @@ test('the base-case yearly table', pinned({
   revenue_y3_eur_m: '€1.14 M',
   revenue_total_eur_m: '€1.43 M',
   cost_y1_eur_k: '€357k',
-  cost_y2_eur_k: '€491k',
-  cost_y3_eur_m: '€1.00 M',
-  cost_total_eur_m: '€1.85 M',
+  cost_y2_eur_k: '€500k',
+  cost_y3_eur_m: '€1.07 M',
+  cost_total_eur_m: '€1.93 M',
   net_y1_eur_k: '−€329k',
-  net_y2_eur_k: '−€229k',
-  net_y3_eur_k: '+€139k',
-  net_total_eur_k: '−€419k',
-  net_total_abs_eur_k: '€419k',
+  net_y2_eur_k: '−€238k',
+  net_y3_eur_k: '+€71k',
+  net_total_eur_k: '−€496k',
+  net_total_abs_eur_k: '€496k',
   year1_other_eur_k: '€77k',
   y1_net_cash_used_eur_k: '€329k',
   pilot_admin_eur_k: '€5k',
@@ -131,13 +132,13 @@ test('the 2027–2029 cohort and cost drivers', pinned({
 }))
 
 test('peak cash and the monthly break-even', pinned({
-  peak_cash_eur_k: '€619k',
-  peak_cash_month: 'April 2029',
-  peak_cash_month_short: 'Apr 2029',
-  y3_early_burn_eur_k: '€61k',
+  peak_cash_eur_k: '€643k',
+  peak_cash_month: 'May 2029',
+  peak_cash_month_short: 'May 2029',
+  y3_early_burn_eur_k: '€76k',
   net_new_per_month: '500',
-  monthly_break_even: '4,130',
-  break_even_month: 'May',
+  monthly_break_even: '4,820',
+  break_even_month: 'June',
   team_break_even: '1,230',
 }))
 
@@ -163,26 +164,26 @@ test('the scenarios and sensitivity table', pinned({
   best_target_y1: '375',
   best_target_y2: '2,500',
   best_target_y3: '10,000',
-  best_net_y3_eur_k: '+€252k',
-  best_peak_cash_eur_k: '€587k',
-  best_peak_cash_month: 'March 2029',
-  best_peak_cash_month_short: 'Mar 2029',
+  best_net_y3_eur_k: '+€166k',
+  best_peak_cash_eur_k: '€613k',
+  best_peak_cash_month: 'April 2029',
+  best_peak_cash_month_short: 'Apr 2029',
   best_arr_y3_eur_m: '€2.28 M',
-  net_y3_eur_k: '+€139k',
-  peak_cash_eur_k: '€619k',
+  net_y3_eur_k: '+€71k',
+  peak_cash_eur_k: '€643k',
   cost_y1_eur_k: '€357k',
   high_cac_eur: '€90',
-  high_cac_net_y3_eur_k: '−€92k',
-  high_cac_peak_cash_eur_k: '€796k',
-  high_cac_peak_cash_month: 'Jul 2029',
+  high_cac_net_y3_eur_k: '−€160k',
+  high_cac_peak_cash_eur_k: '€837k',
+  high_cac_peak_cash_month: 'Aug 2029',
   high_churn: '4.2%',
-  high_churn_net_y3_eur_k: '+€98k',
-  high_churn_peak_cash_eur_k: '€639k',
-  high_churn_peak_cash_month: 'May 2029',
+  high_churn_net_y3_eur_k: '+€28k',
+  high_churn_peak_cash_eur_k: '€665k',
+  high_churn_peak_cash_month: 'Jun 2029',
   rejected_price_eur: '€15',
-  rejected_price_net_y3_eur_k: '−€53k',
-  rejected_price_peak_cash_eur_k: '€728k',
-  rejected_price_peak_cash_month: 'Jul 2029',
+  rejected_price_net_y3_eur_k: '−€107k',
+  rejected_price_peak_cash_eur_k: '€759k',
+  rejected_price_peak_cash_month: 'Aug 2029',
   rejected_price_arr_y3_eur_m: '€1.44 M',
   claim_rate: '15%',
   claim_rate_best: '5%',
@@ -191,19 +192,19 @@ test('the scenarios and sensitivity table', pinned({
   refund_best: '5%',
   refund_adverse: '30%',
   refund_stress: '50%',
-  guarantee_net_y3_eur_k: '+€25k',
-  guarantee_peak_cash_eur_k: '€678k',
-  guarantee_peak_cash_month: 'Jun 2029',
-  guarantee_adverse_peak_cash_eur_k: '€784k',
-  guarantee_adverse_peak_cash_month: 'Aug 2029',
-  guarantee_stress_net_y3_eur_k: '−€374k',
-  guarantee_stress_peak_cash_eur_k: '€1,072k',
+  guarantee_net_y3_eur_k: '−€34k',
+  guarantee_peak_cash_eur_k: '€703k',
+  guarantee_peak_cash_month: 'Jul 2029',
+  guarantee_adverse_peak_cash_eur_k: '€822k',
+  guarantee_adverse_peak_cash_month: 'Oct 2029',
+  guarantee_stress_net_y3_eur_k: '−€420k',
+  guarantee_stress_peak_cash_eur_k: '€1,123k',
   guarantee_stress_peak_cash_month: 'Dec 2029',
 }))
 
 test('the CAC contingency', pinned({
-  break_even_cac_eur: '€78',
-  cac_slowdown_eur: '€75',
+  break_even_cac_eur: '€69',
+  cac_slowdown_eur: '€65',
 }))
 
 // The report's worked calculations.
@@ -214,8 +215,8 @@ test('the report calculations', pinned({
   avg_customers_y1: '120',
   avg_customers_y2: '1,150',
   avg_customers_y3: '5,000',
-  net_y2_term_eur_k: '− €229k',
-  cash_y2_eur_k: '−€558k',
+  net_y2_term_eur_k: '− €238k',
+  cash_y2_eur_k: '−€567k',
   team_break_even_exact: '1,228',
   best_avg_customers_y1: '150',
   best_avg_customers_y2: '1,438',
@@ -224,11 +225,11 @@ test('the report calculations', pinned({
   best_revenue_y2_eur_k: '€328k',
   best_revenue_y3_eur_m: '€1.43 M',
   best_cost_y1_eur_k: '€363k',
-  best_cost_y2_eur_k: '€536k',
-  best_cost_y3_eur_m: '€1.17 M',
+  best_cost_y2_eur_k: '€546k',
+  best_cost_y3_eur_m: '€1.26 M',
   best_net_y1_eur_k: '−€329k',
-  best_net_y2_eur_k: '−€208k',
-  best_cash_y2_eur_k: '−€537k',
+  best_net_y2_eur_k: '−€219k',
+  best_cash_y2_eur_k: '−€548k',
   best_new_customers_y2: '2,634',
   best_new_customers_y3: '9,638',
   unicorn_arr_usd_m: '$100 M',
@@ -540,9 +541,9 @@ test('Q1 discovery and Q4 2027 gate figures', pinned({
   gate_min_late_invoices: '5',
   gate_unpaid_days: '30',
   strategy_charging_target: '50%',
-  cost_y1_y2_eur_k: '€848k',
-  stop_y2_base_cash_eur_k: '€558k',
-  stop_y2_high_cac_cash_eur_k: '€633k',
+  cost_y1_y2_eur_k: '€856k',
+  stop_y2_base_cash_eur_k: '€567k',
+  stop_y2_high_cac_cash_eur_k: '€641k',
 }))
 
 test('issue #137: peakDeficit handles intra-year trough followed by annual profit and no-deficit series', () => {
@@ -559,10 +560,10 @@ test('issue #137 & #136: annual cash flows sum to cumulativeNet before rounding 
   const rawSum = base.net[0] + base.net[1] + base.net[2]
   assert.ok(Math.abs(rawSum - base.cumulativeNet) < 1e-6)
   assert.equal(signedEurK(base.cumulativeNet), figures.net_total_eur_k)
-  // Intra-year trough in April 2029 is deeper than end-2028 even though 2029 is annual cash-flow positive.
+  // Intra-year trough in May 2029 is deeper than end-2028 even though 2029 is annual cash-flow positive.
   assert.ok(base.net[2] > 0)
-  assert.equal(base.peakCashMonthIndex, 27)
-  assert.equal(base.peakCashMonth, 'April 2029')
+  assert.equal(base.peakCashMonthIndex, 28)
+  assert.equal(base.peakCashMonth, 'May 2029')
   assert.ok(base.peakCash > -(base.net[0] + base.net[1]))
 })
 
@@ -833,10 +834,10 @@ test('issue #140: operating capacity and support workload figures at 8,000 custo
   support_high_peak_cost_eur_k: '€13.1k',
   support_high_peak_annual_runrate_eur_k: '€157.5k',
   support_high_peak_excess_eur_k: '€0k',
-  high_support_net_y3_eur_k: '+€139k',
-  high_support_net_total_eur_k: '−€424k',
-  high_support_peak_cash_eur_k: '€624k',
-  high_support_peak_cash_month: 'Apr 2029',
+  high_support_net_y3_eur_k: '+€70k',
+  high_support_net_total_eur_k: '−€501k',
+  high_support_peak_cash_eur_k: '€647k',
+  high_support_peak_cash_month: 'May 2029',
 }))
 
 test('issue #140: both sides of the support allowance trigger and 36-month cash schedule reconciliation', () => {
@@ -912,18 +913,18 @@ test('issue #141: delayed-failure pinned figures', pinned({
   df_y2_revenue_eur_k: '€128k',
   df_y2_cost_eur_k: '€451k',
   df_y2_net_eur_k: '−€323k',
-  df_gate_cash_eur_k: '€652k',
-  df_gate_cum_net_eur_k: '−€652k',
+  df_gate_cash_eur_k: '€653k',
+  df_gate_cum_net_eur_k: '−€653k',
   df_wind_down_months: '3',
   df_wind_down_rev_eur_k: '€58k',
   df_wind_down_fixed_eur_k: '€78k',
-  df_wind_down_cost_eur_k: '€89k',
-  df_wind_down_net_eur_k: '−€31k',
-  df_peak_cash_eur_k: '€683k',
-  df_cum_loss_eur_k: '−€683k',
+  df_wind_down_cost_eur_k: '€90k',
+  df_wind_down_net_eur_k: '−€32k',
+  df_peak_cash_eur_k: '€685k',
+  df_cum_loss_eur_k: '−€685k',
   df_peak_date: 'March 2029',
   df_peak_short_date: 'Mar 2029',
-  df_spend_avoided_eur_k: '€911k',
+  df_spend_avoided_eur_k: '€979k',
 }))
 
 // Issue #158: the Q4 2028 gate passes through either distribution route; the common criteria apply to both.
@@ -1138,4 +1139,99 @@ test('commission stops after month 12', () => {
   const result = partnerCommission({ introductions: moloni, paidMonths: [...year, 13, 14, 24] })
   assert.equal(result.total, 34.2)
   assert.equal(result.months.length, 12)
+})
+
+// #157 (#155, D11, D12, D19): partner commission in the 36-month plan.
+const total = (xs) => xs.reduce((a, b) => a + b, 0)
+
+test('commission is paid only on platform-acquired cohorts', () => {
+  const base = plan()
+  assert.equal(inputs.funnel.mix[0].invoicing, 0)
+  for (const m of base.months) {
+    if (m.year === 2027) assert.equal(m.commission, 0, `month ${m.month}`)
+    assert.ok(Math.abs(m.commissionCommitted - m.platformGross * expectedCommission()) < 1e-9)
+  }
+  assert.ok(base.commission[1] > 0 && base.commission[2] > base.commission[1])
+})
+
+test('a platform customer with no churn commits one full year of commission', () => {
+  const m = plan({ churn: 0 }).months.find((m) => m.platformGross > 0)
+  assert.ok(Math.abs(m.commissionCommitted / m.platformGross - 34.2) < 1e-9)
+  assert.equal(expectedCommission({ churn: 0 }), 34.2)
+})
+
+test('expected commission reconciles with cash payouts and the post-2029 tail, counted once', () => {
+  for (const scenario of [
+    plan(),
+    plan({ commissionRate: inputs.invoicingCommission.sensitivityRates[0] }),
+    plan({ commissionRate: inputs.invoicingCommission.sensitivityRates[1] }),
+    plan({ guarantee: true }), // covered cohorts: held commission released after the refund window
+  ]) {
+    const committed = total(scenario.commissionCommitted)
+    assert.ok(Math.abs(committed - (total(scenario.commission) + scenario.commissionTail)) < 1e-6)
+    assert.ok(scenario.commissionTail > 0)
+    for (const m of scenario.months) {
+      // Cash carries the payout only; the commitment is acquisition cost, never added to cash.
+      const cost = m.fixed + m.variable + m.supportExcess + m.acquisition + m.refundCash + m.commission
+      assert.ok(Math.abs(m.cost - cost) < 1e-9)
+    }
+    scenario.acquisitionCost.forEach((a, y) =>
+      assert.ok(Math.abs(a - (scenario.acquisition[y] + scenario.commissionCommitted[y])) < 1e-9),
+    )
+  }
+})
+
+test('the post-2029 commission tail is a separate figure', pinned({
+  commission_tail_eur_k: '€51k',
+  commission_y3_eur_k: '€68k',
+  commission_committed_y3_eur_k: '€112k',
+  commission_expected_eur: '€29.08',
+  y3_early_burn_months: 'Jan–May',
+}))
+
+test('funding need, profitability and acquisition economics at 10%, 15% and 25% commission', pinned({
+  commission_10_peak_cash_eur_k: '€634k',
+  commission_15_peak_cash_eur_k: '€643k',
+  commission_25_peak_cash_eur_k: '€660k',
+  commission_10_net_y3_eur_k: '+€94k',
+  commission_15_net_y3_eur_k: '+€71k',
+  commission_25_net_y3_eur_k: '+€25k',
+  commission_10_net_total_eur_k: '−€470k',
+  commission_15_net_total_eur_k: '−€496k',
+  commission_25_net_total_eur_k: '−€547k',
+  commission_10_platform_cac_eur: '€79.39',
+  commission_15_platform_cac_eur: '€89.08',
+  commission_25_platform_cac_eur: '€108.47',
+  commission_10_acquisition_cost_y3_eur: '€70',
+  commission_15_acquisition_cost_y3_eur: '€75',
+  commission_25_acquisition_cost_y3_eur: '€84',
+  commission_10_q4_2028_acquisition_cost_eur: '€65',
+  commission_15_q4_2028_acquisition_cost_eur: '€67',
+  commission_25_q4_2028_acquisition_cost_eur: '€72',
+  commission_10_break_even_cac_eur: '€72',
+  commission_15_break_even_cac_eur: '€69',
+  commission_25_break_even_cac_eur: '€63',
+}))
+
+test('the base rate is the base plan', () => {
+  assert.equal(figures.commission_15_peak_cash_eur_k, figures.peak_cash_eur_k)
+  assert.equal(figures.commission_15_net_y3_eur_k, figures.net_y3_eur_k)
+  assert.equal(figures.commission_15_break_even_cac_eur, figures.break_even_cac_eur)
+})
+
+test('the delay and accountant stress test pays commission on its 2028 platform cohorts', () => {
+  const df = delayedFailurePlan()
+  assert.equal(df.commission[0], 0)
+  assert.ok(df.commission[1] > 0 && df.commission[2] > 0)
+  for (const m of df.months) {
+    const cost = m.fixed + m.variable + m.supportExcess + m.acquisition + m.refundCash + m.commission
+    assert.ok(Math.abs(m.cost - cost) < 1e-9)
+  }
+  // Closing ends every subscription, so no commission is paid after the wind-down.
+  assert.ok(df.months.slice(24 + inputs.delayedFailure.windDownMonths).every((m) => m.commission === 0))
+  // The Q4 2028 gate's acquisition cost includes expected commission (D19).
+  assert.ok(df.trailingCac > inputs.delayedFailure.cac2028)
+  const noCommission = delayedFailurePlan(undefined, undefined, { commissionRate: 0 })
+  assert.ok(df.peakCash > noCommission.peakCash)
+  assert.equal(noCommission.trailingCac, inputs.delayedFailure.cac2028)
 })
