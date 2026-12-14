@@ -149,3 +149,19 @@ footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 .graded-index { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; font-size: 16px; }
 .graded-index th, .graded-index td { padding: 4px 8px; line-height: 1.3; }
 .graded-index td:last-child, .graded-index th:last-child { white-space: nowrap; }
+/* The invoice timeline (slides/components/InvoiceTimeline.vue): stop names in ink, mark labels in their tone. */
+.invoice-timeline .stop-name { font-size: 22px; fill: var(--ink); }
+.invoice-timeline .mark-label { font-size: 18px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; }
+/* Problem slide: Kittlaus & Fricker's rows on the timeline; the right half starts at the due date. */
+.slidev-layout.problem p { margin: 0; line-height: 1.3; }
+.slidev-layout.problem .halves { display: grid; grid-template-columns: var(--due) 1fr; align-items: end; }
+.slidev-layout.problem .row-name { font-family: 'IBM Plex Mono', monospace; font-size: 18px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 4px; }
+.slidev-layout.problem .affects { font-size: 26px; font-weight: 600; max-width: 24ch; }
+.slidev-layout.problem .late { color: var(--late); }
+.slidev-layout.problem .halves .late { font-family: 'IBM Plex Mono', monospace; font-size: 30px; font-weight: 700; }
+.slidev-layout.problem .impact-row { margin-top: 12px; }
+.slidev-layout.problem .impact { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 24px; font-size: 20px; }
+.slidev-layout.problem .impact .figure { font-family: 'IBM Plex Mono', monospace; font-size: 48px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.slidev-layout.problem .solution-name { margin-top: 26px; }
+.slidev-layout.problem .solution { align-items: start; }
+.slidev-layout.problem .solution p { color: var(--ours); font-size: 22px; border-left: 3px solid var(--ours); padding-left: 14px; margin-right: 32px; }

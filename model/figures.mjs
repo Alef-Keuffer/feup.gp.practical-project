@@ -1242,6 +1242,7 @@ export const figures = {
   late_revenue_share: pct(inputs.lateRevenueShare, 2),
   statutory_rate: pct(inputs.statutoryRate, 2),
   days_late: plain(inputs.averageDaysLate),
+  on_time_share: pct(inputs.onTimeShare, 1),
   late_cash_eur_bn: eurBn(lateCash),
   late_interest_eur_m: eurM(roundTo(lateInterest, 1e7), 0),
 

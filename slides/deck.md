@@ -8,26 +8,46 @@ fonts:
   sans: IBM Plex Sans
   mono: IBM Plex Mono
   provider: none
+class: problem
 graded: ["Problem / Opportunity"]
 course: ["Personas, segments and benchmark"]
-footer: "* Estimates: the calculation is on a backup slide. · Problem statement after Kittlaus & Fricker 2022, pp. 55–56 (Fig. 3.2)."
+footer: "* Estimate · Backups: \"the problem statement\", \"where the euro figures come from\" · After Kittlaus & Fricker 2022, pp. 55–56 · Informa D&B / CRIBIS 2026."
 ---
 
 # Portuguese small businesses act as their clients' unpaid bank.
 
-- **The problem of:** giving credit to clients blind, then not using the remedies the law grants when the client pays late.
-- **affects:** small businesses that sell to other businesses on payment terms. Only 20.2% of Portuguese companies pay within terms, second-to-last of 37 countries (Informa D&B / CRIBIS 2026).
-- **the impact of which is:** ≈ {{late_interest_eur_m}}\* a year of statutory interest is owed, and {{never_charge_share}} of firms never charge it. ≈ {{late_cash_eur_bn}}\* of cash arrives late, so 60% of firms then pay their own suppliers late. Two in three firms delay chasing to protect the relationship.
-- **a successful solution would:** show before the deal who is likely to pay late and which terms protect against it, and when a client is late, let the business recover the money plus interest itself, quickly, without losing the client.
+<InvoiceTimeline :ranges="[{ from: 'due', to: 'paid', tone: 'stop', hatch: true }]">
+<template #above>
+<div class="halves">
+<div><p class="row-name">Affects</p><p class="affects">Small firms that sell to other firms on 30–60 day terms</p></div>
+<div><p class="row-name">The problem: credit given blind, remedies unused</p><p class="late">Paid {{days_late}} days late, on average</p></div>
+</div>
+</template>
+<div class="halves impact-row">
+<div></div>
+<div><p class="row-name">The impact</p><div class="impact">
+<div><p class="figure late">{{late_interest_eur_m}}*</p><p>of statutory interest owed each year</p></div>
+<div><p class="figure late">{{never_charge_share}}</p><p>of firms never charge it</p></div>
+<div><p class="figure">{{on_time_share}}</p><p>of firms pay on time, 2nd-last of 37 countries</p></div>
+</div></div>
+</div>
+<p class="row-name solution-name">A solution would</p>
+<div class="halves solution">
+<div><p><b>Before the deal</b><br>show who will pay late and which terms protect you.</p></div>
+<div><p><b>After the due date</b><br>recover the money plus interest, without losing the client.</p></div>
+</div>
+</InvoiceTimeline>
 
 <!--
 Course content: Personas, segments and benchmark.
 
-Read the headline, then walk the four rows top to bottom. This is Kittlaus & Fricker's problem statement: it describes the problem without the solution, so the slide shows no product.
+Read the headline, then follow the invoice from left to right. This is Kittlaus & Fricker's problem statement, with its four rows placed on the invoice: who it affects, at the start; the problem, in the hatched gap after the due date; its impact, under the gap; and what a solution would do, at before the deal and after the due date. It describes the problem without the solution, so the slide shows no product.
 
 Who: small businesses, sole traders and small sociedades, that sell to other businesses on payment terms. The persona is not on this slide on purpose: the Positioning slide narrows this group to the persona, so the Problem slide stays one level broader and the two don't contradict each other. Accountants are a channel, not the ones who suffer the problem.
 
 The problem has two sides: credit given blind before the deal, and the legal remedies left unused after the due date. That is why the product has a part before the deal and a part after the due date.
+
+The impact goes further than the three figures: about {{late_cash_eur_bn}} of cash arrives late each year, so 60% of firms then pay their own suppliers late, and two in three firms delay chasing to protect the relationship. Each row in full is on the backup "the problem statement".
 
 The euro figures are estimates, marked with an asterisk. If asked, go to the backup slide. Both {{late_interest_eur_m}} and {{late_cash_eur_bn}} include large companies, so read them as an upper bound for small businesses, not as our market (TAM).
 
@@ -590,6 +610,24 @@ We reached it in 4 logged iterations in docs/mvp/prompt-log.md (6 December 2026)
 What AI did well: it read README, GLOSSARY, docs/product.md and ADRs 0001–0003 on its own, isolated pure rules in src/logic.js with node:test coverage so changing frameworks did not touch business logic, and ran an end-to-end headless browser check with no console errors.
 
 Where AI failed and needed human correction: it picked vanilla HTML/JS because we did not state the stack up front, and its first injunção sheet omitted 11 statutory fields under DL 269/98 art. 10.º n.º 2 until we asked it to confirm the form. Legal verification against Portaria 21/2020 and removing risk levels under ADR-0007 required human review.
+-->
+
+---
+class: backup
+graded: ["Problem / Opportunity"]
+course: ["Personas, segments and benchmark"]
+footer: "Backup · * Estimates: the calculation is on the next backup. · Problem statement after Kittlaus & Fricker 2022, pp. 55–56 (Fig. 3.2)."
+---
+
+# Backup: the problem statement
+
+- **The problem of:** giving credit to clients blind, then not using the remedies the law grants when the client pays late.
+- **affects:** small businesses that sell to other businesses on payment terms. Only {{on_time_share}} of Portuguese companies pay within terms, second-to-last of 37 countries (Informa D&B / CRIBIS 2026).
+- **the impact of which is:** ≈ {{late_interest_eur_m}}\* a year of statutory interest is owed, and {{never_charge_share}} of firms never charge it. ≈ {{late_cash_eur_bn}}\* of cash arrives late, so 60% of firms then pay their own suppliers late. Two in three firms delay chasing to protect the relationship.
+- **a successful solution would:** show before the deal who is likely to pay late and which terms protect against it, and when a client is late, let the business recover the money plus interest itself, quickly, without losing the client.
+
+<!--
+Only for Q&A. Kittlaus & Fricker's problem statement, row by row, as the Problem slide had it before it moved onto the invoice timeline.
 -->
 
 ---
