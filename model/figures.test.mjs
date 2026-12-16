@@ -63,14 +63,30 @@ const pinned = (expected) => () => {
   for (const [name, text] of Object.entries(expected)) assert.equal(figures[name], text, name)
 }
 
+// TAM and SAM count only SMEs outside the consumer sectors (docs/grilling/2026-12-16-tam-audience.md, decisions 4 and 5).
+test('market sizing: TAM and SAM are SMEs outside the consumer sectors', pinned({
+  tam_firms: '1,246,698',
+  tam_eur_m: '€284 M',
+  sam_firms: '416,664',
+  tam_sole_traders: '830,034',
+  medium_firm_people: '50',
+  large_firm_people: '250',
+  sme_max_people: '249',
+  sam_eur_m: '€95 M',
+  large_firms: '1,643',
+  consumer_firms: '328,265',
+  consumer_sociedades: '113,867',
+  consumer_sole_traders: '214,398',
+  g47_firms: '123,722',
+  i_firms: '128,022',
+  s96_firms: '76,521',
+  double_count_eur_m: '€0.37 M',
+}))
+
 test('market sizing: TAM, SAM, SOM and the late-payment cost', pinned({
-  tam_eur_m: '€359 M',
-  sam_eur_m: '€121 M',
-  sam_per_10pts_eur_m: '€12 M',
+  sam_per_10pts_eur_m: '€9.5 M',
   enterprises: '1,576,606',
-  enterprises_million: '1.58 million',
   sociedades: '532,174',
-  sociedades_thousand: '532 thousand',
   sole_traders: '1,044,432',
   arr_y3_eur_m: '€1.82 M',
   target_y3_share: '1.5%',
@@ -78,8 +94,8 @@ test('market sizing: TAM, SAM, SOM and the late-payment cost', pinned({
   late_interest_eur_m: '€370 M',
   fees_per_year: 'six',
   late_fee_covers_price: 'twice',
-  sam_bar_pct: '33.75%',
-  som_bar_pct: '0.51%',
+  sam_bar_pct: '33.42%',
+  som_bar_pct: '0.64%',
 }))
 
 test('the base-case yearly table', pinned({
@@ -215,8 +231,8 @@ test('the CAC contingency', pinned({
 
 // The report's worked calculations.
 test('the report calculations', pinned({
-  tam_eur: '€359,466,168',
-  sam_eur: '€121,335,672',
+  tam_eur: '€284,247,144',
+  sam_eur: '€94,999,392',
   target_y3_share_2dp: '1.50%',
   avg_customers_y1: '120',
   avg_customers_y2: '1,150',

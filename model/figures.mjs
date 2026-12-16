@@ -34,8 +34,6 @@ export const eurBn = (n, digits = 0) => `€${fixed(scaled(n, 1e9, digits), digi
 export const k = (n) => `${plain(Math.round(n / 1e3))}k`
 /** 420 thousand, for the speaker notes */
 export const thousand = (n) => `${plain(Math.round(n / 1e3))} thousand`
-/** 1.58 million, for the speaker notes */
-export const million = (n, digits = 2) => `${fixed(scaled(n, 1e6, digits), digits)} million`
 /** 10.40% from 0.104, with `digits` decimals */
 export const pct = (x, digits = 0) => `${fixed(scaled(x, 0.01, digits), digits)}%`
 /** 4.8× */
@@ -70,8 +68,17 @@ const feeZero = annualFeeBalance(0)
 const feePartial = annualFeeBalance(feesBelowBreakEven)
 const feeBreakEven = annualFeeBalance(feesBreakEven)
 const enterprises = inputs.sociedades + inputs.soleTraders
-const tam = enterprises * priceYear
-const sam = inputs.sociedades * priceYear
+// TAM and SAM count SMEs outside the consumer sectors. INE has no size-by-sector table, so a large firm in a consumer
+// sector is subtracted twice; this errs low by at most inputs.largeFirms (docs/grilling/2026-12-16-tam-audience.md).
+const consumerSectors = Object.values(inputs.consumerSectors)
+const consumerSociedades = sum(consumerSectors.map((sector) => sector.sociedades))
+const consumerSoleTraders = sum(consumerSectors.map((sector) => sector.soleTraders))
+const tamFirms = enterprises - consumerSociedades - consumerSoleTraders - inputs.largeFirms
+const samFirms = inputs.sociedades - consumerSociedades - inputs.largeFirms
+// INE reports every large firm as a sociedade, so none leaves the sole traders.
+const tamSoleTraders = inputs.soleTraders - consumerSoleTraders
+const tam = tamFirms * priceYear
+const sam = samFirms * priceYear
 const roles = Object.values(inputs.team)
 const teamUsd = sum(roles.map((role) => role.count * role.usd))
 // The plan rounds to €10k: $300k × 0.93 = €279k, taken as €280k.
@@ -1298,14 +1305,31 @@ export const figures = {
 
   // Market sizing
   enterprises: plain(enterprises),
-  enterprises_million: million(enterprises),
   sociedades: plain(inputs.sociedades),
-  sociedades_thousand: thousand(inputs.sociedades),
   sole_traders: plain(inputs.soleTraders),
+  large_firms: plain(inputs.largeFirms),
+  ...Object.fromEntries(
+    Object.entries(inputs.consumerSectors).flatMap(([code, sector]) => [
+      [`${code}_firms`, plain(sector.sociedades + sector.soleTraders)],
+      [`${code}_sociedades`, plain(sector.sociedades)],
+      [`${code}_sole_traders`, plain(sector.soleTraders)],
+    ]),
+  ),
+  consumer_firms: plain(consumerSociedades + consumerSoleTraders),
+  consumer_sociedades: plain(consumerSociedades),
+  consumer_sole_traders: plain(consumerSoleTraders),
+  tam_firms: plain(tamFirms),
+  sam_firms: plain(samFirms),
+  tam_sole_traders: plain(tamSoleTraders),
+  medium_firm_people: plain(inputs.mediumFirmPeople),
+  large_firm_people: plain(inputs.largeFirmPeople),
+  sme_max_people: plain(inputs.largeFirmPeople - 1),
+  // The most the double subtraction of large firms in consumer sectors understates TAM and SAM by, a year.
+  double_count_eur_m: eurM(inputs.largeFirms * priceYear),
   tam_eur_m: eurM(tam, 0),
   sam_eur_m: eurM(sam, 0),
-  // The SAM narrowed to firms that sell to businesses on credit is that share × SAM; per 10 points of share:
-  sam_per_10pts_eur_m: eurM(sam / 10, 0),
+  // q × SAM is the SAM's share that sells to businesses on payment terms; per 10 points of q:
+  sam_per_10pts_eur_m: eurM(sam / 10, 1),
   // The Market slide's bars at true scale, each a share of the TAM bar's length.
   sam_bar_pct: pct(sam / tam, 2),
   som_bar_pct: pct(base.arr[2] / tam, 2),
