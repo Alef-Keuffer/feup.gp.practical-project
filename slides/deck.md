@@ -1273,7 +1273,7 @@ Giant growth would need EU expansion and a higher price per customer, a story be
 <!--
 Only for Q&A, if someone asks whether this can be a unicorn in three years. It can't, and we say so.
 
-A {{unicorn_valuation_words}} valuation at about {{revenue_multiple_word}} times revenue needs about {{unicorn_arr_words}} euros of recurring revenue a year. At {{price_euros}} a month, a customer pays {{price_year_eur}} a year, so that is about {{unicorn_customers_thousand}} customers: about {{unicorn_share}} of the {{tam_firms}} SMEs outside retail, hospitality and personal services, sole traders included: the TAM, every firm that could be a customer. Our 2029 target is {{target_y3}}.
+A {{unicorn_valuation_words}} valuation at about {{revenue_multiple_word}} times revenue needs about {{unicorn_arr_words}} euros of recurring revenue a year. At {{price_euros}} a month, a customer pays {{price_year_eur}} a year, so that is about {{unicorn_customers_thousand}} customers: about {{unicorn_share}} of the {{tam_firms}} SMEs outside retail, hospitality and personal services, sole traders included. That is the TAM, an upper bound on the firms that could be customers. Our 2029 target is {{target_y3}}.
 
 Getting that big would need EU expansion and a higher price per customer. That is a story for after 2029, not part of this strategy.
 

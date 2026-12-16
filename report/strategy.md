@@ -138,7 +138,7 @@ All three depend on the {{price_eur}} price. If the price changes, they rescale.
 
 ### Caveats
 
-- The calculation treats {{unicorn_arr_usd_m}} and {{unicorn_arr_eur_m}} as about equal. The euro is worth more than the dollar, so the revenue needed in euros is somewhat lower; at any likely rate the share of firms stays far above the 2029 target.
+- The calculation treats {{unicorn_arr_usd_m}} and {{unicorn_arr_eur_m}} as about equal. The euro is worth more than the dollar, so the revenue needed in euros is somewhat lower; at any likely rate the share of the TAM stays far above the 2029 target.
 - The {{revenue_multiple}}× multiple has no source, and real multiples vary widely with growth and the market.
 - {{unicorn_share}} is a share of the TAM, an upper bound: it still counts firms in other sectors that sell only to consumers or are paid at once, so the real share needed would be higher.
 - Selling outcome data on sole traders to a credit bureau would raise the GDPR problem behind ADR-0002 (`docs/adr/0002-risk-levels-for-sociedades-only.md`). Whether a buyer could use that data, and under which limits, is for the group to agree.
