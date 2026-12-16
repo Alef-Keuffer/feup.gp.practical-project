@@ -188,6 +188,16 @@ export const inputs = {
   sociedades: 532174,
   soleTraders: 1044432,
   sociedadesTurnover: 551.8e9, // €
+  // Large firms (EU SME definition: 250 people or more): INE, SCIE 2024, table 0014061. All of them are sociedades:
+  // INE, "Sociedades não financeiras em Portugal 2024", https://www.ine.pt/xurl/doc/765700750.
+  largeFirms: 1643,
+  // Sectors that sell mainly to consumers, firms by legal form: INE, table 0014064, 2024, CAE Rev.3
+  // (docs/grilling/2026-12-16-tam-audience.md, decision 3).
+  consumerSectors: {
+    g47: { sociedades: 52048, soleTraders: 71674 }, // G47 retail trade
+    i: { sociedades: 52488, soleTraders: 75534 }, // I accommodation and food
+    s96: { sociedades: 9331, soleTraders: 67190 }, // S96 other personal services
+  },
 
   // Late payment. €40 statutory minimum recovery entitlement per overdue B2B invoice (not assured cash): DL 62/2013,
   // art. 7.º. Statutory interest rate: Diário da República, 2H 2026.

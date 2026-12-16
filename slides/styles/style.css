@@ -51,6 +51,11 @@
 .slidev-layout.benchmark th, .slidev-layout.benchmark td { padding: 3px 6px; line-height: 1.25; }
 /* Plex Sans sets wider than the old serif, so the densest backup lists need tighter leading to fit. */
 .slidev-layout.benchmark li { line-height: 1.4; }
+/* TAM and SAM sizing backup: a subtraction table and four notes on one slide. */
+.slidev-layout.tam-sam { font-size: 21px; }
+.slidev-layout.tam-sam table { font-size: 19px; }
+.slidev-layout.tam-sam th, .slidev-layout.tam-sam td { padding: 4px 8px; }
+.slidev-layout.tam-sam p { margin: 0.5em 0; }
 /* Persona slide: a client file card for Ana; the "Uses it" and "Pays for it" tags carry the lecture's user-versus-buyer point. */
 .slidev-layout.persona .persona-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 44px; margin-top: 22px; align-items: start; }
 .slidev-layout.persona p { margin: 0; }
