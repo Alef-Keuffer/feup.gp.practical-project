@@ -24,10 +24,10 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 |---|---|---|
 | {{days_late}} days late on average, national | Slide, backup | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 5–6 |
 | {{ever_charge_share}} of firms ever charge late-payment interest (100% − {{never_charge_share}}) | Slide, backup | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
-| {{sociedades}} non-financial *sociedades*, 2024 | Backup, notes | [INE, *Empresas em Portugal 2024*](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
 | {{price_eur}} a month per customer | Backup, notes | The group's price (ADR-0005): proposed at {{rejected_price_eur}}, raised to {{price_eur}} after the cost check; the Market Opportunity slide's price, not a source |
 | {{team_eur_k}}, the year-1 team's cost | Backup, notes | The team's capacity plan (grilling record, decision 21), not a source |
-| ≈ {{team_break_even}} customers to break even; ≈ {{target_y3_share}} of *sociedades* | Backup, notes | Calculated below |
+| {{sam_firms}} *sociedades* in the SAM, 2024 | Backup, notes | Derived in `report/market-and-business-case.md` from INE counts |
+| ≈ {{team_break_even}} customers to break even; ≈ {{target_y3_share}} of SAM | Backup, notes | Calculated below |
 | {{target_y1}}, {{target_y2}} and {{target_y3}} paying customers; ≥ {{strategy_charging_target}}, ≥ {{gate_speed_improvement}}, ≥ {{risk_check_share_y3}} and ≥ 40% targets; more than 30 days late; 2 or more invoicing tools (no deal signed); {{days_late_target}} or fewer days late | Slide | The team's targets (grilling record, decision 20), not a source; the {{strategy_charging_target}} charging aspiration is kept separate from the {{gate_charging_share}} Q4 2027 gate floor (issue #124, D13) |
 | Retention ≥ {{retention_target_6m}} at 6 months; CAC payback < {{cac_payback_target_months}} months; monthly churn < {{gate_y2_max_churn}} | Slide, backup | Common SaaS benchmarks, team assumptions with no source (grilling record, decision 21) |
 | ≥ {{gate_y1_min_partner_interest}} written expressions of interest; {{commission_15_rate}} first-year share | Notes | Planning decisions (ADR-0008, #155 decisions 11 and 16): negotiation hypotheses, not agreed terms |
@@ -44,7 +44,7 @@ The 2028 stage tests the growth hypothesis through two routes, and neither depen
 ## Calculations
 
 - **Break-even:** {{team_eur_k}} ÷ ({{price_eur}} × 12) = {{team_eur_k}} ÷ {{price_year_eur}} ≈ {{team_break_even_exact}}, so **about {{team_break_even}} customers**. This covers the year-1 team only; the full-cost monthly break-even is about {{monthly_break_even}} customers, around {{break_even_month}} 2029 (`report/market-and-business-case.md`).
-- **Share of *sociedades*:** {{target_y3}} ÷ {{sociedades}} ≈ {{target_y3_share_2dp}}, so **about {{target_y3_share}}**.
+- **Share of SAM:** {{target_y3}} ÷ {{sam_firms}} ≈ {{target_y3_share_2dp}}, so **about {{target_y3_share}} of SAM**.
 - **Firms that ever charge interest:** 100% − {{never_charge_share}} = **{{ever_charge_share}}**.
 
 All customer targets depend on the {{price_eur}} price. If the price changes, they rescale.
@@ -52,7 +52,7 @@ All customer targets depend on the {{price_eur}} price. If the price changes, th
 ## Caveats
 
 - The break-even counts only the year-1 team's cost; it leaves out other costs and later hires.
-- {{target_y3}} customers are compared with *sociedades* only, while customers also include sole traders, so {{target_y3_share}} is a rough share, not a market share.
+- {{target_y3}} customers are compared with the SAM, which counts *sociedades* only, while customers also include sole traders, so {{target_y3_share}} of SAM is a rough share.
 - Retention, churn and CAC payback have no source: they are the team's reading of common SaaS benchmarks.
 - No source shows that charging interest changes how clients pay, so the 2029 target on average days late is an ambition the 2027 and 2028 results will test. The 2027 stage begins with a {{discovery_weeks}}-week pre-build behavioral observation ({{discovery_owners}} eligible owners) and closes with the two-route Q4 2027 value gate (≥ {{gate_customers}} paying customers AND either ≥ {{gate_charging_share}} of ≥ {{gate_min_eligible_customers}} eligible paying customers charging statutory interest or ≥ {{gate_speed_improvement}} median days-late reduction across ≥ {{gate_min_comparable_customers}} comparable customers with a flat or improved {{gate_unpaid_days}}-day unpaid rate), followed by the Q4 2028 scalable-growth review before Year 3 (exact {{gate_y2_max_churn}} monthly churn passes the Q4 2028 gate while missing the stricter < {{gate_y2_max_churn}} Strategy target; delayed-failure wind-down modeled in `report/market-and-business-case.md`).
 
@@ -121,24 +121,24 @@ Every number on these two backup slides and in their speaker notes, with its sou
 
 | Number | Where | Source |
 |---|---|---|
-| {{enterprises}} non-financial firms in Portugal, 2024, sole traders included | Backup, notes | [INE, *Empresas em Portugal 2024*](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
+| {{tam_firms}} SMEs outside retail, hospitality and personal services in Portugal, 2024, sole traders included (the TAM) | Backup, notes | Derived in `report/market-and-business-case.md` from INE counts |
 | {{price_eur}} a month per customer | Backup, notes | The group's price (ADR-0005): proposed at {{rejected_price_eur}}, raised to {{price_eur}} after the cost check; the Market Opportunity slide's price, not a source |
 | {{unicorn_valuation_usd_b}} valuation | Backup, notes | The usual meaning of a unicorn, not a source |
 | About {{revenue_multiple}}× revenue | Backup, notes | A rule of thumb, the team's assumption with no source (grilling record, decision 22) |
-| ≈ {{unicorn_arr_eur_m}} ARR; ≈ {{unicorn_customers_k}} customers; ≈ {{unicorn_share}} of firms | Backup, notes | Calculated below |
+| ≈ {{unicorn_arr_eur_m}} ARR; ≈ {{unicorn_customers_k}} customers; ≈ {{unicorn_share}} of the TAM's SMEs | Backup, notes | Calculated below |
 | {{target_y3}} customers in 2029 | Notes | The team's target (grilling record, decision 20), not a source |
 
 ### Calculations
 
 - **Revenue needed:** {{unicorn_valuation_usd_b}} ÷ {{revenue_multiple}} = {{unicorn_arr_usd_m}} a year, taken as **about {{unicorn_arr_eur_m}} ARR**.
 - **Customers needed:** {{unicorn_arr_eur_m}} ÷ ({{price_eur}} × 12) = {{unicorn_arr_eur_m}} ÷ {{price_year_eur}} ≈ {{unicorn_customers_nearest_100}}, so **about {{unicorn_customers_k}} customers**. Back the other way: {{unicorn_customers}} × {{price_eur}} × 12 = {{unicorn_check_arr_eur_m}} ≈ {{unicorn_arr_eur_m}}.
-- **Share of firms:** {{unicorn_customers}} ÷ {{enterprises}} ≈ {{unicorn_share_1dp}}, so **about {{unicorn_share}}**.
+- **Share of the TAM:** {{unicorn_customers}} ÷ {{tam_firms}} SMEs outside retail, hospitality and personal services ≈ {{unicorn_share_1dp}}, so **about {{unicorn_share}}**.
 
 All three depend on the {{price_eur}} price. If the price changes, they rescale.
 
 ### Caveats
 
-- The calculation treats {{unicorn_arr_usd_m}} and {{unicorn_arr_eur_m}} as about equal. The euro is worth more than the dollar, so the revenue needed in euros is somewhat lower; at any likely rate the share of firms stays far above the 2029 target.
+- The calculation treats {{unicorn_arr_usd_m}} and {{unicorn_arr_eur_m}} as about equal. The euro is worth more than the dollar, so the revenue needed in euros is somewhat lower; at any likely rate the share of the TAM stays far above the 2029 target.
 - The {{revenue_multiple}}× multiple has no source, and real multiples vary widely with growth and the market.
-- {{unicorn_share}} is a share of all non-financial firms, sole traders included, not of the ones that sell to other businesses on payment terms, so the real share needed would be higher.
+- {{unicorn_share}} is a share of the TAM, an upper bound: it still counts firms in other sectors that sell only to consumers or are paid at once, so the real share needed would be higher.
 - Selling outcome data on sole traders to a credit bureau would raise the GDPR problem behind ADR-0002 (`docs/adr/0002-risk-levels-for-sociedades-only.md`). Whether a buyer could use that data, and under which limits, is for the group to agree.

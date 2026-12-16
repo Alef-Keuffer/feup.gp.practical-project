@@ -79,6 +79,9 @@ const samFirms = inputs.sociedades - consumerSociedades - inputs.largeFirms
 const tamSoleTraders = inputs.soleTraders - consumerSoleTraders
 const tam = tamFirms * priceYear
 const sam = samFirms * priceYear
+// The SOM as a share of the SAM, as the rubric asks; the unicorn's customers as a share of the TAM, the firms that
+// could be customers (docs/grilling/2026-12-16-tam-audience.md, decisions 7 and 11).
+const somShareOfSam = inputs.targets[2] / samFirms
 const roles = Object.values(inputs.team)
 const teamUsd = sum(roles.map((role) => role.count * role.usd))
 // The plan rounds to €10k: $300k × 0.93 = €279k, taken as €280k.
@@ -1244,6 +1247,7 @@ const commissionYear = partnerCommission({
 
 const unicornArr = inputs.unicornValuation / inputs.revenueMultiple
 const unicornCustomers = roundTo(unicornArr / priceYear, 1e4)
+const unicornShareOfTam = unicornCustomers / tamFirms
 
 // Accountant referral channel throughput (Issue #134; D4–D6, D14, D23–D24, D33).
 // 2027 uses the D23 quarterly ramp; 2028–2029 use linear midpoint interpolation between year-end active firm counts.
@@ -1333,7 +1337,7 @@ export const figures = {
   // The Market slide's bars at true scale, each a share of the TAM bar's length.
   sam_bar_pct: pct(sam / tam, 2),
   som_bar_pct: pct(base.arr[2] / tam, 2),
-  target_y3_share: pct(inputs.targets[2] / inputs.sociedades, 1),
+  target_y3_share: pct(somShareOfSam, 1),
   late_fee_eur: eur(inputs.lateFee),
   late_fee: plain(inputs.lateFee),
   late_fee_euros: euros(inputs.lateFee),
@@ -1633,7 +1637,7 @@ export const figures = {
   unicorn_arr_words: `${word(unicornArr / 1e6)} million`,
   unicorn_customers_k: k(unicornCustomers),
   unicorn_customers_thousand: thousand(unicornCustomers),
-  unicorn_share: pct(unicornCustomers / enterprises),
+  unicorn_share: pct(unicornShareOfTam),
 
   // Scenarios and sensitivity
   best_uplift: pct(inputs.bestCustomerUplift),
@@ -1810,7 +1814,7 @@ export const figures = {
   // The report's worked calculations: unrounded steps and the best case year by year
   tam_eur: eur(tam),
   sam_eur: eur(sam),
-  target_y3_share_2dp: pct(inputs.targets[2] / inputs.sociedades, 2),
+  target_y3_share_2dp: pct(somShareOfSam, 2),
   avg_customers_y1: plain(inputs.averageCustomers[0]),
   avg_customers_y2: plain(inputs.averageCustomers[1]),
   avg_customers_y3: plain(inputs.averageCustomers[2]),
@@ -1836,7 +1840,7 @@ export const figures = {
   unicorn_customers_nearest_100: plain(roundTo(unicornArr / priceYear, 100)),
   unicorn_customers: plain(unicornCustomers),
   unicorn_check_arr_eur_m: eurM(unicornCustomers * priceYear, 0),
-  unicorn_share_1dp: pct(unicornCustomers / enterprises, 1),
+  unicorn_share_1dp: pct(unicornShareOfTam, 1),
 
   // Delayed-failure scenario (issue #141: D10, D13, D19, D20, D25, D30, D34, D38, D39)
   df_y1_customers: plain(Math.round(delayedFailure.targets[0])),

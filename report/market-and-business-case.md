@@ -36,7 +36,7 @@ The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and
 - **SAM (*sociedades* only):** {{sociedades}} − {{consumer_sociedades}} in consumer sectors − {{large_firms}} large firms = {{sam_firms}} *sociedades*; × {{price_year_eur}} = {{sam_eur}} ≈ **{{sam_eur_m}}/year**.
 - **Double subtraction:** INE has no table of size by sector, so a large firm in a consumer sector is subtracted twice. TAM and SAM are understated by at most {{large_firms}} firms, ≤ {{double_count_eur_m}}/year, below rounding.
 - **SAM that sells to businesses on payment terms (backup):** *q* × {{sam_eur_m}}, where *q* is the unmeasured share of the SAM that invoices other businesses on payment terms; each 10 points of *q* is {{sam_per_10pts_eur_m}}/year.
-- **SOM (2029):** {{target_y3}} × {{price_year_eur}} = **{{arr_y3_eur_m}} ARR** ({{target_y3}} ÷ {{sociedades}} ≈ **{{target_y3_share}}** of *sociedades*).
+- **SOM (2029):** {{target_y3}} × {{price_year_eur}} = **{{arr_y3_eur_m}} ARR** ({{target_y3}} ÷ {{sam_firms}} ≈ **{{target_y3_share}}** of SAM).
 - **Base-case cash revenue** (using average active customers per year rather than ending ARR):
   - 2027 (0 → {{target_y1}}, avg ~{{avg_customers_y1}}): {{avg_customers_y1}} × {{price_year_eur}} ≈ **{{revenue_y1_eur_k}}** (Ending ARR: {{arr_y1_eur_k}}).
   - 2028 ({{target_y1}} → {{target_y2}}, avg ~{{avg_customers_y2}}): {{avg_customers_y2}} × {{price_year_eur}} = **{{revenue_y2_eur_k}}** (Ending ARR: {{arr_y2_eur_k}}).
