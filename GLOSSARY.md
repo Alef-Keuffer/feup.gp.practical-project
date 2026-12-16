@@ -25,7 +25,7 @@ _Avoid_: Debt collection, "we collect your debts"
 ### Parties
 
 **Customer**:
-A small business that uses and pays for the product. In late-payment recovery it is the creditor.
+An SME (EU definition: fewer than 250 people) that sells to businesses or public bodies on payment terms, and uses and pays for the product. In late-payment recovery it is the creditor.
 _Avoid_: User, creditor (outside legal text)
 
 **Invoicing distribution partner**:
