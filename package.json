@@ -9,6 +9,6 @@
     "@slidev/cli": "53.2.1",
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "6.5.438",
-    "playwright-chromium": "1.65.2"
+    "playwright-chromium": "1.66.0"
   }
 }
