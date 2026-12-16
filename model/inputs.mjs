@@ -191,6 +191,9 @@ export const inputs = {
   // Large firms (EU SME definition: 250 people or more): INE, SCIE 2024, table 0014061. All of them are sociedades:
   // INE, "Sociedades não financeiras em Portugal 2024", https://www.ine.pt/xurl/doc/765700750.
   largeFirms: 1643,
+  // EU SME definition (Recommendation 2003/361/EC), people: a medium firm has 50 or more, a large firm 250 or more.
+  mediumFirmPeople: 50,
+  largeFirmPeople: 250,
   // Sectors that sell mainly to consumers, firms by legal form: INE, table 0014064, 2024, CAE Rev.3
   // (docs/grilling/2026-12-16-tam-audience.md, decision 3).
   consumerSectors: {

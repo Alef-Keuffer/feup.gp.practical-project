@@ -34,8 +34,6 @@ export const eurBn = (n, digits = 0) => `€${fixed(scaled(n, 1e9, digits), digi
 export const k = (n) => `${plain(Math.round(n / 1e3))}k`
 /** 420 thousand, for the speaker notes */
 export const thousand = (n) => `${plain(Math.round(n / 1e3))} thousand`
-/** 1.58 million, for the speaker notes */
-export const million = (n, digits = 2) => `${fixed(scaled(n, 1e6, digits), digits)} million`
 /** 10.40% from 0.104, with `digits` decimals */
 export const pct = (x, digits = 0) => `${fixed(scaled(x, 0.01, digits), digits)}%`
 /** 4.8× */
@@ -77,6 +75,8 @@ const consumerSociedades = sum(consumerSectors.map((sector) => sector.sociedades
 const consumerSoleTraders = sum(consumerSectors.map((sector) => sector.soleTraders))
 const tamFirms = enterprises - consumerSociedades - consumerSoleTraders - inputs.largeFirms
 const samFirms = inputs.sociedades - consumerSociedades - inputs.largeFirms
+// INE reports every large firm as a sociedade, so none leaves the sole traders.
+const tamSoleTraders = inputs.soleTraders - consumerSoleTraders
 const tam = tamFirms * priceYear
 const sam = samFirms * priceYear
 const roles = Object.values(inputs.team)
@@ -1305,9 +1305,7 @@ export const figures = {
 
   // Market sizing
   enterprises: plain(enterprises),
-  enterprises_million: million(enterprises),
   sociedades: plain(inputs.sociedades),
-  sociedades_thousand: thousand(inputs.sociedades),
   sole_traders: plain(inputs.soleTraders),
   large_firms: plain(inputs.largeFirms),
   ...Object.fromEntries(
@@ -1322,7 +1320,10 @@ export const figures = {
   consumer_sole_traders: plain(consumerSoleTraders),
   tam_firms: plain(tamFirms),
   sam_firms: plain(samFirms),
-  tam_sole_traders: plain(tamFirms - samFirms),
+  tam_sole_traders: plain(tamSoleTraders),
+  medium_firm_people: plain(inputs.mediumFirmPeople),
+  large_firm_people: plain(inputs.largeFirmPeople),
+  sme_max_people: plain(inputs.largeFirmPeople - 1),
   // The most the double subtraction of large firms in consumer sectors understates TAM and SAM by, a year.
   double_count_eur_m: eurM(inputs.largeFirms * priceYear),
   tam_eur_m: eurM(tam, 0),
