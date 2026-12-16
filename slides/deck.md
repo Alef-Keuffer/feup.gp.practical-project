@@ -242,7 +242,7 @@ footer: "INE 2024: Empresas em Portugal, p. 3; tables 0014061, 0014064 · {{late
 <div class="bars">
 <div class="bar-row"><p class="bar-name"><b>TAM</b> {{tam_eur_m}} a year</p><div class="bar tam" style="width: 100%"></div><p class="bar-note">{{tam_firms}} SMEs outside retail, hospitality and personal services</p></div>
 <div class="bar-row"><p class="bar-name"><b>SAM</b> {{sam_eur_m}} a year</p><div class="bar sam" style="width: {{sam_bar_pct}}"></div><p class="bar-note">{{sam_firms}} of them are <em>sociedades</em>, our market from 2028</p></div>
-<div class="bar-row ours"><p class="bar-name"><b>SOM</b> {{arr_y3_eur_m}} ARR in 2029</p><div class="bar som" style="width: {{som_bar_pct}}"></div><p class="bar-note">Our target: {{target_y3}} paying customers, {{target_y3_share}} of <em>sociedades</em></p></div>
+<div class="bar-row ours"><p class="bar-name"><b>SOM</b> {{arr_y3_eur_m}} ARR in 2029</p><div class="bar som" style="width: {{som_bar_pct}}"></div><p class="bar-note">Our target: {{target_y3}} paying customers, {{target_y3_share}} of SAM</p></div>
 </div>
 <div class="price">
 <p class="eq-name">A year of our subscription</p>
@@ -258,7 +258,7 @@ Course content: Personas, segments and benchmark.
 
 Read the headline, then the bars from top to bottom. They are drawn at true scale, each from the model: the TAM; the SAM, {{sam_bar_pct}} of its length; and the SOM, our 2029 target, a sliver at {{som_bar_pct}}. Then the equation on the right: a year of the subscription, {{price_year_eur}}, is about {{fees_per_year}} statutory {{late_fee_eur}} late-payment fees, if clients pay them. How we charge in full is on the backup "how we charge".
 
-TAM and SAM are upper bounds, not the market we expect to win. TAM is the {{tam_firms}} SMEs, firms of under {{large_firm_people}} people, outside retail, hospitality and personal services, at {{price_year_eur}} a year: INE 2024's {{enterprises}} non-financial enterprises, less the {{consumer_firms}} firms in those three sectors and the {{large_firms}} large firms. Large firms leave because the product is self-service and built for small businesses. The three sectors leave because their clients are consumers, and the late-payment law covers only sales to businesses and public bodies. SAM is the {{sam_firms}} of those SMEs that are sociedades, nationally, because from 2028 we sell to that kind of firm across Portugal; sole traders can still be customers, so they are upside. Both stay upper bounds: firms in other sectors can also sell only to consumers or be paid at once, and that share is unknown. If asked how we sized them, go to the backup "Backup: how we sized TAM and SAM". Don't confuse these with the {{late_interest_eur_m}} on the Problem slide: that is the cost of late payment, not our market. SOM matches our 2029 Strategy target: {{target_y3}} paying customers, about {{target_y3_share}} of sociedades, or {{arr_y3_eur_m}} ARR, starting from {{target_y1}} small B2B service firms in Porto in 2027, the beachhead.
+TAM and SAM are upper bounds, not the market we expect to win. TAM is the {{tam_firms}} SMEs, firms of under {{large_firm_people}} people, outside retail, hospitality and personal services, at {{price_year_eur}} a year: INE 2024's {{enterprises}} non-financial enterprises, less the {{consumer_firms}} firms in those three sectors and the {{large_firms}} large firms. Large firms leave because the product is self-service and built for small businesses. The three sectors leave because their clients are consumers, and the late-payment law covers only sales to businesses and public bodies. SAM is the {{sam_firms}} of those SMEs that are sociedades, nationally, because from 2028 we sell to that kind of firm across Portugal; sole traders can still be customers, so they are upside. Both stay upper bounds: firms in other sectors can also sell only to consumers or be paid at once, and that share is unknown. If asked how we sized them, go to the backup "Backup: how we sized TAM and SAM". Don't confuse these with the {{late_interest_eur_m}} on the Problem slide: that is the cost of late payment, not our market. SOM matches our 2029 Strategy target: {{target_y3}} paying customers, about {{target_y3_share}} of the SAM's {{sam_firms}} sociedades, or {{arr_y3_eur_m}} ARR, starting from {{target_y1}} small B2B service firms in Porto in 2027, the beachhead.
 
 On monetization: we never take a share of the money recovered, because that would be third-party collection under Lei 10/2024 (ADR-0001). One price, {{price_euros}} a month, billed monthly ({{price_year}} a year), with the court claim pack included. {{price_eur}}/month is a pricing hypothesis: the scenario slide shows our margin and the benchmark gives price anchors (invoicing tools cost 3 to 8.33 euros a month, an Odoo module is 89 euros once, InvoiceXpress charges 29 euros a month for reminders alone), but neither establishes willingness to pay. Price is not our differentiator. Ana pays us on top of her invoicing tool. Only if clients actually pay the statutory {{late_fee}}-euro fee do {{fees_per_year}} collected fees ({{fees_break_even_eur}}) cover a {{price_year}}-euro year; {{fees_below_break_even_word}} collected fees ({{fees_below_break_even_eur}}) leave {{fees_below_break_even_net_eur}}, and zero leave {{fees_zero_net_eur}}. The {{never_charge_share}} Iberinform survey is about statutory interest, not the {{late_fee}}-euro fee, so we do not infer a fee collection rate from it; the Porto pilot measures eligible invoices, fees requested and cash received separately, and tracks payment speed and 30-day unpaid overdue invoices independently.
 
@@ -1112,14 +1112,14 @@ Now is specific and tests only the value hypothesis: charging interest and getti
 class: backup
 graded: ["Product Strategy (2-3 years)"]
 course: ["Metrics and KPIs"]
-footer: "Backup · INE 2024, p. 3 · Informa D&B 2026, pp. 5–6 · Iberinform 2026 · Sources and pages in the justification document."
+footer: "Backup · INE 2024: Empresas em Portugal, p. 3; tables 0014061, 0014064 · Informa D&B 2026, pp. 5–6 · Iberinform 2026 · Sources and pages in the justification document."
 ---
 
 # Backup: where the targets come from
 
 **Customers**
 - Year-1 team covered: {{team_eur_k}} ÷ ({{price_eur}}/month × 12) ≈ {{team_break_even}} customers. Full-cost monthly break-even: ≈ {{monthly_break_even}}, around {{break_even_month}} 2029 (Go/No-go)
-- {{target_y3}} customers ≈ {{target_y3_share}} of the {{sociedades}} *sociedades* (INE 2024)
+- {{target_y3}} customers ≈ {{target_y3_share}} of SAM, the {{sam_firms}} *sociedades* we sell to from 2028 (INE 2024)
 
 **Retention, churn and CAC payback:** common SaaS benchmarks. Team assumptions, no source.
 
@@ -1134,7 +1134,7 @@ Course content: Metrics and KPIs.
 
 Only for Q&A. The customer targets come from the price and the team's cost.
 
-At {{price_euros}} a month, a customer pays {{price_year_eur}} a year. About {{team_break_even}} paying customers cover the year-1 team's {{team_eur_k}}. That is not the business break-even: with operations, marketing and the growing costs of years 2 and 3, the monthly break-even is about {{monthly_break_even}} customers, around {{break_even_month}} 2029, as on the Go/No-go slide. The {{target_y3}} customers in 2029 are about {{target_y3_share}} of Portugal's {{sociedades}} sociedades.
+At {{price_euros}} a month, a customer pays {{price_year_eur}} a year. About {{team_break_even}} paying customers cover the year-1 team's {{team_eur_k}}. That is not the business break-even: with operations, marketing and the growing costs of years 2 and 3, the monthly break-even is about {{monthly_break_even}} customers, around {{break_even_month}} 2029, as on the Go/No-go slide. The {{target_y3}} customers in 2029 are about {{target_y3_share}} of the SAM: the {{sam_firms}} sociedades, outside retail, hospitality and personal services and under {{large_firm_people}} people, that we sell to from 2028.
 
 Retention, churn and CAC payback are common SaaS benchmarks. They are our assumptions, and we have no source for them.
 
@@ -1256,15 +1256,15 @@ Across every stage, the PM role (Lecture 2, slide 15) is to own the customer and
 class: backup
 graded: ["Product Investment Case · Go / No-go recommendation"]
 course: []
-footer: "Backup · INE 2024, p. 3 · Sources and pages in the justification document."
+footer: "Backup · INE 2024: Empresas em Portugal, p. 3; tables 0014061, 0014064 · Sources and pages in the justification document."
 ---
 
 # Backup: no unicorn in 3 years
 
-A {{unicorn_valuation_usd_b}} valuation at about {{revenue_multiple}}× revenue needs about {{unicorn_arr_eur_m}} ARR, which is about {{unicorn_customers_k}} customers at {{price_eur}}/month, or {{unicorn_share}} of Portuguese firms.
+A {{unicorn_valuation_usd_b}} valuation at about {{revenue_multiple}}× revenue needs about {{unicorn_arr_eur_m}} ARR, which is about {{unicorn_customers_k}} customers at {{price_eur}}/month, or {{unicorn_share}} of Portuguese SMEs outside retail, hospitality and personal services.
 
 - {{unicorn_customers_k}} customers × {{price_eur}}/month × 12 ≈ {{unicorn_arr_eur_m}} a year
-- {{unicorn_customers_k}} ÷ {{enterprises}} non-financial firms (INE 2024) ≈ {{unicorn_share}}
+- {{unicorn_customers_k}} ÷ {{tam_firms}} SMEs outside retail, hospitality and personal services (TAM, INE 2024) ≈ {{unicorn_share}}
 
 Giant growth would need EU expansion and a higher price per customer, a story beyond 2029.
 
@@ -1273,7 +1273,7 @@ Giant growth would need EU expansion and a higher price per customer, a story be
 <!--
 Only for Q&A, if someone asks whether this can be a unicorn in three years. It can't, and we say so.
 
-A {{unicorn_valuation_words}} valuation at about {{revenue_multiple_word}} times revenue needs about {{unicorn_arr_words}} euros of recurring revenue a year. At {{price_euros}} a month, a customer pays {{price_year_eur}} a year, so that is about {{unicorn_customers_thousand}} customers: about {{unicorn_share}} of all of Portugal's non-financial firms, sole traders included. Our 2029 target is {{target_y3}}.
+A {{unicorn_valuation_words}} valuation at about {{revenue_multiple_word}} times revenue needs about {{unicorn_arr_words}} euros of recurring revenue a year. At {{price_euros}} a month, a customer pays {{price_year_eur}} a year, so that is about {{unicorn_customers_thousand}} customers: about {{unicorn_share}} of the {{tam_firms}} SMEs outside retail, hospitality and personal services, sole traders included: the TAM, every firm that could be a customer. Our 2029 target is {{target_y3}}.
 
 Getting that big would need EU expansion and a higher price per customer. That is a story for after 2029, not part of this strategy.
 

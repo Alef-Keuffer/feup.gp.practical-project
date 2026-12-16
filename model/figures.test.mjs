@@ -89,7 +89,7 @@ test('market sizing: TAM, SAM, SOM and the late-payment cost', pinned({
   sociedades: '532,174',
   sole_traders: '1,044,432',
   arr_y3_eur_m: '€1.82 M',
-  target_y3_share: '1.5%',
+  target_y3_share: '1.9%',
   late_cash_eur_bn: '€57 bn',
   late_interest_eur_m: '€370 M',
   fees_per_year: 'six',
@@ -179,7 +179,7 @@ test('the unicorn backup', pinned({
   unicorn_arr_words: 'a hundred million',
   unicorn_customers_k: '440k',
   unicorn_customers_thousand: '440 thousand',
-  unicorn_share: '28%',
+  unicorn_share: '35%',
 }))
 
 test('the scenarios and sensitivity table', pinned({
@@ -233,7 +233,7 @@ test('the CAC contingency', pinned({
 test('the report calculations', pinned({
   tam_eur: '€284,247,144',
   sam_eur: '€94,999,392',
-  target_y3_share_2dp: '1.50%',
+  target_y3_share_2dp: '1.92%',
   avg_customers_y1: '120',
   avg_customers_y2: '1,150',
   avg_customers_y3: '5,000',
@@ -258,7 +258,7 @@ test('the report calculations', pinned({
   unicorn_customers_nearest_100: '438,600',
   unicorn_customers: '440,000',
   unicorn_check_arr_eur_m: '€100 M',
-  unicorn_share_1dp: '27.9%',
+  unicorn_share_1dp: '35.3%',
 }))
 
 test('the team cost comes from the assignment salaries', pinned({
