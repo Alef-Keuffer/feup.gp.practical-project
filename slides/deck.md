@@ -320,6 +320,8 @@ Then the overall metric, on the line below: average days late on our customers' 
 
 The objective, hypothesis and key results of each year are on the backup "the strategy's key results". Today we are in Conception and creation — pre-launch, with a proto-persona and an MVP on synthetic data. Then the three stages, one a year, in the order we plan to deliver them: Market introduction in 2027, then Growth across 2028 and 2029 (Melegati & Neves 2026, Lecture 2, slides 7–12). Each has one qualitative objective and key results that measure outcomes, not features shipped. Each key result has a baseline and a target, and the baselines come from each customer's own invoice history, which they import when they sign up.
 
+How it stands out is Positioning's three differentiators: the whole chain; a recommended action, not a risk level; and Portuguese law and invoicing tools.
+
 Recovery comes before prevention. A risk model is only as good as its outcome data, and recovery is where that data comes from: which reminder worked, whether interest was charged and paid, how the case ended. A basic risk check on public data still ships in 2027, so the differentiator is visible in the MVP.
 
 2027 tests the value hypothesis: do small businesses use it and pay for it? We start with a {{discovery_weeks}}-week pre-build behavioral observation of {{discovery_owners}} eligible Porto owners on real overdue invoices before committing full production build, then run the Porto pilot sold directly and through accountants. At Q4 2027 we check the two-route value gate: at least {{gate_customers}} paying customers AND either at least {{gate_charging_share}} of eligible paying customers charging statutory interest or late invoices paid at least {{gate_speed_improvement}} sooner with a flat or improved {{gate_unpaid_days}}-day unpaid rate (keeping our {{strategy_charging_target}} charging aspiration separate from the {{gate_charging_share}} gate floor). 2028 tests the growth hypothesis: integrations with invoicing tools and the accountant channel take it national, reviewed at Q4 2028 for economically scalable acquisition and retention before Year 3.
@@ -1082,7 +1084,7 @@ footer: "Backup · Stages after Cagan 2017, p. 124 · Lifecycle stages: Melegati
 <!--
 Course content: Vision, strategy and roadmap logic; Metrics and KPIs; MVP and product-market fit thinking; Product role and lifecycle.
 
-Only for Q&A. The Strategy slide in full: for each year, its lifecycle stage, its qualitative objective, the hypothesis it tests, and key results that measure outcomes, not features shipped. Each key result has a baseline and a target; the baselines come from each customer's own invoice history, which they import when they sign up. The narration is in the Strategy slide's notes. If asked where the targets come from, go to the next backup slide.
+Only for Q&A. The Strategy slide in full: for each year, its lifecycle stage, its qualitative objective, the hypothesis it tests, and key results that measure outcomes, not features shipped. Each key result has a baseline and a target; the baselines come from each customer's own invoice history, which they import when they sign up. How it stands out is Positioning's three differentiators: the whole chain; a recommended action, not a risk level; and Portuguese law and invoicing tools. The narration is in the Strategy slide's notes. If asked where the targets come from, go to the next backup slide.
 -->
 
 ---
