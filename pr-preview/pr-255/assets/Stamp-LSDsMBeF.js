@@ -1,1 +1,0 @@
-import{B as e,C as t,L as n,gt as r,y as i}from"./modules/shiki-DR9taa7_.js";import{it as a}from"./index-CmPSZ3k9.js";var o=t({__name:`Stamp`,props:{tone:{}},setup(t){let{$slidev:o,$nav:s,$clicksContext:c,$clicks:l,$page:u,$renderContext:d,$frontmatter:f}=a();return(a,o)=>(n(),i(`span`,{class:r([`stamp`,t.tone])},[e(a.$slots,`default`)],2))}});export{o as t};
