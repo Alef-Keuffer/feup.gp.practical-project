@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
+import { parseSync } from '@slidev/parser'
 import { PDFDocument } from 'pdf-lib'
 import { checkTypeTiers, checkWordCap } from './main-slides.mjs'
 
@@ -78,4 +79,17 @@ test('labels at 18 px and body at 24 px pass', async () => {
 
 test('a PDF with a different number of slides than the deck fails', async () => {
   await assert.rejects(checkTypeTiers(await pdf([['A short claim', 40]]), deck('')), /1 slides, the deck has 2/)
+})
+
+// Product identity: the Go/No-go slide closes on the opening's own words, on the slide and in its notes (#223).
+test('the Go/No-go slide repeats the opening problem and vision in the same words', async () => {
+  const { slides } = parseSync(await readFile(new URL('./deck.md', import.meta.url), 'utf8'), 'deck.md')
+  const byClass = name => slides.find(s => s.frontmatter.class === name)
+  const problem = byClass('problem').title.split(':')[0] // the claim before the figures
+  const vision = byClass('vision').title
+  const goNoGo = byClass('go-no-go')
+  for (const words of [problem, vision.replace(/^Every/, 'every')]) {
+    assert.ok(goNoGo.content.includes(words), `slide missing: ${words}`)
+    assert.ok(goNoGo.note.includes(words), `notes missing: ${words}`)
+  }
 })
