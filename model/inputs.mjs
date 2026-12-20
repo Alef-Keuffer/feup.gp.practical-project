@@ -11,6 +11,10 @@ export const inputs = {
   // Annual effort shares, docs/grilling/2026-12-12-capacity-roadmap-overlap.md. Later gets the balance.
   capacityNow: 0.35,
   capacityNext: 0.45,
+  // Working weeks a person gives in a year: 52 less about 7 weeks of annual leave and public holidays. Team estimate.
+  workingWeeks: 45,
+  // Share of capacity held back for bugs, support and unplanned work before the Now/Next/Later split. Team estimate.
+  capacityBuffer: 0.2,
   // Year-1 team: people and average cost a year, $. Course assignment (docs/assignment.md, "Annual budget").
   team: {
     productManager: { count: 1, usd: 45000 },
