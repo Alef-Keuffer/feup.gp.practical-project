@@ -278,7 +278,7 @@ course: ["Vision, strategy and roadmap logic", "Metrics and KPIs", "MVP and prod
 footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · {{days_late}} days: Informa D&B 2026 · Key results per year: backup \"the strategy's key results\"."
 ---
 
-# Each year we act earlier on the invoice: {{target_y3}} customers paid ≤ {{days_late_target}} days late by 2029.
+# Each year we act earlier on the invoice: {{target_y3}} customers paid ≤ {{days_late_target}} days late in 2029.
 
 <div class="years">
 <div class="year first">
