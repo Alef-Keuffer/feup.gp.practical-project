@@ -11,7 +11,7 @@ fonts:
 class: problem
 graded: ["Problem / Opportunity"]
 course: ["Personas, segments and benchmark"]
-footer: "* Estimate · Backups: \"the problem statement\", \"where the euro figures come from\" · After Kittlaus & Fricker 2022, pp. 55–56 · Informa D&B / CRIBIS 2026."
+footer: "* Estimate · Backups: \"the problem statement\", \"where the euro figures come from\" · After Kittlaus & Fricker 2022, pp. 55–56 · Informa D&B / CRIBIS, Iberinform 2026."
 ---
 
 # Portuguese small businesses act as their clients' unpaid bank: paid {{days_late}} days late, and {{never_charge_share}} never charge interest.
@@ -1654,4 +1654,38 @@ Second, separate average annual cost from peak monthly support workload on the 3
 At the Dec 2029 peak of {{target_y3}} customers, the base case needs {{support_peak_hours}} hours ({{support_peak_raw_fte}} raw FTE), rounded up to {{support_fte_y3_end}} funded FTE ({{support_peak_cost_eur_k}}/month, or {{support_peak_annual_runrate_eur_k}}/year run-rate)—well inside the {{support_peak_allowance_eur_k}}/month allowance, so 2029 excess support is {{support_excess_y3_eur_k}} and 2029 net cash flow stays {{net_y3_eur_k}} (3-year cumulative cash {{net_total_eur_k}}). Only low-volume ramp months incur excess above the {{support_allowance_share}} allowance ({{support_excess_y1_eur_k}} in 2027 and {{support_excess_y2_eur_k}} in early 2028) while active customers are below the {{support_fte_step}}-FTE floor ({{support_fte_step_monthly_eur}}/month).
 
 Testing twice the contact frequency ({{support_high_contact_rate}}) requires {{support_high_peak_hours}} hours ({{support_high_peak_raw_fte}} raw FTE, rounded to {{support_high_peak_funded_fte}} FTE, {{support_high_peak_cost_eur_k}}/month) at peak—still inside the {{support_peak_allowance_eur_k}}/month peak allowance, with {{support_high_excess_y3_eur}} of step-rounding excess across 2029 (and {{support_high_excess_y2_eur_k}} in 2028), moving 3-year cumulative cash from {{net_total_eur_k}} to {{high_support_net_total_eur_k}} and peak monthly deficit from {{peak_cash_eur_k}} to {{high_support_peak_cash_eur_k}} ({{high_support_peak_cash_month}}). The trigger is measurable: add {{support_fte_step}} FTE whenever monthly workload crosses funded capacity (every {{support_customers_per_step}} customers at base; {{support_boundary_customers}} holds at 2.0 FTE, {{support_boundary_customers}} plus one steps to {{support_fte_y3_end}} FTE). Only above a {{support_breakeven_contact_rate}} contact rate does ongoing support cost exceed the {{support_allowance_share}} allowance every month, triggering a product and self-service fix before further headcount.
+-->
+
+---
+class: backup
+graded: ["Executive presentation quality"]
+course: []
+footer: "Backup · Every source cited in this deck, with its address · Checked against each source in the justification document."
+---
+
+# Backup: full references, every source public and linked
+
+<div style="font-size:12px;line-height:1.3;">
+
+| Source | What it backs | Where |
+|---|---|---|
+| **INE**, *Empresas em Portugal 2024* (11 Dec 2025), p. 3 | Firm counts and turnover of the *sociedades* | `ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y` |
+| **Informa D&B**, *Estudo de Pagamentos*, 12th ed., Jun 2026, pp. 5–6, 11–13 (CRIBIS, *Payment Study 2026*) | Share paying within terms, days late, rank of 37 countries | `blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf` |
+| **Iberinform** / Crédito y Caución, 2 Jun 2026 | Firms that never charge interest; chasing delayed to protect the relationship | `iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora` |
+| **Intrum**, *European Payment Report 2026*, via DN/Lusa, 23 Apr 2026 | Share of revenue received late; firms paying suppliers late | `dn.pt/empresas/recebimentos-tardios-levam-60-das-empresas-portuguesas-a-atrasar-pagamentos-diz-estudo` |
+| **DL 62/2013** (late payment in commercial transactions); rate: Aviso 16623/2026/2 | Statutory interest and the fixed recovery fee | `diariodarepublica.pt/dr/detalhe/decreto-lei/62-2013-261160` · `files.diariodarepublica.pt/2s/2026/07/127000000/0006800068.pdf` |
+| **DL 269/98** + annex, consolidated (PGDL) | The *injunção* procedure and its required fields | `pgdlisboa.pt/leis/lei_print_articulado.php?nid=574&tabela=leis` |
+| **Lei 10/2024**, DR 1st series no. 14, 19 Jan 2024 | Third-party collection reserved to lawyers and solicitors | `files.diariodarepublica.pt/1s/2024/01/01400/0011200117.pdf` |
+| **Lei 73-A/2025** (State Budget 2026), art. 242.º | Court fee unit | `files.diariodarepublica.pt/1s/2025/12/25002/0000200271.pdf` |
+| **Portaria 21/2020**, 28 Jan 2020 | Official *injunção* form the MVP sheet follows | `diariodarepublica.pt/dr/detalhe/portaria/21-2020-128515655` |
+| **COM(2026) 710**, Commission Work Programme 2027, Annex III item 8 (Council doc. 15343/26 ADD 1) | EU Late Payment Regulation listed for withdrawal | `data.consilium.europa.eu/doc/document/ST-15343-2026-ADD-1/en/pdf` |
+
+</div>
+
+<style>
+td, th { padding-top: 4px; padding-bottom: 4px; }
+</style>
+
+<!--
+Use if asked where a figure or a legal claim comes from. Every primary source the deck cites is here, with the page and the web address, so the deck stands on its own. The justification document quotes each passage and gives the full calculation behind every estimate. Course books are cited in each slide's footer and listed in the justification document.
 -->
