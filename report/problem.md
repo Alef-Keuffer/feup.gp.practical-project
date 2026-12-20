@@ -24,7 +24,7 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 | {{late_revenue_share}} of revenue received late | Backup | Intrum, *European Payment Report 2026*, via [DN/Lusa](https://www.dn.pt/empresas/recebimentos-tardios-levam-60-das-empresas-portuguesas-a-atrasar-pagamentos-diz-estudo) |
 | {{statutory_rate}} statutory interest rate for commercial transactions (DL 62/2013), 2H 2026 | Backup | [Aviso 16623/2026/2, *Diário da República*](https://files.diariodarepublica.pt/2s/2026/07/127000000/0006800068.pdf) |
 | {{days_late}} days late on average | Backup | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 5–6 |
-| {{turnover_eur_bn}} turnover of the {{sociedades}} non-financial *sociedades* (€551,751 M), 2024 | Backup | [INE, *Empresas em Portugal 2024*](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
+| {{turnover_eur_bn}} turnover of the {{sociedades}} non-financial *sociedades*, 2024 | Backup | [INE, *Empresas em Portugal 2024*](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
 | ≈ {{late_cash_eur_bn}} received late a year; ≈ {{late_interest_eur_m}} of statutory interest a year; {{ever_charge_share}} | Slide, backup | Estimates, calculated below |
 
 The slide's "(Informa D&B / CRIBIS 2026)" is Informa D&B's study above. Its international comparison gives its source as "CRIBIS, Payment Study 2026", with data for December 2025 ([Informa D&B, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 11–13).

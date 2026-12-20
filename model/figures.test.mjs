@@ -1467,3 +1467,10 @@ test('Year 1 capacity in person-weeks', pinned({
   later_person_weeks: '51',
   discovery_person_weeks: '4',
 }))
+
+// Review of #219–#236: the 2027 quarterly ramps the funnel backups typed by hand.
+test('the 2027 quarterly ramps of active accounting firms', pinned({
+  firms_quarterly_y1: '0/10/20/20',
+  active_firms_quarterly_y1: '0/10/20/20',
+}))
+
