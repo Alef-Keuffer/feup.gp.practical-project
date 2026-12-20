@@ -371,7 +371,7 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
   <div class="cap" style="grid-column: 3 / 5; grid-row: 8">~{{capacity_next}}</div>
   <div class="cap" style="grid-column: 5; grid-row: 8">~{{capacity_later}}</div>
 
-  <div class="legend" style="grid-column: 5; grid-row: 5 / 7"><span class="tag g1">G1 Value</span><span class="tag g2">G2 Adoption</span><span class="tag g3">G3 Prevention</span><span class="legend-note">Dashed: experiment<br>⟶ phased<br>Under the line: metric, target</span></div>
+  <div class="legend" style="grid-column: 5; grid-row: 5 / 7"><span class="tag g1">Recovery · G1</span><span class="tag g2">Distribution · G2</span><span class="tag g3">Prevention · G3</span><span class="legend-note">Dashed: experiment<br>⟶ phased<br>Under the line: metric, target</span></div>
 </div>
 
 <!--
