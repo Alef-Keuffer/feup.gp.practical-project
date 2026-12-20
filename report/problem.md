@@ -16,16 +16,16 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 
 | Number | Where | Source |
 |---|---|---|
-| 20.2% of Portuguese firms pay within terms | Slide | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 5–6 |
+| {{on_time_share}} of Portuguese firms pay within terms | Slide | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 5–6 |
 | Second-to-last of 37 countries (only Bulgaria is worse) | Slide | [Informa D&B blog, Jul 2026](https://blog.informadb.pt/2026/07/empresas-portuguesas-estao-entre-as-que-mais-se-atrasam-nos-pagamentos-em-todo-o-mundo/) |
 | {{never_charge_share}} of firms never charge late-payment interest | Slide, backup | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
 | Two in three firms delay chasing to protect the relationship | Slide | [Iberinform, Jun 2026](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
 | 60% of firms pay their own suppliers late because they are paid late | Slide | Intrum, *European Payment Report 2026*, via [DN/Lusa](https://www.dn.pt/empresas/recebimentos-tardios-levam-60-das-empresas-portuguesas-a-atrasar-pagamentos-diz-estudo) |
-| 10.27% of revenue received late | Backup | Intrum, *European Payment Report 2026*, via [DN/Lusa](https://www.dn.pt/empresas/recebimentos-tardios-levam-60-das-empresas-portuguesas-a-atrasar-pagamentos-diz-estudo) |
-| 10.40% statutory interest rate for commercial transactions (DL 62/2013), 2H 2026 | Backup | [Aviso 16623/2026/2, *Diário da República*](https://files.diariodarepublica.pt/2s/2026/07/127000000/0006800068.pdf) |
-| 23 days late on average | Backup | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 5–6 |
-| €551.8 bn turnover of the 532,174 non-financial *sociedades* (€551,751 M), 2024 | Backup | [INE, *Empresas em Portugal 2024*](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
-| ≈ €57 bn received late a year; ≈ €370 M of statutory interest a year; {{ever_charge_share}} | Slide, backup | Estimates, calculated below |
+| {{late_revenue_share}} of revenue received late | Backup | Intrum, *European Payment Report 2026*, via [DN/Lusa](https://www.dn.pt/empresas/recebimentos-tardios-levam-60-das-empresas-portuguesas-a-atrasar-pagamentos-diz-estudo) |
+| {{statutory_rate}} statutory interest rate for commercial transactions (DL 62/2013), 2H 2026 | Backup | [Aviso 16623/2026/2, *Diário da República*](https://files.diariodarepublica.pt/2s/2026/07/127000000/0006800068.pdf) |
+| {{days_late}} days late on average | Backup | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 5–6 |
+| {{turnover_eur_bn}} turnover of the {{sociedades}} non-financial *sociedades* (€551,751 M), 2024 | Backup | [INE, *Empresas em Portugal 2024*](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y), p. 3 |
+| ≈ {{late_cash_eur_bn}} received late a year; ≈ {{late_interest_eur_m}} of statutory interest a year; {{ever_charge_share}} | Slide, backup | Estimates, calculated below |
 
 The slide's "(Informa D&B / CRIBIS 2026)" is Informa D&B's study above. Its international comparison gives its source as "CRIBIS, Payment Study 2026", with data for December 2025 ([Informa D&B, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 11–13).
 
@@ -33,12 +33,12 @@ The slide's "(Informa D&B / CRIBIS 2026)" is Informa D&B's study above. Its inte
 
 The euro figures on the slide are estimates, calculated from the numbers above:
 
-- **Cash received late:** €551.8 bn × 10.27% ≈ €56.7 bn, rounded to **≈ €57 bn a year**.
-- **Statutory interest owed:** €57 bn × 10.40% × 23/365 ≈ €0.37 bn, so **≈ €370 M a year**. This is an upper bound. It mixes sources (INE's turnover, Intrum's share received late, Informa D&B's average days late), and it applies the commercial rate to all late revenue.
+- **Cash received late:** {{turnover_eur_bn}} × {{late_revenue_share}} ≈ {{late_cash_eur_bn_1dp}}, rounded to **≈ {{late_cash_eur_bn}} a year**.
+- **Statutory interest owed:** {{late_cash_eur_bn}} × {{statutory_rate}} × {{days_late}}/365 ≈ {{late_interest_eur_bn}}, so **≈ {{late_interest_eur_m}} a year**. This is an upper bound. It mixes sources (INE's turnover, Intrum's share received late, Informa D&B's average days late), and it applies the commercial rate to all late revenue.
 - **Firms that ever charge interest:** 100% − {{never_charge_share}} = **{{ever_charge_share}}**.
 
 ## Caveats
 
-- The Intrum figures (10.27% and 60%) come from DN/Lusa's report of the *European Payment Report 2026*; the original report was not checked.
-- The Iberinform article quotes a statutory rate of 8.87%, which doesn't match the *Diário da República*. The estimate uses the *Diário da República*'s 10.40%.
+- The Intrum figures ({{late_revenue_share}} and 60%) come from DN/Lusa's report of the *European Payment Report 2026*; the original report was not checked.
+- The Iberinform article quotes a statutory rate of 8.87%, which doesn't match the *Diário da República*. The estimate uses the *Diário da República*'s {{statutory_rate}}.
 - No source shows that charging interest changes how clients pay.
