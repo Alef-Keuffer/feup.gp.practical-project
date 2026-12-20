@@ -1701,16 +1701,16 @@ footer: "Backup · Every source cited in this deck, with its address · Checked 
 
 | Source | What it backs | Where |
 |---|---|---|
-| **INE**, *Empresas em Portugal 2024* (11 Dec 2025), p. 3 | Firm counts and turnover of the *sociedades* | `ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y` |
-| **Informa D&B**, *Estudo de Pagamentos*, 12th ed., Jun 2026, pp. 5–6, 11–13 (CRIBIS, *Payment Study 2026*) | Share paying within terms, days late, rank of 37 countries | `blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf` |
-| **Iberinform** / Crédito y Caución, 2 Jun 2026 | Firms that never charge interest; chasing delayed to protect the relationship | `iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora` |
-| **Intrum**, *European Payment Report 2026*, via DN/Lusa, 23 Apr 2026 | Share of revenue received late; firms paying suppliers late | `dn.pt/empresas/recebimentos-tardios-levam-60-das-empresas-portuguesas-a-atrasar-pagamentos-diz-estudo` |
-| **DL 62/2013** (late payment in commercial transactions); rate: Aviso 16623/2026/2 | Statutory interest and the fixed recovery fee | `diariodarepublica.pt/dr/detalhe/decreto-lei/62-2013-261160` · `files.diariodarepublica.pt/2s/2026/07/127000000/0006800068.pdf` |
-| **DL 269/98** + annex, consolidated (PGDL) | The *injunção* procedure and its required fields | `pgdlisboa.pt/leis/lei_print_articulado.php?nid=574&tabela=leis` |
-| **Lei 10/2024**, DR 1st series no. 14, 19 Jan 2024 | Third-party collection reserved to lawyers and solicitors | `files.diariodarepublica.pt/1s/2024/01/01400/0011200117.pdf` |
-| **Lei 73-A/2025** (State Budget 2026), art. 242.º | Court fee unit | `files.diariodarepublica.pt/1s/2025/12/25002/0000200271.pdf` |
-| **Portaria 21/2020**, 28 Jan 2020 | Official *injunção* form the MVP sheet follows | `diariodarepublica.pt/dr/detalhe/portaria/21-2020-128515655` |
-| **COM(2026) 710**, Commission Work Programme 2027, Annex III item 8 (Council doc. 15343/26 ADD 1) | EU Late Payment Regulation listed for withdrawal | `data.consilium.europa.eu/doc/document/ST-15343-2026-ADD-1/en/pdf` |
+| **INE**, *Empresas em Portugal 2024* (11 Dec 2025), p. 3 | Firm counts and turnover of the *sociedades* | [`ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y`](https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=765497748&att_display=n&att_download=y) |
+| **Informa D&B**, *Estudo de Pagamentos*, 12th ed., Jun 2026, pp. 5–6, 11–13 (CRIBIS, *Payment Study 2026*) | Share paying within terms, days late, rank of 37 countries | [`blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf`](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf) |
+| **Iberinform** / Crédito y Caución, 2 Jun 2026 | Firms that never charge interest; chasing delayed to protect the relationship | [`iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora`](https://www.iberinform.pt/noticias/detalle/72-das-empresas-nunca-aplicam-juros-de-mora) |
+| **Intrum**, *European Payment Report 2026*, via DN/Lusa, 23 Apr 2026 | Share of revenue received late; firms paying suppliers late | [`dn.pt/empresas/recebimentos-tardios-levam-60-das-empresas-portuguesas-a-atrasar-pagamentos-diz-estudo`](https://www.dn.pt/empresas/recebimentos-tardios-levam-60-das-empresas-portuguesas-a-atrasar-pagamentos-diz-estudo) |
+| **DL 62/2013** (late payment in commercial transactions); rate: Aviso 16623/2026/2 | Statutory interest and the fixed recovery fee | [`diariodarepublica.pt/dr/detalhe/decreto-lei/62-2013-261160`](https://diariodarepublica.pt/dr/detalhe/decreto-lei/62-2013-261160) · [`files.diariodarepublica.pt/2s/2026/07/127000000/0006800068.pdf`](https://files.diariodarepublica.pt/2s/2026/07/127000000/0006800068.pdf) |
+| **DL 269/98** + annex, consolidated (PGDL) | The *injunção* procedure and its required fields | [`pgdlisboa.pt/leis/lei_print_articulado.php?nid=574&tabela=leis`](https://www.pgdlisboa.pt/leis/lei_print_articulado.php?nid=574&tabela=leis) |
+| **Lei 10/2024**, DR 1st series no. 14, 19 Jan 2024 | Third-party collection reserved to lawyers and solicitors | [`files.diariodarepublica.pt/1s/2024/01/01400/0011200117.pdf`](https://files.diariodarepublica.pt/1s/2024/01/01400/0011200117.pdf) |
+| **Lei 73-A/2025** (State Budget 2026), art. 242.º | Court fee unit | [`files.diariodarepublica.pt/1s/2025/12/25002/0000200271.pdf`](https://files.diariodarepublica.pt/1s/2025/12/25002/0000200271.pdf) |
+| **Portaria 21/2020**, 28 Jan 2020 | Official *injunção* form the MVP sheet follows | [`diariodarepublica.pt/dr/detalhe/portaria/21-2020-128515655`](https://diariodarepublica.pt/dr/detalhe/portaria/21-2020-128515655) |
+| **COM(2026) 710**, Commission Work Programme 2027, Annex III item 8 (Council doc. 15343/26 ADD 1) | EU Late Payment Regulation listed for withdrawal | [`data.consilium.europa.eu/doc/document/ST-15343-2026-ADD-1/en/pdf`](https://data.consilium.europa.eu/doc/document/ST-15343-2026-ADD-1/en/pdf) |
 
 </div>
 
