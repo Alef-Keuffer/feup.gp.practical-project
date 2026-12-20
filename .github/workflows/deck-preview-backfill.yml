@@ -81,7 +81,7 @@ jobs:
               fi
               # Keep this list in step with deck-check.yml.
               files=$(gh pr diff "$pr" --repo "$GITHUB_REPOSITORY" --name-only)
-              if ! grep -qE '^(slides/|model/|mvp/|package\.json$|package-lock\.json$|\.github/workflows/|\.github/scripts/)' <<< "$files"; then
+              if ! grep -qE '^(slides/|model/|mvp/|report/|package\.json$|package-lock\.json$|\.github/workflows/|\.github/scripts/)' <<< "$files"; then
                 echo "Skipping #${pr}: it does not change the deck."
                 continue
               fi
@@ -145,6 +145,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node .github/scripts/setup-chromium.mjs
+      - run: .github/scripts/setup-report.sh
       # This runs the pull request's copy of the script. That adds little: the build already runs its code (npm ci, slidev) with a read-only token.
       # Older PRs still require the base argument. Portable builds ignore it.
       - env:

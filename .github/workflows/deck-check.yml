@@ -27,7 +27,7 @@ jobs:
         run: |
           # Skip only for a nonempty diff with no site changes. Errors fall through to the full check.
           # Keep these paths in step with deck-preview-backfill.yml.
-          if git diff --quiet --no-renames "$BASE" HEAD -- slides/ model/ mvp/ package.json package-lock.json .github/workflows/ .github/scripts/ &&
+          if git diff --quiet --no-renames "$BASE" HEAD -- slides/ model/ mvp/ report/ package.json package-lock.json .github/workflows/ .github/scripts/ &&
              files=$(git diff --name-only "$BASE" HEAD) && [[ -n "$files" ]]; then
             echo "No site changes."
             echo "skip=true" >> "$GITHUB_OUTPUT"

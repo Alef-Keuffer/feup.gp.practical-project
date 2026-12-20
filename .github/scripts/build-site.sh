@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Build the whole site into _site: the deck, deck.pdf, deck-notes.pdf, deck-handout.pdf and mvp/.
+# Build the whole site into _site: the deck, deck.pdf, deck-notes.pdf, deck-handout.pdf, justification.pdf and mvp/.
 # Relative assets let the same files run at the production URL and under pr-preview/pr-<number>/.
-# Run it from the repository root after `npm ci` and `node .github/scripts/setup-chromium.mjs`.
+# Run it from the repository root after `npm ci`, `node .github/scripts/setup-chromium.mjs` and `.github/scripts/setup-report.sh`.
 set -euo pipefail
 
 # A bare wait loses failures. Reap every job even if a sibling fails.
@@ -37,10 +37,21 @@ mvp_pid=$!
 ) &
 deck_pid=$!
 
-wait_all "$mvp_pid" "$deck_pid"
+# Not straight into _site: slidev build empties it while this job runs.
+report_dir=$(mktemp -d)
+(
+  echo "Building justification"
+  pandoc -d report/pandoc.yaml -o "$report_dir/justification.pdf"
+  echo "Built justification"
+) &
+report_pid=$!
+
+wait_all "$mvp_pid" "$deck_pid" "$report_pid"
 mkdir -p _site/mvp
 cp -R mvp/dist/. _site/mvp/
-for file in index.html mvp/index.html deck.pdf deck-notes.pdf deck-handout.pdf; do
+cp "$report_dir/justification.pdf" _site/
+rm -rf "$report_dir"
+for file in index.html mvp/index.html deck.pdf deck-notes.pdf deck-handout.pdf justification.pdf; do
   if [[ ! -s "_site/$file" ]]; then
     echo "Missing or empty site file: $file" >&2
     exit 1
