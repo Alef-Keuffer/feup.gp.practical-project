@@ -1724,22 +1724,22 @@ Use if asked where a figure or a legal claim comes from. Every primary source th
 class: backup positioning
 graded: ["Capacity plan"]
 course: []
-footer: "Backup · Team: course assignment · Working weeks, buffer and the Now/Next/Later split: team estimates · Initiatives: the Roadmap."
+footer: "Backup · Team: course assignment · Working weeks, buffer, the Now/Next/Later split and initiative sizes: team estimates · Initiatives: the Roadmap."
 ---
 
 # Backup: the team has {{net_person_weeks}} person-weeks to plan, and Now is staffed first
 
-| Capacity, 2027 | Person-weeks | What it covers |
-|---|---|---|
-| **Gross:** {{team_size}} FTE × {{working_weeks}} working weeks | {{gross_person_weeks}} | The assigned team, after leave and public holidays |
-| **Buffer, {{capacity_buffer}}** | −{{buffer_person_weeks}} | Bugs, support and unplanned work, held back first |
-| **Net, to plan** | **{{net_person_weeks}}** | Split ~{{capacity_now}} / ~{{capacity_next}} / ~{{capacity_later}} |
-| **Now (Q1), staffed first** | **{{now_person_weeks}}** | Discovery ({{discovery_person_weeks}}: PM + {{discovery_engineers}} engineer × {{discovery_weeks}} weeks); reminders + {{statutory_rate}} + {{late_fee_eur}}; court claim Ph. 1 |
-| **Next (Q2–Q3)** | **{{next_person_weeks}}** | SAF-T PT import; risk check Ph. 1; AI-adapted reminders A/B test; accountant partner portal |
-| **Later (Q4+)** | **{{later_person_weeks}}** | Court claim Ph. 2; risk check Ph. 2 |
+| Capacity, 2027 | Available | Sized | What it covers, sized in person-weeks |
+|---|---|---|---|
+| **Gross:** {{team_size}} FTE × {{working_weeks}} working weeks | {{gross_person_weeks}} | | The assigned team, after leave and public holidays |
+| **Buffer, {{capacity_buffer}}** | −{{buffer_person_weeks}} | | Bugs, support and unplanned work, held back first |
+| **Net, to plan** | **{{net_person_weeks}}** | | Split ~{{capacity_now}} / ~{{capacity_next}} / ~{{capacity_later}} |
+| **Now (Q1), staffed first** | **{{now_person_weeks}}** | **{{now_sized_person_weeks}}** | Discovery {{discovery_person_weeks}} (PM + {{discovery_engineers}} engineer × {{discovery_weeks}} weeks); reminders + {{statutory_rate}} + {{late_fee_eur}} {{size_reminders_person_weeks}}; court claim Ph. 1 {{size_court_claim_1_person_weeks}} |
+| **Next (Q2–Q3)** | **{{next_person_weeks}}** | **{{next_sized_person_weeks}}** | SAF-T PT import {{size_saft_import_person_weeks}}; risk check Ph. 1 {{size_risk_check_1_person_weeks}}; AI-adapted reminders A/B test {{size_ab_test_person_weeks}}; accountant partner portal {{size_accountant_portal_person_weeks}} |
+| **Later (Q4+)** | **{{later_person_weeks}}** | **{{later_sized_person_weeks}}** | Court claim Ph. 2 {{size_court_claim_2_person_weeks}}; risk check Ph. 2 {{size_risk_check_2_person_weeks}} |
 
-The initiatives are not sized one by one yet: each horizon's person-weeks are the budget its initiatives must fit.
+Sizes are team estimates for all roles, refined at each quarterly review. Each horizon's sized work fits its share, and what is left over joins the buffer.
 
 <!--
-Use if asked whether the roadmap fits the team. The {{team_size}} people give {{working_weeks}} working weeks each, {{gross_person_weeks}} person-weeks in all. We hold back {{capacity_buffer}}, {{buffer_person_weeks}} person-weeks, for bugs, support and unplanned work before we plan anything, which leaves {{net_person_weeks}}. Now is staffed first with {{now_person_weeks}}, including the {{discovery_person_weeks}} person-weeks of Q1 discovery; Next gets {{next_person_weeks}} and Later the balance, {{later_person_weeks}}. The initiatives are not yet sized one by one, so these figures are the budget each horizon must fit, not a sum of estimates.
+Use if asked whether the roadmap fits the team. The {{team_size}} people give {{working_weeks}} working weeks each, {{gross_person_weeks}} person-weeks in all. We hold back {{capacity_buffer}}, {{buffer_person_weeks}} person-weeks, for bugs, support and unplanned work before we plan anything, which leaves {{net_person_weeks}}. Now is staffed first: its {{now_person_weeks}} person-weeks cover {{now_sized_person_weeks}} of sized work, including the {{discovery_person_weeks}} person-weeks of Q1 discovery. Next has {{next_person_weeks}} for {{next_sized_person_weeks}}, and Later the balance, {{later_person_weeks}}, for {{later_sized_person_weeks}}. The sizes are the team's estimates, so we check them again at every quarterly review.
 -->

@@ -88,6 +88,13 @@ const grossPersonWeeks = sum(roles.map((role) => role.count)) * inputs.workingWe
 const netPersonWeeks = Math.round(grossPersonWeeks * (1 - inputs.capacityBuffer))
 const nowPersonWeeks = Math.round(netPersonWeeks * inputs.capacityNow)
 const nextPersonWeeks = Math.round(netPersonWeeks * inputs.capacityNext)
+const discoveryPersonWeeks = (1 + inputs.discoveryEngineers) * inputs.discoveryWeeks
+const sized = inputs.initiativePersonWeeks
+const sizedPersonWeeks = {
+  now: discoveryPersonWeeks + sum(Object.values(sized.now)),
+  next: sum(Object.values(sized.next)),
+  later: sum(Object.values(sized.later)),
+}
 const teamUsd = sum(roles.map((role) => role.count * role.usd))
 // The plan rounds to €10k: $300k × 0.93 = €279k, taken as €280k.
 const teamEur = roundTo(teamUsd * inputs.eurPerUsd, 1e4)
@@ -1411,7 +1418,18 @@ export const figures = {
   now_person_weeks: plain(nowPersonWeeks),
   next_person_weeks: plain(nextPersonWeeks),
   later_person_weeks: plain(netPersonWeeks - nowPersonWeeks - nextPersonWeeks),
-  discovery_person_weeks: plain((1 + inputs.discoveryEngineers) * inputs.discoveryWeeks),
+  discovery_person_weeks: plain(discoveryPersonWeeks),
+  size_reminders_person_weeks: plain(sized.now.reminders),
+  size_court_claim_1_person_weeks: plain(sized.now.courtClaim1),
+  size_saft_import_person_weeks: plain(sized.next.saftImport),
+  size_risk_check_1_person_weeks: plain(sized.next.riskCheck1),
+  size_ab_test_person_weeks: plain(sized.next.abTest),
+  size_accountant_portal_person_weeks: plain(sized.next.accountantPortal),
+  size_court_claim_2_person_weeks: plain(sized.later.courtClaim2),
+  size_risk_check_2_person_weeks: plain(sized.later.riskCheck2),
+  now_sized_person_weeks: plain(sizedPersonWeeks.now),
+  next_sized_person_weeks: plain(sizedPersonWeeks.next),
+  later_sized_person_weeks: plain(sizedPersonWeeks.later),
   eur_per_usd: plain(inputs.eurPerUsd),
   cloud_eur_k: eurK(inputs.year1.cloud),
   legal_specialist_eur_k: eurK(inputs.year1.legalSpecialist),

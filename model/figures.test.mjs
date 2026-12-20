@@ -1474,3 +1474,19 @@ test('the 2027 quarterly ramps of active accounting firms', pinned({
   active_firms_quarterly_y1: '0/10/20/20',
 }))
 
+// #236: each initiative sized in person-weeks (team estimates), summed per horizon against the net capacity above.
+// Now: discovery 4 + reminders 50 + court claim Ph. 1 30 = 84 of 88. Next: SAF-T 40 + risk check Ph. 1 30 +
+// A/B test 15 + accountant portal 25 = 110 of 113. Later: court claim Ph. 2 20 + risk check Ph. 2 25 = 45 of 51.
+test('sized initiatives fit each horizon of the Year 1 capacity', pinned({
+  size_reminders_person_weeks: '50',
+  size_court_claim_1_person_weeks: '30',
+  size_saft_import_person_weeks: '40',
+  size_risk_check_1_person_weeks: '30',
+  size_ab_test_person_weeks: '15',
+  size_accountant_portal_person_weeks: '25',
+  size_court_claim_2_person_weeks: '20',
+  size_risk_check_2_person_weeks: '25',
+  now_sized_person_weeks: '84',
+  next_sized_person_weeks: '110',
+  later_sized_person_weeks: '45',
+}))

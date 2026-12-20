@@ -15,6 +15,12 @@ export const inputs = {
   workingWeeks: 45,
   // Share of capacity held back for bugs, support and unplanned work before the Now/Next/Later split. Team estimate.
   capacityBuffer: 0.2,
+  // Year 1 initiatives sized in person-weeks, all roles, by horizon. Team estimates, to refine at each quarterly review.
+  initiativePersonWeeks: {
+    now: { reminders: 50, courtClaim1: 30 }, // plus Q1 discovery, derived from discoveryEngineers × discoveryWeeks
+    next: { saftImport: 40, riskCheck1: 30, abTest: 15, accountantPortal: 25 },
+    later: { courtClaim2: 20, riskCheck2: 25 },
+  },
   // Year-1 team: people and average cost a year, $. Course assignment (docs/assignment.md, "Annual budget").
   team: {
     productManager: { count: 1, usd: 45000 },
