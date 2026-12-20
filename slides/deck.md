@@ -11,7 +11,7 @@ fonts:
 class: problem
 graded: ["Problem / Opportunity"]
 course: ["Personas, segments and benchmark"]
-footer: "* Estimate · Backups: \"the problem statement\", \"where the euro figures come from\" · After Kittlaus & Fricker 2022, pp. 55–56 · Informa D&B / CRIBIS, Iberinform 2026."
+footer: "* Estimate · Backups: \"the problem is credit given blind, remedies left unused\", \"the euro figures are upper-bound estimates\" · After Kittlaus & Fricker 2022, pp. 55–56 · Informa D&B / CRIBIS, Iberinform 2026."
 ---
 
 # Portuguese small businesses act as their clients' unpaid bank: paid {{days_late}} days late, and {{never_charge_share}} never charge interest.
@@ -47,7 +47,7 @@ Who: small businesses, sole traders and small sociedades, that sell to other bus
 
 The problem has two sides: credit given blind before the deal, and the legal remedies left unused after the due date. That is why the product has a part before the deal and a part after the due date.
 
-The impact goes further than the three figures: about {{late_cash_eur_bn}} of cash arrives late each year, so 60% of firms then pay their own suppliers late, and two in three firms delay chasing to protect the relationship. Each row in full is on the backup "the problem statement".
+The impact goes further than the three figures: about {{late_cash_eur_bn}} of cash arrives late each year, so 60% of firms then pay their own suppliers late, and two in three firms delay chasing to protect the relationship. Each row in full is on the backup "the problem is credit given blind, remedies left unused".
 
 The euro figures are estimates, marked with an asterisk. If asked, go to the backup slide. Both {{late_interest_eur_m}} and {{late_cash_eur_bn}} include large companies, so read them as an upper bound for small businesses, not as our market (TAM).
 
@@ -83,14 +83,14 @@ Before the deal and after the due date match the two sides of the problem on the
 
 The last line is an ambition, not a target: it has no number and no date. If asked why, go to the backup slide "Portugal paying on time is an ambition, not a target".
 
-If asked why now: no regulatory fix is coming. In November 2026 the European Commission listed its proposed Late Payment Regulation, which would have capped payment terms, for withdrawal (Commission Work Programme 2027, Annex III). So small firms must protect themselves. And AI makes tailored reminders and court-claim preparation nearly free. Lei 10/2024 is not a reason why now: it opened third-party collection rather than restricting it. If asked whether the product is legal, go to the backup "Backup: is this legal?".
+If asked why now: no regulatory fix is coming. In November 2026 the European Commission listed its proposed Late Payment Regulation, which would have capped payment terms, for withdrawal (Commission Work Programme 2027, Annex III). So small firms must protect themselves. And AI makes tailored reminders and court-claim preparation nearly free. Lei 10/2024 is not a reason why now: it opened third-party collection rather than restricting it. If asked whether the product is legal, go to the backup "it is legal: the customer chases its own invoices, and we are software".
 -->
 
 ---
 class: positioning persona
 graded: ["Product Positioning"]
 course: ["Personas, segments and benchmark"]
-footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 and 11 · One persona at a time: Cagan 2017, p. 133 · Frustrations: Iberinform 2026 · Backups: \"why change how Ana works?\", \"why accountants refer without commission\"."
+footer: "Audience and persona after Melegati & Neves 2026, Lecture 6, slides 8 and 11 · One persona at a time: Cagan 2017, p. 133 · Frustrations: Iberinform 2026 · Backups: \"we compete first with Ana's spreadsheet\", \"accountants refer for free if it gets them paid on time (unverified)\"."
 ---
 
 # Our 2027 beachhead: Ana runs a small B2B services firm, uses the product and pays for it.
@@ -130,9 +130,9 @@ Course content: Personas, segments and benchmark.
 
 This slide narrows the Problem slide's group, small businesses that sell to other businesses on payment terms, to one persona. Ana is the 2027 beachhead, not the whole market. In 2027 we sell to small B2B service sociedades of about 2 to 10 people in Porto: IT, design, engineering and marketing consultancies, directly and through accountants. Ana is one instance. In 2028 and 2029 it is the same kind of firm, nationally, on the way to the Vision's every small business in Portugal.
 
-Today Ana invoices in Moloni, tracks late payments in a spreadsheet, and chases by email when she remembers; nobody in the firm works in finance. Two or three clients always pay late, she doesn't charge the interest the law grants to protect the relationship, and she doesn't know how to take an unpaid invoice to court (the injunção). If asked why she would change how she works, go to the backup "why change how Ana works?".
+Today Ana invoices in Moloni, tracks late payments in a spreadsheet, and chases by email when she remembers; nobody in the firm works in finance. Two or three clients always pay late, she doesn't charge the interest the law grants to protect the relationship, and she doesn't know how to take an unpaid invoice to court (the injunção). If asked why she would change how she works, go to the backup "we compete first with Ana's spreadsheet".
 
-Ana is both the user and the buyer: in a firm of six, the managing partner runs the invoicing and pays for the tools. The accountant is a planned channel and influencer—no agreements are signed yet. They recommend us to many firms at once, but they don't pay and don't suffer the late invoices themselves. Why they would recommend us without a referral fee is an unverified hypothesis: a client whose invoices get paid on time has the cash to pay the accountant's own fees on time, and needs less ad-hoc chasing help. There is no referral fee, so the {{price}}-euro economics don't change. Accountants are planned for {{acct_share_y1}} of 2027 gross additions alongside {{direct_share_y1}} direct sales. If asked why an accountant would refer unpaid or how we test it, go to the backup "Backup: why accountants refer without commission".
+Ana is both the user and the buyer: in a firm of six, the managing partner runs the invoicing and pays for the tools. The accountant is a planned channel and influencer—no agreements are signed yet. They recommend us to many firms at once, but they don't pay and don't suffer the late invoices themselves. Why they would recommend us without a referral fee is an unverified hypothesis: a client whose invoices get paid on time has the cash to pay the accountant's own fees on time, and needs less ad-hoc chasing help. There is no referral fee, so the {{price}}-euro economics don't change. Accountants are planned for {{acct_share_y1}} of 2027 gross additions alongside {{direct_share_y1}} direct sales. If asked why an accountant would refer unpaid or how we test it, go to the backup "accountants refer for free if it gets them paid on time (unverified)".
 
 Her frustrations come from the Problem slide's sources: {{never_charge_share}} of firms never charge late-payment interest, and two in three delay chasing to protect the relationship. The firm size, the payment terms, the invoicing tool and about 20 to 60 invoices a month are our assumptions.
 
@@ -147,7 +147,7 @@ It is a proto-persona: nobody has been observed yet. The {{discovery_owners}}-ow
 class: positioning
 graded: ["Product Positioning"]
 course: ["Personas, segments and benchmark"]
-footer: "Direct and indirect competition, key strengths, differentiators after Melegati & Neves 2026, Lecture 6, slides 14, 19 and 20 · Products, prices and what could help us compete over time: backup \"the competitive benchmark\"."
+footer: "Direct and indirect competition, key strengths, differentiators after Melegati & Neves 2026, Lecture 6, slides 14, 19 and 20 · Products, prices and what could help us compete over time: backup \"no self-service product covers the whole chain\"."
 ---
 
 # None of the products we checked covers both before the deal and after the due date for small businesses.
@@ -175,14 +175,14 @@ The differentiators are why Ana picks us: the whole chain in one place, from her
 
 What could help us compete over time is on the benchmark backup. These are hypotheses about future advantages. Be honest if asked, and give the stages from the Strategy slide. 2027 ships recovery plus a basic risk check on public data, with recovery first and the check in Q2–Q3; we read each customer's invoice history from a SAF-T import and sell directly and through accountants. Distribution inside the invoicing tools is the 2028 stage: there is no partnership signed yet, and the SAF-T import needs none. The recommended action that learns from outcome data is the 2029 stage: invoices where it was followed are at least {{prevention_reduction}} less likely to go more than {{prevention_late_days}} days late. Outcome data is thin at launch. The legal design can be copied by anyone; it is a strength only because it is already built in. The statutes behind it: Lei 10/2024 (third-party collection) and the GDPR (ADR-0001 and ADR-0002).
 
-If asked about a product we don't show, go to the benchmark backup slide: it also lists an Odoo module that calculates the interest and free injunção templates. Each covers one piece of the chain. If asked whether Moloni will copy us, go to the backup "Backup: why would invoicing platforms partner with us?". If asked why not just buy a 30-euro risk report, go to that backup slide.
+If asked about a product we don't show, go to the benchmark backup slide: it also lists an Odoo module that calculates the interest and free injunção templates. Each covers one piece of the chain. If asked whether Moloni will copy us, go to the backup "platforms would gain revenue and recovery features sooner; nothing is signed". If asked why not just buy a 30-euro risk report, go to that backup slide.
 -->
 
 ---
 class: mvp
 graded: ["MVP (demo)", "MVP prompt / AI process"]
 course: ["MVP and product-market fit thinking", "Use of AI for the MVP", "Requirements and product scope"]
-footer: "MVP: synthetic data, rules only, no language model · Sheet checked against Portaria 21/2020 · Court fee unit {{court_fee_unit_eur}}: Lei 73-A/2025, art. 242.º · Backup: \"how AI built the MVP\"."
+footer: "MVP: synthetic data, rules only, no language model · Sheet checked against Portaria 21/2020 · Court fee unit {{court_fee_unit_eur}}: Lei 73-A/2025, art. 242.º · Backup: \"AI built the MVP from one prompt; we fixed its legal gaps by hand\"."
 ---
 
 # The MVP runs the whole flow today: risk check, overdue invoice, reminder and court-claim sheet.
@@ -222,13 +222,13 @@ Four product risks (Cagan 2017, ch. 45; Melegati & Neves 2026, Lecture 8, slide 
 - Value (tested in Q1 discovery and the Porto pilot — synthetic data cannot prove it): the MVP is the stimulus for observing {{discovery_owners}} eligible Porto owners making one real overdue-invoice reminder decision each (pass: at least {{discovery_interest_sends}} sends with interest, or {{discovery_total_sends}} total sends to prioritize relationship-friendly reminders), followed by {{price_eur}}/month willingness-to-pay offers to at least {{pilot_min_offers}} eligible firms and the Q4 2027 value gate.
 - Viability (guardrails built in; sign-off planned before launch): legal boundaries are encoded in the MVP — customer-sent reminders and paper injunção only, never third-party collection (Lei 10/2024, ADR-0001), and recommended actions for sociedades only, facts only for sole traders (GDPR, ADR-0002; no risk level in Phase 1, ADR-0007). Planned evidence: Q1 Legal & Compliance team sign-off (including Citius reuse permission), retained legal specialist review before launch, and unit-economics validation in the Porto pilot.
 
-Where's the AI? We built the MVP with AI: the prompt that rebuilds it from scratch is in docs/mvp/final-prompt.md, and the prompts we used to get there are in docs/mvp/prompt-log.md. If asked how AI built the MVP, go to the backup slide "How AI built the MVP". The product itself runs on rules, on purpose: the risk check is a transparent rule set and the reminders are templates, so the demo is deterministic and cannot fail on a key or a connection.
+Where's the AI? We built the MVP with AI: the prompt that rebuilds it from scratch is in docs/mvp/final-prompt.md, and the prompts we used to get there are in docs/mvp/prompt-log.md. If asked how AI built the MVP, go to the backup slide "AI built the MVP from one prompt; we fixed its legal gaps by hand". The product itself runs on rules, on purpose: the risk check is a transparent rule set and the reminders are templates, so the demo is deterministic and cannot fail on a key or a connection.
 
 AI-adapted reminders are in Next on the roadmap, with an A/B test against these templates. The templates give us the baseline; the test tells us whether AI reminders get invoices paid sooner before we pay for them.
 
 We checked the injunção sheet against the official form in Portaria 21/2020: it follows the form field by field, but it is not the form itself, so the customer copies it onto the official form and files on paper. The court fee uses a unit of {{court_fee_unit_euros}}, which the 2026 State Budget law, article 242, keeps at its 2025 value.
 
-The riskiest assumption the MVP tests: small firms will actually send a reminder on a real overdue invoice and charge the interest they are owed. The demo shows they can, not that they will. Continue, change or stop: in Q1 discovery, at least {{discovery_interest_sends}} of {{discovery_owners}} owners sending with interest means we build recovery, at least {{discovery_total_sends}} of {{discovery_owners}} total sends means we change to relationship-friendly reminders, and fewer means we test prevention before pivoting. At Gate 1 in Q4 2027 we need at least {{gate_customers}} paying customers and either {{gate_charging_share}} charging interest or invoices paid {{gate_speed_improvement}} sooner, or we stop (backup slide "Q1 discovery protocol and Q4 2027 gate rules").
+The riskiest assumption the MVP tests: small firms will actually send a reminder on a real overdue invoice and charge the interest they are owed. The demo shows they can, not that they will. Continue, change or stop: in Q1 discovery, at least {{discovery_interest_sends}} of {{discovery_owners}} owners sending with interest means we build recovery, at least {{discovery_total_sends}} of {{discovery_owners}} total sends means we change to relationship-friendly reminders, and fewer means we test prevention before pivoting. At Gate 1 in Q4 2027 we need at least {{gate_customers}} paying customers and either {{gate_charging_share}} charging interest or invoices paid {{gate_speed_improvement}} sooner, or we stop (backup slide "Q1 tests owners first; Q4 2027 needs ≥ {{gate_customers}} paying").
 
 In the course's terms, this is a minimum viable product: the smallest usable version that tests our riskiest assumption on real customer behaviour, not the fewest features we could ship (Melegati & Neves 2026, Lecture 4, slide 33; Ries 2011, ch. 6). We use it in the build-measure-learn loop until we reach product-market fit (Melegati & Neves 2026, Lecture 7, slide 22): build the MVP, measure what real owners do with it, learn whether to continue, change or stop. The two gates are our product-market fit evidence. Gate 1 in Q4 2027 asks whether owners pay and get value: at least {{gate_customers}} paying customers, and either {{gate_charging_share}} charging interest or invoices paid {{gate_speed_improvement}} sooner. Gate 2 in Q4 2028 asks whether the fit holds at scale: at least {{gate_y2_customers}} paying customers, a CAC of at most {{gate_y2_max_cac_eur}}, churn of at most {{gate_y2_max_churn}} and at least {{gate_y2_partner_share}} of new customers from partners. Each gate is a pivot-or-persevere decision (Ries 2011, ch. 8).
 
@@ -241,7 +241,7 @@ In the course's terms (Melegati & Neves 2026, Lecture 8, slides 12–15 and 18�
 class: market
 graded: ["Product Investment Case · Market Opportunity"]
 course: ["Personas, segments and benchmark"]
-footer: "INE 2024: Empresas em Portugal, p. 3; tables 0014061, 0014064 · {{late_fee_eur}} per late invoice: DL 62/2013, art. 7.º · Price: a hypothesis (ADR-0005) · Backups: \"how we sized TAM and SAM\", \"how we charge\"."
+footer: "INE 2024: Empresas em Portugal, p. 3; tables 0014061, 0014064 · {{late_fee_eur}} per late invoice: DL 62/2013, art. 7.º · Price: a hypothesis (ADR-0005) · Backups: \"TAM is SMEs outside consumer sectors; SAM, their sociedades\", \"we charge one {{price_eur}} monthly subscription, never a success fee\"."
 ---
 
 # A {{sam_eur_m}} serviceable market in Portugal; at {{price_eur}}/month, {{fees_per_year}} collected {{late_fee_eur}} fees cover a year.
@@ -264,9 +264,9 @@ footer: "INE 2024: Empresas em Portugal, p. 3; tables 0014061, 0014064 · {{late
 <!--
 Course content: Personas, segments and benchmark.
 
-Read the headline, then the bars from top to bottom. They are drawn at true scale, each from the model: the TAM; the SAM, {{sam_bar_pct}} of its length; and the SOM, our 2029 target, a sliver at {{som_bar_pct}}. Then the equation on the right: a year of the subscription, {{price_year_eur}}, is about {{fees_per_year}} statutory {{late_fee_eur}} late-payment fees, if clients pay them. How we charge in full is on the backup "how we charge".
+Read the headline, then the bars from top to bottom. They are drawn at true scale, each from the model: the TAM; the SAM, {{sam_bar_pct}} of its length; and the SOM, our 2029 target, a sliver at {{som_bar_pct}}. Then the equation on the right: a year of the subscription, {{price_year_eur}}, is about {{fees_per_year}} statutory {{late_fee_eur}} late-payment fees, if clients pay them. How we charge in full is on the backup "we charge one {{price_eur}} monthly subscription, never a success fee".
 
-TAM and SAM are upper bounds, not the market we expect to win. TAM is the {{tam_firms}} SMEs, firms of under {{large_firm_people}} people, outside retail, hospitality and personal services, at {{price_year_eur}} a year: INE 2024's {{enterprises}} non-financial enterprises, less the {{consumer_firms}} firms in those three sectors and the {{large_firms}} large firms. Large firms leave because the product is self-service and built for small businesses. The three sectors leave because their clients are consumers, and the late-payment law covers only sales to businesses and public bodies. SAM is the {{sam_firms}} of those SMEs that are sociedades, nationally, because from 2028 we sell to that kind of firm across Portugal; sole traders can still be customers, so they are upside. Both stay upper bounds: firms in other sectors can also sell only to consumers or be paid at once, and that share is unknown. If asked how we sized them, go to the backup "Backup: how we sized TAM and SAM". Don't confuse these with the {{late_interest_eur_m}} on the Problem slide: that is the cost of late payment, not our market. Our {{target_y3}} customers are about {{customers_share_of_sociedades}} of all sociedades, so at most about {{customers_late_cash_eur_m}} of the late cash; cutting their days late from {{days_late}} to {{days_late_target}} cuts at most {{customers_interest_saved_eur_m}} a year, {{customers_interest_saved_share}}, of the {{late_interest_eur_m}}. SOM matches our 2029 Strategy target: {{target_y3}} paying customers, about {{target_y3_share}} of the SAM's {{sam_firms}} sociedades, or {{arr_y3_eur_m}} ARR, starting from {{target_y1}} small B2B service firms in Porto in 2027, the beachhead.
+TAM and SAM are upper bounds, not the market we expect to win. TAM is the {{tam_firms}} SMEs, firms of under {{large_firm_people}} people, outside retail, hospitality and personal services, at {{price_year_eur}} a year: INE 2024's {{enterprises}} non-financial enterprises, less the {{consumer_firms}} firms in those three sectors and the {{large_firms}} large firms. Large firms leave because the product is self-service and built for small businesses. The three sectors leave because their clients are consumers, and the late-payment law covers only sales to businesses and public bodies. SAM is the {{sam_firms}} of those SMEs that are sociedades, nationally, because from 2028 we sell to that kind of firm across Portugal; sole traders can still be customers, so they are upside. Both stay upper bounds: firms in other sectors can also sell only to consumers or be paid at once, and that share is unknown. If asked how we sized them, go to the backup "TAM is SMEs outside consumer sectors; SAM, their sociedades". Don't confuse these with the {{late_interest_eur_m}} on the Problem slide: that is the cost of late payment, not our market. Our {{target_y3}} customers are about {{customers_share_of_sociedades}} of all sociedades, so at most about {{customers_late_cash_eur_m}} of the late cash; cutting their days late from {{days_late}} to {{days_late_target}} cuts at most {{customers_interest_saved_eur_m}} a year, {{customers_interest_saved_share}}, of the {{late_interest_eur_m}}. SOM matches our 2029 Strategy target: {{target_y3}} paying customers, about {{target_y3_share}} of the SAM's {{sam_firms}} sociedades, or {{arr_y3_eur_m}} ARR, starting from {{target_y1}} small B2B service firms in Porto in 2027, the beachhead.
 
 On monetization: we never take a share of the money recovered, because that would be third-party collection under Lei 10/2024 (ADR-0001). One price, {{price_euros}} a month, billed monthly ({{price_year}} a year), with the court claim pack included. {{price_eur}}/month is a pricing hypothesis: the scenario slide shows our margin and the benchmark gives price anchors (invoicing tools cost 3 to 8.33 euros a month, an Odoo module is 89 euros once, InvoiceXpress charges 29 euros a month for reminders alone), but neither establishes willingness to pay. Price is not our differentiator. Ana pays us on top of her invoicing tool. Only if clients actually pay the statutory {{late_fee}}-euro fee do {{fees_per_year}} collected fees ({{fees_break_even_eur}}) cover a {{price_year}}-euro year; {{fees_below_break_even_word}} collected fees ({{fees_below_break_even_eur}}) leave {{fees_below_break_even_net_eur}}, and zero leave {{fees_zero_net_eur}}. The {{never_charge_share}} Iberinform survey is about statutory interest, not the {{late_fee}}-euro fee, so we do not infer a fee collection rate from it; the Porto pilot measures eligible invoices, fees requested and cash received separately, and tracks payment speed and 30-day unpaid overdue invoices independently.
 
@@ -276,14 +276,14 @@ Platform distribution does not change the price. A customer who subscribes throu
 
 For occasional recovery, paying per case may be cheaper. Our hypothesis is that recurring checks and follow-up justify the subscription. After Q1 discovery validates reminder sends, the Porto pilot tests willingness to pay with real {{price_eur}}/month offers to at least {{pilot_min_offers}} unique eligible firms, tracking {{pilot_offer_window_days}}-day paid conversion, refunds, repeat use and post-guarantee retention against the {{retention_target_6m}} six-month target.
 
-If asked why Ana would actually pay {{price_euros}} after the guarantee expires, go to the backup "Backup: does {{price_eur}} a month pay for itself for Ana?". If asked about unit economics or what filing the injunção costs, go to the "Backup: unit economics, and filing an injunção without a lawyer" slide.
+If asked why Ana would actually pay {{price_euros}} after the guarantee expires, go to the backup "{{price_eur}} a month pays for itself at {{fees_break_even}} collected fees a year". If asked about unit economics or what filing the injunção costs, go to the "paid ads don't pay back, and Ana files the injunção without a lawyer" slide.
 -->
 
 ---
 class: act-earlier
 graded: ["Product Strategy (2-3 years)"]
 course: ["Vision, strategy and roadmap logic", "Metrics and KPIs", "MVP and product-market fit thinking", "Product role and lifecycle"]
-footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · {{days_late}} days: Informa D&B 2026 · Key results per year: backup \"the strategy's key results\"."
+footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · {{days_late}} days: Informa D&B 2026 · Key results per year: backup \"key results measure outcomes, not features\"."
 ---
 
 # Each year we act earlier on the invoice: {{target_y3}} customers paid ≤ {{days_late_target}} days late in 2029.
@@ -324,7 +324,7 @@ Read the headline, then the three rows from top to bottom: each row is one year 
 
 Then the overall metric, on the line below: average days late on our customers' invoices, from the national {{days_late}} days today to {{days_late_target}} or fewer by 2029. It is our own choice of one number that runs across the three stages, not a metric from the readings. The slide shows no 2028 point because the strategy sets no days-late target for 2028, and the 2027 speed key result is relative to each customer's own history, not to the national {{days_late}} days, so it is not on this line.
 
-The objective, hypothesis and key results of each year are on the backup "the strategy's key results". Today we are in Conception and creation — pre-launch, with a proto-persona and an MVP on synthetic data. Then the three stages, one a year, in the order we plan to deliver them: Market introduction in 2027, then Growth across 2028 and 2029 (Melegati & Neves 2026, Lecture 2, slides 7–12). Each has one qualitative objective and key results that measure outcomes, not features shipped. Each key result has a baseline and a target, and the baselines come from each customer's own invoice history, which they import when they sign up.
+The objective, hypothesis and key results of each year are on the backup "key results measure outcomes, not features". Today we are in Conception and creation — pre-launch, with a proto-persona and an MVP on synthetic data. Then the three stages, one a year, in the order we plan to deliver them: Market introduction in 2027, then Growth across 2028 and 2029 (Melegati & Neves 2026, Lecture 2, slides 7–12). Each has one qualitative objective and key results that measure outcomes, not features shipped. Each key result has a baseline and a target, and the baselines come from each customer's own invoice history, which they import when they sign up.
 
 How it stands out is Positioning's three differentiators: the whole chain; a recommended action, not a risk level; and Portuguese law and invoicing tools.
 
@@ -336,14 +336,14 @@ The invoicing-tool stage is a plan, not a deal. Commercial discovery with Moloni
 
 If asked how we know the {{prevention_reduction}} comes from the recommended action and not from anything else: a staggered rollout. When the outcome-trained recommended action launches (the risk check's Phase 2), it reaches customer cohorts one after another over a few months. The cohorts not yet switched are the control, and every customer gets it in the end. We don't hold it back from a group of customers for good: withholding advice from paying customers would be hard to defend.
 
-In every stage the customer decides, approves and sends each message. If asked where the targets come from, go to the backup slide "where the targets come from"; if asked how our channels reach {{target_y3}} customers, go to the next backup, "Backup: acquisition funnel to {{target_y3}} customers". If asked about our lifecycle stage or PM role, go to the backup slide "Where we are in the lifecycle". If asked about a unicorn or an exit, go to the backup slides "No unicorn in 3 years" and "Why an acquirer would want us".
+In every stage the customer decides, approves and sends each message. If asked where the targets come from, go to the backup slide "the customer targets come from the price and the team's cost"; if asked how our channels reach {{target_y3}} customers, go to the next backup, "the plan reaches {{target_y3}} customers with {{mix_partner_y3}} of 2029 additions through partners". If asked about our lifecycle stage or PM role, go to the backup slide "we are in Conception and creation, entering Market introduction in 2027". If asked about a unicorn or an exit, go to the backup slides "No unicorn in 3 years" and "an acquirer would buy our outcome data and our distribution to small businesses".
 -->
 
 ---
 class: roadmap roadmap-year
 graded: ["Annual roadmap (Now-Next-Later) · Continuous roadmap"]
 course: ["Vision, strategy and roadmap logic"]
-footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27 · Capacity split: team estimate · Phased initiatives: course assignment · Problems: backup \"the success metrics, initiative by initiative\" · Court claim Ph. 2: its backup."
+footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27 · Capacity split: team estimate · Phased initiatives: course assignment · Problems: backup \"every initiative has a leading and a lagging metric\" · Court claim Ph. 2: its backup."
 ---
 
 # In 2027 we prove the value in Porto, then remove friction, then lay the groundwork for prevention.
@@ -387,7 +387,7 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
 <!--
 Course content: Vision, strategy and roadmap logic.
 
-This is our first year on one page. It turns the 2027 stage of the Strategy into product initiatives, and its Capacity row is how the team splits its year: about {{capacity_now}} on Now, {{capacity_next}} on Next, {{capacity_later}} on Later. In person-weeks, that is on the backup "the Year 1 capacity in person-weeks".
+This is our first year on one page. It turns the 2027 stage of the Strategy into product initiatives, and its Capacity row is how the team splits its year: about {{capacity_now}} on Now, {{capacity_next}} on Next, {{capacity_later}} on Later. In person-weeks, that is on the backup "the team has {{net_person_weeks}} person-weeks to plan, and Now is staffed first".
 
 Each bar's second line is how we will know it worked: its metric and its target, the same ones as on the next slide and, for the court claim's Phase 2, on its backup. Where we have no baseline yet, the court claim and the outcome data, the target is set from the first results instead of guessed. The AI-adapted reminders are an experiment: they ship only if the A/B test shows more invoices paid within {{ab_paid_within_days}} days than with our templates.
 
@@ -408,7 +408,7 @@ We review the roadmap every quarter, and the year ends with the two-route Q4 202
 class: metrics
 graded: ["Success metrics per key initiative · Measuring success"]
 course: ["Metrics and KPIs"]
-footer: "Metric tree: initiative metrics → 2027 goals → overall metric · Leading and lagging metrics: Melegati & Neves 2026, Lecture 7, slide 17 · Goals: backup \"the strategy's key results\" · Each initiative's problem and solution: backup \"the success metrics, initiative by initiative\" · {{days_late}}: Informa D&B 2026."
+footer: "Metric tree: initiative metrics → 2027 goals → overall metric · Leading and lagging metrics: Melegati & Neves 2026, Lecture 7, slide 17 · Goals: backup \"key results measure outcomes, not features\" · Each initiative's problem and solution: backup \"every initiative has a leading and a lagging metric\" · {{days_late}}: Informa D&B 2026."
 ---
 
 # Each initiative's metric feeds a 2027 goal, and the goals cut days late from {{days_late}} to ≤ {{days_late_target}}.
@@ -440,11 +440,11 @@ footer: "Metric tree: initiative metrics → 2027 goals → overall metric · Le
 <!--
 Course content: Metrics and KPIs.
 
-Read the tree from left to right. On the left is every initiative on the Roadmap, with the metric that tells us within weeks whether it works: the leading metric. Each line leads to the 2027 goal it serves, and the goals are the lagging metrics that prove the outcome. They are the 2027 key results on the backup "the strategy's key results". All three goals lead to one overall metric: average days late on our customers' invoices, from the national {{days_late}} days today to {{days_late_target}} or fewer by 2029.
+Read the tree from left to right. On the left is every initiative on the Roadmap, with the metric that tells us within weeks whether it works: the leading metric. Each line leads to the 2027 goal it serves, and the goals are the lagging metrics that prove the outcome. They are the 2027 key results on the backup "key results measure outcomes, not features". All three goals lead to one overall metric: average days late on our customers' invoices, from the national {{days_late}} days today to {{days_late_target}} or fewer by 2029.
 
 For example, if at least {{first_reminder_share}} of new customers send their first reminder within {{first_reminder_days}} days, we expect at least {{strategy_charging_target}} of all customers to charge interest, against {{ever_charge_share}} of Portuguese firms today. Where we have no baseline yet, like the court claim and the outcome data, we set the target from the first results instead of guessing. The SAF-T import serves two goals: the invoice history it brings in is the baseline for "paid sooner", and customers who bring their history in are the ones we expect to keep. G3 is dashed because it is groundwork, not a 2027 result: the risk checks we run and the outcomes we record are what the 2029 Prevention stage learns from.
 
-Each initiative's problem, its solution and its two metrics are on the backup "the success metrics, initiative by initiative".
+Each initiative's problem, its solution and its two metrics are on the backup "every initiative has a leading and a lagging metric".
 
 The {{firms_y1}} active Porto accounting firms are planned for {{mix_acc_y1}} of 2027 gross additions alongside {{mix_direct_y1}} direct sales (with zero API distribution in 2027)—not every Year 1 customer—and we reforecast productivity once the first {{reforecast_firms}} firms activate before expanding (see the acquisition funnel and accountant referral backups). The risk check has no 2027 key result, so it comes after the value test, still within 2027. The demo showed the reminders and the court claim, plus a first look at the risk check. AI comes once we have a baseline from the templates, so we can prove it really helps.
 
@@ -457,7 +457,7 @@ We record four outcomes separately: sent with statutory interest (tracking {{lat
 class: roadmap
 graded: ["Annual roadmap (Now-Next-Later)"]
 course: ["Vision, strategy and roadmap logic", "Requirements and product scope"]
-footer: "ICE: Melegati & Neves 2026, Lecture 7, slide 24 · Scores: backup \"how we scored the initiatives\" · Goals: backup \"the strategy's key results\" · Gate rules: backup \"Q1 discovery protocol and Q4 2027 gate rules\" · {{days_late}}: Informa D&B 2026."
+footer: "ICE: Melegati & Neves 2026, Lecture 7, slide 24 · Scores: backup \"ICE ranks reminders first, Phase 2 last\" · Goals: backup \"key results measure outcomes, not features\" · Gate rules: backup \"Q1 tests owners first; Q4 2027 needs ≥ {{gate_customers}} paying\" · {{days_late}}: Informa D&B 2026."
 ---
 
 # ICE sets the order; the 2027 goals and the Q4 gate of ≥ {{gate_customers}} paying customers tell us whether to go on.
@@ -492,18 +492,18 @@ Why this order? We scored each initiative with ICE: impact, confidence and ease.
 
 The one exception is our riskiest behavioral assumption, which we test before committing production engineering: the {{discovery_weeks}}-week, {{discovery_owners}}-owner real-invoice discovery runs first in Q1, before the ICE-ranked build begins.
 
-The goals each initiative feeds, on the metric tree, are the 2027 key results on the backup "the strategy's key results", so every initiative traces back to a target. Those targets feed our overall metric: cutting the average days late from {{days_late}} to {{days_late_target}} by 2029. We measure "paid sooner" against each customer's own invoice history, so the baseline is real, not a guess.
+The goals each initiative feeds, on the metric tree, are the 2027 key results on the backup "key results measure outcomes, not features", so every initiative traces back to a target. Those targets feed our overall metric: cutting the average days late from {{days_late}} to {{days_late_target}} by 2029. We measure "paid sooner" against each customer's own invoice history, so the baseline is real, not a guess.
 
 At Q4 2027, the gate requires at least {{gate_customers}} paying customers independently of both value routes, plus either the interest route (at least {{gate_charging_share}} of at least {{gate_min_eligible_customers}} eligible paying customers charging statutory interest at least once, keeping our {{strategy_charging_target}} Strategy aspiration separate) or the payment-speed route (at least {{gate_speed_improvement}} median days-late reduction across at least {{gate_min_comparable_customers}} comparable customers, with the {{gate_unpaid_days}}-day unpaid rate flat or improved). If we miss the Q4 2027 gate, we stop before Year 2; if we pass, we review scalable acquisition and retention at Q4 2028 before Year 3. The MVP demo already showed the Now column live, plus a first look at the risk check.
 
-If asked how we scored, go to the backup slide "How we scored the initiatives". If asked for the Q1 discovery protocol or Q4 2027 gate sample minima and unpaid-rate safeguard, go to the backup slide "Q1 discovery protocol and Q4 2027 gate rules".
+If asked how we scored, go to the backup slide "ICE ranks reminders first, Phase 2 last". If asked for the Q1 discovery protocol or Q4 2027 gate sample minima and unpaid-rate safeguard, go to the backup slide "Q1 tests owners first; Q4 2027 needs ≥ {{gate_customers}} paying".
 -->
 
 ---
 class: stakeholders
 graded: ["Stakeholders needed · Internal stakeholders needed"]
 course: ["Stakeholder management"]
-footer: "Internal stakeholders from outside the technical team, as the course assignment asks · The five roles are the team's choice · Detail: backup \"how we work with the five internal stakeholders\"."
+footer: "Internal stakeholders from outside the technical team, as the course assignment asks · The five roles are the team's choice · Detail: backup \"each internal stakeholder's main concern has an answer in the plan\"."
 ---
 
 # Five shared internal stakeholders each become critical at one point; Legal & Compliance blocks the launch.
@@ -533,7 +533,7 @@ footer: "Internal stakeholders from outside the technical team, as the course as
 <!--
 Course content: Stakeholder management.
 
-Read the timeline from left to right: each of the five shared stakeholders becomes critical at one point, and under each is the one thing we need from them. Before launch, the Legal & Compliance team: nothing ships without its sign-off, so it is a launch blocker. At the invoice, two of them: the accountant keeps the customer's books and hands over the SAF-T file, so Sales, Marketing & GTM recruits the first {{active_firms_y1}} Porto accounting firms (planned, none signed yet), and DevOps / Security runs the encrypted import of that file and its audit trails. At the court claim, Operations & Customer Support guides the paper injunção filing. At the Q4 2027 and Q4 2028 gates, Finance & Executive Leadership approves the {{cost_y1_eur_k}} for Year 1 and rules on each gate. What each one does in full is on the backup "how we work with the five internal stakeholders".
+Read the timeline from left to right: each of the five shared stakeholders becomes critical at one point, and under each is the one thing we need from them. Before launch, the Legal & Compliance team: nothing ships without its sign-off, so it is a launch blocker. At the invoice, two of them: the accountant keeps the customer's books and hands over the SAF-T file, so Sales, Marketing & GTM recruits the first {{active_firms_y1}} Porto accounting firms (planned, none signed yet), and DevOps / Security runs the encrypted import of that file and its audit trails. At the court claim, Operations & Customer Support guides the paper injunção filing. At the Q4 2027 and Q4 2028 gates, Finance & Executive Leadership approves the {{cost_y1_eur_k}} for Year 1 and rules on each gate. What each one does in full is on the backup "each internal stakeholder's main concern has an answer in the plan".
 
 These are shared resources outside our {{team_size}}-person product and engineering team.
 
@@ -543,14 +543,14 @@ The Q1 sign-off also covers permission to reuse the Citius insolvency notices: C
 
 The statutes behind the Legal & Compliance team: Lei 10/2024 art. 12.º (advertising acts reserved to lawyers) and the GDPR as read in the CJEU SCHUFA case (ADR-0001, ADR-0002). Two are existential for this specific product: Legal & Compliance, because crossing the line into third-party collection under Lei 10/2024 or scoring a sole trader under GDPR is a company-ending risk; and GTM, because at {{price_eur}}/month paid-ad CAC ({{paid_cac_low_eur}}–{{paid_cac_high_eur}}) takes {{paid_payback_low}} to {{paid_payback_high}} months to pay back, and 2029 turns negative once CAC passes about {{break_even_cac_eur}}—accountants and invoicing partners are the only viable channel.
 
-If asked who supports {{target_y3}} customers while the {{team_size}}-person technical team stays fixed, go to the backup slide "Operating capacity and support costs at {{target_y3}} customers": shared support scales in {{support_fte_step}}-FTE increments funded inside the {{support_allowance_share}} support allowance ({{support_fte_y3_end}} FTE at {{target_y3}} customers in the base case, {{support_excess_y3_eur_k}} excess in 2029), and shared GTM/Legal time is counted once without double charging cash flows.
+If asked who supports {{target_y3}} customers while the {{team_size}}-person technical team stays fixed, go to the backup slide "support for {{target_y3}} customers fits within the {{support_allowance_share}} revenue allowance": shared support scales in {{support_fte_step}}-FTE increments funded inside the {{support_allowance_share}} support allowance ({{support_fte_y3_end}} FTE at {{target_y3}} customers in the base case, {{support_excess_y3_eur_k}} excess in 2029), and shared GTM/Legal time is counted once without double charging cash flows.
 -->
 
 ---
 class: budget
 graded: ["Capacity plan"]
 course: []
-footer: "Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_eur_k}} at ~{{eur_per_usd}} EUR/USD) · Other costs: team estimates · Retained legal specialist: Cagan 2017, ch. 10, p. 46; Kittlaus & Fricker 2022, sec. 3.13.1, p. 117 · Each line in detail: backup \"the Year 1 budget, line by line\"."
+footer: "Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_eur_k}} at ~{{eur_per_usd}} EUR/USD) · Other costs: team estimates · Retained legal specialist: Cagan 2017, ch. 10, p. 46; Kittlaus & Fricker 2022, sec. 3.13.1, p. 117 · Each line in detail: backup \"the Year 1 budget is {{cost_y1_eur_k}} gross, {{team_eur_k}} of it the team\"."
 ---
 
 # We ask {{cost_y1_eur_k}} for Year 1, and {{y1_team_share}} of it is the team the course assigns.
@@ -567,7 +567,7 @@ footer: "Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_e
 </div>
 
 <!--
-Read the invoice from top to bottom: this is what Year 1 costs the company, line by line, and the total is what we ask the executive team to approve today. The assigned team is {{y1_team_share}} of it. The last line before the total is everything that grows with customers: {{variable_cost_share}} variable ops ({{variable_y1_eur_k}}), excess support ({{support_excess_y1_eur_k}}), acquisition ({{acquisition_y1_eur_k}} for {{new_customers_y1}} additions at {{cac_euros}} each) and in-year pilot refunds ({{pilot_refunds_y1_eur_k}}). Under the total, the net cash consumed: {{y1_net_cash_used_eur_k}} once the {{revenue_y1_eur_k}} of Year 1 revenue comes in. Every line in detail is on the backup "the Year 1 budget, line by line". How the team's time splits across Now, Next and Later is on the Roadmap.
+Read the invoice from top to bottom: this is what Year 1 costs the company, line by line, and the total is what we ask the executive team to approve today. The assigned team is {{y1_team_share}} of it. The last line before the total is everything that grows with customers: {{variable_cost_share}} variable ops ({{variable_y1_eur_k}}), excess support ({{support_excess_y1_eur_k}}), acquisition ({{acquisition_y1_eur_k}} for {{new_customers_y1}} additions at {{cac_euros}} each) and in-year pilot refunds ({{pilot_refunds_y1_eur_k}}). Under the total, the net cash consumed: {{y1_net_cash_used_eur_k}} once the {{revenue_y1_eur_k}} of Year 1 revenue comes in. Every line in detail is on the backup "the Year 1 budget is {{cost_y1_eur_k}} gross, {{team_eur_k}} of it the team". How the team's time splits across Now, Next and Later is on the Roadmap.
 
 The assignment fixes the Year 1 technical team at {{team_size}} people costing {{team_usd_k}} (≈ {{team_eur_k}}). None of the {{team_size}} is a lawyer, and we add no legal person to the team. Instead we budget {{legal_specialist_eur_k}} for a retained legal specialist from day one: an outside Portuguese solicitador or lawyer for Lei 10/2024 and the injunção, the knowledge a generalist Legal & Compliance team lacks (Cagan ch. 10, p. 46; Kittlaus sec. 3.13.1, p. 117). Pilot administration ({{pilot_admin_eur_k}}) is separate from the variable ops ({{variable_cost_share}} of revenue: {{hosting_allowance_share}} hosting, {{apis_allowance_share}} APIs and {{support_allowance_share}} support), and excess shared support comes in {{support_fte_step}} FTE increments above the {{support_allowance_share}} allowance. {{pilot_refunds_cross_year_eur_k}} of Oct–Dec 2027 cohort refunds mature in Q1 2028, outside Year 1. For the PM hire we prefer someone with a background in Portuguese commercial law.
 
@@ -577,14 +577,14 @@ Years 2 and 3 ({{cost_y2_eur_k}} and {{cost_y3_eur_m}}) keep the same {{team_siz
 
 The shares allocate annual effort, including discovery in Now. If interest-bearing sends meet the threshold, build recovery. If only total sends qualify, focus on relationship-friendly reminders. Otherwise test prevention. If recruitment falls short even after the extension, investigate recruitment first. In both cases hold production and revisit Next and Later. Reassigning staff leaves payroll unchanged. Later years require separate approval.
 
-How the team splits its year, which the Roadmap's Capacity row shows. Now (~{{capacity_now}}). The PM and {{discovery_engineers_word}} engineer observe reminder decisions for {{discovery_weeks_word}} weeks. The other {{discovery_remaining_engineers}} engineers prototype, the architect checks data access and QA checks compliance with Legal. After the readout, engineers build recovery or friendly reminders if supported. Next (~{{capacity_next}}) the architect designs SAF-T imports and engineers implement them. Later (~{{capacity_later}}) QA verifies payment records. If neither threshold is met, pause the build and test prevention. If evidence is inconclusive, revisit recruitment. Defer discretionary pilot and acquisition spend. Salaries remain committed. The person-weeks behind the split are on the backup "the Year 1 capacity in person-weeks".
+How the team splits its year, which the Roadmap's Capacity row shows. Now (~{{capacity_now}}). The PM and {{discovery_engineers_word}} engineer observe reminder decisions for {{discovery_weeks_word}} weeks. The other {{discovery_remaining_engineers}} engineers prototype, the architect checks data access and QA checks compliance with Legal. After the readout, engineers build recovery or friendly reminders if supported. Next (~{{capacity_next}}) the architect designs SAF-T imports and engineers implement them. Later (~{{capacity_later}}) QA verifies payment records. If neither threshold is met, pause the build and test prevention. If evidence is inconclusive, revisit recruitment. Defer discretionary pilot and acquisition spend. Salaries remain committed. The person-weeks behind the split are on the backup "the team has {{net_person_weeks}} person-weeks to plan, and Now is staffed first".
 -->
 
 ---
 class: gates
 graded: ["Product Investment Case · Go / No-go recommendation"]
 course: []
-footer: "Proposed gates, not observed results · Sample minima and measurement rules: backup \"Q1 discovery protocol and Q4 2027 gate rules\" · Failing Q4 2028: backup \"3-year scenarios and sensitivity\"."
+footer: "Proposed gates, not observed results · Sample minima and measurement rules: backup \"Q1 tests owners first; Q4 2027 needs ≥ {{gate_customers}} paying\" · Failing Q4 2028: backup \"CAC moves 2029 cash most; the gates cap the loss\"."
 ---
 
 # Two gates cap the loss at {{gate1_stop_loss_eur_k}} or {{df_peak_cash_eur_k}} before Year 2 and Year 3 scale spend.
@@ -615,14 +615,14 @@ Gate 1, in Q4 2027, tests value. The floor is {{gate_customers}} paying customer
 
 Gate 2, in Q4 2028, tests scale, and Finance & Executive Leadership owns it: at least {{gate_y2_customers}} paying customers, a Q4 CAC of at most {{gate_y2_max_cac_eur}}, mean monthly churn of at most {{gate_y2_max_churn}}, at least {{gate_y2_partner_share}} of new customers from partners, and either distribution route supporting the forecast (A, at least {{gate_y2_min_partnerships}} live invoicing partnership; B, accountant-led capacity). Pass, and we fund 2029, prevention, toward {{target_y3}} customers. Any miss pauses expansion for a corrective plan; only with no credible plan do we run a {{df_wind_down_months}}-month wind-down, which caps the delayed-failure loss at {{df_peak_cash_eur_k}}.
 
-The sample minima and measurement rules for Gate 1 are on the backup "Q1 discovery protocol and Q4 2027 gate rules"; failing Gate 2 is on the backup "3-year scenarios and sensitivity". The next slide, Go/No-go, puts both gates on the cash curve.
+The sample minima and measurement rules for Gate 1 are on the backup "Q1 tests owners first; Q4 2027 needs ≥ {{gate_customers}} paying"; failing Gate 2 is on the backup "CAC moves 2029 cash most; the gates cap the loss". The next slide, Go/No-go, puts both gates on the cash curve.
 -->
 
 ---
 class: go-no-go
 graded: ["Product Investment Case · Go / No-go recommendation"]
 course: []
-footer: "Business case after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110 · Year by year: backup \"the base case, year by year\" · Stop paths: backup \"3-year scenarios and sensitivity\" · Why stage funding: backup \"Q1 discovery protocol and Q4 2027 gate rules\"."
+footer: "Business case after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110 · Year by year: backup \"the base case ends 3 years at {{net_total_eur_k}}\" · Stop paths: backup \"CAC moves 2029 cash most; the gates cap the loss\" · Why stage funding: backup \"Q1 tests owners first; Q4 2027 needs ≥ {{gate_customers}} paying\"."
 ---
 
 # Approve {{cost_y1_eur_k}} for 2027; the gates cap what we can lose at {{gate1_stop_loss_eur_k}} or {{df_peak_cash_eur_k}}.
@@ -643,7 +643,7 @@ footer: "Business case after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110
 <!--
 We started here: today, Portuguese small businesses act as their clients' unpaid bank. By 2029, every small business in Portugal gets paid on time, for every job. That is what this ask starts.
 
-Read the chart from left to right. The shaded first year is what we ask for today: {{cost_y1_eur_k}} gross, {{y1_net_cash_used_eur_k}} of net cash. If Gate 1 fails in Q4 2027, we stop there on the base curve and run a {{df_wind_down_months}}-month wind-down (including Q4-cohort refunds), capping the loss at {{gate1_stop_loss_eur_k}} by {{gate1_stop_peak_short_date}}; the tile names what fails it: under {{gate_customers}} paying customers, or neither value route met. Gate 2 can only fail if 2028 went worse than plan, so its stop starts from the faint curve, the delayed-failure case: {{df_gate_cash_eur_k}} down at Gate 2, then a {{df_wind_down_months}}-month wind-down to at most {{df_peak_cash_eur_k}} by {{df_peak_short_date}}. If both gates pass, the base curve bottoms out at {{peak_cash_eur_k}} in {{peak_cash_month}}, is cash-positive every month from {{break_even_month}} 2029, and ends 2029 at {{net_total_eur_k}} with {{arr_y3_eur_m}} of exit ARR. The year-by-year table is on the backup "the base case, year by year"; why we stage the funding is on the gate-rules backup.
+Read the chart from left to right. The shaded first year is what we ask for today: {{cost_y1_eur_k}} gross, {{y1_net_cash_used_eur_k}} of net cash. If Gate 1 fails in Q4 2027, we stop there on the base curve and run a {{df_wind_down_months}}-month wind-down (including Q4-cohort refunds), capping the loss at {{gate1_stop_loss_eur_k}} by {{gate1_stop_peak_short_date}}; the tile names what fails it: under {{gate_customers}} paying customers, or neither value route met. Gate 2 can only fail if 2028 went worse than plan, so its stop starts from the faint curve, the delayed-failure case: {{df_gate_cash_eur_k}} down at Gate 2, then a {{df_wind_down_months}}-month wind-down to at most {{df_peak_cash_eur_k}} by {{df_peak_short_date}}. If both gates pass, the base curve bottoms out at {{peak_cash_eur_k}} in {{peak_cash_month}}, is cash-positive every month from {{break_even_month}} 2029, and ends 2029 at {{net_total_eur_k}} with {{arr_y3_eur_m}} of exit ARR. The year-by-year table is on the backup "the base case ends 3 years at {{net_total_eur_k}}"; why we stage the funding is on the gate-rules backup.
 
 Following Kittlaus & Fricker, a credible business case compares costs against benefits with explicit assumptions and scenarios.
 
@@ -661,7 +661,7 @@ The Q4 2028 CAC ceiling is {{gate_y2_max_cac_eur}}, the same slow-growth thresho
 
 The satisfaction guarantee runs only in the 2027 Porto pilot. A full refund ({{guarantee_refund_eur}}) ends the subscription, is one-time only (resubscription at {{price_eur}}/month carries no second guarantee and no second gross acquisition), and is tracked separately from ordinary churn so the same customer cannot exit twice. Refunded customers don't count toward the {{gate_customers}} paying customers at the gate; customers still inside their {{guarantee_months}}-month window do. At the Q4 2027 gate the guarantee continues into 2028 only if the pilot shows it lowers CAC by more than the refunds cost. At the {{claim_rate}} base refund rate ({{claim_rate_best}} best, {{claim_rate_adverse}} adverse, {{claim_rate_stress}} stress), refunds cost {{guarantee_cost_per_customer_eur}} per covered gross addition, so CAC must fall from {{cac_eur}} to about {{guarantee_cac_eur}} just to cover refund cash. Across 2027 cohorts that is {{pilot_refunds_eur_k}} total ({{pilot_refunds_y1_eur_k}} in 2027 plus {{pilot_refunds_cross_year_eur_k}} maturing in Q1 2028; {{pilot_refunds_stress_eur_k}} in the {{claim_rate_stress}} stress case), modeled as its own line rather than hidden in a combined pilot allowance. The claim rate is a signal for keeping the guarantee, not a kill condition. The base case carries no guarantee after 2027.
 
-If asked why {{price_euros}} (ADR-0005), go to the rejected-price row of the scenarios backup. If asked about Best/Worst cases, failing the Q4 2028 review, or sensitivity, go to the "3-year scenarios and sensitivity" backup slide. If asked about the Q1 discovery protocol or Q4 2027 sample minima and unpaid-rate safeguard, go to the "Q1 discovery protocol and Q4 2027 gate rules" backup slide.
+If asked why {{price_euros}} (ADR-0005), go to the rejected-price row of the scenarios backup. If asked about Best/Worst cases, failing the Q4 2028 review, or sensitivity, go to the "CAC moves 2029 cash most; the gates cap the loss" backup slide. If asked about the Q1 discovery protocol or Q4 2027 sample minima and unpaid-rate safeguard, go to the "Q1 tests owners first; Q4 2027 needs ≥ {{gate_customers}} paying" backup slide.
 -->
 
 ---
@@ -688,7 +688,7 @@ course: ["Use of AI for the MVP"]
 footer: "Backup · Prompt: docs/mvp/final-prompt.md · Prompt log: docs/mvp/prompt-log.md · Official form: Portaria 21/2020 · ADRs 0001, 0002, 0007."
 ---
 
-# Backup: how AI built the MVP
+# Backup: AI built the MVP from one prompt; we fixed its legal gaps by hand
 
 - **The final prompt (`docs/mvp/final-prompt.md`):** a self-contained spec that rebuilds the MVP from scratch on another model — *"You are a senior front-end engineer. Build a small, demo-ready web app… create the files, install dependencies, run the tests and the build, and fix anything that fails"* — covering legal rules (ADRs 0001, 0002, 0007), React 19 + Vite, pure rules in `src/logic.js`, 3 screens, 9-section *injunção* sheet, synthetic data, `node:test` suite and acceptance checks.
 - **Iterations (`docs/mvp/prompt-log.md`):** **4 logged iterations** — (1) kickoff from repo docs/ADRs into vanilla HTML/CSS/JS; (2) switch UI to React + Vite while keeping pure `logic.js` and tests; (3) audit and fix the *injunção* sheet against DL 269/98; (4) distil the self-contained rebuild prompt.
@@ -718,7 +718,7 @@ course: ["Personas, segments and benchmark"]
 footer: "Backup · * Estimates: the calculation is on the next backup. · Problem statement after Kittlaus & Fricker 2022, pp. 55–56 (Fig. 3.2)."
 ---
 
-# Backup: the problem statement
+# Backup: the problem is credit given blind, remedies left unused
 
 - **The problem of:** giving credit to clients blind, then not using the remedies the law grants when the client pays late.
 - **affects:** small businesses that sell to other businesses on payment terms. Only {{on_time_share}} of Portuguese firms pay within terms, second-to-last of 37 countries (Informa D&B / CRIBIS 2026).
@@ -736,7 +736,7 @@ course: []
 footer: "Backup · Sources and pages in the justification document."
 ---
 
-# Backup: where the euro figures come from
+# Backup: the euro figures are upper-bound estimates
 
 **Cash received late, ≈ {{late_cash_eur_bn}} a year (estimate)**\
 {{turnover_eur_bn}} turnover of *sociedades* (INE 2024) × {{late_revenue_share}} of revenue received late (Intrum 2026) ≈ {{late_cash_eur_bn}}
@@ -804,7 +804,7 @@ course: ["Personas, segments and benchmark"]
 footer: "Backup · Benchmark after Melegati & Neves 2026, Lecture 6, slides 15–16 · Prices excl. VAT, checked 5 Dec 2026 (Moloni 10 Dec) · Sources in the justification."
 ---
 
-# Backup: the competitive benchmark
+# Backup: no self-service product covers the whole chain
 
 | Product | Risk check before the deal | Reminders | Interest and {{late_fee_eur}} | Injunção | Portuguese invoicing | Entry price |
 |---|---|---|---|---|---|---|
@@ -841,7 +841,7 @@ course: ["Personas, segments and benchmark"]
 footer: "Backup · No success fee: ADR-0001 · Pricing hypothesis: ADR-0005 · Platform terms: ADR-0003, ADR-0008, unsigned · Competitor prices: benchmark backup (Positioning) · {{late_fee_eur}}: DL 62/2013, art. 7.º."
 ---
 
-# Backup: how we charge
+# Backup: we charge one {{price_eur}} monthly subscription, never a success fee
 
 **Monetization (self-service only, no success fee — ADR-0001)**
 - **One subscription (pricing hypothesis):** **{{price_eur}}/month ({{price_year_eur}}/year)**: risk checks (capped per month), reminders, legal interest and {{late_fee_eur}} fee, and the prefilled court claim (*injunção*) pack, all included.
@@ -863,7 +863,7 @@ course: ["MVP and product-market fit thinking"]
 footer: "Backup · Pricing hypothesis (ADR-0005), not observed willingness to pay · Excl. VAT; Moloni 10 Dec, InvoiceXpress 5 Dec 2026 · {{late_fee_eur}}: DL 62/2013 art. 7.º · {{statutory_rate}}: 2H 2026 · Iberinform 2026 (interest only)."
 ---
 
-# Backup: does {{price_eur}} a month pay for itself for Ana?
+# Backup: {{price_eur}} a month pays for itself at {{fees_break_even}} collected fees a year
 
 **{{price_eur}}/month ({{price_year_eur}}/year) is a pricing hypothesis:** on top of Moloni (InvoiceXpress alerts are €29/mo). Under DL 62/2013, an overdue B2B invoice is *eligible* for {{late_fee_eur}} (+ {{statutory_rate}}/yr interest), which is distinct from *charging* it and receiving *cash*. No fee-collection rate is inferred from Iberinform’s {{never_charge_share}} survey (interest only); {{late_invoices_per_month}} overdue invoice/month is an untested persona assumption.
 
@@ -903,7 +903,7 @@ course: ["Personas, segments and benchmark"]
 footer: "Backup · INE 2024: Empresas em Portugal, p. 3; table 0014061 (EU SME definition); table 0014064 (CAE Rev.3) · DL 62/2013."
 ---
 
-# Backup: how we sized TAM and SAM
+# Backup: TAM is SMEs outside consumer sectors; SAM, their *sociedades*
 
 | INE 2024 | Firms | *Sociedades* | Sole traders |
 |---|--:|--:|--:|
@@ -947,7 +947,7 @@ course: ["Personas, segments and benchmark"]
 footer: "Backup · ADR-0003, ADR-0008 · No agreement is signed: every term is a negotiation hypothesis · Split from the financial model."
 ---
 
-# Backup: why would invoicing platforms partner with us?
+# Backup: platforms would gain revenue and recovery features sooner; nothing is signed
 
 **No agreement is signed.** All terms are hypotheses to test with Moloni, InvoiceXpress, TOConline and Sage in 2027.
 
@@ -984,7 +984,7 @@ course: ["Personas, segments and benchmark"]
 footer: "Backup · Ana’s routine is a hypothesis for the Porto pilot."
 ---
 
-# Backup: why change how Ana works?
+# Backup: we compete first with Ana's spreadsheet
 
 **Who do we compete with first?** Ana tracks invoices in a spreadsheet and emails when she remembers. Keeping that routine costs her no extra subscription. Moloni is the bigger threat if it adds the same workflow.
 
@@ -1007,7 +1007,7 @@ course: ["Personas, segments and benchmark"]
 footer: "Backup · eInforma price list, checked on 5 Dec 2026 · Sources in the justification document."
 ---
 
-# Backup: why not just buy a €30 risk report?
+# Backup: a €30 report says who is risky; we say what to do
 
 - **A report says who is risky. We say what to do:** ask for a deposit, shorten the terms, add a contract clause.
 - **It connects to recovery:** if the client pays late anyway, the reminders, the interest and the injunção form are ready.
@@ -1034,7 +1034,7 @@ course: ["Requirements and product scope"]
 footer: "Backup · Lei 10/2024, arts. 4.º, 9.º and 12.º · ADR-0001, ADR-0002 · Late Payment Regulation: Commission Work Programme 2027, COM(2026) 710, Annex III, item 8."
 ---
 
-# Backup: is this legal?
+# Backup: it is legal: the customer chases its own invoices, and we are software
 
 - **The customer acts for itself:** it sends its own reminders and files its own court claim (*injunção*).
 - **We are software:** we never collect, negotiate or hold money.
@@ -1068,7 +1068,7 @@ course: ["Vision, strategy and roadmap logic", "Metrics and KPIs", "MVP and prod
 footer: "Backup · Stages after Cagan 2017, p. 124 · Lifecycle stages: Melegati & Neves 2026, Lecture 2, slides 7–12 · Qualitative objective, outcome key results: Cagan 2017, p. 139 · Baseline and target: Ries 2011, ch. 7 · Value and growth hypotheses: Ries 2011, ch. 4 · {{days_late}}: Informa D&B 2026 · {{ever_charge_share}}: Iberinform 2026."
 ---
 
-# Backup: the strategy's key results
+# Backup: key results measure outcomes, not features
 
 <p class="stage-now"><strong>Today · Conception and creation</strong> — pre-launch, proto-persona, MVP on synthetic data; entering market introduction with the 2027 Porto pilot.</p>
 
@@ -1105,7 +1105,7 @@ course: ["Metrics and KPIs"]
 footer: "Backup · Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slide 29 · Leading and lagging metrics: Lecture 7, slide 17 · {{ever_charge_share}}: Iberinform 2026 · Insolvency notices: Citius portal, CIRE art. 37.º."
 ---
 
-# Backup: the success metrics, initiative by initiative
+# Backup: every initiative has a leading and a lagging metric
 
 | When | Goal | Problem to solve | Initiative | Leading metric → lagging metric | Dependencies (quarter) |
 |---|---|---|---|---|---|
@@ -1127,7 +1127,7 @@ Only for Q&A. These are the cards that the metric tree replaced, as a Now-Next-L
 
 Now is specific and tests only the value hypothesis: charging interest and getting paid sooner. Next is broader: SAF-T import, accountants to reach customers like Ana, the basic risk check, and AI. Later is deliberately open, so it has a metric but no target yet.
 
-The last column lists what each initiative waits for: earlier initiatives, the shared stakeholders in the quarters booked on the backup "how we work with the five internal stakeholders", and outside parties. Legal's Q1 sign-off gates everything after discovery; Citius reuse is the risk check's launch dependency, and the court claim's Phase 2 waits for the partner-lawyer agreements in Q4.
+The last column lists what each initiative waits for: earlier initiatives, the shared stakeholders in the quarters booked on the backup "each internal stakeholder's main concern has an answer in the plan", and outside parties. Legal's Q1 sign-off gates everything after discovery; Citius reuse is the risk check's launch dependency, and the court claim's Phase 2 waits for the partner-lawyer agreements in Q4.
 -->
 
 ---
@@ -1137,7 +1137,7 @@ course: ["Metrics and KPIs"]
 footer: "Backup · INE 2024: Empresas em Portugal, p. 3; tables 0014061, 0014064 · Informa D&B 2026, pp. 5–6 · Iberinform 2026 · Sources and pages in the justification document."
 ---
 
-# Backup: where the targets come from
+# Backup: the customer targets come from the price and the team's cost
 
 **Customers**
 - Year-1 team covered: {{team_eur_k}} ÷ ({{price_eur}}/month × 12) ≈ {{team_break_even}} customers. Full-cost monthly break-even: ≈ {{monthly_break_even}}, around {{break_even_month}} 2029 (Go/No-go)
@@ -1160,7 +1160,7 @@ At {{price_euros}} a month, a customer pays {{price_year_eur}} a year. About {{t
 
 Retention, churn and CAC payback are common SaaS benchmarks. They are our assumptions, and we have no source for them.
 
-The price is the one on the Market Opportunity slide. If it changes, every customer target rescales. If asked how our channels reach {{target_y3}} paying customers or why accountants would refer without commission, go to the next two backup slides ("Backup: acquisition funnel to {{target_y3}} customers" and "Backup: why accountants refer without commission").
+The price is the one on the Market Opportunity slide. If it changes, every customer target rescales. If asked how our channels reach {{target_y3}} paying customers or why accountants would refer without commission, go to the next two backup slides ("the plan reaches {{target_y3}} customers with {{mix_partner_y3}} of 2029 additions through partners" and "accountants refer for free if it gets them paid on time (unverified)").
 -->
 
 ---
@@ -1170,7 +1170,7 @@ course: ["Metrics and KPIs"]
 footer: "Backup · Sourced: {{sociedades}} sociedades (INE 2024) · Planning assumptions (not observed results): mix, {{intro_to_offer_rate}}/{{offer_to_paid_rate}} conversion, {{claim_rate}} pilot refunds, partner ramps · Pilot validates before scaling."
 ---
 
-# Backup: acquisition funnel to {{target_y3}} customers *(planning assumptions, not observed results)*
+# Backup: the plan reaches {{target_y3}} customers with {{mix_partner_y3}} of 2029 additions through partners
 
 | Backwards from target (36-month cohort model) | 2027 (Porto pilot) | 2028 (National) | 2029 (Scale) |
 |---|---|---|---|
@@ -1213,7 +1213,7 @@ course: ["Metrics and KPIs", "Personas, segments and benchmark"]
 footer: "Backup · Planning assumptions only, not observed pilot results; no signed partnerships · Recompute after monthly funding model (#137)."
 ---
 
-# Backup: why accountants refer without commission
+# Backup: accountants refer for free if it gets them paid on time (unverified)
 
 - **No referral fee (€0):** keeps {{price_eur}}/mo economics intact. **Hypothesized benefit (unverified):** clients paid on time pay the accountant's own fees on time and need less ad-hoc chasing help. **Work asked:** flag overdue B2B clients during routine closing/VAT reviews and share an intro link; we handle demos, onboarding and support. **No signed agreements today:** all firms and invoicing integrations are planned channels.
 - **Definitions & measurement:** **Invited** (contacted) ≠ **Participating** (enrolled in portal) ≠ **Active** (≥ 1 unique qualified intro in trailing {{qualification_overdue_days}} days). **Qualified prospect** (counted once across channels): Portuguese B2B service firm in pilot segment selling on terms, ≥ 1 overdue invoice in last {{qualification_overdue_days}} days, decision-maker willing to evaluate. Track enrollment, activation, unique intros, eligible offers, first payments within {{pilot_offer_window_days}} days (gross acquisition; first-touch within {{qualification_overdue_days}} days), and refunds separately once (excluded from retained; CAC reported on both denominators). At **≥ {{pilot_min_offers}}** completed {{pilot_offer_window_days}}-day offer windows: **≥ {{pilot_continue_conversion}}** continue · **{{pilot_investigate_conversion}}–{{pilot_continue_conversion}}** investigate price/onboarding/value · **< {{pilot_investigate_conversion}}** reconsider proposition.
@@ -1248,7 +1248,7 @@ course: ["Product role and lifecycle", "Requirements and product scope"]
 footer: "Backup · Lifecycle stages & PM role: Melegati & Neves 2026, Lecture 2, slides 7–12 and 15 · Requirements by stage & exercise: Lecture 8, slides 22–23 · Vision to requirement, functional & quality: Lecture 8, slides 12–15, 18–21; Kittlaus & Fricker 2022, sec. 3.5 · Rules not ML: ADR-0007."
 ---
 
-# Backup: where we are in the lifecycle
+# Backup: we are in Conception and creation, entering Market introduction in 2027
 
 - **Stage now — Conception and creation** (moving into **Market introduction** in 2027): observable signals are no launch yet, a proto-persona (Ana), and an MVP on synthetic data.
 - **PM tasks we are doing (L2, slides 7–8):**
@@ -1310,7 +1310,7 @@ course: []
 footer: "Backup · Exit thesis."
 ---
 
-# Backup: why an acquirer would want us
+# Backup: an acquirer would buy our outcome data and our distribution to small businesses
 
 **What they would get**
 
@@ -1339,7 +1339,7 @@ course: []
 footer: "Backup · DL 269/98 · Court fees: RCP Tabela II (OCC Guia Prático 2024)."
 ---
 
-# Backup: unit economics, and filing an *injunção* without a lawyer
+# Backup: paid ads don't pay back, and Ana files the *injunção* without a lawyer
 
 **Unit economics (why the accountant channel is required)**
 - Paid ads CAC ({{paid_cac_low_eur}}–{{paid_cac_high_eur}}) pays back only in {{paid_payback_low}}–{{paid_payback_high}} months on a {{price_eur}}/mo product; 2029 turns negative above a ≈ {{break_even_cac_eur}} CAC.
@@ -1351,7 +1351,7 @@ footer: "Backup · DL 269/98 · Court fees: RCP Tabela II (OCC Guia Prático 202
 - **Court fee:** **{{duc_fee_low_eur}}** for claims up to €5,000, **{{duc_fee_mid_eur}}** up to €15,000, **{{duc_fee_high_eur}}** above, recoverable from the client.
 
 <!--
-Only for Q&A, if challenged on how a {{price_eur}}/month product can make money, or on what the court claim pack costs Ana. Whether {{price_euros}} pays for itself for her is the other backup, "Backup: does {{price_eur}} a month pay for itself for Ana?".
+Only for Q&A, if challenged on how a {{price_eur}}/month product can make money, or on what the court claim pack costs Ana. Whether {{price_euros}} pays for itself for her is the other backup, "{{price_eur}} a month pays for itself at {{fees_break_even}} collected fees a year".
 
 First, unit economics explain why ADR-0003 and the accountant channel are financially mandatory: {{price_eur}}/month cannot support paid-ad CAC at scale, so distribution through accountants and invoicing tools keeps LTV:CAC above 3× and payback under {{cac_payback_target_months}} months. {{lifetime_months}} months is a conservative lifetime on purpose: the base case assumes {{churn}} monthly churn, which would give a longer one. The scenarios backup shows {{high_churn}} churn.
 
@@ -1365,7 +1365,7 @@ course: []
 footer: "Backup · Porto pilot design and planning assumptions · No observed conversions or partner commitments."
 ---
 
-# Porto pilot: what would support {{cac_eur}} per first payment?
+# Backup: accountant referrals must offset direct sales to reach {{cac_eur}} per first payment
 
 **Illustrative cohort** · {{example_intro}} qualified introductions × {{intro_to_offer_rate}} → {{example_offers}} offers × {{offer_to_paid_rate}} → {{example_paid}} first payments. The blend assumes low-cost accountant referrals can offset expensive direct sales.
 
@@ -1391,7 +1391,7 @@ course: []
 footer: "Backup · Planning assumptions · Gross additions include replacements for churn and full refunds."
 ---
 
-# When should we slow acquisition?
+# Backup: slow paid growth when Q4 CAC tops {{cac_slowdown_eur}}
 
 **Porto budget.** Across 2027, about {{new_customers_y1}} first payments × {{cac_eur}} require {{acquisition_y1_eur_k}}. Keep {{pilot_admin_eur_k}} for research and administration separate. Refunds cost {{pilot_refunds_y1_eur_k}} in 2027 and {{pilot_refunds_cross_year_eur_k}} in 2028.
 
@@ -1418,10 +1418,10 @@ Neither route requires a live integration. Route A needs at least {{gate_y2_min_
 class: backup positioning
 graded: ["Capacity plan"]
 course: []
-footer: "Backup · Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_eur_k}} at ~{{eur_per_usd}} EUR/USD) · Other costs: team estimates · Monthly model: backup \"3-year scenarios and sensitivity\"."
+footer: "Backup · Team roles and salaries: course assignment ({{team_usd_k}} ≈ {{team_eur_k}} at ~{{eur_per_usd}} EUR/USD) · Other costs: team estimates · Monthly model: backup \"CAC moves 2029 cash most; the gates cap the loss\"."
 ---
 
-# Backup: the Year 1 budget, line by line
+# Backup: the Year 1 budget is {{cost_y1_eur_k}} gross, {{team_eur_k}} of it the team
 
 | Line on the invoice | Year 1 detail (monthly model) | Annual cost |
 |---|---|---|
@@ -1442,10 +1442,10 @@ Only for Q&A. The rows are the lines of the Budget slide's invoice; the gross to
 class: backup positioning
 graded: ["Product Investment Case · Go / No-go recommendation"]
 course: []
-footer: "Backup · Business case after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110 · 36-month cash model · Other cases: backup \"3-year scenarios and sensitivity\"."
+footer: "Backup · Business case after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110 · 36-month cash model · Other cases: backup \"CAC moves 2029 cash most; the gates cap the loss\"."
 ---
 
-# Backup: the base case, year by year
+# Backup: the base case ends 3 years at {{net_total_eur_k}}
 
 | Metric (Base Case, {{price_eur}}/mo) | 2027 (Y1) | 2028 (Y2) | 2029 (Y3) | 3-Year Cumulative |
 |---|---|---|---|---|
@@ -1465,7 +1465,7 @@ course: []
 footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110 · Drivers: team assumptions (Budget, unit economics backup)."
 ---
 
-# Backup: 3-year scenarios and sensitivity (36-month cash model)
+# Backup: CAC moves 2029 cash most; the gates cap the loss
 
 | Case | Key assumption | 2029 net | Peak funding (month) | 2029 ARR |
 |---|---|---|---|---|
@@ -1498,7 +1498,7 @@ footer: "Backup · Scenarios and risk sensitivity after Kittlaus & Fricker 2022,
 
 **Cash metrics, stop rule, rejection & contingencies**
 - **Unrecovered 3-yr deficit:** Break-even ≈ {{monthly_break_even}} ({{break_even_month}} 2029); Y3 net {{net_y3_eur_k}}; 3-yr cash **{{net_total_eur_k}}** (no payback date promised); {{arr_y3_eur_m}} ARR is a run rate; 2029 turns negative > ≈ {{break_even_cac_eur}} CAC (slow paid > {{cac_slowdown_eur}}).
-- **Delayed failure & Q4 2028 gate (Finance & Exec):** Narrow Y1 pass ({{df_y1_customers}} cust., {{df_y1_net_eur_k}} net, {{df_y1_cash_diff_eur}} below base) → 2028 funnel yields {{df_y2_gross_add}} adds ({{df_y2_direct}} direct, {{df_y2_accountants}} acct., {{df_y2_integrations}} int. across {{df_y2_live_int_months}} live mo) = **{{df_y2_customers}} cust.** ({{df_y2_partner_share_full}} full-yr vs **{{df_y2_partner_share_q4}}** Q4 partner share; **{{df_gate_cum_net_eur_k}}** cum. cash at Dec 2028). Fails 3/5 thresholds → expansion suspended; no credible plan triggers {{df_wind_down_months}}-mo wind-down (€0 acq., {{df_wind_down_cost_eur_k}} committed cost − {{df_wind_down_rev_eur_k}} rev. = {{df_wind_down_net_eur_k}}), capping loss at **{{df_peak_cash_eur_k}} ({{df_peak_short_date}})** and avoiding **{{df_spend_avoided_eur_k}}** of Y3 scale spend.
+- **Delayed failure & Q4 2028 gate (Finance & Exec):** Narrow Y1 pass ({{df_y1_customers}} cust.) → **{{df_y2_customers}} cust.** at end-2028 ({{df_y2_partner_share_q4}} Q4 partner share; **{{df_gate_cum_net_eur_k}}** cum. cash). Fails 3/5 thresholds → expansion suspended; with no credible plan, a {{df_wind_down_months}}-mo wind-down caps the loss at **{{df_peak_cash_eur_k}} ({{df_peak_short_date}})** and avoids **{{df_spend_avoided_eur_k}}** of Y3 scale spend.
 - **Accountant-led recovery (requirement, unproven):** {{rec_firms_y3}} extra firms in 2029 (plan {{rec_planned_firms_y3}}), {{rec_intros_y3}} referrals, {{rec_spend_eur_k}} → **{{rec_cost_per_acquisition_eur}}** per customer > {{gate_y2_max_cac_eur}} cap.
 
 </div>
@@ -1525,7 +1525,7 @@ course: ["Requirements and product scope"]
 footer: "Backup · ICE: Melegati & Neves 2026, Lecture 7, slide 24 · Scores 1–10: team estimates."
 ---
 
-# Backup: how we scored the initiatives
+# Backup: ICE ranks reminders first, Phase 2 last
 
 | Initiative | Impact | Confidence | Ease | ICE | Why |
 |---|---|---|---|---|---|
@@ -1550,7 +1550,7 @@ course: ["MVP and product-market fit thinking", "Metrics and KPIs"]
 footer: "Backup · Proposed pilot design (not observed results) · Self-service rule: ADR-0001 · Stage-gates: Q1 2027, Q4 2027, Q4 2028."
 ---
 
-# Backup: Q1 discovery protocol and Q4 2027 gate rules
+# Backup: Q1 tests owners first; Q4 2027 needs ≥ {{gate_customers}} paying
 
 **Q1 2027 pre-build discovery (proposed pilot — Weeks 1–{{discovery_weeks}}, +{{discovery_extension_weeks}} wk max)**
 - **Owner & resources:** PM + {{discovery_engineers}} engineer run discovery; remaining {{discovery_remaining_engineers}} engineers, architect & QA do feasibility, data access, compliance & prototypes. Substantial build & {{pilot_admin_eur_k}} pilot admin / {{acquisition_y1_eur_k}} acquisition spend wait for readout.
@@ -1584,7 +1584,7 @@ course: ["Requirements and product scope"]
 footer: "Backup · Initiative brief after Melegati & Neves 2026, Lecture 4, slide 32 · Contested claims and who pays: Market Opportunity slide and report (Part C) · Citius, court fee (RCP Tabela II): research · Data sheet vs Portaria 21/2020: MVP README · Why e-filing waits: docs/grilling/2026-12-14-issue-55.md."
 ---
 
-# Backup: the court claim, in two phases
+# Backup: the customer files the court claim on paper now; a lawyer or *solicitador* steps in later
 
 | | Phase 1 · Now (Q1) | Phase 2 · Later (Q4+) |
 |---|---|---|
@@ -1615,7 +1615,7 @@ course: ["Stakeholder management"]
 footer: "Backup · Influence × interest map after Melegati & Neves 2026, Lecture 8, slides 10 and 17 · Roles as on the stakeholders slide · Quadrants: team's choice."
 ---
 
-# Backup: how we work with the five internal stakeholders
+# Backup: each internal stakeholder's main concern has an answer in the plan
 
 | | **Low interest** | **High interest** |
 |---|---|---|
@@ -1650,7 +1650,7 @@ course: ["Stakeholder management"]
 footer: "Backup · Planning assumptions to validate in the Porto pilot · {{team_size}}-person technical team fixed; variable allowance split {{hosting_allowance_share}} hosting, {{apis_allowance_share}} APIs, {{support_allowance_share}} support."
 ---
 
-# Backup: operating capacity and support costs at {{target_y3}} customers
+# Backup: support for {{target_y3}} customers fits within the {{support_allowance_share}} revenue allowance
 
 **How non-engineering work scales without double counting** (fixed {{team_size}}-person technical team = {{team_eur_k}}/yr)
 
@@ -1727,7 +1727,7 @@ course: []
 footer: "Backup · Team: course assignment · Working weeks, buffer and the Now/Next/Later split: team estimates · Initiatives: the Roadmap."
 ---
 
-# Backup: the Year 1 capacity in person-weeks
+# Backup: the team has {{net_person_weeks}} person-weeks to plan, and Now is staffed first
 
 | Capacity, 2027 | Person-weeks | What it covers |
 |---|---|---|

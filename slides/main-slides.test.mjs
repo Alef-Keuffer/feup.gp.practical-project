@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { parseSync } from '@slidev/parser'
 import { PDFDocument } from 'pdf-lib'
-import { checkTypeTiers, checkWordCap } from './main-slides.mjs'
+import { checkBackupReferences, checkTypeTiers, checkWordCap } from './main-slides.mjs'
 
 const words = n => Array.from({ length: n }, (_, i) => `word${i}`).join(' ')
 
@@ -92,4 +92,40 @@ test('the Go/No-go slide repeats the opening problem and vision in the same word
     assert.ok(goNoGo.content.includes(words), `slide missing: ${words}`)
     assert.ok(goNoGo.note.includes(words), `notes missing: ${words}`)
   }
+})
+
+// Backups are named by their quoted title, without "Backup: ", from footers, notes and the report (#231).
+const referring = ref => `---
+footer: "Backups: \\"the price pays for itself\\", ${ref}"
+---
+
+# A short claim
+
+<!--
+If asked, go to the backup slide "The price pays for itself".
+-->
+
+---
+class: backup
+---
+
+# Backup: the price pays for itself
+`
+
+test('a quoted backup title that names no backup fails, naming it', () => {
+  assert.throws(() => checkBackupReferences(referring('\\"how we charge\\"')), /Slide 1 names a backup "how we charge" that no backup has as its title/)
+})
+
+test('a report that quotes a backup title that names no backup fails, naming the report', () => {
+  assert.throws(() => checkBackupReferences(referring('\\"the price pays for itself\\"'), [['report/a.md', 'see the backup slides "Backup: the price pays for itself" and "how we charge"']]), /report\/a.md names a backup "how we charge"/)
+})
+
+test('quoted backup titles that match, in any case and with or without "Backup: ", pass', () => {
+  checkBackupReferences(referring('\\"Backup: The price pays for itself\\"'))
+})
+
+test('every backup the deck and the report quote exists', async () => {
+  const dir = new URL('../report/', import.meta.url)
+  const report = await Promise.all((await readdir(dir)).filter(f => f.endsWith('.md')).map(async f => [`report/${f}`, await readFile(new URL(f, dir), 'utf8')]))
+  checkBackupReferences(await readFile(new URL('./deck.md', import.meta.url), 'utf8'), report)
 })
