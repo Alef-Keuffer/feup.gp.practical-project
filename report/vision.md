@@ -18,12 +18,12 @@ Every number on the slide, in its speaker notes and on the backup slide, with it
 
 | Number | Where | Source |
 |---|---|---|
-| The national 20% paying on time (20.2%) | Slide | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 5–6 |
+| The national 20% paying on time ({{on_time_share}}) | Slide | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), pp. 5–6 |
 | 2029, about three years out; 2–5 years | Slide, notes | The team's horizon (grilling record, decision 14), inside Cagan's span above |
 | Portugal between 14% and 25% on time from 2007 to 2025 (18 years); EU average from 41% to 52% | Backup, notes | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), p. 13 |
 | No rise after the EU late-payment directive, transposed in 2013 | Notes | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), p. 13: the chart marks the directive's introduction, and Portugal stays between 14% and 21% from 2013 to 2025 |
 | Bottom five of 37 countries: Israel 30%, Hong Kong 27%, UAE 22%, Portugal 20%, Bulgaria 19%; so leaving it needs more than 30% | Backup, notes | [Informa D&B, *Estudo de Pagamentos*, Jun 2026](https://blog.informadb.pt/wp-content/uploads/2026/07/20260608_Estudo_Pagamentos_SE.pdf), p. 11 |
-| A few thousand customers | Backup, notes | The team's targets of 2,000 paying customers in 2028 and 8,000 in 2029 (grilling record, decision 20), not a source |
+| A few thousand customers | Backup, notes | The team's targets of {{target_y2}} paying customers in 2028 and {{target_y3}} in 2029 (grilling record, decision 20), not a source |
 
 Informa D&B gives its international comparison and its 2007–2025 series as "CRIBIS, Payment Study 2026", with data for December 2025 (pp. 11–13).
 
