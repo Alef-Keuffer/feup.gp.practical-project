@@ -34,7 +34,8 @@ try {
     setTimeout(() => reject(new Error(`slidev printed no URL within 60 s:\n${log}`)), 60_000).unref()
   })
   const page = await browser.newPage()
-  await page.goto(`${url}handout`, { waitUntil: 'networkidle', timeout: 60_000 })
+  // `?print` is Slidev's print mode: the footer's backup links become `#slide-N` anchors, which the PDF keeps as internal links.
+  await page.goto(`${url}handout?print`, { waitUntil: 'networkidle', timeout: 60_000 })
   await page.emulateMedia({ media: 'screen' })
   const handoutSlides = await page.locator('.handout-slide .print-slide-container').count()
   if (handoutSlides !== deckSlides) throw new Error(`the handout has ${handoutSlides} slides, ${deckPdf} has ${deckSlides}`)
