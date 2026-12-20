@@ -83,6 +83,11 @@ const sam = samFirms * priceYear
 // could be customers (docs/grilling/2026-12-16-tam-audience.md, decisions 7 and 11).
 const somShareOfSam = inputs.targets[2] / samFirms
 const roles = Object.values(inputs.team)
+// Year 1 person-weeks (#236): the buffer comes off first, Now and Next round to whole weeks, Later gets the balance.
+const grossPersonWeeks = sum(roles.map((role) => role.count)) * inputs.workingWeeks
+const netPersonWeeks = Math.round(grossPersonWeeks * (1 - inputs.capacityBuffer))
+const nowPersonWeeks = Math.round(netPersonWeeks * inputs.capacityNow)
+const nextPersonWeeks = Math.round(netPersonWeeks * inputs.capacityNext)
 const teamUsd = sum(roles.map((role) => role.count * role.usd))
 // The plan rounds to €10k: $300k × 0.93 = €279k, taken as €280k.
 const teamEur = roundTo(teamUsd * inputs.eurPerUsd, 1e4)
@@ -1398,6 +1403,15 @@ export const figures = {
   capacity_next: pct(inputs.capacityNext),
   capacity_later: pct(1 - inputs.capacityNow - inputs.capacityNext),
   team_size: plain(sum(roles.map((role) => role.count))),
+  working_weeks: plain(inputs.workingWeeks),
+  capacity_buffer: pct(inputs.capacityBuffer),
+  gross_person_weeks: plain(grossPersonWeeks),
+  buffer_person_weeks: plain(grossPersonWeeks - netPersonWeeks),
+  net_person_weeks: plain(netPersonWeeks),
+  now_person_weeks: plain(nowPersonWeeks),
+  next_person_weeks: plain(nextPersonWeeks),
+  later_person_weeks: plain(netPersonWeeks - nowPersonWeeks - nextPersonWeeks),
+  discovery_person_weeks: plain((1 + inputs.discoveryEngineers) * inputs.discoveryWeeks),
   eur_per_usd: plain(inputs.eurPerUsd),
   cloud_eur_k: eurK(inputs.year1.cloud),
   legal_specialist_eur_k: eurK(inputs.year1.legalSpecialist),

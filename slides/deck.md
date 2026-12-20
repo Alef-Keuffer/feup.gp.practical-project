@@ -383,7 +383,7 @@ footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ 
 <!--
 Course content: Vision, strategy and roadmap logic.
 
-This is our first year on one page. It turns the 2027 stage of the Strategy into product initiatives, and its Capacity row is how the team splits its year: about {{capacity_now}} on Now, {{capacity_next}} on Next, {{capacity_later}} on Later.
+This is our first year on one page. It turns the 2027 stage of the Strategy into product initiatives, and its Capacity row is how the team splits its year: about {{capacity_now}} on Now, {{capacity_next}} on Next, {{capacity_later}} on Later. In person-weeks, that is on the backup "the Year 1 capacity in person-weeks".
 
 Each bar's second line is how we will know it worked: its metric and its target, the same ones as on the next slide and, for the court claim's Phase 2, on its backup. Where we have no baseline yet, the court claim and the outcome data, the target is set from the first results instead of guessed. The AI-adapted reminders are an experiment: they ship only if the A/B test shows more invoices paid within {{ab_paid_within_days}} days than with our templates.
 
@@ -573,7 +573,7 @@ Years 2 and 3 ({{cost_y2_eur_k}} and {{cost_y3_eur_m}}) keep the same {{team_siz
 
 The shares allocate annual effort, including discovery in Now. If interest-bearing sends meet the threshold, build recovery. If only total sends qualify, focus on relationship-friendly reminders. Otherwise test prevention. If recruitment falls short even after the extension, investigate recruitment first. In both cases hold production and revisit Next and Later. Reassigning staff leaves payroll unchanged. Later years require separate approval.
 
-How the team splits its year, which the Roadmap's Capacity row shows. Now (~{{capacity_now}}). The PM and {{discovery_engineers_word}} engineer observe reminder decisions for {{discovery_weeks_word}} weeks. The other {{discovery_remaining_engineers}} engineers prototype, the architect checks data access and QA checks compliance with Legal. After the readout, engineers build recovery or friendly reminders if supported. Next (~{{capacity_next}}) the architect designs SAF-T imports and engineers implement them. Later (~{{capacity_later}}) QA verifies payment records. If neither threshold is met, pause the build and test prevention. If evidence is inconclusive, revisit recruitment. Defer discretionary pilot and acquisition spend. Salaries remain committed.
+How the team splits its year, which the Roadmap's Capacity row shows. Now (~{{capacity_now}}). The PM and {{discovery_engineers_word}} engineer observe reminder decisions for {{discovery_weeks_word}} weeks. The other {{discovery_remaining_engineers}} engineers prototype, the architect checks data access and QA checks compliance with Legal. After the readout, engineers build recovery or friendly reminders if supported. Next (~{{capacity_next}}) the architect designs SAF-T imports and engineers implement them. Later (~{{capacity_later}}) QA verifies payment records. If neither threshold is met, pause the build and test prevention. If evidence is inconclusive, revisit recruitment. Defer discretionary pilot and acquisition spend. Salaries remain committed. The person-weeks behind the split are on the backup "the Year 1 capacity in person-weeks".
 -->
 
 ---
@@ -1708,4 +1708,28 @@ td, th { padding-top: 4px; padding-bottom: 4px; }
 
 <!--
 Use if asked where a figure or a legal claim comes from. Every primary source the deck cites is here, with the page and the web address, so the deck stands on its own. The justification document quotes each passage and gives the full calculation behind every estimate. Course books are cited in each slide's footer and listed in the justification document.
+-->
+
+---
+class: backup positioning
+graded: ["Capacity plan"]
+course: []
+footer: "Backup · Team: course assignment · Working weeks, buffer and the Now/Next/Later split: team estimates · Initiatives: the Roadmap."
+---
+
+# Backup: the Year 1 capacity in person-weeks
+
+| Capacity, 2027 | Person-weeks | What it covers |
+|---|---|---|
+| **Gross:** {{team_size}} FTE × {{working_weeks}} working weeks | {{gross_person_weeks}} | The assigned team, after leave and public holidays |
+| **Buffer, {{capacity_buffer}}** | −{{buffer_person_weeks}} | Bugs, support and unplanned work, held back first |
+| **Net, to plan** | **{{net_person_weeks}}** | Split ~{{capacity_now}} / ~{{capacity_next}} / ~{{capacity_later}} |
+| **Now (Q1), staffed first** | **{{now_person_weeks}}** | Discovery ({{discovery_person_weeks}}: PM + {{discovery_engineers}} engineer × {{discovery_weeks}} weeks); reminders + {{statutory_rate}} + {{late_fee_eur}}; court claim Ph. 1 |
+| **Next (Q2–Q3)** | **{{next_person_weeks}}** | SAF-T PT import; risk check Ph. 1; AI-adapted reminders A/B test; accountant partner portal |
+| **Later (Q4+)** | **{{later_person_weeks}}** | Court claim Ph. 2; risk check Ph. 2 |
+
+The initiatives are not sized one by one yet: each horizon's person-weeks are the budget its initiatives must fit.
+
+<!--
+Use if asked whether the roadmap fits the team. The {{team_size}} people give {{working_weeks}} working weeks each, {{gross_person_weeks}} person-weeks in all. We hold back {{capacity_buffer}}, {{buffer_person_weeks}} person-weeks, for bugs, support and unplanned work before we plan anything, which leaves {{net_person_weeks}}. Now is staffed first with {{now_person_weeks}}, including the {{discovery_person_weeks}} person-weeks of Q1 discovery; Next gets {{next_person_weeks}} and Later the balance, {{later_person_weeks}}. The initiatives are not yet sized one by one, so these figures are the budget each horizon must fit, not a sum of estimates.
 -->

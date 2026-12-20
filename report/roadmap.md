@@ -42,6 +42,7 @@ Every number on the six slides and in their speaker notes, with its source.
 |---|---|---|
 | Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+ | 1-year slide, board | Lecture 4, slide 27 |
 | ~{{capacity_now}} Now, ~{{capacity_next}} Next, ~{{capacity_later}} Later | 1-year slide, notes | Team estimate; Budget slide notes |
+| {{team_size}} FTE × {{working_weeks}} working weeks = {{gross_person_weeks}} person-weeks, less a {{capacity_buffer}} buffer ({{buffer_person_weeks}}) = {{net_person_weeks}} net: Now {{now_person_weeks}}, Next {{next_person_weeks}}, Later {{later_person_weeks}} | Capacity backup, 1-year slide and Budget slide notes | Working weeks and buffer: team estimates; split as above. Initiatives not yet sized one by one |
 | {{statutory_rate}} interest + {{late_fee_eur}} per late invoice | 1-year slide, board | Market Opportunity and {{price_eur}} backup slides (DL 62/2013, art. 7.º; {{statutory_rate}}: 2H 2026) |
 | ≥ {{strategy_charging_target}} charge interest; paid ≥ {{gate_speed_improvement}} sooner than in their own history; {{target_y1}} paying customers; ≥ {{retention_target_6m}} retention at 6 months | Board, third slide, legend | Backup "the strategy's key results", 2027 (kept separate from the {{gate_charging_share}} Q4 gate floor) |
 | {{ever_charge_share}} of firms ever charge late-payment interest | Board, notes, ICE backup | Backup "the strategy's key results" (Iberinform 2026) |

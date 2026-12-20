@@ -1453,3 +1453,17 @@ test('the share of late cash and statutory interest our Year 3 customers address
   customers_interest_saved_eur_m: '€3.2 M',
   customers_interest_saved_share: '0.8%',
 }))
+
+// #236: 7 FTE × 45 working weeks = 315 gross person-weeks; 20% buffer = 63; net 252. Now 35% = 88.2 → 88,
+// Next 45% = 113.4 → 113, Later takes the balance, 51. Q1 discovery: PM + 1 engineer × 2 weeks = 4.
+test('Year 1 capacity in person-weeks', pinned({
+  working_weeks: '45',
+  capacity_buffer: '20%',
+  gross_person_weeks: '315',
+  buffer_person_weeks: '63',
+  net_person_weeks: '252',
+  now_person_weeks: '88',
+  next_person_weeks: '113',
+  later_person_weeks: '51',
+  discovery_person_weeks: '4',
+}))
