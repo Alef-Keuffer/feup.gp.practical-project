@@ -5,7 +5,7 @@ import { parseSync } from '@slidev/parser'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { fill } from '../model/figures.mjs'
 import { eyebrow } from './graded.mjs'
-import { QUOTED_LIST, titleKey } from './backup-links.mjs'
+import { quotedTitles, titleKey } from './backup-links.mjs'
 
 export const WORD_CAP = 30
 const CANVAS_PX = 1280 // the deck's canvasWidth
@@ -93,8 +93,7 @@ export function checkBackupReferences(markdown, others = []) {
   const sources = [...parsed.map((s, i) => [`Slide ${i + 1}`, `${s.frontmatter.footer ?? ''}\n${s.content}\n${s.note ?? ''}`]), ...others]
   const errors = []
   for (const [where, text] of sources)
-    for (const list of text.matchAll(QUOTED_LIST))
-      for (const [, ref] of list[1].matchAll(/"([^"]+)"/g))
-        if (!titles.has(titleKey(ref))) errors.push(`${where} names a backup "${ref}" that no backup has as its title.`)
+    for (const { ref } of quotedTitles(text))
+      if (!titles.has(titleKey(ref))) errors.push(`${where} names a backup "${ref}" that no backup has as its title.`)
   if (errors.length) throw new Error(errors.join('\n'))
 }

@@ -3,7 +3,15 @@
 
 // A title or a reference as compared: normalized, without emphasis or "Backup: ", in lower case.
 export const titleKey = text => text.normalize('NFKC').replace(/\s+/g, ' ').trim().replace(/[*_]/g, '').replace(/^backup:\s*/i, '').toLowerCase()
-export const QUOTED_LIST = /\bbackups?(?: slides?)?[:,]?\s*\(?((?:"[^"]+"(?:,\s*|\s+and\s+)?)+)/gi
+const QUOTED_LIST = /\bbackups?(?: slides?)?[:,]?\s*\(?((?:"[^"]+"(?:,\s*|\s+and\s+)?)+)/gi
+
+// Each quoted backup title in `text`: `ref` the title, `quote` it with its quotes, `index` where the quote starts.
+export function* quotedTitles(text) {
+  for (const list of text.matchAll(QUOTED_LIST)) {
+    const start = list.index + list[0].length - list[1].length
+    for (const quote of list[1].matchAll(/"([^"]+)"/g)) yield { ref: quote[1], quote: quote[0], index: start + quote.index }
+  }
+}
 
 // The footer split into text and links: each quoted backup title becomes `{ text, to }`, `to` the number of the
 // slide with that title. `slides` have `no` and `title`. The parts join back to the footer unchanged.
@@ -11,16 +19,12 @@ export function footerParts(footer, slides) {
   const byTitle = new Map(slides.map(s => [titleKey(s.title ?? ''), s.no]))
   const parts = []
   let last = 0
-  for (const list of footer.matchAll(QUOTED_LIST)) {
-    const start = list.index + list[0].length - list[1].length
-    for (const quote of list[1].matchAll(/"([^"]+)"/g)) {
-      const to = byTitle.get(titleKey(quote[1]))
-      if (to === undefined) continue
-      const at = start + quote.index
-      if (at > last) parts.push({ text: footer.slice(last, at) })
-      parts.push({ text: quote[0], to })
-      last = at + quote[0].length
-    }
+  for (const { ref, quote, index } of quotedTitles(footer)) {
+    const to = byTitle.get(titleKey(ref))
+    if (to === undefined) continue
+    if (index > last) parts.push({ text: footer.slice(last, index) })
+    parts.push({ text: quote, to })
+    last = index + quote.length
   }
   if (last < footer.length) parts.push({ text: footer.slice(last) })
   return parts
