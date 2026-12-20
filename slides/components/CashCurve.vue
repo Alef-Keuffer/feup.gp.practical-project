@@ -11,8 +11,8 @@ defineProps<{ labels: { tranche: string, base: string, delayed: string, gate1Sto
 type Point = [month: number, cash: number]
 type Path = Point[]
 const paths = modelPaths as Record<'base' | 'delayed' | 'gate1Stop' | 'gate2Stop', Path>
-// Pixel geometry: the plot area inside a 780 × 470 SVG, with room on the left for the axis and below for the years.
-const W = 780, H = 470, LEFT = 92, RIGHT = 772, TOP = 40, BOTTOM = 400
+// Pixel geometry: the plot area inside a 780 × 440 SVG, with room on the left for the axis and below for the years.
+const W = 780, H = 440, LEFT = 92, RIGHT = 772, TOP = 40, BOTTOM = 400
 const TICK = 200_000
 const lastPoint = (path: Path) => path.at(-1)!
 const months = lastPoint(paths.base)[0]
