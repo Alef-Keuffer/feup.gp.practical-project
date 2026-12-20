@@ -12,7 +12,7 @@ If sends are scarce, reassign the team to test prevention before building it. If
 
 ## Course references
 
-The 1-year roadmap slide's footer reads "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27". The board's footer reads "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slide 29 · Leading and lagging metrics: Lecture 7, slide 17 · Goals: 2027 key results, backup "key results measure outcomes, not features" · {{ever_charge_share}}: Iberinform 2026 · Insolvency notices: Citius portal, CIRE art. 37.º". The third slide's footer reads "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24".
+The 1-year roadmap slide's footer reads "Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27". The board's footer reads "Problems to solve, tagged by product goal: Melegati & Neves 2026, Lecture 4, slide 29 · Leading and lagging metrics: Lecture 7, slide 17 · Goals: 2027 key results, backup "key results measure outcomes, not features" · {{ever_charge_share}}: Iberinform 2026 · Insolvency notices: Citius portal, CIRE art. 37.º". The third slide's footer reads "ICE prioritisation: Melegati & Neves 2026, Lecture 7, slide 24".
 
 The assignment asks for "a visual representation of a high-level 1-year roadmap and right after a quarterly roadmap with what you are going to do on the Now (more important), Next (coming next) and later (can wait)" (`docs/assignment.md`, "Continuous roadmap"). The first slide is the high-level year; the second is the quarterly board.
 

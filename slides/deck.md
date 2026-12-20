@@ -343,7 +343,7 @@ In every stage the customer decides, approves and sends each message. If asked w
 class: roadmap roadmap-year
 graded: ["Annual roadmap (Now-Next-Later) · Continuous roadmap"]
 course: ["Vision, strategy and roadmap logic"]
-footer: "Continuous roadmap by quarter, Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27 · Capacity split: team estimate · Phased initiatives: course assignment · Problems: backup \"every initiative has a leading and a lagging metric\" · Court claim Ph. 2: its backup."
+footer: "Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lecture 4, slides 26–27 · Capacity split: team estimate · Phases: course assignment · Backups: \"every initiative has a leading and a lagging metric\", \"the customer files the court claim on paper now; a lawyer or solicitador steps in later\"."
 ---
 
 # In 2027 we prove the value in Porto, then remove friction, then lay the groundwork for prevention.
