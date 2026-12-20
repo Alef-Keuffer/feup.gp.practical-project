@@ -1431,3 +1431,8 @@ test('ICE prioritisation scores and bar widths (#190)', () => {
   assert.equal(figures.ice_phase_2, '54')
   assert.equal(figures.ice_phase_2_bar_pct, '11%')
 })
+
+// Legal & Compliance's Year-1 time share, quoted on the stakeholders slide notes and two backups (#226).
+test('shared Legal & Compliance time in Year 1', pinned({
+  legal_days_per_month: '2',
+}))

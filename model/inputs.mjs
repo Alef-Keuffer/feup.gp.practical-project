@@ -22,6 +22,8 @@ export const inputs = {
   // Year-1 fixed cost lines besides the team, €. Team estimates (D31, D32: €5k non-acquisition pilot admin replaces
   // the old €15k combined pilot allowance; acquisition and refunds are modeled explicitly from 2027 onward).
   year1: { cloud: 15000, legalSpecialist: 15000, pilotAdmin: 5000 },
+  // Days a month the shared Legal & Compliance team gives us in Year 1, besides the Q1 sign-off sprint. Team estimate.
+  legalDaysPerMonth: 2,
   // 2027–2029 costs and monthly cash flows are built from these drivers in `plan()`, model/figures.mjs (D8, D17, D31).
 
   // Unit economics. Common SaaS benchmarks: team assumptions, no source.
