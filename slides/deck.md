@@ -14,7 +14,7 @@ course: ["Personas, segments and benchmark"]
 footer: "* Estimate · Backups: \"the problem statement\", \"where the euro figures come from\" · After Kittlaus & Fricker 2022, pp. 55–56 · Informa D&B / CRIBIS 2026."
 ---
 
-# Portuguese small businesses act as their clients' unpaid bank.
+# Portuguese small businesses act as their clients' unpaid bank: paid {{days_late}} days late, and {{never_charge_share}} never charge interest.
 
 <InvoiceTimeline :ranges="[{ from: 'due', to: 'paid', tone: 'stop', hatch: true }]">
 <template #above>
@@ -278,7 +278,7 @@ course: ["Vision, strategy and roadmap logic", "Metrics and KPIs", "MVP and prod
 footer: "Overall metric: our own choice · Stages after Cagan 2017, p. 124 · {{days_late}} days: Informa D&B 2026 · Key results per year: backup \"the strategy's key results\"."
 ---
 
-# Each year we act earlier on the invoice, until we prevent late payment.
+# Each year we act earlier on the invoice: {{target_y3}} customers paid ≤ {{days_late_target}} days late by 2029.
 
 <div class="years">
 <div class="year first">
@@ -401,7 +401,7 @@ course: ["Metrics and KPIs"]
 footer: "Metric tree: initiative metrics → 2027 goals → overall metric · Leading and lagging metrics: Melegati & Neves 2026, Lecture 7, slide 17 · Goals: backup \"the strategy's key results\" · Each initiative's problem and solution: backup \"the success metrics, initiative by initiative\" · {{days_late}}: Informa D&B 2026."
 ---
 
-# Each initiative's metric feeds a 2027 goal, and the goals lead to fewer days late.
+# Each initiative's metric feeds a 2027 goal, and the goals cut days late from {{days_late}} to ≤ {{days_late_target}}.
 
 <MetricTree
   :initiatives="[
@@ -450,7 +450,7 @@ course: ["Vision, strategy and roadmap logic", "Requirements and product scope"]
 footer: "ICE: Melegati & Neves 2026, Lecture 7, slide 24 · Scores: backup \"how we scored the initiatives\" · Goals: backup \"the strategy's key results\" · Gate rules: backup \"Q1 discovery protocol and Q4 2027 gate rules\" · {{days_late}}: Informa D&B 2026."
 ---
 
-# ICE sets the order; the 2027 goals and the Q4 gate tell us whether to go on.
+# ICE sets the order; the 2027 goals and the Q4 gate of ≥ {{gate_customers}} paying customers tell us whether to go on.
 
 <div class="measure">
   <div class="tree">
@@ -577,7 +577,7 @@ course: []
 footer: "Proposed gates, not observed results · Sample minima and measurement rules: backup \"Q1 discovery protocol and Q4 2027 gate rules\" · Failing Q4 2028: backup \"3-year scenarios and sensitivity\"."
 ---
 
-# Two gates cap the downside before Year 2 and Year 3 scale spend.
+# Two gates cap the loss at {{gate1_stop_loss_eur_k}} or {{df_peak_cash_eur_k}} before Year 2 and Year 3 scale spend.
 
 <div class="tree">
 <div class="gate">
@@ -615,7 +615,7 @@ course: []
 footer: "Business case after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110 · Year by year: backup \"the base case, year by year\" · Stop paths: backup \"3-year scenarios and sensitivity\" · Why stage funding: backup \"Q1 discovery protocol and Q4 2027 gate rules\"."
 ---
 
-# Approve {{cost_y1_eur_k}} for 2027; each gate caps what we can lose.
+# Approve {{cost_y1_eur_k}} for 2027; the gates cap what we can lose at {{gate1_stop_loss_eur_k}} or {{df_peak_cash_eur_k}}.
 
 <div class="case">
 <CashCurve :labels="{ tranche: 'Year 1 ask', base: 'Both gates pass', delayed: 'if 2028 goes badly', gate1Stop: 'Stop at Gate 1: lose {{gate1_stop_loss_eur_k}}', gate2Stop: 'Stop at Gate 2: lose at most {{df_peak_cash_eur_k}}' }" />
