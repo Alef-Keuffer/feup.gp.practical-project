@@ -302,6 +302,7 @@ footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 .slidev-layout.go-no-go p { margin: 0; }
 .slidev-layout.go-no-go .verdict { align-self: flex-start; font-size: 26px; margin: 4px 0 6px 6px; }
 .slidev-layout.go-no-go .case { display: flex; gap: 32px; margin-top: 22px; align-items: flex-start; }
+.slidev-layout.go-no-go .echo { font-size: 20px; line-height: 1.3; margin-top: 4px; padding-left: 92px; }
 .slidev-layout.go-no-go .tiles { flex: 1; display: flex; flex-direction: column; gap: 12px; }
 .slidev-layout.go-no-go .tile { border-top: 3px solid var(--ink); padding-top: 8px; font-size: 20px; line-height: 1.3; color: var(--muted); }
 .slidev-layout.go-no-go .tile-h { font-family: 'IBM Plex Mono', monospace; font-size: 18px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); }
