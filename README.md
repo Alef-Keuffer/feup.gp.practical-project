@@ -2,6 +2,14 @@
 
 Our group's practical project for Product Management (Gestão de Produto): a product concept presented to an executive audience, with a working MVP. The final presentation is on 14 December 2026; for early feedback, everything up to the Product Strategy is due by the last class of November.
 
+Latest PDFs, rebuilt on every deploy:
+
+- [`deck.pdf`](https://alef-keuffer.github.io/feup.gp.practical-project/deck.pdf): the slides only.
+- [`deck-handout.pdf`](https://alef-keuffer.github.io/feup.gp.practical-project/deck-handout.pdf): one A4 page per slide, with its speaker notes.
+- [`deck-notes.pdf`](https://alef-keuffer.github.io/feup.gp.practical-project/deck-notes.pdf): the speaker notes.
+
+In the repository:
+
 - `docs/assignment.md`: the assignment, with the required slide contents and deliverables. Read this copy; `docs/assets/assignment.pdf` is the original.
 - [`docs/rubric.md`](docs/rubric.md): the grading rubric, a self-assessment of every deliverable against the assignment, the course and the graders' likely questions.
 - `docs/product.md`: the chosen idea (late-payment recovery with a risk check before the deal), its status, criteria, constraints, competitors and open decisions.
