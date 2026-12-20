@@ -84,3 +84,19 @@ export async function checkTypeTiers(bytes, markdown) {
     await task.destroy()
   }
 }
+
+// A backup is named by its quoted title, with or without "Backup: ", after "backup", "backups" or "backup slide(s)".
+const titleKey = text => normalize(text).replace(/[*_]/g, '').replace(/^backup:\s*/i, '').toLowerCase()
+const QUOTED_LIST = /\bbackups?(?: slides?)?[:,]?\s*\(?((?:"[^"]+"(?:,\s*|\s+and\s+)?)+)/gi
+
+export function checkBackupReferences(markdown, others = []) {
+  const parsed = parseSync(markdown, 'deck.md').slides
+  const titles = new Set(parsed.filter(s => isBackup(s.frontmatter)).map(s => titleKey(s.title ?? '')))
+  const sources = [...parsed.map((s, i) => [`Slide ${i + 1}`, `${s.frontmatter.footer ?? ''}\n${s.content}\n${s.note ?? ''}`]), ...others]
+  const errors = []
+  for (const [where, text] of sources)
+    for (const list of text.matchAll(QUOTED_LIST))
+      for (const [, ref] of list[1].matchAll(/"([^"]+)"/g))
+        if (!titles.has(titleKey(ref))) errors.push(`${where} names a backup "${ref}" that no backup has as its title.`)
+  if (errors.length) throw new Error(errors.join('\n'))
+}
