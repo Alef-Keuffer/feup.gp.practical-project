@@ -1096,16 +1096,16 @@ footer: "Backup · Problems to solve, tagged by product goal: Melegati & Neves 2
 
 # Backup: the success metrics, initiative by initiative
 
-| When | Goal | Problem to solve | Initiative | Leading metric → lagging metric |
-|---|---|---|---|---|
-| Now ≈ Q1 | G1 | Stated intent may not predict what owners do. | Pre-build discovery, Wks 1–{{discovery_weeks}}, PM + {{discovery_engineers}} eng: {{discovery_owners}} eligible Porto owners, 1 real overdue invoice each (owner sends, edits or declines). *Validates Ana.* | **≥ {{discovery_interest_sends}}** send with interest → build recovery; else **≥ {{discovery_total_sends}}** total sends → relationship reminders; else test prevention. &lt; {{discovery_owners}} (+{{discovery_extension_weeks}} wk) → inconclusive |
-| Now ≈ Q1 | G1 | Small firms don't chase late invoices. | Post-readout: reminders from templates + automatic {{statutory_rate}} interest + {{late_fee_eur}} | ≥ {{first_reminder_share}} send a 1st reminder within {{first_reminder_days}} days → **≥ {{strategy_charging_target}} charge interest** (vs {{ever_charge_share}}) |
-| Now ≈ Q1 | G1 | The court claim is too hard to prepare. | Prefilled paper *injunção* · Phase 1 | Court claim packs a month → % paid within {{court_claim_paid_within_days}} days (target set from Q1 baseline) |
-| Next ≈ Q2–Q3 | G3 | Firms can't see a client's risk before the deal. | Risk check · Phase 1: public insolvency notices (Citius), *sociedades* only | ≥ {{risk_check_share_y1}} of new *sociedade* clients risk-checked before the first invoice: half of the 2029 key result |
-| Next ≈ Q2–Q3 | G1 · G2 | Bringing invoice history in is a chore. | SAF-T PT import | ≥ {{import_history_share}} import their history → **paid ≥ {{gate_speed_improvement}} sooner** · **≥ {{retention_target_6m}} retained at 6 months** |
-| Next ≈ Q2–Q3 | G2 | Owners like Ana are hard to reach one by one. | Accountant partner portal, first {{firms_y1}} Porto firms (planned; unpaid referrals) | {{firms_y1}} active firms ({{mix_acc_y1}} of Y1 gross; {{mix_direct_y1}} direct) → **{{target_y1}} paying customers** |
-| Next ≈ Q2–Q3 | G1 | Generic reminders may not get clients to pay. | AI adapts the tone; the customer approves every message | A/B test: % of invoices paid within {{ab_paid_within_days}} days, AI vs template |
-| Later ≈ Q4+ | G3 · G1 | We don't know what recovers money, and some court steps need a lawyer or *solicitador*. | Outcome data feeds the risk check (Phase 2) · escalation to a partner lawyer or *solicitador* for e-filing or a contested claim (court claim, Phase 2) | Share of closed cases with an outcome recorded · % of escalations paid (targets from baseline) |
+| When | Goal | Problem to solve | Initiative | Leading metric → lagging metric | Dependencies (quarter) |
+|---|---|---|---|---|---|
+| Now ≈ Q1 | G1 | Stated intent may not predict what owners do. | Pre-build discovery, Wks 1–{{discovery_weeks}}, PM + {{discovery_engineers}} eng: {{discovery_owners}} eligible Porto owners, 1 real overdue invoice each (owner sends, edits or declines). *Validates Ana.* | **≥ {{discovery_interest_sends}}** send with interest → build recovery; else **≥ {{discovery_total_sends}}** total sends → relationship reminders; else test prevention. &lt; {{discovery_owners}} (+{{discovery_extension_weeks}} wk) → inconclusive | None · *ext.:* {{discovery_owners}} Porto owners |
+| Now ≈ Q1 | G1 | Small firms don't chase late invoices. | Post-readout: reminders from templates + automatic {{statutory_rate}} interest + {{late_fee_eur}} | ≥ {{first_reminder_share}} send a 1st reminder within {{first_reminder_days}} days → **≥ {{strategy_charging_target}} charge interest** (vs {{ever_charge_share}}) | Discovery readout · Legal sign-off (Q1) · Ops &amp; Support (from Q2) |
+| Now ≈ Q1 | G1 | The court claim is too hard to prepare. | Prefilled paper *injunção* · Phase 1 | Court claim packs a month → % paid within {{court_claim_paid_within_days}} days (target set from Q1 baseline) | Legal sign-off (Q1) · Ops &amp; Support (from Q2) |
+| Next ≈ Q2–Q3 | G3 | Firms can't see a client's risk before the deal. | Risk check · Phase 1: public insolvency notices (Citius), *sociedades* only | ≥ {{risk_check_share_y1}} of new *sociedade* clients risk-checked before the first invoice: half of the 2029 key result | Legal: Citius reuse (Q1) · DevOps (Q2–Q3) · *ext.:* Citius |
+| Next ≈ Q2–Q3 | G1 · G2 | Bringing invoice history in is a chore. | SAF-T PT import | ≥ {{import_history_share}} import their history → **paid ≥ {{gate_speed_improvement}} sooner** · **≥ {{retention_target_6m}} retained at 6 months** | DevOps / Security (Q2–Q3) · *ext.:* each customer's accountant |
+| Next ≈ Q2–Q3 | G2 | Owners like Ana are hard to reach one by one. | Accountant partner portal, first {{firms_y1}} Porto firms (planned; unpaid referrals) | {{firms_y1}} active firms ({{mix_acc_y1}} of Y1 gross; {{mix_direct_y1}} direct) → **{{target_y1}} paying customers** | SAF-T import · GTM (Q2–Q4) · *ext.:* {{firms_y1}} firms, none signed |
+| Next ≈ Q2–Q3 | G1 | Generic reminders may not get clients to pay. | AI adapts the tone; the customer approves every message | A/B test: % of invoices paid within {{ab_paid_within_days}} days, AI vs template | Reminders live, enough sends for the A/B test |
+| Later ≈ Q4+ | G3 · G1 | We don't know what recovers money, and some court steps need a lawyer or *solicitador*. | Outcome data feeds the risk check (Phase 2) · escalation to a partner lawyer or *solicitador* for e-filing or a contested claim (court claim, Phase 2) | Share of closed cases with an outcome recorded · % of escalations paid (targets from baseline) | Outcome data from Now and Next · Finance gate (Q4) · Legal: lawyer agreements (Q4) · *ext.:* lawyers, *solicitadores* |
 
 **Goals (2027 key results):** G1 Value: ≥ {{strategy_charging_target}} charge interest, paid ≥ {{gate_speed_improvement}} sooner · G2 Adoption: {{target_y1}} paying, ≥ {{retention_target_6m}} retained · G3 Prevention groundwork (2029). *Now is specific, our MVP; Next is broader and needs discovery; Later is a direction, not a promise.*
 
@@ -1115,6 +1115,8 @@ Course content: Metrics and KPIs.
 Only for Q&A. These are the cards that the metric tree replaced, as a Now-Next-Later board in rows. Each initiative is written as a problem to solve, not a feature promise, and tagged with the 2027 goal it serves. Each has two metrics: a leading one we see within weeks, and a lagging one that proves the outcome.
 
 Now is specific and tests only the value hypothesis: charging interest and getting paid sooner. Next is broader: SAF-T import, accountants to reach customers like Ana, the basic risk check, and AI. Later is deliberately open, so it has a metric but no target yet.
+
+The last column lists what each initiative waits for: earlier initiatives, the shared stakeholders in the quarters booked on the backup "how we work with the five internal stakeholders", and outside parties. Legal's Q1 sign-off gates everything after discovery; Citius reuse is the risk check's launch dependency, and the court claim's Phase 2 waits for the partner-lawyer agreements in Q4.
 -->
 
 ---
