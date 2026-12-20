@@ -88,6 +88,13 @@ const grossPersonWeeks = sum(roles.map((role) => role.count)) * inputs.workingWe
 const netPersonWeeks = Math.round(grossPersonWeeks * (1 - inputs.capacityBuffer))
 const nowPersonWeeks = Math.round(netPersonWeeks * inputs.capacityNow)
 const nextPersonWeeks = Math.round(netPersonWeeks * inputs.capacityNext)
+const discoveryPersonWeeks = (1 + inputs.discoveryEngineers) * inputs.discoveryWeeks
+const sized = inputs.initiativePersonWeeks
+const sizedPersonWeeks = {
+  now: discoveryPersonWeeks + sum(Object.values(sized.now)),
+  next: sum(Object.values(sized.next)),
+  later: sum(Object.values(sized.later)),
+}
 const teamUsd = sum(roles.map((role) => role.count * role.usd))
 // The plan rounds to €10k: $300k × 0.93 = €279k, taken as €280k.
 const teamEur = roundTo(teamUsd * inputs.eurPerUsd, 1e4)
@@ -1381,7 +1388,7 @@ export const figures = {
   days_late_target: plain(inputs.daysLateTarget),
   on_time_share: pct(inputs.onTimeShare, 1),
   late_cash_eur_bn: eurBn(lateCash),
-  late_cash_eur_bn_1dp: eurBn(lateCash, 1),
+  late_cash_eur_bn_1dp: eurBn(lateCash, 1), // the calculation's step, before late_cash_eur_bn rounds it
   late_interest_eur_bn: eurBn(lateInterest, 2),
   late_interest_eur_m: eurM(roundTo(lateInterest, 1e7), 0),
   customers_share_of_sociedades: pct(customersShare, 1),
@@ -1411,7 +1418,18 @@ export const figures = {
   now_person_weeks: plain(nowPersonWeeks),
   next_person_weeks: plain(nextPersonWeeks),
   later_person_weeks: plain(netPersonWeeks - nowPersonWeeks - nextPersonWeeks),
-  discovery_person_weeks: plain((1 + inputs.discoveryEngineers) * inputs.discoveryWeeks),
+  discovery_person_weeks: plain(discoveryPersonWeeks),
+  size_reminders_person_weeks: plain(sized.now.reminders),
+  size_court_claim_1_person_weeks: plain(sized.now.courtClaim1),
+  size_saft_import_person_weeks: plain(sized.next.saftImport),
+  size_risk_check_1_person_weeks: plain(sized.next.riskCheck1),
+  size_ab_test_person_weeks: plain(sized.next.abTest),
+  size_accountant_portal_person_weeks: plain(sized.next.accountantPortal),
+  size_court_claim_2_person_weeks: plain(sized.later.courtClaim2),
+  size_risk_check_2_person_weeks: plain(sized.later.riskCheck2),
+  now_sized_person_weeks: plain(sizedPersonWeeks.now),
+  next_sized_person_weeks: plain(sizedPersonWeeks.next),
+  later_sized_person_weeks: plain(sizedPersonWeeks.later),
   eur_per_usd: plain(inputs.eurPerUsd),
   cloud_eur_k: eurK(inputs.year1.cloud),
   legal_specialist_eur_k: eurK(inputs.year1.legalSpecialist),
@@ -1598,6 +1616,7 @@ export const figures = {
   firms_y1: plain(inputs.funnel.accountantYearEnd[0]),
   firms_y2: plain(inputs.funnel.accountantYearEnd[1]),
   firms_y3: plain(inputs.funnel.accountantYearEnd[2]),
+  firms_quarterly_y1: inputs.funnel.accountantQuarterly2027.join('/'),
   firm_months_y1: plain(funnel.years[0].firmMonths),
   firm_months_y2: plain(funnel.years[1].firmMonths),
   firm_months_y3: plain(funnel.years[2].firmMonths),
@@ -1818,6 +1837,7 @@ export const figures = {
   active_firm_window_days: plain(inputs.activeFirmWindowDays),
   reforecast_firms: plain(inputs.reforecastFirmThreshold),
   reforecast_firms_word: word(inputs.reforecastFirmThreshold),
+  active_firms_quarterly_y1: inputs.activeFirms2027ByQuarter.join('/'),
   active_firm_months_y1: plain(activeFirmMonths[0]),
   active_firm_months_y2: plain(activeFirmMonths[1]),
   active_firm_months_y3: plain(activeFirmMonths[2]),

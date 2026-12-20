@@ -82,15 +82,16 @@ test('a PDF with a different number of slides than the deck fails', async () => 
 })
 
 // Product identity: the Go/No-go slide closes on the opening's own words, on the slide and in its notes (#223).
-test('the Go/No-go slide repeats the opening problem and vision in the same words', async () => {
+// The problem is slide 1's claim; the value proposition is slide 4's "from the quote to the court".
+test('the Go/No-go slide repeats the opening problem and value proposition in the same words', async () => {
   const { slides } = parseSync(await readFile(new URL('./deck.md', import.meta.url), 'utf8'), 'deck.md')
-  const byClass = name => slides.find(s => s.frontmatter.class === name)
-  const problem = byClass('problem').title.split(':')[0] // the claim before the figures
-  const vision = byClass('vision').title
-  const goNoGo = byClass('go-no-go')
-  for (const words of [problem, vision.replace(/^Every/, 'every')]) {
-    assert.ok(goNoGo.content.includes(words), `slide missing: ${words}`)
-    assert.ok(goNoGo.note.includes(words), `notes missing: ${words}`)
+  const text = s => `${s.title}\n${s.content}`.toLowerCase()
+  const opening = slides.slice(0, 4).map(text).join('\n')
+  const goNoGo = slides.find(s => s.frontmatter.class === 'go-no-go')
+  for (const words of ["Portuguese small businesses act as their clients' unpaid bank", 'paid on time', 'from the quote to the court']) {
+    assert.ok(opening.includes(words.toLowerCase()), `opening missing: ${words}`)
+    assert.ok(text(goNoGo).includes(words.toLowerCase()), `slide missing: ${words}`)
+    assert.ok(goNoGo.note.toLowerCase().includes(words.toLowerCase()), `notes missing: ${words}`)
   }
 })
 
