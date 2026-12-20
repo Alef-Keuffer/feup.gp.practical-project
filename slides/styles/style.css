@@ -151,6 +151,7 @@
 /* Citation footer and page number, drawn by slides/slide-bottom.vue, under a hairline like a ledger's foot. */
 .slide-foot { color: var(--muted); font-family: 'Ledger Figures', 'IBM Plex Sans', sans-serif; }
 footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
+.slide-foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 /* A status stamp (slides/components/Stamp.vue): square, boxed and tilted, coloured by meaning. */
 .stamp { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; line-height: 1; padding: 0.3em 0.55em; border: 3px double currentColor; transform: rotate(-4deg); color: var(--ink); }
 .stamp.stop { color: var(--late); }

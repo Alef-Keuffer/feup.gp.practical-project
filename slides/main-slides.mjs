@@ -5,6 +5,7 @@ import { parseSync } from '@slidev/parser'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { fill } from '../model/figures.mjs'
 import { eyebrow } from './graded.mjs'
+import { QUOTED_LIST, titleKey } from './backup-links.mjs'
 
 export const WORD_CAP = 30
 const CANVAS_PX = 1280 // the deck's canvasWidth
@@ -85,10 +86,7 @@ export async function checkTypeTiers(bytes, markdown) {
   }
 }
 
-// A backup is named by its quoted title, with or without "Backup: ", after "backup", "backups" or "backup slide(s)".
-const titleKey = text => normalize(text).replace(/[*_]/g, '').replace(/^backup:\s*/i, '').toLowerCase()
-const QUOTED_LIST = /\bbackups?(?: slides?)?[:,]?\s*\(?((?:"[^"]+"(?:,\s*|\s+and\s+)?)+)/gi
-
+// A backup is named by its quoted title, with or without "Backup: " (slides/backup-links.mjs).
 export function checkBackupReferences(markdown, others = []) {
   const parsed = parseSync(markdown, 'deck.md').slides
   const titles = new Set(parsed.filter(s => isBackup(s.frontmatter)).map(s => titleKey(s.title ?? '')))
