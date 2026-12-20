@@ -584,7 +584,7 @@ How the team splits its year, which the Roadmap's Capacity row shows. Now (~{{ca
 class: gates
 graded: ["Product Investment Case · Go / No-go recommendation"]
 course: []
-footer: "Proposed gates, not observed results · Sample minima and measurement rules: backup \"Q1 tests owners first; Q4 2027 needs ≥ {{gate_customers}} paying\" · Failing Q4 2028: backup \"CAC moves 2029 cash most; the gates cap the loss\"."
+footer: "Proposed gates, not observed results · MVP and product-market fit: Melegati & Neves 2026, L4 s33, L7 s22; Ries 2011, ch. 6, 8 · Sample minima and rules: backup \"Q1 tests owners first; Q4 2027 needs ≥ {{gate_customers}} paying\" · Failing Q4 2028: backup \"CAC moves 2029 cash most; the gates cap the loss\"."
 ---
 
 # Two gates cap the loss at {{gate1_stop_loss_eur_k}} or {{df_peak_cash_eur_k}} before Year 2 and Year 3 scale spend.
