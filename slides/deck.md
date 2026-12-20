@@ -527,7 +527,7 @@ Read the timeline from left to right: each of the five shared stakeholders becom
 
 These are shared resources outside our {{team_size}}-person product and engineering team.
 
-The Legal & Compliance team is the company's shared internal legal team. In Year 1 it gives us about 2 days a month, plus a sign-off sprint in Q1 before the Porto launch; that is a team estimate. It approves the product before launch, reviews the GDPR side of the risk check, which gives recommended actions, and from 2029 risk levels, to sociedades only (ADR-0002), and signs the partner-lawyer agreements. The Lei 10/2024 and injunção detail comes from the retained legal specialist on the Budget slide.
+The Legal & Compliance team is the company's shared internal legal team. In Year 1 it gives us about {{legal_days_per_month}} days a month, plus a sign-off sprint in Q1 before the Porto launch; that is a team estimate. It approves the product before launch, reviews the GDPR side of the risk check, which gives recommended actions, and from 2029 risk levels, to sociedades only (ADR-0002), and signs the partner-lawyer agreements. The Lei 10/2024 and injunção detail comes from the retained legal specialist on the Budget slide.
 
 The Q1 sign-off also covers permission to reuse the Citius insolvency notices: Citius has no API and no reuse licence, so this is a launch dependency. The fallback: each check is one lookup per NIF on demand, not bulk reuse; if permission is refused, the check links the customer to the Citius search pre-filled with the NIF.
 
@@ -1586,7 +1586,7 @@ The retained legal specialist advises only us and never holds a customer's manda
 -->
 
 ---
-class: backup strategy
+class: backup benchmark
 graded: ["Stakeholders needed · Internal stakeholders needed"]
 course: ["Stakeholder management"]
 footer: "Backup · Influence × interest map after Melegati & Neves 2026, Lecture 8, slides 10 and 17 · Roles as on the stakeholders slide · Quadrants: team's choice."
@@ -1599,6 +1599,11 @@ footer: "Backup · Influence × interest map after Melegati & Neves 2026, Lectur
 | **High influence** | **Keep satisfied:** Finance & Executive Leadership (viability) | **Manage closely:** Legal & Compliance team (viability) · Sales, Marketing & GTM (value) · DevOps / Security (feasibility) |
 | **Low influence** | **Monitor:** none | **Keep informed:** Operations & Customer Support (usability) |
 
+| *Team estimates, to confirm with each function* | **Legal & Compliance** | **Sales, Marketing & GTM** | **DevOps / Security** | **Ops & Support** | **Finance & Leadership** |
+|---|---|---|---|---|---|
+| **Time share** | ~{{legal_days_per_month}} days/month, plus a sign-off sprint | ~1 day/week | ~1 day/week, then ~2 days/month | {{support_fte_step}} FTE, then +{{support_fte_step}} per step | ~1 day/month, plus ~1 week per gate |
+| **When needed** | Q1 2027 sign-off; Q4 2027 lawyer agreements | Q2–Q4 2027, accountant channel | Q2–Q3 2027, SAF-T import | From Q2 2027, Porto launch | Q4 2027 and Q4 2028 gates |
+
 - **Legal & Compliance team:** approves launch; keeps us a software tool that never does third-party collection; keeps recommended actions, and from 2029 risk levels, for *sociedades* only; signs the partner-lawyer agreements that the court claim's Phase 2 depends on. Its Q1 sign-off includes permission to reuse Citius insolvency notices: a launch dependency.
 - **Sales, Marketing & GTM:** recruits the first {{active_firms_y1}} Porto accounting firms (planned; none signed yet), manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
 - **DevOps / Security:** runs encrypted SAF-T PT ingestion, audit trails for sent notices, and public-register data pipelines.
@@ -1610,7 +1615,7 @@ footer: "Backup · Influence × interest map after Melegati & Neves 2026, Lectur
 <!--
 Course content: Stakeholder management.
 
-Use only if asked about stakeholders. The five roles are the ones on the Stakeholders slide; what each does, in full, is here. The map's axes come from the Lecture 8 slides; the quadrant for each role and the risk in brackets are the team's choice.
+Use only if asked about stakeholders. The five roles are the ones on the Stakeholders slide; what each does, in full, is here. The map's axes come from the Lecture 8 slides; the quadrant for each role and the risk in brackets are the team's choice. The time shares and quarters are team estimates, not yet agreed: we confirm each with its function before the Q1 kickoff.
 -->
 
 ---
@@ -1629,7 +1634,7 @@ footer: "Backup · Planning assumptions to validate in the Porto pilot · {{team
 | **Onboarding** | Self-service SAF-T PT import & templates (ADR-0001); accountant-assisted setup | Core team (product) + shared Ops/GTM | Product in {{team_eur_k}} team; channel enablement in {{cac_eur}} incremental CAC (shared staff time reported separately in fully loaded CAC) |
 | **Support** | Scales with active customers (paper *injunção* & dispute help) | Shared Ops & Support ({{support_fte_step}}-FTE steps) | **{{support_allowance_share}} of revenue** inside {{variable_cost_share}} variable allowance ({{hosting_allowance_share}} hosting, {{apis_allowance_share}} APIs, {{support_allowance_share}} support); **only excess** charged |
 | **Partnerships** | {{active_firms_y1}} → {{active_firms_y3}} accounting firms + 2 invoicing partners (ADR-0003) | Shared Sales, Marketing & GTM | {{cac_eur}} incremental CAC per gross addition in cash flows; allocated GTM staff time reported once in fully loaded CAC |
-| **Legal** | Launch sign-off, GDPR guardrails, partner agreements; Lei 10/2024 updates | Shared Legal (~2 d/mo) + retained specialist | Internal Legal = shared overhead (once); specialist = {{legal_specialist_eur_k}}/yr in {{fixed_other_eur_k}} fixed; contested court cases paid by customer |
+| **Legal** | Launch sign-off, GDPR guardrails, partner agreements; Lei 10/2024 updates | Shared Legal (~{{legal_days_per_month}} d/mo) + retained specialist | Internal Legal = shared overhead (once); specialist = {{legal_specialist_eur_k}}/yr in {{fixed_other_eur_k}} fixed; contested court cases paid by customer |
 
 **Support workload equation (planning assumptions — validate in Porto pilot):**
 `Monthly hours = customers × contact rate × {{support_minutes_per_contact}} min ÷ 60` · `FTE = hours ÷ {{support_hours_per_fte}} h/mo`, rounded up in **{{support_fte_step}}-FTE** steps (**{{support_fte_annual_eur_k}}/FTE/yr** = {{support_fte_step_monthly_eur}}/mo per step), reviewed quarterly.
@@ -1647,7 +1652,7 @@ Course content: Stakeholder management.
 
 Use if asked who supports {{target_y3}} customers while the {{team_size}}-person technical team stays fixed.
 
-First, separate the four non-engineering workstreams so nothing is double counted. Onboarding is self-service by design (ADR-0001), built by the {{team_size}}-person product team, with partner enablement inside the {{cac_euros}} incremental CAC. Partnerships and GTM acquisition sit in incremental CAC for cash flows, while allocated shared GTM staff time is tracked once in fully loaded CAC for channel efficiency. Internal Legal is shared overhead (about two days a month plus the Q1 sign-off sprint); specialized Portuguese legal updates come from the {{legal_specialist_eur_k}} retained specialist in fixed costs; contested court claims are handed to partner lawyers paid directly by the customer.
+First, separate the four non-engineering workstreams so nothing is double counted. Onboarding is self-service by design (ADR-0001), built by the {{team_size}}-person product team, with partner enablement inside the {{cac_euros}} incremental CAC. Partnerships and GTM acquisition sit in incremental CAC for cash flows, while allocated shared GTM staff time is tracked once in fully loaded CAC for channel efficiency. Internal Legal is shared overhead (about {{legal_days_per_month}} days a month plus the Q1 sign-off sprint); specialized Portuguese legal updates come from the {{legal_specialist_eur_k}} retained specialist in fixed costs; contested court claims are handed to partner lawyers paid directly by the customer.
 
 Second, separate average annual cost from peak monthly support workload on the 36-month cash schedule. We split the {{variable_cost_share}} variable allowance into {{hosting_allowance_share}} hosting, {{apis_allowance_share}} external data and APIs, and {{support_allowance_share}} support ({{support_allowance_per_customer_eur}} per customer per month, or {{support_allowance_y3_eur_k}} across 2029's {{avg_customers_y3}} average customers and {{support_peak_allowance_eur_k}} a month at the Dec 2029 peak of {{target_y3}}). All workload parameters are planning assumptions to validate in the Porto pilot, not observed results: {{support_contact_rate}} monthly contact rate, {{support_minutes_per_contact}} minutes per contact, {{support_hours_per_fte}} productive hours per FTE per month, and {{support_fte_annual_eur}} fully loaded per FTE, staffed in {{support_fte_step}}-FTE increments reviewed quarterly.
 

@@ -1393,6 +1393,7 @@ export const figures = {
   eur_per_usd: plain(inputs.eurPerUsd),
   cloud_eur_k: eurK(inputs.year1.cloud),
   legal_specialist_eur_k: eurK(inputs.year1.legalSpecialist),
+  legal_days_per_month: plain(inputs.legalDaysPerMonth),
   pilot_admin_eur_k: eurK(pilotAdmin),
   fixed_y1_eur_k: eurK(base.fixed[0]),
   fixed_y2_eur_k: eurK(base.fixed[1]),
