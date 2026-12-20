@@ -381,13 +381,15 @@ footer: "Now ≈ Q1, Next ≈ Q2–Q3, Later ≈ Q4+: Melegati & Neves 2026, Lec
   <div class="cap" style="grid-column: 3 / 5; grid-row: 8">~{{capacity_next}}</div>
   <div class="cap" style="grid-column: 5; grid-row: 8">~{{capacity_later}}</div>
 
-  <div class="legend" style="grid-column: 5; grid-row: 5 / 7"><span class="tag g1">Recovery · G1</span><span class="tag g2">Distribution · G2</span><span class="tag g3">Prevention · G3</span><span class="legend-note">Dashed: experiment<br>⟶ phased<br>Under the line: metric, target</span></div>
+  <div class="legend" style="grid-column: 5; grid-row: 5 / 7"><span class="tag g1">G1 Value · Recovery</span><span class="tag g2">G2 Adoption · Distribution</span><span class="tag g3">G3 Prevention</span><span class="legend-note">Dashed: experiment<br>⟶ phased<br>Under the line: metric, target</span></div>
 </div>
 
 <!--
 Course content: Vision, strategy and roadmap logic.
 
 This is our first year on one page. It turns the 2027 stage of the Strategy into product initiatives, and its Capacity row is how the team splits its year: about {{capacity_now}} on Now, {{capacity_next}} on Next, {{capacity_later}} on Later. In person-weeks, that is on the backup "the team has {{net_person_weeks}} person-weeks to plan, and Now is staffed first".
+
+The legend ties each 2027 goal to the Strategy stage it builds toward: G1 Value is Recovery, G2 Adoption grows the channels that Distribution scales in 2028, and G3 is the groundwork for Prevention.
 
 Each bar's second line is how we will know it worked: its metric and its target, the same ones as on the next slide and, for the court claim's Phase 2, on its backup. Where we have no baseline yet, the court claim and the outcome data, the target is set from the first results instead of guessed. The AI-adapted reminders are an experiment: they ship only if the A/B test shows more invoices paid within {{ab_paid_within_days}} days than with our templates.
 
