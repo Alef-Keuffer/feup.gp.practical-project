@@ -56,9 +56,25 @@ Facts at the time (`main` at 386ca78):
 - `docs/research/late-payment-recovery.md`: the sourced record as of its own date (issue-63 decision 18).
 - The Problem slide's notes: €370M and €57bn "include large companies, so read them as an upper bound … not as our market (TAM)" stays true.
 
-## Open: what we deliver (for a separate session)
+## What we deliver (decided 2026-12-20)
 
-These were raised here and parked, because they affect the whole deck, not the TAM. Run `/grill-with-docs` on this section.
+These questions were raised on 2026-12-16 and parked, because they affect the whole deck, not just the TAM. A second session on 2026-12-20 settled them.
+
+Facts on 2026-12-20: no justification PDF has ever been built or published. CI (`.github/scripts/build-site.sh`) builds only `deck.pdf`, `deck-notes.pdf`, `deck-handout.pdf` and `mvp/`, and `/report/*.pdf` is gitignored. A local build (`pandoc -d report/pandoc.yaml`) at `bb691c1` runs without errors and gives 42 pages. That build predates ticket A, so it still shows the old TAM and SAM.
+
+15. **We submit the justification PDF.** Leaving it out costs no marks. Submitting it makes the seven "justification document" pointers in `slides/deck.md` true. It also gives graders who open it the source pages, the quotes and the cost-driver table. Because every figure comes from the model (ADR-0006), its numbers cannot disagree with the deck's; only its wording can.
+16. **`report/` stays in the repo.** Decision 15 settles it: the submitted PDF is built from it.
+17. **We submit `deck.pdf` and `deck-handout.pdf`.** This was already decided in the 2026-12-13 grading-criteria record, decision 12.
+18. **Both caveats go into the deck's speaker notes, in the notes of the slide whose claim each one qualifies:** first, that no source shows charging interest changes how clients pay (`report/problem.md:44`); second, that selling outcome data on sole traders runs into the GDPR limit behind ADR-0002 (`report/strategy.md:144`). Graders may never open the optional PDF, so a limit stated only there is invisible to them.
+19. **CI builds the justification PDF and publishes it on Pages, next to `deck.pdf`.** The alternative was building it locally at submission time. Building it in CI keeps the submitted PDF tied to the same `main` commit as the deck PDFs, without a manual step. The cost is that CI needs pandoc and a TeX distribution.
+20. **A pre-submission pass is the last ticket, after ticket A and the caveats ticket.** It does four things:
+    - checks the report against the deck: the same terms (Glossary), a section for each deck section, and the rubric rows "Follows the deck" and "Agrees with the deck";
+    - runs `citation-check`;
+    - takes all the submitted PDFs from one `main` build;
+    - checks them by reading them.
+21. **The report build goes into `.github/scripts/build-site.sh`, so it runs on every CI run**: `main` deploys, PR checks and preview backfills. A PR that breaks the report then fails before merge, and each PR preview carries its own `justification.pdf`. The cost is a TeX install on every run, kept short with a cached install.
+
+The questions as parked on 2026-12-16:
 
 1. **Deliver only the slides, or the justification PDF too?** The assignment makes the justification PDF optional (`docs/assignment.md:124`), and the rubric gives no penalty without it and counts it only as extra (`docs/rubric.md:213,283`). If it is not delivered:
    - the deck footers that say "Sources and pages in the justification document" point nowhere;
@@ -74,3 +90,6 @@ These were raised here and parked, because they affect the whole deck, not the T
 To create with `/to-tickets`:
 
 - **A. Resize TAM and SAM to SMEs outside consumer sectors:** decisions 1–12 in the model, the market slide and its notes, the new backup "How we sized TAM and SAM", the Strategy backup's share, the unicorn backup, and the report (`report/market-and-business-case.md:19,32-35,124`, `report/strategy.md:30,47,55,124,135`). The model's test pins the new figures.
+- **B. Put the two caveats in the deck's speaker notes** (decision 18): in the notes of the slide whose claim each one qualifies. The report keeps its wording.
+- **C. Build the justification PDF in CI and publish it on Pages** (decisions 19 and 21): add the report build to `.github/scripts/build-site.sh` and install pandoc and a cached TeX distribution in the workflows that run it. Publish `justification.pdf` next to `deck.pdf`, and update the README's "Deck and justification" section.
+- **D. Pre-submission pass** (decision 20), after A, B and C merge.
