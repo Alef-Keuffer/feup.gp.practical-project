@@ -28,7 +28,7 @@ Most metrics are a pair: a leading one, seen within weeks, and a lagging one tha
 
 The Q1 pre-build discovery is a proposed behavioral pilot with explicit eligibility, pass/revise/stop thresholds and an inconclusive-sample rule, so it gives a clear answer before substantial production build [@melegati2026success, slide 23]^["If you are experimenting (and probably you should validate your assumptions), the output of an iteration should always be to have clear answers that help you solve the initial problem."]. The assignment asks the same, in almost the same words (`docs/assignment.md`, "Measuring success"). None of these pilot thresholds are observed results.
 
-The order comes from ICE [@melegati2026success, slide 24]^["ICE: Scores Impact × Confidence × Ease. A quicker, rougher method often used for experiments or early-stage ideas."]. RICE needs an estimate of how many users each item affects [@melegati2026success, slide 24]^["Useful for comparing roadmap items when you can estimate how many users each will affect."], and we have no usage data yet. Ease is the inverse of the effort for the 7-person team: the less work, the higher the score. The scores are on the ICE backup slide.
+The order comes from ICE [@melegati2026success, slide 24]^["ICE: Scores Impact × Confidence × Ease. A quicker, rougher method often used for experiments or early-stage ideas."]. RICE needs an estimate of how many users each item affects [@melegati2026success, slide 24]^["Useful for comparing roadmap items when you can estimate how many users each will affect."], and we have no usage data yet. Ease is the inverse of the effort for the {{team_size}}-person team: the less work, the higher the score. The scores are on the ICE backup slide.
 
 The stakeholder backup slide uses the lecture's influence × interest map (Lecture 8, slide 10) and its four product risks [@melegati2026requirements, slide 17]^["Value: will users choose it? Sales can inform value and viability Usability: can they use it? UX/Support can inform usability Feasibility: can we build and run it? Engineering can inform feasibility Viability: can the organization sustain it?" and "Each stakeholder may reveal several risks"]. Stakeholders shape the roadmap [@melegati2026requirements, slide 9]^["Stakeholders’ needs and constraints heavily influence the roadmap"].
 
@@ -55,7 +55,7 @@ Every number on the six slides and in their speaker notes, with its source.
 | ≥ {{import_history_share}} import their invoice history | 1-year slide, board | Part D's choice: "paid sooner" is measured against imported history, so it should cover most customers; set at the retention key result |
 | % of invoices paid within {{ab_paid_within_days}} days, AI vs template | 1-year slide, board | Part D's choice of A/B window |
 | Court claim packs: % paid within {{court_claim_paid_within_days}} days, target set from the Q1 baseline | 1-year slide, board | Part D's choice of window; no target until a baseline exists |
-| 7-person team (ICE Ease is the inverse of its effort) | ICE backup notes | Budget slide (the assignment's Year 1 technical team) |
+| {{team_size}}-person team (ICE Ease is the inverse of its effort) | ICE backup notes | Budget slide (the assignment's Year 1 technical team) |
 | ICE scores ({{ice_reminders}}, {{ice_court_claim_1}}, {{ice_risk_check}}, {{ice_saft}}, {{ice_accountants}}, {{ice_ai_reminders}}, {{ice_phase_2}}) | Third slide, ICE backup | Team estimates, 1–10 each, with the reason on the backup slide |
 
 ## Product facts

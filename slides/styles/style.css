@@ -23,7 +23,7 @@
   --rule: #c8c6bf; /* hairlines */
   --tint: #f1efe9; /* a quiet fill on main slides */
   --backup-paper: #e6e4dd; /* backup slides only */
-  --g2-fill: repeating-linear-gradient(135deg, var(--ours) 0 6px, color-mix(in srgb, var(--ours) 70%, var(--ink)) 6px 10px); /* G2's hatch, the second cue that tells it from G1's solid blue */
+  --g2-fill: repeating-linear-gradient(135deg, var(--ours) 0 6px, color-mix(in srgb, var(--ours) 30%, var(--ink)) 6px 12px); /* G2's hatch, the second cue that tells it from G1's solid blue */
   --slidev-theme-primary: var(--ink); /* Slidev's own accent, e.g. link hover */
 }
 
@@ -100,7 +100,9 @@
 .slidev-layout.roadmap .bar.g2 { background: var(--g2-fill); }
 .slidev-layout.roadmap .bar.g3 { background: var(--paper); color: var(--ours); box-shadow: inset 0 0 0 2px var(--ours); }
 .slidev-layout.roadmap .bar.g1g2 { background: linear-gradient(90deg, var(--ours) 55%, transparent 55%), var(--g2-fill); }
-.slidev-layout.roadmap .bar.exp { background: var(--paper); color: var(--ours); border: 2px dashed var(--ours); }
+/* An experiment: dashed, on a blue tint; a G1 experiment keeps G1's solid blue as its left edge (a fill cue, not a new hue: ADR-0009). */
+.slidev-layout.roadmap .bar.exp { background: color-mix(in srgb, var(--ours) 14%, var(--paper)); color: var(--ours); border: 2px dashed var(--ours); }
+.slidev-layout.roadmap .bar.g1.exp { border-left: 8px solid var(--ours); }
 .slidev-layout.roadmap .ms { font-size: 18px; color: var(--muted); display: flex; align-items: center; justify-content: center; }
 .slidev-layout.roadmap .ms.gate { color: var(--late); font-weight: 700; }
 .slidev-layout.roadmap .cap { font-size: 18px; font-weight: 700; color: var(--muted); background: var(--tint); display: flex; align-items: center; justify-content: center; }

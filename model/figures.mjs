@@ -1372,6 +1372,8 @@ export const figures = {
   days_late_target: plain(inputs.daysLateTarget),
   on_time_share: pct(inputs.onTimeShare, 1),
   late_cash_eur_bn: eurBn(lateCash),
+  late_cash_eur_bn_1dp: eurBn(lateCash, 1),
+  late_interest_eur_bn: eurBn(lateInterest, 2),
   late_interest_eur_m: eurM(roundTo(lateInterest, 1e7), 0),
 
   // Budget
@@ -1391,6 +1393,7 @@ export const figures = {
   eur_per_usd: plain(inputs.eurPerUsd),
   cloud_eur_k: eurK(inputs.year1.cloud),
   legal_specialist_eur_k: eurK(inputs.year1.legalSpecialist),
+  legal_days_per_month: plain(inputs.legalDaysPerMonth),
   pilot_admin_eur_k: eurK(pilotAdmin),
   fixed_y1_eur_k: eurK(base.fixed[0]),
   fixed_y2_eur_k: eurK(base.fixed[1]),
@@ -1703,6 +1706,8 @@ export const figures = {
   retention_target_6m: pct(inputs.retentionTarget6m),
   first_reminder_share: pct(inputs.firstReminderShare),
   first_reminder_days: plain(inputs.firstReminderDays),
+  prevention_reduction: pct(inputs.preventionReduction),
+  prevention_late_days: plain(inputs.preventionLateDays),
   risk_check_share_y3: pct(inputs.riskCheckShare2029),
   risk_check_share_y1: pct(inputs.riskCheckShare2029 / 2), // the 2027 target is half of the 2029 key result
   import_history_share: pct(inputs.retentionTarget6m), // customers importing their SAF-T PT history: set at the retention key result
@@ -1788,6 +1793,7 @@ export const figures = {
   active_firms_y1: plain(inputs.activeFirmsYearEnd[0]),
   active_firms_y2: plain(inputs.activeFirmsYearEnd[1]),
   active_firms_y3: plain(inputs.activeFirmsYearEnd[2]),
+  active_firm_window_days: plain(inputs.activeFirmWindowDays),
   reforecast_firms: plain(inputs.reforecastFirmThreshold),
   reforecast_firms_word: word(inputs.reforecastFirmThreshold),
   active_firm_months_y1: plain(activeFirmMonths[0]),

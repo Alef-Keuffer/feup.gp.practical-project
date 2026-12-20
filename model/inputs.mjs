@@ -22,6 +22,8 @@ export const inputs = {
   // Year-1 fixed cost lines besides the team, €. Team estimates (D31, D32: €5k non-acquisition pilot admin replaces
   // the old €15k combined pilot allowance; acquisition and refunds are modeled explicitly from 2027 onward).
   year1: { cloud: 15000, legalSpecialist: 15000, pilotAdmin: 5000 },
+  // Days a month the shared Legal & Compliance team gives us in Year 1, besides the Q1 sign-off sprint. Team estimate.
+  legalDaysPerMonth: 2,
   // 2027–2029 costs and monthly cash flows are built from these drivers in `plan()`, model/figures.mjs (D8, D17, D31).
 
   // Unit economics. Common SaaS benchmarks: team assumptions, no source.
@@ -66,6 +68,10 @@ export const inputs = {
   // report/roadmap.md; not observed results.
   firstReminderShare: 0.6, // new customers who send a first reminder within firstReminderDays
   firstReminderDays: 7,
+  // 2029 key result: invoices where the recommended action was followed are at least this much less likely to go more
+  // than preventionLateDays late. The team's target (grilling records 2026-11-30, decision 20, and 2026-12-13-issue-34).
+  preventionReduction: 0.4,
+  preventionLateDays: 30,
   riskCheckShare2029: 0.6, // 2029 key result: new sociedade clients risk-checked before the first invoice (Strategy backup)
   abPaidWithinDays: 14, // A/B test of AI vs template reminders: share of invoices paid within this many days
   courtClaimPaidWithinDays: 30, // court claim packs: share paid within this many days
@@ -181,6 +187,7 @@ export const inputs = {
   },
   activeFirmsYearEnd: [20, 100, 250], // D33: provisional year-end active accounting firms (2027–2029)
   activeFirms2027ByQuarter: [0, 10, 20, 20], // D23: Q1/Q2/Q3/Q4 2027 active firms → 150 active firm-months
+  activeFirmWindowDays: 90, // an active accounting firm introduced >= 1 qualified prospect in this many trailing days: team decision
   reforecastFirmThreshold: 10, // D23: reforecast productivity once first 10 firms activate
   reforecastSensitivityShare: 0.5, // Illustrative 50%-of-plan productivity check at 10 active firms (not observed data)
 
