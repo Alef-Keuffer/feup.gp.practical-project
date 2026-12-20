@@ -626,7 +626,10 @@ footer: "Business case after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110
 # Approve {{cost_y1_eur_k}} for 2027; the gates cap what we can lose at {{gate1_stop_loss_eur_k}} or {{df_peak_cash_eur_k}}.
 
 <div class="case">
+<div class="chart">
 <CashCurve :labels="{ tranche: 'Year 1 ask', base: 'Both gates pass', delayed: 'if 2028 goes badly', gate1Stop: 'Stop at Gate 1: lose {{gate1_stop_loss_eur_k}}', gate2Stop: 'Stop at Gate 2: lose at most {{df_peak_cash_eur_k}}' }" />
+<p class="echo">Today, Portuguese small businesses act as their clients' unpaid bank.<br>By 2029, every small business in Portugal gets paid on time, for every job.</p>
+</div>
 <div class="tiles">
 <Stamp tone="go" class="verdict">Conditional GO</Stamp>
 <div class="tile"><p class="tile-h">Ask now</p><p class="tile-v ours">{{cost_y1_eur_k}}</p><p>Porto pilot + groundwork; {{y1_net_cash_used_eur_k}} net</p></div>
@@ -636,6 +639,8 @@ footer: "Business case after Kittlaus & Fricker 2022, sec. 3.11.6, pp. 109–110
 </div>
 
 <!--
+We started here: today, Portuguese small businesses act as their clients' unpaid bank. By 2029, every small business in Portugal gets paid on time, for every job. That is what this ask starts.
+
 Read the chart from left to right. The shaded first year is what we ask for today: {{cost_y1_eur_k}} gross, {{y1_net_cash_used_eur_k}} of net cash. If Gate 1 fails in Q4 2027, we stop there on the base curve and run a {{df_wind_down_months}}-month wind-down (including Q4-cohort refunds), capping the loss at {{gate1_stop_loss_eur_k}} by {{gate1_stop_peak_short_date}}; the tile names what fails it: under {{gate_customers}} paying customers, or neither value route met. Gate 2 can only fail if 2028 went worse than plan, so its stop starts from the faint curve, the delayed-failure case: {{df_gate_cash_eur_k}} down at Gate 2, then a {{df_wind_down_months}}-month wind-down to at most {{df_peak_cash_eur_k}} by {{df_peak_short_date}}. If both gates pass, the base curve bottoms out at {{peak_cash_eur_k}} in {{peak_cash_month}}, is cash-positive every month from {{break_even_month}} 2029, and ends 2029 at {{net_total_eur_k}} with {{arr_y3_eur_m}} of exit ARR. The year-by-year table is on the backup "the base case, year by year"; why we stage the funding is on the gate-rules backup.
 
 Following Kittlaus & Fricker, a credible business case compares costs against benefits with explicit assumptions and scenarios.
