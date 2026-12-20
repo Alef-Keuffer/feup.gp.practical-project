@@ -1627,7 +1627,7 @@ footer: "Backup · Influence × interest map after Melegati & Neves 2026, Lectur
 | *Team estimates, to confirm with each function* | **Legal & Compliance** | **Sales, Marketing & GTM** | **DevOps / Security** | **Ops & Support** | **Finance & Leadership** |
 |---|---|---|---|---|---|
 | **Time share** | ~{{legal_days_per_month}} days/month, plus a sign-off sprint | ~1 day/week | ~1 day/week, then ~2 days/month | {{support_fte_step}} FTE, then +{{support_fte_step}} per step | ~1 day/month, plus ~1 week per gate |
-| **When needed** | Q1 2027 sign-off; Q4 2027 lawyer agreements | Q2–Q4 2027, accountant channel | Q2–Q3 2027, SAF-T import | From Q2 2027, Porto launch | Q4 2027 and Q4 2028 gates |
+| **When needed** | Q1 2027 sign-off; Q4 2027 lawyer agreements | Q2–Q4 2027, accountant channel | Q2–Q3 2027, SAF-T import and risk check data | From Q2 2027, Porto launch | Q4 2027 and Q4 2028 gates |
 | **Main concern** | We drift into collecting for others (Lei 10/2024) | Paid customers cost more than {{cac_eur}} each | Customers' invoice data leaks | Support load outgrows the staff | Losing money before value is proven |
 | **Where the plan answers it** | Q1 sign-off sprint blocks launch; {{legal_specialist_eur_k}} retained specialist line | Accountant partner portal; Q4 2028 gate: CAC ≤ {{gate_y2_max_cac_eur}} | Encrypted SAF-T PT import initiative; {{cloud_eur_k}} cloud line | {{support_allowance_share}} support allowance; +{{support_fte_step}} FTE trigger on the capacity backup | Only {{cost_y1_eur_k}} approved now; Q4 2027 value gate before any Year 2 spend |
 
