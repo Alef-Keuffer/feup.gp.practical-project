@@ -1436,3 +1436,12 @@ test('ICE prioritisation scores and bar widths (#190)', () => {
 test('shared Legal & Compliance time in Year 1', pinned({
   legal_days_per_month: '2',
 }))
+
+// #233: thresholds and intermediates the deck and report used to type by hand.
+test('the 2029 prevention key result, the active-firm window and the late-cash steps', pinned({
+  prevention_reduction: '40%',
+  prevention_late_days: '30',
+  active_firm_window_days: '90',
+  late_cash_eur_bn_1dp: '€56.7 bn',
+  late_interest_eur_bn: '€0.37 bn',
+}))
