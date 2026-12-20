@@ -231,6 +231,8 @@ We checked the injunção sheet against the official form in Portaria 21/2020: i
 The riskiest assumption the MVP tests: small firms will actually send a reminder on a real overdue invoice and charge the interest they are owed. The demo shows they can, not that they will. Continue, change or stop: in Q1 discovery, at least {{discovery_interest_sends}} of {{discovery_owners}} owners sending with interest means we build recovery, at least {{discovery_total_sends}} of {{discovery_owners}} total sends means we change to relationship-friendly reminders, and fewer means we test prevention before pivoting. At Gate 1 in Q4 2027 we need at least {{gate_customers}} paying customers and either {{gate_charging_share}} charging interest or invoices paid {{gate_speed_improvement}} sooner, or we stop (backup slide "Q1 discovery protocol and Q4 2027 gate rules").
 
 Each MVP screen is a roadmap initiative with a leading and a lagging metric: Risk check is "Risk check Ph. 1: Citius insolvency notices" (leading: ≥ {{risk_check_share_y1}} of new sociedade clients checked; lagging: G3 Prevention, groundwork for 2029); Reminders + interest/fee is "Reminders + {{statutory_rate}} + {{late_fee_eur}}" (leading: ≥ {{first_reminder_share}} send a 1st reminder in {{first_reminder_days}} days; lagging: G1 Value, ≥ {{strategy_charging_target}} charge interest); the paper injunção sheet is "Court claim Ph. 1: paper" (leading: % paid in {{court_claim_paid_within_days}} days, target after Q1; lagging: G1 Value).
+
+In the course's terms (Melegati & Neves 2026, Lecture 8, slides 12–15 and 18–21; Kittlaus & Fricker 2022, sec. 3.5): the functional requirements, what the product does, are the risk check, the reminders with interest and fee, and the paper injunção sheet. The quality and legal requirements, how well and within which limits it works, are GDPR (facts only for sole traders, ADR-0002), Lei 10/2024 self-service (the customer sends and files, ADR-0001) and, for production, encrypted SAF-T import with audit trails. One thread from vision to requirement: vision, every small business paid on time; outcome, G1 Value; initiative, "Reminders + {{statutory_rate}} + {{late_fee_eur}}"; epic, reminders that charge what the law allows; story, as Ana I want a reminder with the interest and fee filled in, so that I charge them without a lawyer.
 -->
 
 ---
@@ -1236,7 +1238,7 @@ Finally, once the first {{reforecast_firms}} firms activate in Q2 2027, we refor
 class: backup positioning
 graded: ["Product Strategy (2-3 years)"]
 course: ["Product role and lifecycle", "Requirements and product scope"]
-footer: "Backup · Lifecycle stages & PM role: Melegati & Neves 2026, Lecture 2, slides 7–12 and 15 · Requirements by stage & exercise: Lecture 8, slides 22–23 · Rules not ML: ADR-0007."
+footer: "Backup · Lifecycle stages & PM role: Melegati & Neves 2026, Lecture 2, slides 7–12 and 15 · Requirements by stage & exercise: Lecture 8, slides 22–23 · Vision to requirement, functional & quality: Lecture 8, slides 12–15, 18–21; Kittlaus & Fricker 2022, sec. 3.5 · Rules not ML: ADR-0007."
 ---
 
 # Backup: where we are in the lifecycle
@@ -1246,6 +1248,7 @@ footer: "Backup · Lifecycle stages & PM role: Melegati & Neves 2026, Lecture 2,
   - *Conception and creation:* the Q1 {{discovery_owners}}-owner real-invoice discovery is **early discovery** (before production build); the investment case is **opportunity evaluation**.
   - *Market introduction (2027):* the Porto pilot is **validation with customers** (and testing the accountant channel).
 - **Requirements we put first now (L8, slide 22):** an exploratory, discovery-driven **MVP scope** — fixed rules and templates, no ML (ADR-0007) — to test the value hypothesis cheaply.
+- **Functional vs quality requirements (L8, slides 18–21):** *functional* — risk check, reminders, paper *injunção*; *quality and legal* — GDPR, Lei 10/2024 self-service, encrypted SAF-T audit trails. **Chain (L8, slides 14–15):** vision → outcome (G1) → initiative → epic → story.
 - **What changes in later stages (L2, slides 9–10; L8, slide 22):**
   - *Growth (2028–2029):* invoicing-tool integrations, scaling technology and operations, and the outcome-data risk model (Phase 2).
   - *Maturity (post-2029):* cost control, optimisation, and portfolio decisions.
