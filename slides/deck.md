@@ -227,6 +227,8 @@ Where's the AI? We built the MVP with AI: the prompt that rebuilds it from scrat
 AI-adapted reminders are in Next on the roadmap, with an A/B test against these templates. The templates give us the baseline; the test tells us whether AI reminders get invoices paid sooner before we pay for them.
 
 We checked the injunção sheet against the official form in Portaria 21/2020: it follows the form field by field, but it is not the form itself, so the customer copies it onto the official form and files on paper. The court fee uses a unit of {{court_fee_unit_euros}}, which the 2026 State Budget law, article 242, keeps at its 2025 value.
+
+The riskiest assumption the MVP tests: small firms will actually send a reminder on a real overdue invoice and charge the interest they are owed. The demo shows they can, not that they will. Continue, change or stop: in Q1 discovery, at least {{discovery_interest_sends}} of {{discovery_owners}} owners sending with interest means we build recovery, at least {{discovery_total_sends}} of {{discovery_owners}} total sends means we change to relationship-friendly reminders, and fewer means we test prevention before pivoting. At Gate 1 in Q4 2027 we need at least {{gate_customers}} paying customers and either {{gate_charging_share}} charging interest or invoices paid {{gate_speed_improvement}} sooner, or we stop (backup slide "Q1 discovery protocol and Q4 2027 gate rules").
 -->
 
 ---
