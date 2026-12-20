@@ -1612,6 +1612,8 @@ footer: "Backup · Influence × interest map after Melegati & Neves 2026, Lectur
 |---|---|---|---|---|---|
 | **Time share** | ~{{legal_days_per_month}} days/month, plus a sign-off sprint | ~1 day/week | ~1 day/week, then ~2 days/month | {{support_fte_step}} FTE, then +{{support_fte_step}} per step | ~1 day/month, plus ~1 week per gate |
 | **When needed** | Q1 2027 sign-off; Q4 2027 lawyer agreements | Q2–Q4 2027, accountant channel | Q2–Q3 2027, SAF-T import | From Q2 2027, Porto launch | Q4 2027 and Q4 2028 gates |
+| **Main concern** | We drift into collecting for others (Lei 10/2024) | Paid customers cost more than {{cac_eur}} each | Customers' invoice data leaks | Support load outgrows the staff | Losing money before value is proven |
+| **Where the plan answers it** | Q1 sign-off sprint blocks launch; {{legal_specialist_eur_k}} retained specialist line | Accountant partner portal; Q4 2028 gate: CAC ≤ {{gate_y2_max_cac_eur}} | Encrypted SAF-T PT import initiative; {{cloud_eur_k}} cloud line | {{support_allowance_share}} support allowance; +{{support_fte_step}} FTE trigger on the capacity backup | Only {{cost_y1_eur_k}} approved now; Q4 2027 value gate before any Year 2 spend |
 
 - **Legal & Compliance team:** approves launch; keeps us a software tool that never does third-party collection; keeps recommended actions, and from 2029 risk levels, for *sociedades* only; signs the partner-lawyer agreements that the court claim's Phase 2 depends on. Its Q1 sign-off includes permission to reuse Citius insolvency notices: a launch dependency.
 - **Sales, Marketing & GTM:** recruits the first {{active_firms_y1}} Porto accounting firms (planned; none signed yet), manages invoicing-tool partnerships (ADR-0003), and owns channel enablement.
@@ -1624,7 +1626,7 @@ footer: "Backup · Influence × interest map after Melegati & Neves 2026, Lectur
 <!--
 Course content: Stakeholder management.
 
-Use only if asked about stakeholders. The five roles are the ones on the Stakeholders slide; what each does, in full, is here. The map's axes come from the Lecture 8 slides; the quadrant for each role and the risk in brackets are the team's choice. The time shares and quarters are team estimates, not yet agreed: we confirm each with its function before the Q1 kickoff.
+Use only if asked about stakeholders. The five roles are the ones on the Stakeholders slide; what each does, in full, is here. The map's axes come from the Lecture 8 slides; the quadrant for each role and the risk in brackets are the team's choice. The time shares and quarters are team estimates, not yet agreed: we confirm each with its function before the Q1 kickoff. The last two rows give each role's main concern and the initiative, budget line or gate that answers it: the Q1 legal sign-off, the accountant partner portal and the Q4 2028 CAC gate, the SAF-T PT import, the support allowance and its FTE trigger, and the Q4 2027 value gate.
 -->
 
 ---
