@@ -1445,3 +1445,11 @@ test('the 2029 prevention key result, the active-firm window and the late-cash s
   late_cash_eur_bn_1dp: '€56.7 bn',
   late_interest_eur_bn: '€0.37 bn',
 }))
+
+// #224: the share of the national late-payment problem our Year 3 customers address, an upper bound.
+test('the share of late cash and statutory interest our Year 3 customers address', pinned({
+  customers_share_of_sociedades: '1.5%',
+  customers_late_cash_eur_m: '€850 M',
+  customers_interest_saved_eur_m: '€3.2 M',
+  customers_interest_saved_share: '0.8%',
+}))

@@ -1093,6 +1093,10 @@ const commissionFigures = Object.fromEntries(
 
 const lateCash = inputs.sociedadesTurnover * inputs.lateRevenueShare
 const lateInterest = (lateCash * inputs.statutoryRate * inputs.averageDaysLate) / 365
+// Upper bound: our Year 3 customers counted as average sociedades, though the turnover includes the large firms,
+// and the statutory interest falling in proportion to days late, cut from the average to our target.
+const customersShare = inputs.targets[2] / inputs.sociedades
+const customersInterestSavedShare = customersShare * (1 - inputs.daysLateTarget / inputs.averageDaysLate)
 
 const margin = inputs.price * inputs.grossMargin
 const ltv = margin * inputs.lifetimeMonths
@@ -1375,6 +1379,10 @@ export const figures = {
   late_cash_eur_bn_1dp: eurBn(lateCash, 1),
   late_interest_eur_bn: eurBn(lateInterest, 2),
   late_interest_eur_m: eurM(roundTo(lateInterest, 1e7), 0),
+  customers_share_of_sociedades: pct(customersShare, 1),
+  customers_late_cash_eur_m: eurM(roundTo(lateCash * customersShare, 1e7), 0),
+  customers_interest_saved_eur_m: eurM(lateInterest * customersInterestSavedShare, 1),
+  customers_interest_saved_share: pct(customersInterestSavedShare, 1),
 
   // Budget
   team_eur_k: eurK(teamEur),
