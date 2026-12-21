@@ -1,4 +1,5 @@
 input-files:
+  - ${.}/repository.md
   - ${.}/problem.md
   - ${.}/vision.md
   - ${.}/positioning.md
@@ -6,12 +7,14 @@ input-files:
   - ${.}/market-and-business-case.md
   - ${.}/roadmap.md
 bibliography: ${.}/references.bib
-# Figures first, so citeproc sees the filled text.
+# Figures first, so the other two see the filled text.
 filters:
   - ${.}/figures.lua
+  - ${.}/references.lua
   - citeproc
 pdf-engine: lualatex
 variables:
+  colorlinks: true
   mainfont: TeX Gyre Pagella  # Latin Modern has no ≈
 metadata:
   title: Justification

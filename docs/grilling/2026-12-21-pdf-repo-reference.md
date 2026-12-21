@@ -18,4 +18,10 @@ Facts at the time (`main` at 895c5a2, the four PDFs downloaded from Pages):
 6. **In the justification, a pandoc filter links every repository path and ADR number to its file.** The build fails if a cited file does not exist.
 7. **Links to files point to `main`,** not to the commit the PDF was built from. This matches the README links, which always serve the latest build (`2026-12-20-readme-pdf-links.md`). The cost is accepted: a saved PDF's link breaks if the file later moves.
 
+Agreed after the session, while writing the ticket (#274):
+
+8. **Issue and PR numbers in the justification become links too,** such as "issue #124" and "PR #25". They appear on 10 lines. GitHub redirects an issue URL to the pull request when the number is one, so one URL form covers both. The build does not check that they exist.
+9. **Links in the justification are coloured,** because uncoloured links look like ordinary text. Book citations, web links and footnote numbers are coloured too.
+10. **`build-deck` also runs in full when a pull request deletes or renames any file.** A pull request that touches only `docs/` skipped the build, so renaming a cited file would pass and then break the next build. Pull requests that only add or edit files in `docs/` still skip.
+
 No ADR: all of this is easy to reverse. No new glossary terms.

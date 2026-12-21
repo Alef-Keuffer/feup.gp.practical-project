@@ -1,0 +1,1 @@
+File paths, ADR numbers, and issue and pull request (PR) numbers refer to the project repository, [github.com/Alef-Keuffer/feup.gp.practical-project](https://github.com/Alef-Keuffer/feup.gp.practical-project).
