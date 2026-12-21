@@ -25,11 +25,13 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          # Skip only for a nonempty diff with no site changes. Errors fall through to the full check.
+          # Skip only for a nonempty diff with no site changes and no deleted or renamed file, which the
+          # justification may cite. Errors fall through to the full check.
           # Keep these paths in step with deck-preview-backfill.yml.
           if git diff --quiet --no-renames "$BASE" HEAD -- slides/ model/ mvp/ report/ package.json package-lock.json .github/workflows/ .github/scripts/ &&
+             git diff --quiet --no-renames --diff-filter=D "$BASE" HEAD &&
              files=$(git diff --name-only "$BASE" HEAD) && [[ -n "$files" ]]; then
-            echo "No site changes."
+            echo "No site changes and no deleted or renamed files."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.diff.outputs.skip != 'true'

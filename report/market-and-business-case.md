@@ -1,6 +1,6 @@
 # Market opportunity, budget and business case
 
-The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and Go/No-go slides, plus their Q&A backup slides, in `slides/deck.md`. All figures match the {{price_eur}}/month price ({{price_year_eur}} a year, billed monthly; ADR-0005) and the 2027–2029 customer targets in `report/strategy.md` and the legal constraints in `docs/adr/0001-self-service-only.md` through `0003-integrate-with-invoicing-tools.md`.
+The Market Opportunity, Annual Budget / Capacity Plan, Internal Stakeholders and Go/No-go slides, plus their Q&A backup slides, in `slides/deck.md`. All figures match the {{price_eur}}/month price ({{price_year_eur}} a year, billed monthly; ADR-0005) and the 2027–2029 customer targets in `report/strategy.md` and the legal constraints in `docs/adr/0001-self-service-only.md` through `docs/adr/0003-integrate-with-invoicing-tools.md`.
 
 ## Book references
 
