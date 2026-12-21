@@ -678,11 +678,7 @@ footer: "Backup · Graded items: the professors' assessment list, verbatim · Sl
 
 <GradedIndex />
 
-<div class="text-[18px]">
-
 Our repository, [github.com/Alef-Keuffer/feup.gp.practical-project](https://github.com/Alef-Keuffer/feup.gp.practical-project), holds the MVP code, prompts, decision records and financial model.
-
-</div>
 
 <!--
 For the graders: every graded item, and the slides that deliver it. The tag above each slide's title names the same item. The numbers are read from the slides themselves, so they stay right if a slide moves.
