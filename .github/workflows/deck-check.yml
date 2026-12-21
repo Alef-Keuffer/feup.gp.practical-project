@@ -45,6 +45,8 @@ jobs:
       - if: steps.diff.outputs.skip != 'true'
         run: node .github/scripts/setup-chromium.mjs
       - if: steps.diff.outputs.skip != 'true'
+        run: .github/scripts/setup-report.sh
+      - if: steps.diff.outputs.skip != 'true'
         run: .github/scripts/build-site.sh
       # The MVP's tests. The build script has installed its packages.
       - if: steps.diff.outputs.skip != 'true'
