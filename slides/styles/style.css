@@ -35,6 +35,7 @@
 .slidev-layout tr { border-bottom: 1px solid var(--rule); }
 .slidev-layout th { font-weight: 600; border-bottom: 1px solid var(--ink); }
 .slidev-layout a { color: var(--ours); }
+.slidev-layout a code { background: none; padding: 0; } /* the code box would cover the link underline */
 /* Backup slides: grey paper and a muted title, so they never pass for main slides. */
 .slidev-layout.backup { background: var(--backup-paper); }
 .slidev-layout.backup h1 { color: var(--muted); border-bottom-style: dashed; }
@@ -161,6 +162,7 @@ footer.slide-foot { border-top: 1px solid var(--rule); padding-top: 4px; }
 .graded-index { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; font-size: 16px; }
 .graded-index th, .graded-index td { padding: 4px 8px; line-height: 1.3; }
 .graded-index td:last-child, .graded-index th:last-child { white-space: nowrap; }
+.graded-index + p { font-size: 18px; } /* the repository, on one line */
 /* The invoice timeline (slides/components/InvoiceTimeline.vue): stop names in ink, mark labels in their tone. */
 .invoice-timeline .stop-name { font-size: 22px; fill: var(--ink); }
 .invoice-timeline .mark-label { font-size: 18px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; }
