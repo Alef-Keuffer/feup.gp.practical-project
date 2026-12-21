@@ -200,7 +200,8 @@ footer: "MVP: synthetic data, rules only, no language model · Sheet checked aga
 </div>
 <div class="mvp-item">
 <p class="mvp-label">Built with AI</p>
-<p>Rebuild prompt: <code>docs/mvp/final-prompt.md</code></p>
+<p>Rebuild prompt: <a href="https://github.com/Alef-Keuffer/feup.gp.practical-project/blob/main/docs/mvp/final-prompt.md" target="_blank" rel="noopener"><code>docs/mvp/final-prompt.md</code></a></p>
+<p><a href="https://github.com/Alef-Keuffer/feup.gp.practical-project" target="_blank" rel="noopener">github.com/Alef-Keuffer/<br>feup.gp.practical-project</a></p>
 </div>
 </div>
 </div>
@@ -222,7 +223,7 @@ Four product risks (Cagan 2017, ch. 45; Melegati & Neves 2026, Lecture 8, slide 
 - Value (tested in Q1 discovery and the Porto pilot — synthetic data cannot prove it): the MVP is the stimulus for observing {{discovery_owners}} eligible Porto owners making one real overdue-invoice reminder decision each (pass: at least {{discovery_interest_sends}} sends with interest, or {{discovery_total_sends}} total sends to prioritize relationship-friendly reminders), followed by {{price_eur}}/month willingness-to-pay offers to at least {{pilot_min_offers}} eligible firms and the Q4 2027 value gate.
 - Viability (guardrails built in; sign-off planned before launch): legal boundaries are encoded in the MVP — customer-sent reminders and paper injunção only, never third-party collection (Lei 10/2024, ADR-0001), and recommended actions for sociedades only, facts only for sole traders (GDPR, ADR-0002; no risk level in Phase 1, ADR-0007). Planned evidence: Q1 Legal & Compliance team sign-off (including Citius reuse permission), retained legal specialist review before launch, and unit-economics validation in the Porto pilot.
 
-Where's the AI? We built the MVP with AI: the prompt that rebuilds it from scratch is in docs/mvp/final-prompt.md, and the prompts we used to get there are in docs/mvp/prompt-log.md. If asked how AI built the MVP, go to the backup slide "AI built the MVP from one prompt; we fixed its legal gaps by hand". The product itself runs on rules, on purpose: the risk check is a transparent rule set and the reminders are templates, so the demo is deterministic and cannot fail on a key or a connection.
+Where's the AI? We built the MVP with AI: the prompt that rebuilds it from scratch is in [docs/mvp/final-prompt.md](https://github.com/Alef-Keuffer/feup.gp.practical-project/blob/main/docs/mvp/final-prompt.md), and the prompts we used to get there are in [docs/mvp/prompt-log.md](https://github.com/Alef-Keuffer/feup.gp.practical-project/blob/main/docs/mvp/prompt-log.md), both in our repository, [github.com/Alef-Keuffer/feup.gp.practical-project](https://github.com/Alef-Keuffer/feup.gp.practical-project). If asked how AI built the MVP, go to the backup slide "AI built the MVP from one prompt; we fixed its legal gaps by hand". The product itself runs on rules, on purpose: the risk check is a transparent rule set and the reminders are templates, so the demo is deterministic and cannot fail on a key or a connection.
 
 AI-adapted reminders are in Next on the roadmap, with an A/B test against these templates. The templates give us the baseline; the test tells us whether AI reminders get invoices paid sooner before we pay for them.
 
@@ -677,6 +678,12 @@ footer: "Backup · Graded items: the professors' assessment list, verbatim · Sl
 
 <GradedIndex />
 
+<div class="text-[18px]">
+
+Our repository, [github.com/Alef-Keuffer/feup.gp.practical-project](https://github.com/Alef-Keuffer/feup.gp.practical-project), holds the MVP code, prompts, decision records and financial model.
+
+</div>
+
 <!--
 For the graders: every graded item, and the slides that deliver it. The tag above each slide's title names the same item. The numbers are read from the slides themselves, so they stay right if a slide moves.
 
@@ -692,8 +699,8 @@ footer: "Backup · Prompt: docs/mvp/final-prompt.md · Prompt log: docs/mvp/prom
 
 # Backup: AI built the MVP from one prompt; we fixed its legal gaps by hand
 
-- **The final prompt (`docs/mvp/final-prompt.md`):** a self-contained spec that rebuilds the MVP from scratch on another model — *"You are a senior front-end engineer. Build a small, demo-ready web app… create the files, install dependencies, run the tests and the build, and fix anything that fails"* — covering legal rules (ADRs 0001, 0002, 0007), React 19 + Vite, pure rules in `src/logic.js`, 3 screens, 9-section *injunção* sheet, synthetic data, `node:test` suite and acceptance checks.
-- **Iterations (`docs/mvp/prompt-log.md`):** **4 logged iterations** — (1) kickoff from repo docs/ADRs into vanilla HTML/CSS/JS; (2) switch UI to React + Vite while keeping pure `logic.js` and tests; (3) audit and fix the *injunção* sheet against DL 269/98; (4) distil the self-contained rebuild prompt.
+- **The final prompt ([`docs/mvp/final-prompt.md`](https://github.com/Alef-Keuffer/feup.gp.practical-project/blob/main/docs/mvp/final-prompt.md)):** a self-contained spec that rebuilds the MVP from scratch on another model — *"You are a senior front-end engineer. Build a small, demo-ready web app… create the files, install dependencies, run the tests and the build, and fix anything that fails"* — covering legal rules (ADRs 0001, 0002, 0007), React 19 + Vite, pure rules in `src/logic.js`, 3 screens, 9-section *injunção* sheet, synthetic data, `node:test` suite and acceptance checks.
+- **Iterations ([`docs/mvp/prompt-log.md`](https://github.com/Alef-Keuffer/feup.gp.practical-project/blob/main/docs/mvp/prompt-log.md)):** **4 logged iterations** — (1) kickoff from repo docs/ADRs into vanilla HTML/CSS/JS; (2) switch UI to React + Vite while keeping pure `logic.js` and tests; (3) audit and fix the *injunção* sheet against DL 269/98; (4) distil the self-contained rebuild prompt.
 - **What AI did well:** read the repo's ADRs and glossary directly to scope the whole flow, separated pure business rules (`src/logic.js`) with automated tests so the React rewrite was cheap, and verified the flow in a headless browser with zero console errors.
 - **Where AI failed and was corrected by hand:** defaulted to vanilla HTML/JS until steered to React, and missed 11 legally required *injunção* fields (DL 269/98, art. 10.º n.º 2) until asked to verify — then checked by hand against Portaria 21/2020 and later revised to drop risk scores/levels (ADR-0007).
 

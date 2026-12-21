@@ -35,6 +35,7 @@
 .slidev-layout tr { border-bottom: 1px solid var(--rule); }
 .slidev-layout th { font-weight: 600; border-bottom: 1px solid var(--ink); }
 .slidev-layout a { color: var(--ours); }
+.slidev-layout a code { background: none; } /* the code box would cover the link underline */
 /* Backup slides: grey paper and a muted title, so they never pass for main slides. */
 .slidev-layout.backup { background: var(--backup-paper); }
 .slidev-layout.backup h1 { color: var(--muted); border-bottom-style: dashed; }
